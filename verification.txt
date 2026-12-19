@@ -1,0 +1,38 @@
+
+[01-penney/verify_rotation.py]
+k=3, L=14: min aggregate R=1174/11127, min nonzero terminal-state R=33338/314809
+k=4, L=11: min aggregate R=10/33, min nonzero terminal-state R=55/254
+Equality cases (A, n, (a_n,b_n)): [((1, 3, 2), 9, (5270, 5857)), ((3, 1, 2), 9, (5270, 5857))]
+k=5: 120 permutations, min J=338/777, A=(1, 4, 2, 5, 3), D=1, X=(2, 2, 51)
+k=6: 720 permutations, min J=88/111, A=(2, 3, 4, 5, 6, 1), D=1, X=(1, 1, 1, 253)
+k=7: 5040 permutations, min J=721817/999999, A=(1, 5, 2, 6, 3, 7, 4), D=1, X=(2, 2, 6, 6, 484)
+k>=5: rational lower bounds for J = 150/259 287/666 338/777
+Additional structural-family checks k=5..101 passed.
+PASS: exact certificates and rational endpoint inequalities.
+
+[01-penney/audit_rotation.py]
+Direct count of all 9! orderings: {'A': 5270, 'B': 5857}
+Insertion audit k = 3 min aggregate = 1174/11127 min final = 33338/314809
+Insertion audit k = 4 min aggregate = 10/33 min final = 55/254
+Two-chain audit k = 5 min J = 338/777
+Two-chain audit k = 6 min J = 88/111
+Two-chain audit k = 7 min J = 721817/999999
+PASS: independent audit.
+
+[02-set-unions/check487716.py]
+Checked all 65,536 families on four points, 20,512 satisfy pair coverage.
+Direct original-family verification for h = 3 through 12 passed.
+60 distinct ratios, 62,750 affine blocks mod 251, 627,500 distinct triples.
+Integer capacity checks for the asymptotic construction passed.
+PASS
+
+[03-chess/verify.py]
+Q35_09x08_I.txt 9 x 8 {'a': 10, 'b': 6} directed attacks 60 OK
+Q36_12x12_R.txt 12 x 12 {'a': 16, 'b': 8} directed attacks 96 OK
+Q45_16x16_4.txt 16 x 16 {'a': 20, 'b': 16} directed attacks 160 OK
+xBN_21x21_D.txt 21 x 21 {'N': 112, 'B': 72} directed attacks 736 OK
+xKN_25x25_D.txt 25 x 25 {'N': 104, 'K': 120} directed attacks 896 OK
+xRN_12x12_4.txt 12 x 12 {'N': 48, 'R': 28} directed attacks 304 OK
+zRRN_14x14_4.txt 14 x 14 {'N': 16, 'a': 16, 'b': 16} directed attacks 144 OK
+
+PASS. All three finite verification suites completed.
