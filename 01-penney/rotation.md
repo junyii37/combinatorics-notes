@@ -10,7 +10,7 @@
 (k+1)\left(\Pr(B\text{ wins}\mid T=n)-\frac12\right)
 =\frac{(k+1)(b_n-a_n)}{2(a_n+b_n)}
 \ge\frac{1174}{11127}.
-\tag{1}
+\qquad (1)
 ```
 
 Equality occurs only for $k=3$, $n=9$ and $A=132$ or $312$. For $132$ against $213$, the counts are 5,270 to 5,857. At $n=k$ there is exactly one ordering on each side. The probability interpretation follows because all $n!$ relative orders are equally likely.
@@ -27,7 +27,7 @@ We use the overlap argument of Lemmas 4.1–4.3 of the cited paper. The common e
 
 ```math
 N_d(U,V)=\prod_i\binom{u_i+v_i}{u_i}\le\binom{2d}{d}.
-\tag{2}
+\qquad (2)
 ```
 
 If the sets of ranks of the exclusive entries differ, then $u\ne v$. In the count of all $d$-subsets of the $2d$ exclusive entries, choosing $u_i$ in each gap and choosing $v_i$ in each gap give two disjoint classes of equal size. Thus the upper bound halves. This holds for $(B,B)$ at every shift. For $(A,B)$ the exclusive ranks come from the positions $1,\ldots,d$ and $k-d,\ldots,k-1$ in $A$, so it holds for $d<k-1$.
@@ -38,8 +38,8 @@ For $k\ge5$, at most one of $N_2(A,B),N_2(B,B)$ is positive. Otherwise $\alpha_3
 
 ```math
 X_2(B)\le3,\quad X_3(B)\le20,\quad
- X_d(B)\le\tfrac32\binom{2d}{d}\quad(4\le d<k).
-\tag{3}
+ X_d(B)\le\tfrac32\binom{2d}{d}\quad(4\le d\lt k).
+\qquad (3)
 ```
 
 ## Controlling all earlier hits
@@ -54,24 +54,24 @@ Put $r=1-9/(4k!)$ and $\eta=37/40$. Bernoulli's inequality gives $r^{k-1}\ge1-9(
 
 ```math
 F_i\le F_j/\eta\quad\text{if }0\le i\le j,\quad j-i\le k-1.
-\tag{4}
+\qquad (4)
 ```
 
 Write $m=n-k\ge1$. The probability of a first hit at $n$ with pattern $V$ is $G_V=F_m/k!-L_V$. Here $L_V$ is the probability of avoiding through $m$, ending with $V$, but hitting at some intervening time. A union bound over intervening times $n-d$ gives
 
 ```math
 L_B\le\sum_{d=1}^{\min(k-1,m)}F_{m-d}\frac{X_d(B)}{(k+d)!}.
-\tag{5}
+\qquad (5)
 ```
 
 In each summand we require avoidance only through $m-d$, leaving an independent suffix of length $k+d$.
 
-For $L_A$, keep only a hit at $n-1$. Requiring avoidance through $m-1$ leaves an independent suffix of length $k+1$. We must still subtract any hit at time $m$. If $m\ge k$, the windows ending at $m$ and $n$ are disjoint and independent of the first $m-k$ draws. It follows that
+For $L_A$, keep only a hit at $n-1$. Requiring avoidance through $m-1$ leaves an independent suffix of length $k+1$. We must still subtract any hit at time $m$. If $m\ge k$, the windows ending at $m$ and $n$ are disjoint and independent of the first $m-k$ draws. For the next bound only, set $F_j=0$ when $j<0$. This makes the correction term vanish when $m<k$, since the first possible hit is at time $k$. Thus
 
 ```math
 L_A\ge F_{m-1}\frac{X_1(A)}{(k+1)!}-
- \begin{cases}2F_{m-k}/(k!)^2 & m\ge k,\\0&m<k.\end{cases}
-\tag{6}
+ \frac{2F_{m-k}}{(k!)^2}.
+\qquad (6)
 ```
 
 Combining (4)–(6), set
@@ -123,16 +123,16 @@ This gives $J\ge287/666>43/100$. For $k=5$, the two representatives $23451,14253
 
 ## A finite certificate for lengths three and four
 
-Keep the **actual ranks** of the first $k-1$ entries. For a tuple $w$ of $k-1$ distinct ranks from $[n]$, let $C_n(w)$ be the pair of terminal counts restricted to orderings with that prefix. At $n=k$ only one entry is missing, so the pair is determined. For $n>k$ choose $x$ outside $w$ as the next rank. Skip choices for which the first window is already a target. Delete $w_1$ and reduce every remaining rank by $`\rho_u(y)=y-\mathbf1_{\{y>u\}}`$ with $u=w_1$. This is a bijection for each fixed first window, so
+Keep the **actual ranks** of the first $k-1$ entries. For a tuple $w$ of $k-1$ distinct ranks from $[n]$, let $C_n(w)$ be the pair of terminal counts restricted to orderings with that prefix. At $n=k$ only one entry is missing, so the pair is determined. For $n>k$, let $U_n(w)$ consist of the ranks $x$ in $[n]$ absent from $w$ for which the window $(w,x)$ has neither target order. Choose $x$ from $U_n(w)$ as the next rank. Delete $w_1$ and reduce every remaining rank by $`\rho_u(y)=y-\mathbf1_{\{y>u\}}`$ with $u=w_1$. This is a bijection for each fixed first window, so
 
 ```math
 C_n(w)=
- \sum_{\substack{x\in[n]\setminus w\\\operatorname{st}(w,x)\notin\{A,B\}}}
+ \sum_{x\in U_n(w)}
  C_{n-1}\big(\rho_{w_1}(w_2,\ldots,w_{k-1},x)\big).
-\tag{7}
+\qquad (7)
 ```
 
-Here $\operatorname{st}$ replaces values by their ranks and $\rho$ acts entrywise.
+Here $\rho$ acts entrywise.
 
 For a pair $(a,b)$ of positive total mass put $R=(k+1)(b-a)/(2(a+b))$. Adding pairs takes a weighted average of their $R$ values, with weights $a+b$. Once every nonzero state exceeds a bound, (7) propagates it forever. Some nonzero state always exists. Prepending one entry to a valid ordering gives $k$ possible rank gaps relative to its first $k-1$ entries. At most two gaps create a forbidden first window. Insert into any remaining gap and standardize.
 

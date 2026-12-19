@@ -1,6 +1,6 @@
 # Three problems in combinatorics
 
-[Illustrated notes (PDF)](combinatorics-notes.pdf) · [Interactive chessboards (download HTML)](https://github.com/junyii37/combinatorics-notes/raw/refs/heads/main/03-chess/atlas.html) · [Verification log](verification.txt)
+[Illustrated notes (PDF)](combinatorics-notes.pdf) · [Download notes and interactive boards (ZIP)](https://github.com/junyii37/combinatorics-notes/archive/refs/heads/main.zip) · [Verification log](verification.txt)
 
 <img align="right" width="224" src="03-chess/queens.png" alt="Ten teal queens and six orange queens. Five lines connect the orange queen at row 5, column 2 to its targets.">
 
@@ -8,7 +8,7 @@ Each teal queen sees three orange queens. Each orange queen sees five teal queen
 
 Counting visible pairs shows that the two populations must be in the ratio 5 to 3. Could eight queens suffice? The [geometric argument](03-chess/README.md) rules out eight, so the sixteen queens shown here are optimal.
 
-Download the [standalone board viewer](03-chess/atlas.html) and open it locally. Choose a piece to see its targets, then follow any target to see what it attacks.
+To explore the seven boards, extract the ZIP and open `03-chess/atlas.html` in a browser. Select a piece to see its targets, then follow a target to see what it attacks.
 
 <br clear="all">
 
