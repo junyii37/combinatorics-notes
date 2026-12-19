@@ -1,0 +1,12 @@
+....N.NN....
+..NNNNN.NN..
+.N.RRRRRR.N.
+.NRRNN..RRN.
+N.R.....NRNN
+NNR.....NRN.
+.NRN.....RNN
+NNRN.....R.N
+.NRR..NNRRN.
+.N.RRRRRR.N.
+..NN.NNNNN..
+....NN.N....
