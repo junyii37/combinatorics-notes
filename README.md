@@ -14,23 +14,29 @@ Download the [standalone board viewer](03-chess/atlas.html) and open it locally.
 
 ## Results
 
-1. **[Permutation Penney games](01-penney/rotation.md)** · [Roy Choudhury, Question 7.1](https://arxiv.org/pdf/2611.28063#page=11)
+### [Permutation Penney games](01-penney/rotation.md)
 
-   Suppose a game on permutations of length $k \ge 3$ ends on draw $n>k$. The right rotation $B$ of the first player's pattern satisfies
+[Roy Choudhury, Question 7.1](https://arxiv.org/pdf/2611.28063#page=11)
 
-   $$
-   (k+1)\left(\Pr(B\text{ wins}\mid T=n)-\frac12\right)\ge\frac{1174}{11127}.
-   $$
+Suppose a game on permutations of length $k \ge 3$ ends on draw $n>k$. The right rotation $B$ of the first player's pattern satisfies
 
-   The constant is sharp. Equality occurs on draw nine for the starting patterns 132 and 312. For 132 against 213 the exact counts are 5,270 and 5,857.
+```math
+(k+1)\left(\Pr(B\text{ wins}\mid T=n)-\frac12\right)\ge\frac{1174}{11127}.
+```
 
-2. **[Distinct pairwise unions](02-set-unions/mo487716-en.md)** · [Wiesner, MathOverflow 487716](https://mathoverflow.net/questions/487716/lower-bound-for-a-family-of-set-unions)
+The constant is sharp. Equality occurs on draw nine for the starting patterns 132 and 312. For 132 against 213 the exact counts are 5,270 and 5,857.
 
-   Under the three conditions on the $h$ families, the minimum number of distinct unions of two different members is $(3^{2/3}/2+o(1))h^2$. The lower bound counts basis vectors by the number of sets containing their indices. A construction over a prime field gives the matching leading constant.
+### [Distinct pairwise unions](02-set-unions/mo487716-en.md)
 
-3. **[Chessboard visibility](03-chess/README.md)** · [Friedman, Math Magic, February 2007](https://erich-friedman.github.io/mathmagic/0207.html)
+[Wiesner, MathOverflow 487716](https://mathoverflow.net/questions/487716/lower-bound-for-a-family-of-set-unions)
 
-   Seven [explicit boards](03-chess/found) give existence results. The queen cases $(4,6)$, $(4,7)$ and $(4,8)$ are impossible. The proof of minimality for $(3,5)$ concerns the number of queens. The six other constructions carry no optimality claim.
+Under the three conditions on the $h$ families, the minimum number of distinct unions of two different members is $(3^{2/3}/2+o(1))h^2$. The lower bound counts basis vectors by the number of sets containing their indices. A construction over a prime field gives the matching leading constant.
+
+### [Chessboard visibility](03-chess/README.md)
+
+[Friedman, Math Magic, February 2007](https://erich-friedman.github.io/mathmagic/0207.html)
+
+Seven [explicit boards](03-chess/found) give existence results. The queen cases $(4,6)$, $(4,7)$ and $(4,8)$ are impossible. The proof of minimality for $(3,5)$ concerns the number of queens. The six other constructions carry no optimality claim.
 
 ## Reproducing the checks
 

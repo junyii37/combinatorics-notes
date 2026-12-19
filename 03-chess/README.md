@@ -28,7 +28,7 @@ ab.....a
 
 The board has ten queens $a$ and six queens $b$. Each ray stops at the first piece. For example, the $b$ at row 5, column 2 sees exactly $(1,6),(3,2),(5,1),(5,8),(9,6)$.
 
-By symmetry of visibility, $3|a|=5|b|$. The counts must be $5m,3m$ for a positive integer $m$. It remains to rule out eight queens. With five $a$ and three $b$, every queen must see every queen of the other color. Call a horizontal, vertical or slope-$\pm1$ line a queen line.
+By symmetry of visibility, $3|a|=5|b|$. The counts must be $5m,3m$ for a positive integer $m$. It remains to rule out eight queens. With five $a$ and three $b$, every queen must see every queen of the other color. A queen line is horizontal, vertical or has slope $\pm1$.
 
 ### Case 1. Two queens of type b lie on a queen line
 
@@ -50,15 +50,15 @@ Here are all common attack positions on that side, classified by rays out of $P$
 
 The remaining southwest ray from $P$ and northeast ray from $Q$ meet no queen line through the other point. Each row and column allows at most one visible $a$. Selecting three positions therefore forces
 
-$$
+```math
 X=(1+t,0),\qquad Y=(0,t-1),\qquad Z=(1,-1).
-$$
+```
 
 The opposite-side candidates are the half-turn images of the six listed points. They have $x\le1$ and $y\ge t$. Thus $X$ is the unique rightmost $a$, and $Z$ the unique lowest.
 
-Let $R$ be the third $b$. At $X$, the horizontal and slope-$-1$ lines already pass through $P$ and $Q$. The case assumption excludes $R$ from both. If $R$ were on the vertical through $X$, it could see just one $a$ on that line and at most three to the left, too few. So $R$ lies on $y=x-1-t$.
+Let $R$ be the third $b$. At $X$, the horizontal line and the line of slope $-1$ already pass through $P$ and $Q$. The case assumption excludes $R$ from both. If $R$ were on the vertical through $X$, it could see just one $a$ on that line and at most three to the left, too few. So $R$ lies on $y=x-1-t$.
 
-At $Z$, the slope-$-1$ and vertical lines pass through $P,Q$. An $R$ on the bottom row could see at most four queens of type $a$. This forces $R$ onto $y=x-2$. The two forced lines are parallel and distinct for $0<t<1$. This rules out eight queens and proves the minimum of sixteen. The board dimensions are not claimed minimal.
+At $Z$, the line of slope $-1$ passes through $P$ and the vertical line through $Q$. An $R$ on the bottom row could see at most four queens of type $a$. This forces $R$ onto $y=x-2$. The two forced lines are parallel and distinct for $0<t<1$. This rules out eight queens and proves the minimum of sixteen. The board dimensions are not claimed minimal.
 
 ## Seven positive certificates
 
