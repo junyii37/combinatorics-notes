@@ -48,7 +48,7 @@ Here are all common attack positions on that side, classified by rays out of $P$
 | Southeast | $((1-t)/2,(t-1)/2)$ | $(1,-1)$ | none |
 | South | $(0,t-1)$ | none | none |
 
-The remaining southwest ray from $P$ and northeast ray from $Q$ meet no queen line through the other point. Each row and column allows at most one visible $a$. Selecting three positions therefore forces
+The two remaining rays below $y=tx$ point southwest from $P$ and east from $Q$. Neither meets a queen line through the other point. Each row and column of the table allows at most one visible $a$. Selecting three positions therefore forces
 
 ```math
 X=(1+t,0),\qquad Y=(0,t-1),\qquad Z=(1,-1).

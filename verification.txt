@@ -22,8 +22,10 @@ PASS: independent audit.
 [02-set-unions/check487716.py]
 Checked all 65,536 families on four points, 20,512 satisfy pair coverage.
 Direct original-family verification for h = 3 through 12 passed.
+Disjoint pools: all pairwise intersections checked in five small instances.
+Disjoint pools: built 135,200 distinct sets for h = 65, t = 5.
 60 distinct ratios, 62,750 affine blocks mod 251, 627,500 distinct triples.
-Integer capacity checks for the asymptotic construction passed.
+Integer capacity checks for the finite-field construction passed.
 PASS
 
 [03-chess/verify.py]

@@ -6,7 +6,7 @@ writes no data files. Its finite checks supplement the proof in the note.
 """
 
 from fractions import Fraction
-from itertools import combinations, permutations
+from itertools import combinations, islice, permutations, product
 from math import comb, factorial, gcd
 
 
@@ -122,6 +122,79 @@ def ceil_cuberoot_ratio(n, d):
     return hi
 
 
+def pool_example(h, t):
+    """Build the sets before complementation. Each integer is a bit mask."""
+    assert 5 <= t <= h - 2
+    nsets = h * comb(h, 2)
+    d = ceil_cuberoot_ratio(nsets, comb(t, 3))
+    assert d > 1
+    sizes = {i: ceil_cuberoot_ratio(h**(3-i), 1) for i in (1, 2)}
+    ordinary = [tuple(1 << (j*d+k) for k in range(d)) for j in range(t)]
+    groups = [sum(points) for points in ordinary]
+    start = t*d
+    pools = {}
+    for i, r in sizes.items():
+        for labels in combinations(range(t), i):
+            owners = [j for j in range(5) if j not in labels][:3]
+            pools[labels] = []
+            for j in owners:
+                pool = tuple(1 << k for k in range(start, start+r))
+                groups[j] |= sum(pool)
+                pools[labels].append(pool)
+                start += r
+    assert sum(groups) == (1 << start) - 1
+
+    # All groups must be complete before constructing the first active set.
+    choices = {labels: product(*ps) for labels, ps in pools.items()}
+    choices[()] = (triple for gs in combinations(ordinary, 3)
+                   for triple in product(*gs))
+    classes = {labels: [] for labels in choices}
+    seen = set()
+    for pair in combinations(range(h), 2):
+        labels = tuple(j for j in pair if j < t)
+        base = sum(groups[j] for j in labels)
+        batch = [base | sum(triple) for triple in islice(choices[labels], h)]
+        assert len(batch) == h
+        for x in batch:
+            assert x not in seen and x & base == base
+            assert x.bit_count() == base.bit_count() + 3
+            seen.add(x)
+        classes[labels].extend(batch)
+    # Each distinct set is assigned to exactly its two labels. All points
+    # belong to groups, and every set carrying j contains the entire group j.
+    assert len(seen) == nsets
+    return classes, sizes, t*d
+
+
+def check_pools():
+    # Small h needs a larger t than ceil(h^(1/3)) to have five owners.
+    # Test every pair of sets, including classes outside the five owners.
+    for h, t in [(7, 5), (9, 6), (12, 5), (14, 7), (16, 8)]:
+        classes, sizes, n = pool_example(h, t)
+        ordinary = classes.pop(())
+        small = {x & y for x, y in combinations(ordinary, 2)}
+        for sets in classes.values():
+            small.update(x & y for x in ordinary for y in sets)
+        assert all(z.bit_count() <= 2 and z < 1 << n for z in small)
+        assert len(small) <= 1 + n + comb(n, 2)
+        for labels, sets in classes.items():
+            r = sizes[len(labels)]
+            within = {x & y for x, y in combinations(sets, 2)}
+            assert len(within) <= 1 + 3*r + 3*r*r
+        owners = set(range(5))
+        for a, b in combinations(classes, 2):
+            cross = {x & y for x in classes[a] for y in classes[b]}
+            limit = (sizes[len(a)]**len(owners.intersection(b)) *
+                     sizes[len(b)]**len(owners.intersection(a)))
+            assert len(cross) <= limit
+    print("Disjoint pools: all pairwise intersections checked in five small instances.")
+    h = 65
+    t = ceil_cuberoot_ratio(h, 1)
+    classes, _, _ = pool_example(h, t)
+    count = sum(map(len, classes.values()))
+    print(f"Disjoint pools: built {count:,} distinct sets for h = {h}, t = {t}.")
+
+
 def check_affine_blocks():
     points = (0, 1, 4, 9, 11)
     ratios = {Fraction(x-z, y-z) for x, y, z in permutations(points, 3)}
@@ -157,7 +230,7 @@ def check_affine_blocks():
     assert d >= r >= 2
     assert allowed * d**3 >= nsets
     assert r**3 >= h*h >= max(h, h*(h-t))
-    print("Integer capacity checks for the asymptotic construction passed.")
+    print("Integer capacity checks for the finite-field construction passed.")
 
 
 if __name__ == "__main__":
@@ -165,6 +238,7 @@ if __name__ == "__main__":
         raise RuntimeError("Run this verifier without -O.")
     check_small_families()
     check_examples()
+    check_pools()
     check_affine_blocks()
     print("PASS")
 
