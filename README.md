@@ -30,7 +30,13 @@ The constant is sharp. Equality occurs on draw nine for the starting patterns 13
 
 [Wiesner, MathOverflow 487716](https://mathoverflow.net/questions/487716/lower-bound-for-a-family-of-set-unions)
 
-Under the three conditions on the $h$ families, the minimum number of distinct unions of two different members is $(3^{2/3}/2+o(1))h^2$. The lower bound counts basis vectors by the number of sets containing their indices. A construction over a prime field gives the matching leading constant.
+Suppose each pair of the $h$ families shares at least $h$ sets, no set belongs to three families, and choosing one set from each family always gives an empty intersection. The minimum number of distinct unions of two different sets is
+
+```math
+M(h)=\frac{3^{2/3}}2h^2+O(h^{5/3}).
+```
+
+The lower bound uses a basis of incidence vectors and a projection inequality. The upper bound uses triples and disjoint pools of auxiliary points. An [alternative finite-field construction](02-set-unions/affine-construction.md) also gives the leading constant.
 
 ### [Chessboard visibility](03-chess/README.md)
 
@@ -49,7 +55,7 @@ python3 verify_all.py
 | Note | What the code checks |
 | --- | --- |
 | Permutations | Two implementations check the finite part for lengths 3 and 4. Direct enumeration of all $9!$ orderings verifies the example. Additional tests cover the overlap bounds. |
-| Set unions | All 65,536 families on a four-point ground set are screened for the covering hypothesis. The code also checks finite examples, affine ratios, block intersections and capacity estimates. |
+| Set unions | All 65,536 families on a four-point ground set are screened for the covering hypothesis. The checker enumerates intersections in five small instances, constructs all 135,200 sets at $h=65$, and tests the affine blocks in the appendix. |
 | Chessboards | A separate checker tests visibility for all seven boards, totaling 608 pieces and 2,396 directed attacks. |
 
 The general arguments, including the asymptotic estimates and the geometric impossibility proofs, are in the notes. Passing the scripts certifies only the stated finite checks.
