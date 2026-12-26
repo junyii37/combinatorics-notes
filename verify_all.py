@@ -118,6 +118,7 @@ def main():
     run("11-pendants/verify.py", record="11-pendants/verification.txt")
     run("11-pendants/verify_mixed.py", record="11-pendants/mixed.txt")
     run("11-pendants/verify_joins.py", record="11-pendants/joins.txt")
+    run("11-pendants/verify_lc.py", record="11-pendants/lc.txt")
     run("12-leaf-deletion/verify.py", record="12-leaf-deletion/verification.txt")
     run("12-leaf-deletion/verify_window.py", record="12-leaf-deletion/window.txt")
     run("12-leaf-deletion/verify_hubs.py", record="12-leaf-deletion/checks_hubs.txt")
