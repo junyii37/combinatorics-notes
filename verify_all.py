@@ -113,6 +113,7 @@ def main():
     run("06-finishing/verify_siblings.py", record="06-finishing/check_siblings.txt")
     run("07-subtraction/verify.py")
     run("08-gradients/verify.py")
+    run("08-gradients/verify_ladder.py", record="08-gradients/ladder.txt")
     run("09-chess-teams/verify.py")
     run("10-magic/verify.py")
     run("11-pendants/verify.py", record="11-pendants/verification.txt")

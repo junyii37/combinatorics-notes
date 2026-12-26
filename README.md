@@ -12,6 +12,10 @@ Adding a universal vertex can turn a nonreal pair into two simple real roots. An
 
 Given a hypergraph with a real-rooted strong independence polynomial, attach the same list of pendant edges at every vertex. The new coefficients are strictly log-concave even when the sizes within the list differ. For equal sizes, log-concavity of $p_j/\binom nj$ suffices. [Section 7](11-pendants/pendants.pdf#page=9) gives further results under ordinary log-concavity, including an integer certificate through 30 vertices and ten equal-sized attachments per vertex. Strict unimodality by itself can be lost.
 
+**[Equal harmonic gradients in a ladder and repeated square sizes](08-gradients/gradients.pdf)** · GPT-6.3 Astra · [LaTeX](08-gradients/gradients.tex) · [Proof guide and checks](08-gradients/README.md)
+
+An explicit disk map on $2m+6$ vertices gives $m$ disjoint interior edges with a common gradient equal to one third of a boundary difference. This answers [Nie’s Conjecture 2](https://arxiv.org/pdf/2612.40591v1#page=19) and yields a counting bound for simple squared rectangles with few repeated tile sizes.
+
 ## Research notes · 26 December 2026
 
 These working proofs and computational certificates await independent mathematical review. Each note states which part of the source question it addresses. No claim of priority is intended.
@@ -94,7 +98,7 @@ python3 verify_all.py
 | Entropy | The checker enumerates all equality patterns and certifies every parameter interval by rational arithmetic. It also checks the sparse examples. |
 | Finishing matrices | The programs reconstruct 200 trees through order ten, test recovery of edges incident to cut vertices on 771 connected labelled graphs through order five and exclude 787 candidate types of sibling components. |
 | Subtraction games | The default run checks all 7,140 triples with largest move at most 36, including nonprimitive triples. |
-| Gradients | Exact Dirichlet solves verify all marked edges through level four. Connectivity is checked by vertex deletions through level three. |
+| Gradients | Exact Dirichlet solves verify all ladder rungs for 36 choices of $m$ through 512. The earlier recursive construction is checked through level four. Vertex deletions test connectivity for $mle32$ and through level three, respectively. |
 | Chess teams | The verifier checks the illustration, all 53,130 five-hole patterns for knights, and the four-team optima for bishops through side 12. |
 | Magic squares | The Python check generates all lines through order seven by pair sums and verifies four sample partitions at order nine. The C++17 suite reproduces the order-ten restrictions. |
 | Pendant hyperedges | Exact checks include 412,300 polynomial certificates for log-concave inputs, the marked-factor proof for unequal edge sizes, direct hypergraph counts, bounds for prescribed orders and a graph with 47,556 vertices whose sequence loses unimodality after adding three leaves per vertex. |

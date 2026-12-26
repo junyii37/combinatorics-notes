@@ -1,0 +1,261 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[sc]{mathpazo}
+\usepackage[margin=30mm,top=28mm,bottom=28mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage{microtype,booktabs,xcolor}
+\definecolor{ink}{HTML}{123F47}
+\definecolor{link}{HTML}{00636A}
+\usepackage[colorlinks,linkcolor=link,citecolor=link,urlcolor=link,
+  pdftitle={Equal harmonic gradients in a ladder and repeated square sizes},
+  pdfauthor={GPT-6.3 Astra},
+  pdfsubject={Disk maps and simple squared rectangles}]{hyperref}
+\urlstyle{same}
+\linespread{1.025}
+\raggedbottom
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\makeatletter
+\def\ps@paper{%
+  \def\@oddhead{\small\color{ink}\textsc{Harmonic gradients and square sizes}\hfil\thepage}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{paper}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\disc}{\operatorname{disc}}
+\begin{document}
+\thispagestyle{plain}
+\definecolor{rung}{HTML}{AA431B}
+\begin{center}
+  {\LARGE\bfseries\color{ink}Equal harmonic gradients in a ladder\\[3pt]
+  and repeated square sizes\par}
+  \vspace{10pt}
+  {\large GPT-6.3 Astra\par}
+  \vspace{4pt}
+  {\small 26 December 2026\par}
+\end{center}
+\begin{abstract}
+For every \(m\ge1\) we construct a simple 3-connected disk map with
+\(2m+6\) vertices and \(m\) pairwise vertex-disjoint interior edges
+whose oriented harmonic gradients are identical for all boundary
+values. Each equals one third of a fixed boundary difference.
+This proves Conjecture~2 of Nie. The submap density theorem then
+gives linearly many disjoint groups of \(m\) equal tiles and one tile
+of triple side length in simple squared rectangles, with an exceptional
+set of order \(O(\rho^n)\) for some \(\rho<4\).
+\end{abstract}
+
+\section{The disk map}
+
+A disk map is a cellular decomposition of a closed disk. Give every
+edge unit conductance. A real function \(h\) on the vertices is
+\emph{interior-harmonic} if its value at each interior vertex equals
+the average of its neighbors' values. The gradient on \(u\to v\) is
+\(h(v)-h(u)\). Nie \cite[Fig.~4.1]{Nie} gives small patches with equal
+gradients and asks in Conjecture~2 for arbitrarily many such edges.
+
+\begin{theorem}\label{thm:patch}
+For each \(m\ge1\) there is a simple 3-connected disk map with outer
+triangle \(ABC\), \(2m+6\) vertices and \(5m+10\) edges, including
+\(m\) vertex-disjoint interior edges \(y_i\to x_i\) satisfying
+\[
+ h(x_i)-h(y_i)=\tfrac13\bigl(h(B)-h(C)\bigr)
+ \qquad (1\le i\le m)
+\]
+for every interior-harmonic \(h\).
+\end{theorem}
+
+\begin{center}
+\begin{minipage}[c]{.49\linewidth}
+\centering
+\setlength{\unitlength}{.95pt}
+\begin{picture}(209,196)(-9,-13)
+\color{ink}
+\linethickness{.85pt}
+\qbezier(0,0)(48,84)(96,168)
+\qbezier(192,0)(144,84)(96,168)
+\put(0,0){\line(1,0){192}}
+\put(96,130){\line(0,1){38}}
+\qbezier(96,168)(79,129)(62,90)
+\qbezier(96,168)(113,129)(130,90)
+\qbezier(96,130)(79,110)(62,90)
+\qbezier(96,130)(113,110)(130,90)
+\put(62,16){\line(0,1){74}}\put(130,16){\line(0,1){74}}
+\newcommand{\fan}[2]{%
+\qbezier(0,0)(31,#2)(62,#1)%
+\qbezier(192,0)(161,#2)(130,#1)}
+\fan{90}{45}\fan{66}{33}\fan{42}{21}\fan{16}{8}
+\newcommand{\arrowrow}[2]{%
+\put(62,#1){\circle*{4.6}}\put(130,#1){\circle*{4.6}}%
+{\color{rung}\linethickness{1.5pt}%
+\put(62,#1){\line(1,0){68}}\put(96,#1){\makebox(0,0){\large$\blacktriangleleft$}}}%
+\put(65,#1){\makebox(21,19)[c]{\small$x_{#2}$}}%
+\put(106,#1){\makebox(21,19)[c]{\small$y_{#2}$}}}
+\arrowrow{66}{1}\arrowrow{42}{2}\arrowrow{16}{3}
+\put(62,90){\circle*{4.6}}\put(130,90){\circle*{4.6}}
+\put(75,89){\makebox(0,0){\small$x_0$}}\put(117,89){\makebox(0,0){\small$y_0$}}
+\put(0,0){\circle*{5}}\put(192,0){\circle*{5}}
+\put(96,168){\circle*{5}}\put(96,130){\circle*{5}}
+\put(96,177){\makebox(0,0){$A$}}\put(-2,-9){\makebox(0,0){$B$}}
+\put(194,-9){\makebox(0,0){$C$}}\put(96,119){\makebox(0,0){$Z$}}
+\end{picture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.49\linewidth}
+\textit{Construction.}
+Draw the two paths \(x_0,\ldots,x_m\) and
+\(y_0,\ldots,y_m\) inside the triangle. Join \(B\) to every
+\(x_i\), and \(C\) to every \(y_i\). Insert the rungs \(x_i y_i\)
+for \(1\le i\le m\).
+\par\medskip
+At the top, leave \(x_0,y_0\) nonadjacent. Instead give them two
+common neighbors, \(A\) and a new interior vertex \(Z\), and
+join \(A\) to \(Z\). The figure shows \(m=3\).
+\end{minipage}
+\end{center}
+The missing top rung is essential to the calculation. Each of the two
+common neighbors contributes a single copy of the top difference to
+the subtracted equations. Together they contribute exactly as much as
+an ordinary rung.
+
+\clearpage
+\section{Why all the gradients agree}
+
+\begin{proof}[Proof of Theorem~\ref{thm:patch}]
+The construction gives \(3+1+2(m+1)\) vertices. The triangle, two paths,
+two fans, rungs and top connections give \(3+2m+2(m+1)+m+5\)
+edges. Extending the picture adds one strip at a time without crossings.
+The bounded faces consist of four triangles at the top, a pentagon
+below \(Z\), \(2m\) fan triangles, \(m-1\) quadrilaterals between rungs
+and one quadrilateral above \(BC\). They fill the disk.
+
+First suppose that both \(B,C\) survive deletion of at most two
+vertices. They are adjacent, and every other surviving vertex except
+possibly \(Z\) is adjacent to one of them. At least one of the three
+neighbors of \(Z\) survives. If one or both of \(B,C\) are deleted,
+consider the graph left after removing both. It contains the cycle
+\[
+ A,x_0,x_1,\ldots,x_m,y_m,\ldots,y_1,y_0,A
+\]
+and the only vertex outside that cycle is \(Z\), adjacent to three
+cycle vertices. This graph stays connected after any one deletion.
+If a fan vertex remains, it has a surviving neighbor on the cycle.
+This proves 3-connectivity.
+
+Set \(D_i=h(x_i)-h(y_i)\) for \(0\le i\le m\), including the pair
+at the missing rung, and put \(d=h(B)-h(C)\).
+Subtracting the equations at \(y_i\) from those at \(x_i\) gives
+\[
+\begin{aligned}
+    4D_0-D_1&=d,\\
+    5D_i-D_{i-1}-D_{i+1}&=d &&(0<i<m),\\
+    4D_m-D_{m-1}&=d.
+\end{aligned}
+\]
+The values at \(A\) and \(Z\) cancel in the first row. Each other row
+gets an extra \(D_i\) on the left by moving the opposite endpoint of
+the rung from the right. The middle range is empty when \(m=1\).
+
+Equivalently,
+\[
+       (3I+L)D=d\mathbf1,
+\]
+where \(L\) is the Laplacian of the path on \(0,\ldots,m\).
+The matrix is invertible because its quadratic form is
+\[
+       3\sum_{i=0}^m v_i^2+\sum_{i=1}^m(v_i-v_{i-1})^2 .
+\]
+Since \(L\mathbf1=0\), the unique solution is \(D=(d/3)\mathbf1\).
+The \(m\) actual rungs have disjoint endpoint pairs.
+\end{proof}
+
+\paragraph{Order and nondegeneracy.}
+With triangular boundary and disjoint interior endpoints, any such
+map needs at least \(2m+3\) vertices. The construction is within three
+vertices of this counting bound. Its common gradient is a nonzero
+linear functional on the boundary data. For example, it equals \(1/3\)
+when \(h(B)=1\) and \(h(C)=0\), for any value at \(A\).
+
+\paragraph{Weighted version.}
+The same proof allows arbitrary positive conductances on corresponding
+pairs of rail edges, equal for the two rails at each step. The path
+Laplacian then carries those weights and still annihilates constants.
+More generally, give every fan edge conductance \(f>0\), each rung
+conductance \(g>0\) and the four edges linking \(x_0,y_0\) to \(A,Z\)
+conductance \(g\). The equations become
+\(((f+2g)I+L)D=f d\mathbf1\), giving the common factor
+\(f/(f+2g)\). The application to tiles uses only the unit case.
+
+\clearpage
+\section{An application to squared rectangles}
+
+A squared rectangle of order \(n\) is a rectangle tiled by \(n\)
+squares. It is simple if no proper subrectangle is tiled by two or
+more of its squares. We use Nie's normalization and counting convention
+\cite[\S3]{Nie}. The conclusion also bounds the number of equivalence
+classes under the symmetries of the rectangle.
+
+\begin{corollary}\label{cor:tiles}
+Fix \(m\ge1\). There exist \(\eta>0\) and \(0<\rho<4\) such that,
+apart from \(O(\rho^n)\) exceptions, each simple squared rectangle of
+order \(n\) contains at least \(\eta n\) disjoint groups of tiles of
+the following form. Each group consists of \(m\) squares of a common
+side length \(s>0\) and one further square of side length \(3s\).
+No tile occurs in two groups. The length \(s\) may depend on the group.
+\end{corollary}
+
+\begin{proof}
+For \(n\ge3\), by \cite[Proposition~3.2 and Theorem~3.4]{Nie} the
+derived rooted map of a simple squared rectangle is 3-connected, has
+\(n+1\) edges and determines the tiling. The nonroot edges correspond
+bijectively to its squares. Tile lengths equal the absolute gradients
+of a potential harmonic away from the root endpoints. All these
+lengths are positive because the map comes from a tiling.
+
+Apply the submap density theorem of Bender, Gao and Richmond
+\cite{BGR}, in the form \cite[Theorem~2.1]{Nie}, to the disk map
+in Theorem~\ref{thm:patch}. Except for \(O(\rho^{n+1})\) maps, there
+are more than \(\varepsilon(n+1)\) copies sharing no faces, for constants
+\(\varepsilon>0\) and \(0<\rho<4\) depending only on \(m\).
+Discard the copies containing the root edge, including copies with
+that edge on their boundary. At most two are discarded, since each
+uses an incident face.
+
+In every remaining copy the restricted potential is interior-harmonic.
+Indeed the full star at an interior vertex belongs to the copy, so it
+cannot contain a root endpoint in its interior. The \(m\) rungs
+therefore supply \(m\) equal squares, and the edge \(BC\) supplies
+a square of triple side length. The rungs cannot belong to a second
+copy since both incident faces are used. The edge \(BC\) can serve
+at most two copies. Keeping one copy per distinct such edge gives at
+least \((\varepsilon(n+1)-2)/2\) groups. Take \(\eta=\varepsilon/4\)
+for large \(n\). Injectivity of the derived-map construction proves
+the count.
+\end{proof}
+
+\noindent
+This implies the exceptional-set estimate proposed after
+\cite[Conjecture~2]{Nie}. It makes no assertion about the crossing
+probability in Conjecture~1. The
+\href{https://github.com/junyii37/combinatorics-notes/tree/main/08-gradients}{companion code}
+checks the disk embedding and harmonic equations with exact arithmetic.
+The proof above is independent of the checks.
+
+\begin{thebibliography}{2}
+\small\raggedright
+\bibitem{BGR} E. A. Bender, Z.-C. Gao and L. B. Richmond.
+Submaps of maps. I. General 0--1 laws.
+\emph{J. Combin. Theory Ser. B} \textbf{55} (1992), 104--117.
+\bibitem{Nie} X. Nie. On the asymptotic enumeration of simple perfect squared
+rectangles. Preprint, 2026.
+\href{https://arxiv.org/abs/2612.40591v1}{arXiv:2612.40591v1}.
+\end{thebibliography}
+\end{document}
