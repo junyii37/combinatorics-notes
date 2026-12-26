@@ -1,6 +1,7 @@
 """Exact checks for uniform pendant attachments. Standard library only."""
 from math import comb
 from fractions import Fraction
+from itertools import combinations
 
 
 def exact(s, t, d, z, e, k):
@@ -19,6 +20,11 @@ def exact(s, t, d, z, e, k):
         side.append(current)
     assert side[-1] == d**t * e**z
     assert sum(side) == (1+d)**t * (1+e)**z
+    # The example in Section 6 has a strictly unimodal but non-log-concave input.
+    triple = [comb(s, j) + side[j] for j in (1086, 1087, 1088)]
+    ratio = 10**8 * triple[0] * triple[2] // triple[1]**2
+    assert ratio == 104505775
+    print(f"Input peak at {s//2}, scaled adjacent-product ratio at 1087: {ratio}")
     base = 1
     prev = 1
     for j in range(1, t+z+2):
@@ -72,6 +78,55 @@ def family(a, b):
     assert bound*8 <= radius**2
 
 
+def check_orders():
+    """Test the rounding and the two signs of delta in Theorem 7."""
+    polynomials = set()
+    for p in range(1, 6):
+        edges = [(1 << i) | (1 << j) for i, j in combinations(range(p), 2)]
+        for mask in range(1 << len(edges)):
+            graph = [e for i, e in enumerate(edges) if mask >> i & 1]
+            sizes = [s.bit_count() for s in range(1 << p)
+                     if all(s & edge != edge for edge in graph)]
+            polynomials.add(tuple(sizes.count(i) for i in range(max(sizes) + 1)))
+
+    orders = skipped = 0
+    signs = set()
+    for f in sorted(polynomials):
+        q = sum(f)
+        mu = Fraction(sum(i * v for i, v in enumerate(f)), q)
+        variance = Fraction(sum(i*i*v for i, v in enumerate(f)), q) - mu**2
+        delta = mu - 1
+        assert (delta == 0) == (len(f) == 3 and f[2] == 1)
+        if delta == 0:
+            continue
+        signs.add(delta > 0)
+        bound = 10240 * q * variance / delta**2 + 1024
+        minimum = 5*q * (bound + 448*q)
+        step = 112*q
+        first = -(-minimum // 1)
+        # Sample both sides of the rounding boundaries for a full period.
+        stride = 5*q * step
+        candidates = {first, first+1}
+        for i in range(q+2):
+            boundary = (first // stride + i + 1) * stride
+            candidates.update((boundary-1, boundary))
+        for n in sorted(candidates):
+            m = n // stride * step
+            if (2*m+1) % (q+1) == 0:
+                m -= step
+                skipped += 1
+            s = n - 5*q*m
+            assert (2*m+1) % (q+1) and m >= bound + 224*q
+            assert 0 <= s < 1120*q*q < 5*q*m
+            radius = m*abs(delta)/16
+            assert radius.denominator == 1 and radius > 0
+            assert 8 * (n*variance + delta**2*m/2) <= radius**2
+            orders += 1
+    assert skipped and signs == {True, False}
+    print(f"Prescribed orders: {len(polynomials)} attachment polynomials, "
+          f"{orders} order checks, {skipped} uses of the preceding multiple.")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run without -O to keep assertions enabled.")
@@ -82,3 +137,4 @@ if __name__ == "__main__":
         for b in range(3, 31):
             family(a, b)
     print("Window and concentration checks passed for 1 <= a <= 20, 3 <= b <= 30.")
+    check_orders()

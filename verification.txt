@@ -168,10 +168,19 @@ Disjoint-clique cases: 3252 transforms, including large reciprocal root magnitud
 Direct strong-set enumeration: 34 hypergraph extensions
 All exact checks passed.
 
+[11-pendants/verify_mixed.py]
+Scalar bound: 19877 pairs with 2 <= ell <= 140, plus ell = 0, 1.
+Marked monomials: 427 choices of (b,m,j,marks), 11008 individual transfers.
+Polynomial checks: 10290 blocks and 205926 internal indices.
+Equality at u = 5m in the tested grid: m = 1, b = 4 or 5, all sizes 1, j = 2. Both fail at u = 6.
+Direct counts: 51 extensions, including 17 Newton violations for equal sizes.
+
 [11-pendants/verify_joins.py]
+Input peak at 7413, scaled adjacent-product ratio at 1087: 104505775
 Input strictly unimodal, n=47556, transformed vertices=190224, k=70694
 Scaled increases (left, right), floor of 10^12 times relative increase: (26019, 2403)
 Window and concentration checks passed for 1 <= a <= 20, 3 <= b <= 30.
+Prescribed orders: 37 attachment polynomials, 974 order checks, 40 uses of the preceding multiple.
 
 [12-leaf-deletion/verify.py]
 arms (length, multiplicity) = [(17363, 16)], edges = 277808

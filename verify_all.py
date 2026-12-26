@@ -116,6 +116,7 @@ def main():
     run("09-chess-teams/verify.py")
     run("10-magic/verify.py")
     run("11-pendants/verify.py", record="11-pendants/verification.txt")
+    run("11-pendants/verify_mixed.py", record="11-pendants/mixed.txt")
     run("11-pendants/verify_joins.py", record="11-pendants/joins.txt")
     run("12-leaf-deletion/verify.py", record="12-leaf-deletion/verification.txt")
     run("12-leaf-deletion/verify_window.py", record="12-leaf-deletion/window.txt")
