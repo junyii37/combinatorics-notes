@@ -1,0 +1,4 @@
+Hypergeometric identity and threshold: 1711 pairs, 68440 indices
+Disjoint-clique cases: 3252 transforms, including large reciprocal root magnitudes
+Direct strong-set enumeration: 34 hypergraph extensions
+All exact checks passed.

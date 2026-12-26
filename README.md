@@ -2,7 +2,7 @@
 
 [Original three notes (PDF)](combinatorics-notes.pdf) · [Download all notes and interactive boards (ZIP)](https://github.com/junyii37/combinatorics-notes/archive/refs/heads/main.zip) · [Verification log](verification.txt)
 
-## New notes · 26 December 2026
+## Research notes · 26 December 2026
 
 These working proofs and computational certificates await independent mathematical review. Each note states which part of the source question it addresses. No claim of priority is intended.
 
@@ -15,9 +15,17 @@ These working proofs and computational certificates await independent mathematic
 | [08 · Equal harmonic gradients](08-gradients/note.md) | The recursively constructed 3-connected disk map has $`2\cdot4^{k-1}`$ marked edges with identical oriented gradients for every boundary assignment. | [Nie, Conjecture 2](https://arxiv.org/pdf/2612.40591v1#page=19) and the [four insertion faces](08-gradients/patch.svg). |
 | [09 · Nonattacking teams](09-chess-teams/note.md) | Four teams can place exactly $\lfloor n^2/6\rfloor$ bishops per team at optimum. Five teams on a $5\times5$ board can place exactly three knights each. | The [bishop conjecture on Friedman's page](https://erich-friedman.github.io/mathmagic/0305.html) predicts 22 on side 12. The [illustrated construction](09-chess-teams/teams.svg) places 24. |
 
+## Three further problems · 26 December 2026
+
+| Problem | Result | Scope and checks |
+|---|---|---|
+| [10 · Normal magic squares and Sidon sets](10-magic/note.md) | We enumerated 208,606 admissible lines at order ten. In a counterexample, both the row and column partitions would have to contain a doubling pair, a gap-two pair and [several other patterns](10-magic/patterns.md). | Ten restricted searches exclude specific classes of partitions. The unrestricted order-ten case remains open here. |
+| [11 · Pendant hyperedges](11-pendants/note.md) | When the original strong independence polynomial has only real roots, attaching $b$ pendant edges with $a$ new vertices each at every vertex gives **strictly log-concave** coefficients for all positive integers $a,b$. | For $b\ge3$ even strict unimodality of the input is insufficient for output unimodality. The [companion proof](11-pendants/joins.md) uses the Pham–Vu construction and gives a smaller explicit example. |
+| [12 · Uniform leaf deletion](12-leaf-deletion/note.md) | A spider with 16 arms of 17,363 edges each has lower survivor collision probability than a path of the same order. | The [comparison across 32 sizes](12-leaf-deletion/window.md) changes sign three times. Any [smaller balanced-spider counterexample](12-leaf-deletion/hubs.md) must have 3–29 arms. Global minimality remains open here. |
+
 ## Original notes · 20 December 2026
 
-The illustrated PDF covers the three topics below. The repository ZIP includes all nine topics and their offline checks.
+The illustrated PDF covers the three topics below. The repository ZIP includes all twelve topics and their offline checks.
 
 <img align="right" width="224" src="03-chess/queens.png" alt="Ten teal queens and six orange queens. Five lines connect the orange queen at row 5, column 2 to its targets.">
 
@@ -78,14 +86,17 @@ python3 verify_all.py
 | Subtraction games | The default run checks all 7,140 triples with largest move at most 36, including nonprimitive triples. |
 | Gradients | Exact Dirichlet solves verify all marked edges through level four. Connectivity is checked by vertex deletions through level three. |
 | Chess teams | The verifier checks the illustration, all 53,130 five-hole patterns for knights, and the four-team optima for bishops through side 12. |
+| Magic squares | The Python check generates all lines through order seven by pair sums and verifies four sample partitions at order nine. The C++17 suite reproduces the order-ten restrictions. |
+| Pendant hyperedges | Exact checks include a binomial inequality, direct hypergraph counts and a graph with 47,556 vertices whose sequence loses unimodality after adding three leaves per vertex. |
+| Leaf deletion | Two independent quadrature certificates compare spiders to paths. A third program certifies the lower bound for at least 30 arms by checking 9,260 possible minimum arm lengths. |
 
-For the two slab enumerations use `python3 verify_all.py --cpp`. This requires a C++17 compiler (`c++` or the executable named by `CXX`). It compiles in a temporary directory and compares every output line with [cycles.txt](04-cubes/cycles.txt) and [sections.txt](04-cubes/sections.txt).
+For the two slab enumerations and the magic-square searches use `python3 verify_all.py --cpp`. Use a C++17 compiler with unsigned 128-bit integer support such as GCC or Clang (`c++` or the executable named by `CXX`). The runner builds in a temporary directory, checks the [colouring](04-cubes/cycles.txt) and [section](04-cubes/sections.txt) enumerations, generates magic-square lines through order ten, enumerates partitions through order eight and compares the ten restricted searches with [their recorded counts](10-magic/obstructions.txt). The tests can take several minutes.
 
 For the full run use `python3 verify_all.py --extended`. This includes both suites above and checks the larger transcripts for [34,220 move triples](07-subtraction/verification-60.txt) and [27,475 connected graphs](06-finishing/verification_long.txt). The default Python run is recorded in [verification.txt](verification.txt).
 
 The general arguments, including the asymptotic estimates and the geometric impossibility proofs, are in the notes. Passing the scripts certifies only the stated finite checks.
 
-## Related work and status of the original notes
+## Related work on the original three topics
 
 Roy Choudhury's [Theorem 1.3 and Table 5](https://arxiv.org/pdf/2611.28063) give the unconditional advantage and finite comparisons through draw 11. The [analysis of Question 7.2](https://isitsolved.com/journal/2611.00128/the-minimum-rotation-advantage-in-permutation-penney-games) concerns the unconditional minimum. A [Lean verification](https://github.com/rainwangphy/aftd/blob/efd9143ab7db0b28f6039b4f6875ce26d68bb5d5/lean/AFTD/Kb/Tcs/PenneyRotationAdvantageK3N4Direct.lean) covers the case $k=3$, $n=4$ of Question 7.1.
 

@@ -1,0 +1,2 @@
+minimum second-branch test statistic >= 100370696/10^8 at c=9260
+PASS  arms >= 30, edges <= 277807, all 9260 minimum lengths

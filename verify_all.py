@@ -51,12 +51,43 @@ def check_cubes():
             print(f"PASS. All lines match 04-cubes/{record}.", flush=True)
 
 
+def check_magic():
+    """Generate the complete lines, then use them directly as exact-cover input."""
+    folder = ROOT / "10-magic"
+    cxx = os.environ.get("CXX", "c++")
+    print("\n[10-magic, C++17]", flush=True)
+    with tempfile.TemporaryDirectory(prefix="magic-") as tmp:
+        binaries = {}
+        for name in ("lines", "partitions", "obstructions"):
+            binary = Path(tmp) / name
+            subprocess.run([cxx, "-std=c++17", "-O3", "-pthread", str(folder / (name + ".cpp")),
+                            "-o", str(binary)], check=True)
+            binaries[name] = str(binary)
+        for n, expected in enumerate((2, 7, 67, 384, 2128, 10444, 53998, 208606), 3):
+            rows = subprocess.check_output([binaries["lines"], str(n)], text=True)
+            if len(rows.splitlines()) != expected:
+                raise SystemExit(f"Incorrect line count for order {n}.")
+            if n <= 8:
+                actual = subprocess.check_output([binaries["partitions"], str(n)],
+                                                 input=rows, text=True).strip()
+                count = (0, 0, 0, 1, 8, 24)[n-3]
+                if actual != f"n={n} lines={expected} partitions={count} orthogonal_pairs=0":
+                    raise SystemExit(actual)
+                print(actual, flush=True)
+            elif n == 10:
+                result = subprocess.check_output([binaries["obstructions"]],
+                                                 input=rows, text=True)
+                check_output(result, "10-magic/obstructions.txt")
+        print("PASS. Counts for orders 3 to 10 and all ten restricted searches agree.",
+              flush=True)
+
+
 def main():
     if sys.version_info < (3, 10):
         raise SystemExit("Use Python 3.10 or later.")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cpp", action="store_true",
-                        help="Run only the two C++17 slab enumerations.")
+                        help="Run the C++17 slab and magic-square checks.")
     parser.add_argument("--extended", action="store_true",
                         help="Also run the C++17 enumerations and larger graph and game checks.")
     args = parser.parse_args()
@@ -64,6 +95,7 @@ def main():
         parser.error("Choose either --cpp or --extended.")
     if args.cpp:
         check_cubes()
+        check_magic()
         return
     run("01-penney/verify_rotation.py")
     run("01-penney/audit_rotation.py")
@@ -82,9 +114,16 @@ def main():
     run("07-subtraction/verify.py")
     run("08-gradients/verify.py")
     run("09-chess-teams/verify.py")
-    print("\nPASS. Python checks completed for all nine topics.", flush=True)
+    run("10-magic/verify.py")
+    run("11-pendants/verify.py", record="11-pendants/verification.txt")
+    run("11-pendants/verify_joins.py", record="11-pendants/joins.txt")
+    run("12-leaf-deletion/verify.py", record="12-leaf-deletion/verification.txt")
+    run("12-leaf-deletion/verify_window.py", record="12-leaf-deletion/window.txt")
+    run("12-leaf-deletion/verify_hubs.py", record="12-leaf-deletion/checks_hubs.txt")
+    print("\nPASS. Python checks completed for all twelve topics.", flush=True)
     if args.extended:
         check_cubes()
+        check_magic()
         run("07-subtraction/verify.py", "60", record="07-subtraction/verification-60.txt")
         run("06-finishing/verify_cuts.py", "--max-n", "6",
             record="06-finishing/verification_long.txt")
