@@ -37,4 +37,120 @@ xKN_25x25_D.txt 25 x 25 {'N': 104, 'K': 120} directed attacks 896 OK
 xRN_12x12_4.txt 12 x 12 {'N': 48, 'R': 28} directed attacks 304 OK
 zRRN_14x14_4.txt 14 x 14 {'N': 16, 'a': 16, 'b': 16} directed attacks 144 OK
 
-PASS. All three finite verification suites completed.
+[04-cubes/verify.py]
+n side volume triples (nonempty volume rows)
+1 1 1 1
+3 6 1 1
+4 8 1 0
+5 9 3 0
+5 10 32 0
+5 12 10 0
+6 11 8 0
+6 12 672 0
+6 13 120 0
+6 14 10 0
+6 15 34 0
+6 16 15 0
+6 18 2 0
+7 13 580 0
+7 14 2095 0
+7 15 4463 0
+7 16 3789 0
+7 17 365 0
+7 18 1780 0
+7 19 33 0
+7 20 379 0
+7 21 2848 0
+7 22 26 0
+7 24 3 0
+
+[05-entropy/verify.py]
+n  cones  profiles  intervals  min_width  result
+2      2         2          6       1/16  PASS
+3      6         5         20       1/32  PASS
+4     36        23         68      1/128  PASS
+5    695       216        173      1/256  PASS
+6  69806      6767        497     1/1024  PASS
+
+[05-entropy/check_sparse.py]
+Repeated first binary weight: exact fibre counts for n = 2,...,15
+Blocks t=2, k=2: B=1/8, central representations=2
+Blocks t=3, k=3: B=3/32, central representations=3
+Blocks t=4, k=3: B=387/2048, central representations=6
+Blocks t=5, k=4: B=2575/32768, central representations=10
+All checks passed.
+
+[06-finishing/verify.py]
+n= 2  trees=   1  all labelled edges recovered
+n= 3  trees=   1  all labelled edges recovered
+n= 4  trees=   2  all labelled edges recovered
+n= 5  trees=   3  all labelled edges recovered
+n= 6  trees=   6  all labelled edges recovered
+n= 7  trees=  11  all labelled edges recovered
+n= 8  trees=  23  all labelled edges recovered
+n= 9  trees=  47  all labelled edges recovered
+n=10  trees= 106  all labelled edges recovered
+PASS  200 unlabelled trees, exact arithmetic
+
+[06-finishing/verify_cuts.py]
+n=2  connected=1  by |B|={2: 1}
+n=3  connected=4  by |B|={2: 3, 3: 1}
+n=4  connected=38  by |B|={2: 12, 3: 16, 4: 10}
+n=5  connected=728  by |B|={2: 60, 3: 180, 4: 250, 5: 238}
+PASS  771 labelled graphs, 273 full recoveries for |B| <= 3
+Additional order-seven examples, |B| = [5, 4, 3, 5]
+
+[06-finishing/verify_siblings.py]
+n=2  connected=1  certified=0  max K=-
+n=3  connected=2  certified=0  max K=-
+n=4  connected=6  certified=2  max K=1
+n=5  connected=21  certified=10  max K=2
+n=6  connected=112  certified=78  max K=4
+n=7  connected=853  certified=697  max K=6
+PASS  787 connected graphs without a universal vertex
+
+[07-subtraction/verify.py]
+Sharp example passed: period 23, shortest size 3, minimal size 5.
+All triples 1 <= a < b < c <= 36
+  above H: 1186
+  additive even quotient: 77
+  below H even quotient: 167
+  largest=3: 2041
+  largest=4: 576
+  largest=5: 51
+  odd multiple: 418
+  pure: 5153
+  shorter: 2485
+  shortest=3: 2668
+  shortest=3, nonprimitive: 454
+  tested: 7140
+  two-part: 820
+All minimal table sizes and forced-move witnesses passed.
+
+[08-gradients/verify.py]
+k=1, vertices=7, arrows=2, gradient=1/14*(B-C)
+k=2, vertices=23, arrows=8, gradient=1/258*(B-C)
+k=3, vertices=87, arrows=32, gradient=3/17284*(B-C)
+k=4, vertices=343, arrows=128, gradient=3/453806*(B-C)
+
+[09-chess-teams/verify.py]
+Knights: largest occupied component over 53,130 hole sets {10: 2, 16: 21, 17: 40, 18: 924, 19: 6004, 20: 46139}
+Bishops: diagrams and constructions for n = 1 through 60 passed
+Two-team DP: both shades and all sides from 4 through 80 passed
+Two teams: n=4 shade=0 labelings=256 representatives=108 max_product=8
+Two teams: n=4 shade=1 labelings=256 representatives=108 max_product=8
+Two teams: n=5 shade=0 labelings=1024 representatives=324 max_product=20
+Two teams: n=5 shade=1 labelings=1024 representatives=324 max_product=16
+Two teams: n=6 shade=0 labelings=4096 representatives=972 max_product=36
+Two teams: n=6 shade=1 labelings=4096 representatives=972 max_product=36
+Two teams: n=7 shade=0 labelings=16384 representatives=2916 max_product=66
+Two teams: n=7 shade=1 labelings=16384 representatives=2916 max_product=64
+Two teams: n=8 shade=0 labelings=65536 representatives=8748 max_product=112
+Two teams: n=8 shade=1 labelings=65536 representatives=8748 max_product=112
+Two teams: n=9 shade=0 labelings=262144 representatives=26244 max_product=196
+Two teams: n=9 shade=1 labelings=262144 representatives=26244 max_product=169
+Independent four-team maxima for n = 1 through 6: [0, 0, 1, 2, 4, 6]
+Four-team DP maxima for n = 1 through 12: [0, 0, 1, 2, 4, 6, 8, 10, 13, 16, 20, 24]
+PASS
+
+PASS. Python checks completed for all nine topics.

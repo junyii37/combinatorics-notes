@@ -1,33 +1,70 @@
 #!/usr/bin/env python3
-"""Offline cross-checks for all three notes. Standard library, Python 3.10+.
-Runs scripts serially with assertions enabled. Does not edit input files.
-"""
+"""Run the offline verification suites with assertions enabled (Python 3.10+)."""
+import argparse
+import difflib
+import os
 from pathlib import Path
 import subprocess
 import sys
-import os
+import tempfile
 
 ROOT = Path(__file__).resolve().parent
 
 
-def run(path, *args):
+def check_output(output, record):
+    """Check detailed intermediate counts, not just the final success message."""
+    original = (ROOT / record).read_text(encoding="utf-8").splitlines()
+    actual = output.splitlines()
+    if original != actual:
+        delta = difflib.unified_diff(original, actual, record, "new output", lineterm="")
+        raise SystemExit("\n".join(delta))
+
+
+def run(path, *args, record=None):
     script = ROOT / path
-    environ = os.environ.copy()
-    environ.pop("PYTHONOPTIMIZE", None)
+    print(f"\n[{' '.join((path, *args))}]", flush=True)
     result = subprocess.run([sys.executable, "-E", "-S", "-B", str(script), *args],
-                            cwd=script.parent, env=environ, text=True,
-                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-    if result.returncode:
-        print(result.stdout)
-        raise SystemExit(f"{path} failed: {result.returncode}")
-    print(f"\n[{path}]", flush=True)
+                            cwd=script.parent, text=True, stdout=subprocess.PIPE,
+                            stderr=subprocess.STDOUT)
     print(result.stdout.strip(), flush=True)
+    if result.returncode:
+        raise SystemExit(f"{path} failed: {result.returncode}")
+    if record:
+        check_output(result.stdout, record)
     return result.stdout.strip()
+
+
+def check_cubes():
+    """Compile without external dependencies and compare every per-side count."""
+    cxx = os.environ.get("CXX", "c++")
+    with tempfile.TemporaryDirectory(prefix="slabs-") as tmp:
+        for name, record in (("cycles", "cycles.txt"), ("verify", "sections.txt")):
+            source = ROOT / "04-cubes" / (name + ".cpp")
+            binary = Path(tmp) / name
+            print(f"\n[04-cubes/{source.name}]", flush=True)
+            subprocess.run([cxx, "-std=c++17", "-O3", str(source), "-o", str(binary)],
+                           check=True)
+            result = subprocess.run([str(binary)], capture_output=True, text=True)
+            if result.returncode:
+                raise SystemExit(result.stdout + result.stderr + f"exit {result.returncode}")
+            check_output(result.stdout, "04-cubes/" + record)
+            print(f"PASS. All lines match 04-cubes/{record}.", flush=True)
 
 
 def main():
     if sys.version_info < (3, 10):
         raise SystemExit("Use Python 3.10 or later.")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--cpp", action="store_true",
+                        help="Run only the two C++17 slab enumerations.")
+    parser.add_argument("--extended", action="store_true",
+                        help="Also run the C++17 enumerations and larger graph and game checks.")
+    args = parser.parse_args()
+    if args.cpp and args.extended:
+        parser.error("Choose either --cpp or --extended.")
+    if args.cpp:
+        check_cubes()
+        return
     run("01-penney/verify_rotation.py")
     run("01-penney/audit_rotation.py")
     run("02-set-unions/check487716.py")
@@ -36,7 +73,22 @@ def main():
         raise SystemExit("Expected 7 validated boards.")
     if sum(int(row.split()[-2]) for row in runs.splitlines()) != 2396:
         raise SystemExit("Directed-edge total inconsistent.")
-    print("\nPASS. All three finite verification suites completed.")
+    run("04-cubes/verify.py")
+    run("05-entropy/verify.py", record="05-entropy/verification.txt")
+    run("05-entropy/check_sparse.py")
+    run("06-finishing/verify.py")
+    run("06-finishing/verify_cuts.py")
+    run("06-finishing/verify_siblings.py", record="06-finishing/check_siblings.txt")
+    run("07-subtraction/verify.py")
+    run("08-gradients/verify.py")
+    run("09-chess-teams/verify.py")
+    print("\nPASS. Python checks completed for all nine topics.", flush=True)
+    if args.extended:
+        check_cubes()
+        run("07-subtraction/verify.py", "60", record="07-subtraction/verification-60.txt")
+        run("06-finishing/verify_cuts.py", "--max-n", "6",
+            record="06-finishing/verification_long.txt")
+        print("\nPASS. Extended checks completed.")
 
 
 if __name__ == "__main__":

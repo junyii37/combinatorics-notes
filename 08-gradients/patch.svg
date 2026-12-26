@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" height="382" viewBox="0 0 650 382" role="img" aria-labelledby="title detail">
+<title id="title">Four insertion faces around two equal gradients</title>
+<desc id="detail">A triangle ABC with four internal vertices x, y, z, w. The faces Axy and Azw are blue, Bxy and Czw are green. Orange arrows indicate y to x and w to z.</desc>
+<rect width="650" height="382" rx="9" fill="#f7fafc"/>
+<path fill="#cde2fb" d="M325 39L166 237L270 265Z M325 39L380 265L484 237Z"/>
+<path fill="#a4e6d4" d="M41 340L166 237L270 265Z M609 340L380 265L484 237Z"/>
+<g fill="none" stroke="#284357" stroke-width="2.4" stroke-linejoin="round">
+<path d="M325 39L41 340H609Z M41 340L166 237L270 265H380L484 237L609 340 M41 340L270 265M380 265L609 340"/>
+<path d="M166 237L325 39L270 265 M380 265L325 39L484 237"/>
+</g>
+<g stroke="#ba4318" stroke-width="4.5">
+<path d="M270 265L166 237M484 237L380 265"/>
+</g>
+<g fill="#ba4318">
+<path d="M209 249l19 -3l-4 15Z M423 253l15 -11l4 15Z"/>
+</g>
+<g fill="#13344b">
+<circle cx="325" cy="39" r="5"/><circle cx="41" cy="340" r="5"/><circle cx="609" cy="340" r="5"/>
+<circle cx="166" cy="237" r="5"/><circle cx="270" cy="265" r="5"/><circle cx="380" cy="265" r="5"/><circle cx="484" cy="237" r="5"/>
+</g>
+<g fill="#102f48" font-family="Georgia,serif" font-style="italic" text-anchor="middle" font-size="24">
+<text x="325" y="27">A</text><text x="32" y="367">B</text><text x="619" y="367">C</text>
+<text x="195" y="234">x</text><text x="269" y="299">y</text><text x="381" y="299">z</text><text x="455" y="234">w</text>
+</g></svg>
