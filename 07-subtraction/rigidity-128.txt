@@ -1,0 +1,24 @@
+All 341,376 triples with 1 <= a < b < c <= 128.
+  additive m=1               651
+  additive m>=2              689
+  close full               18518
+  close short              36376
+  large first              11429
+  large full boundary       5219
+  large interior           38996
+  large ordinary           24616
+  large short boundary      1883
+  large short fit            876
+  large short overflow      3843
+  large small left         34957
+  large small right        12749
+  large start full          6768
+  large start short         2250
+  large tail                6690
+  large wrap full            893
+  large wrap short           558
+  pair                     99344
+  singleton                 2945
+  two-part                 31126
+PASS. Forced moves, shifts, reductions and both additive horizons.
+PASS. The larger-table example preserves outcomes and changes g(36).

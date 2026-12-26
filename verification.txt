@@ -127,6 +127,46 @@ All triples 1 <= a < b < c <= 36
   two-part: 820
 All minimal table sizes and forced-move witnesses passed.
 
+[07-subtraction/verify_counts.py]
+All admissible triples with 1 <= m <= 5 and 1 <= a <= 7.
+PASS. 168 words and 7658 minimal tables.
+The counts, deletion checks and losing-position tests agree.
+
+[07-subtraction/verify_rigidity.py]
+All 9,880 triples with 1 <= a < b < c <= 40.
+  additive m=1                57
+  additive m>=2               44
+  close full                 541
+  close short                920
+  large first                259
+  large full boundary        215
+  large interior             777
+  large ordinary             424
+  large short boundary        55
+  large short fit             51
+  large short overflow        61
+  large small left           944
+  large small right          359
+  large start full           392
+  large start short           83
+  large tail                 108
+  large wrap full             82
+  large wrap short            25
+  pair                      3151
+  singleton                  234
+  two-part                  1098
+PASS. Forced moves, shifts, reductions and both additive horizons.
+PASS. The larger-table example preserves outcomes and changes g(36).
+
+[07-subtraction/verify_prefix.py]
+All 1,140 triples with 1 <= a < b < c <= 20.
+  largest minimal size 1 in 44 inputs
+  largest minimal size 2 in 397 inputs
+  largest minimal size 3 in 595 inputs
+  largest minimal size 4 in 95 inputs
+  largest minimal size 5 in 9 inputs
+PASS. Both minimal families and the predicted multiplicities agree.
+
 [08-gradients/verify.py]
 k=1, vertices=7, arrows=2, gradient=1/14*(B-C)
 k=2, vertices=23, arrows=8, gradient=1/258*(B-C)

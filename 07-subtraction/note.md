@@ -1,5 +1,7 @@
 # A sharp five-move bound for purely periodic three-move subtraction games
 
+> **Earlier argument.** The [standalone paper](subtraction.pdf) now covers all triples, including positive preperiods, and proves the exact counts. See the [current guide and checks](README.md).
+
 **Research draft.** The proposed bound concerns equality of complete Sprague–Grundy sequences. It relies on [Hikaru Manabe's classification, version 3](https://arxiv.org/abs/2609.05358v3). The argument below has computational checks and awaits independent mathematical review.
 
 [Companion derivation](counts.md) · [Independent enumeration](verify_counts.py) · [Recorded counts](counts.txt)

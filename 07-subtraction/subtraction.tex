@@ -1,0 +1,897 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[sc]{mathpazo}
+\usepackage[left=29mm,right=29mm,top=28mm,bottom=29mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage{microtype,booktabs,xcolor,enumitem}
+\definecolor{ink}{HTML}{18364A}
+\definecolor{link}{HTML}{006C66}
+\usepackage[colorlinks,linkcolor=link,citecolor=link,urlcolor=link,
+ pdftitle={Minimal rules for three-move subtraction games},
+ pdfsubject={Sharp bounds, enumeration and identification from finite data}]{hyperref}
+\urlstyle{same}
+\linespread{1.025}
+\raggedbottom
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=1pt,topsep=5pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\makeatletter
+\def\ps@paper{%
+  \def\@oddhead{\small\color{ink}\textsc{Minimal rules for three-move subtraction games}\hfil\thepage}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{paper}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\MZ}{\mathcal M_Z}
+\newcommand{\MG}{\mathcal M_g}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\subcase}[1]{\par\smallskip\noindent\textbf{\color{ink}#1}\enspace}
+\newcommand{\mex}{\operatorname{mex}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+ {\LARGE\bfseries\color{ink} Minimal rules for three-move\\[3pt]subtraction games\par}
+ \vspace{8pt}
+ {\large Sharp bounds, enumeration and identification from finite data\par}
+ \vspace{7pt}
+ {\small\color{link} Research draft \enspace$\cdot$\enspace 26 December 2026
+ \enspace$\cdot$\enspace For independent review}
+\end{center}
+\begin{abstract}
+For an ordinary subtraction game given by three moves, we classify all
+inclusion-minimal move sets with the same losing positions. They are
+exactly the minimal sets with the same Sprague--Grundy sequence. Each has
+at most five moves, and five is sharp. This answers a question of Liu
+without assuming periodicity from the start. All nonuniqueness occurs in
+one family of periodic words, for which we count the minimal sets by size.
+We also determine how many initial heaps can be needed to recover the
+minimal sets. For largest move at most $C$, the worst required heap index
+is $(8/25+o(1))C^2$ for either kind of data. The quadratic obstruction
+occurs in an additive family. Outside it, fewer than $3C$ indices beyond
+zero suffice.
+\end{abstract}
+
+\section{The question and the answer}
+A table $S$ is a set of positive integers. At a heap $x\ge0$ one can leave
+$x-d$ for any $d\in S$ with $d\le x$. Write
+\[
+ g_S(x)=\mex\{g_S(x-d):d\in S,\ d\le x\},\qquad
+ Z_S=\{x:g_S(x)=0\}.
+\]
+Here $\mex$ takes the least missing nonnegative integer, and $Z_S$ is the
+set of losing heaps in normal play. We allow infinite competing tables.
+Let $\MG(S)$ and $\MZ(S)$ be the families of inclusion-minimal tables
+realizing $g_S$ and $Z_S$, respectively. A \emph{shortest} table minimizes
+cardinality among all realizations of the specified data.
+
+Liu \cite{liu} gave purely periodic examples with shortest table size
+four and arbitrarily large minimal tables. The last question on page~4
+asks whether size three can do the same. The answer is negative.
+
+\begin{theorem}\label{thm:main}
+If $|S|\le3$, then $\MZ(S)=\MG(S)$, and every member has size at most
+five. Every table realizing either kind of data contains a member of this
+common family. The bound five is attained with shortest size three.
+If $g_S$ is not periodic from heap zero and $|S|=3$, the family is
+$\{S\}$.
+\end{theorem}
+
+For example, $\{2,11,13\}$ and $\{2,6,11,12,17\}$ both give the repetition of
+\[
+ \mathtt{001100110011\,22332233223}.
+\]
+A value $3$ needs three moves. In the larger table the moves in increasing
+order are uniquely responsible for reaching zero at heaps $2,14,19,13,18$,
+respectively. Section~\ref{sec:two} gives a general check of the word.
+
+\subcase{Why minimality matters.}
+Adding $12$ to $\{4,11,14\}$ preserves $Z$ and changes $g(36)$ from $2$
+to $3$. Indeed the original word is the repetition of
+$\mathtt{0000111100021113220233132}$, verified by one period and the next
+fourteen terms. No two of its zero residues differ by $12$ modulo $25$,
+but $g(36)=g(24)$. Thus the theorem cannot in general identify all
+outcome-equivalent tables with all nim-equivalent ones.
+
+\subcase{Finite data.}
+For $D=Z,g$, let $K_D(S)$ be the least $N$ such that every table matching
+the indicated data on $[0,N]$ contains a member of $\mathcal M_D(S)$.
+This also says that the minimal tables fitting the prefix are exactly the
+true minimal tables. Indeed the true tables fit, and any prefix fit can
+be reduced to a minimal one inside $[1,N]$.
+
+\begin{theorem}\label{thm:horizon}
+Let $S=\{a,b,c\}$ with $a<b<c$. Then $K_g(S)\le K_Z(S)$.
+Unless $c=a+b$ and $b=2ma+e$ with $m\ge2$ and $0<e<a$, we have
+$K_Z(S)<3c$. In the exceptional case put
+\[
+ L=ma+e,\quad Q=\operatorname{lcm}(a,L),\quad p=2Q+bQ/L.
+\]
+Then $K_Z(S)=p$ and $K_g(S)=p-b$. In particular, for either $D=Z,g$,
+\[
+ \max_{1\le a<b<c\le C}K_D(\{a,b,c\})
+     = \frac{8}{25}C^2+O(C).
+\]
+\end{theorem}
+
+\subcase{Relation to earlier work.}
+The extremal-table viewpoint for fixed losing positions is developed by
+Maki \cite{maki}. Manabe \cite{manabe} classifies purely periodic
+three-move games and gives explicit formulas for additive games. We use
+the latter formulas with proofs in Section~\ref{sec:add}. We do not use
+a classification of periods. A pair of losing heaps supplies a
+finite obstruction even if the game has a long transient.
+
+\section{Local tests and the division into cases}\label{sec:tests}
+All intervals below consist of integers. Call $d>0$ \emph{safe for $Z$}
+if it never joins two losing heaps, equivalently $d\notin Z-Z$. For $g$,
+safety excludes all pairs with equal values. The same terminology applies
+to a finite prefix, in which both endpoints must belong to the prefix.
+
+\begin{lemma}[Witness test]\label{lem:witness}
+A table realizes $Z$ exactly when all its moves are safe for $Z$ and every
+$x\notin Z$ has a move to $Z$. For $g$, require safety for $g$ and a
+move to each value $j<g(x)$ from every $x$. Both tests hold on prefixes.
+If the target repeats from zero with period $p$, it suffices to check
+global safety and witnesses for $0\le x<p$.
+\end{lemma}
+\begin{proof}
+These are the defining recurrences applied by induction on $x$.
+For periodic data the first-period witnesses translate forward by $p$.
+\end{proof}
+
+To force a move $d$ at $X=d+t$ with $t\in Z$, it suffices to exclude
+each alternative destination $y\in Z\cap[0,X)$, $y\ne t$. A convenient
+certificate is a common translation $w$ with
+\begin{equation}\label{eq:shift}
+ X+w,\ y+w\in Z .
+\end{equation}
+Either sign is allowed. The alternative move $X-y$ is then unsafe.
+Always $a=\min S$ is forced at heap $a$.
+
+Put $A(x)=\lfloor x/a\rfloor\bmod 2$, with remainders nonnegative.
+For a pair $a<b$, use throughout the notation
+\begin{equation}\label{eq:base}
+ H=a+b,\qquad b=M+e,\qquad M=2ma,\quad m\ge0,\quad 1\le e\le2a,
+ \qquad f=e-a.
+\end{equation}
+Define the blocks
+\[
+ B=\{0\le y<b:A(y)=0\},\qquad D(s)=\ind_{\{s\bmod H\in B\}}.
+\]
+The first $m$ blocks of $B$ have length $a$ and start at
+$0,2a,\ldots,M-2a$. The last starts at $M$ and has length $\min(e,a)$.
+Call this last block \emph{short} if $e<a$ and \emph{full} otherwise.
+
+\begin{lemma}\label{lem:base}
+The game $\{a,b\}$ has period $H$ and losing indicator $D$.
+If $e=a$ it reduces to $\{a\}$. Otherwise both moves are forced by
+outcomes through heap $H$. More precisely, $b$ is forced at $b$ using
+only $[0,b]$ for $e<a$, and at $H-1$ using $[0,H]$ for $e>a$.
+\end{lemma}
+\begin{proof}
+The first $b$ symbols are $A$. At $b+s$, $0\le s<a$, the value is the mex
+of $0$ and $A(b+s-a)$. Repeating this word is safe since $a$ and $b$ are
+opposite shifts modulo $H$, and the wrap of the $a$-shift joins the
+first zeros to the last $a$ nonzeros. The first-period test applies.
+For $e=a$, both moves are odd multiples of $a$ and flip $A$.
+
+On an alternating prefix $[0,N)$ any safe $d\le N-a$ is an odd multiple
+of $a$. If $d\bmod 2a<a$, use the zeros $0,d$. Otherwise, for
+$d=(2i+1)a+u$, $0<u<a$, use $a-u$ and $d+a-u$.
+When $e<a$, this argument excludes every other $d<b$ since the second
+zero in the latter case is at most $M$. At $b$, subtracting an odd
+multiple of $a$ reaches a one. This forces $b$.
+
+When $e>a$, distances $b<d\le H$ join $H$ to $[0,a)$.
+At $H-1$ a smaller move than $b$ reaching a zero would land in $[a,b)$,
+hence at or beyond $2a$. Thus $d\le b-a-1$ is an odd multiple of $a$,
+impossible since $(H-1)\bmod 2a=f-1<a$.
+\end{proof}
+
+\subcase{Plan of the proof.}
+For $S=\{a,b,c\}$, $a<b<c$, the following cases are exhaustive.
+Here and below, a reduction gives a smaller table for the entire word.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Range & Conclusion & Section\\
+\midrule
+$c\le2a$ & reduction to $\{a,c\}$ & below\\
+$b\le2a<c<H$, or $c=H,\ e\ge a$ & two alternating parts & \ref{sec:two}\\
+$c=H,\ e<a$ & all moves forced, exact prefix bounds & \ref{sec:add}\\
+$2a<b<c<H$ & all moves forced & \ref{sec:close}\\
+$c>H$ & reduction or all moves forced & \ref{sec:large}\\
+\bottomrule
+\end{tabular}
+\end{center}
+If $c\le2a$, both $\{a,c\}$ and $S$ give the repetition of
+$0^a1^a2^{c-a}$. Each symbol forms one block of length at most $a$.
+Each move and its complement modulo $c+a$ is at least $a$, and $a,c$
+give the required witnesses. Apply Lemma~\ref{lem:base} to the pair.
+The singleton and empty cases follow at once from the witness test.
+
+\section{Two alternating parts}\label{sec:two}
+Use a separate pair of parameters $n\ge1$ and $0\le r\le a$. Put
+\[
+ h=2na,\qquad q=h-a+r>a,\qquad p=h+q .
+\]
+Let the word on $[0,p)$ be
+\begin{equation}\label{eq:two}
+ g(x)=A(x)\quad(0\le x<h),\qquad
+ g(h+t)=2+A(t)\quad(0\le t<q),
+\end{equation}
+and repeat. The period is least even for outcomes. In cyclic order there
+is just one gap between consecutive zeros of length greater than $a+1$,
+namely the gap across the second part. For the word itself there is just
+one crossing from the first alphabet to the second.
+
+The table $\{a,q,h+r\}$ realizes \eqref{eq:two}. Indeed $a$ flips symbols
+within a part. No two equal symbols in one part are at distance at least
+$h-a$ since the part has length at most $h$ and the blocks alternate.
+Both large moves and their complements are at least $h-a$, as is the
+complement of $a$. At $h+t$, $t\ge r$, the two large moves lead to
+$t+a-r$ and $t-r$ in the first part, with opposite values. For $t<r$
+the former gives zero and $a$ gives one. Every three reaches a two by $a$.
+
+This accounts for $c=H$, $e\ge a$ with $n=m+1$, $r=f$, $q=b$.
+For $b\le2a<c<H$ take $n=1$, $r=c-2a$. The original $b$ lies between
+$q$ and $2a$ and is safe by the same argument. From a two at $x<3a$,
+the zero is provided by $b$ for $x<H$, and by $c$ for $x\ge H$.
+From a three the moves $a,b,c$ provide two, one and zero, in that order.
+
+\subsection{Three exact tests}
+In $[1,p)$ the safe moves for either the word or its zeros are
+\begin{equation}\label{eq:regions}
+\begin{aligned}
+ L_i&=(2i-1)a,\quad R_j=p-(2j-1)a &&(1\le i,j\le n),\\
+ C_u&=h-a+u &&(1\le u<a+r).
+\end{aligned}
+\end{equation}
+Necessity follows from the alternating prefix of length $h$ and reflection
+modulo $p$. Sufficiency follows from the distance argument for
+\eqref{eq:two}, since an odd multiple of $a$ flips symbols within a part.
+
+At least one right move is needed at $p-1$. The last zero is $h-a-1$,
+so any such move has size at least $h+r=R_n$. The move $L_1$ is forced.
+Let $i,j$ be the largest indices present on the left and right, and let
+$U$ be the set of central indices present. The \emph{spread} of $U$ is
+$\max U-\min U$, taken as zero for $U=\varnothing$.
+
+\begin{proposition}\label{prop:tests}
+For a subset of \eqref{eq:regions} containing $L_1$ and some right move,
+the following tests together characterize realizations for either kind
+of data.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $U$ meets $(s,s+a]$ for every $0\le s<r$.
+\item If $i<n$, some $u\in U$ satisfies $u\le r$.
+If $j<n$, some $u\in U$ satisfies $u\ge a$.
+\item Either $i+j>n$ or the spread of $U$ is at least $a$.
+\end{enumerate}
+Both minimal families for \eqref{eq:two} are already determined by the
+outcomes through heap $p+a-1$.
+\end{proposition}
+\begin{proof}
+First consider safety from finite data. Every forbidden positive $d<p$
+or its complement is excluded by a pair of prefix zeros with the lower
+one $z<a$, by the proof of Lemma~\ref{lem:base}. For reflection, replace a
+pair $z,z+p-d$ by $z+p-d,z+p$. Thus $[0,p+a-1]$ suffices. Moves at least
+$p$ are irrelevant for first-period witnesses.
+
+Only zero and one are still needed in the second part. Write $t=ka+s$,
+$0\le s<a$. Exchange the names zero and one when $k$ is odd, calling the
+result the normalized symbol. The useful contributions to these two
+symbols are as follows.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Move & When it reaches the first part & Normalized symbol\\
+\midrule
+$L_i$ & $k\le2i-2$ & one\\
+$R_j$ & $k\ge2(n-j)+\ind_{\{s<r\}}$ & one for $s<r$, zero otherwise\\
+$C_u$ & $0\le t+a-u<h$ & zero for $s<u\le s+a$, one otherwise\\
+\bottomrule
+\end{tabular}
+\end{center}
+This follows by substitution in $A$. Smaller left and right indices give
+subsets of the same contributions. Extrapolating the central formula is
+harmless. A negative destination gives an apparent actual one already
+provided by $a$ at $k=0$. A destination at least $h$ gives an apparent
+actual zero already provided by the right move at $k=2n-1$.
+
+For $s<r$ the range is $0\le k\le2n-1$. Both sides supply only normalized
+one, giving (i). A gap in their ranges occurs exactly when $i+j\le n$.
+Then $U$ must also meet the complement of every $(s,s+a]$ in (i).
+This holds for spread at least $a$. For smaller spread, (i) gives
+$U\ne\varnothing$, and choosing $s=\max(0,\max U-a)$ encloses all of $U$.
+This proves (iii) when $r>0$.
+
+For $s\ge r$ the range is $0\le k\le2n-2$. All $u$ are at most $s+a$.
+If the left contribution is missing we need $u\le s$, and if the right
+one is missing we need $u>s$. The extremal choices $s=r$ and $s=a-1$
+give (ii). When $r=a$, (i) already implies both clauses of (ii).
+When $r=0$, (ii) forces $i=j=n$ and (iii) follows.
+
+Even requiring only an actual zero forces these tests. Use $k=0$ for
+(i), $k=2i-1$ and $k=0$ for the respective clauses of (ii) when $r<a$,
+and the odd index $k=2i-1$ in the gap for (iii). These indices lie in
+the stated ranges whenever the corresponding requirements arise.
+\end{proof}
+
+\subsection{Enumeration}
+Write $N_d$ for the number of inclusion-minimal tables of size $d$.
+Use $\binom{k}{l}=0$ for $0\le k<l$.
+
+\begin{theorem}\label{thm:counts}
+Only sizes three, four and five can occur. For $r=0$ the counts
+$(N_3,N_4,N_5)$ are $(1,0,0)$. For $n=1$ they are
+$(a-r+1,\binom r2,0)$. For $n\ge2$ and $r>0$, set
+\[
+ T=\binom{n-1}{2},\qquad
+ F=\begin{cases}\binom{r+1}{2}&r<a,\\ \binom{a-1}{2}&r=a.\end{cases}
+\]
+Then
+\begin{align*}
+ N_3&=1,\\
+ N_4&=r(a+n-1)-\binom{r+1}{2}+\ind_{\{r=a\}}T,\\
+ N_5&=(n-1)\left((a-1)\binom r2-\binom{r+1}3\right)+TF .
+\end{align*}
+Size five occurs exactly for $n\ge2$, $a\ge3$, $r\ge2$ or for
+$n\ge3$, $a\ge2$, $r=1$. Its smallest possible least period is $23$.
+\end{theorem}
+\begin{proof}
+The only moves outside the center in a minimal table are $L_1,R_j$ and,
+if $i>1$, $L_i$. Deleting $L_i$ in the latter case resets $i$ to one.
+Only safe moves below $p$ can matter by the periodic witness test.
+For $r=0$ the required $i=j=n$ leaves no need for a center.
+For $n=1$, necessarily $r>0$, and only test (i) restricts $U$.
+Its minimal solutions are singletons in $[r,a]$ and pairs
+$\{u,a+v\}$ with $1\le v\le u<r$. Indeed, without a singleton solution
+take the largest low point $u<r$ and the smallest high point $a+v>a$.
+Testing $s=u$ gives $v\le u$, which suffices for all phases.
+
+Suppose now that $n\ge2$ and $r>0$. There are four cases.
+
+\subcase{$i=1$, $j=n$.}
+The singleton $\{r\}$ works. In its absence some $u<r$ is required.
+Take the largest such $u$, then test $s=u$ to find a point $w$ with
+$r<w\le a+u$. These two suffice and both are essential. We get one
+triple and $(r-1)(a-r)+\binom r2$ quadruples.
+
+\subcase{$i>1$, $j=n$.}
+Deleting $L_i$ can only break (ii), so $i=n$ and all $u>r$.
+Test (i) at $s=0$ now gives a sufficient singleton in $[r+1,a]$.
+There are $a-r$ quadruples.
+
+\subcase{$i=1$, $j<n$.}
+Test (iii) requires spread at least $a$, which also supplies (ii).
+The extremes are $u,a+v$ with $1\le u\le v<r$.
+For $u=v$ the pair works, giving $r-1$ quadruples for each $j$.
+For $u<v$ the uncovered phases are $u,\ldots,v-1$.
+An intermediate point is necessary, and any point in $[v,a+u]$ covers
+them all.
+
+\emph{Minimality check.} If an intermediate point lies below $v$, it
+forms a pair of spread at least $a$ with $a+v$. Together with all larger
+points it covers (i) whenever the original set did, since the discarded
+minimum covered only phases below it. Thus $u$ would be dispensable.
+Symmetrically a point above $a+u$ makes $a+v$ dispensable. The two
+endpoints $v,a+u$ also allow a deletion, leaving a working pair of spread
+$a$. Hence in a minimal solution there is exactly one intermediate point,
+strictly between $v$ and $a+u$. Conversely these triples of central points
+are minimal. They contribute $\sum_{1\le u<v<r}(a-1+u-v)$ quintuples per
+$j$.
+
+\subcase{$i>1$, $j<n$.}
+Spread at least $a$ would allow deletion of $L_i$, so the spread is
+smaller and $i+j>n$. For $i=n$ we have $\{a\}$ or a pair
+$\{u,a+v\}$ with $1\le v<r$, $v<u<a$. Indeed (i) needs a point at most
+$a$, (ii) needs one at least $a$, and the spread condition ensures that
+these two suffice. Each $j$ gives one quadruple and
+$\sum_{v=1}^{r-1}(a-1-v)$ quintuples. For $i<n$ there are $T$ choices
+of $(i,j)$. If $r<a$ we need a pair with $1\le u\le r$, $0\le v<u$.
+If $r=a$ we may take $\{a\}$ or a pair with $1\le v<u<a$. These give
+$\ind_{\{r=a\}}$ quadruples and $F$ quintuples per index pair.
+
+Adding the counts, using $\sum_{1\le u<v<r}(v-u)=\binom r3$, gives
+the formulas. The first term of $N_5$ is positive for $a\ge3$, $r\ge2$.
+For $a=2$, $r=2$, both terms vanish. For $r=1$ only $TF$ can contribute,
+and it does so exactly for $n\ge3$, $a\ge2$. The case $a=1$ never
+contributes. Minimizing $p=(4n-1)a+r$ in the two ranges gives $23$ at
+$(a,n,r)=(3,2,2)$ and $(2,3,1)$.
+\end{proof}
+
+\section{Additive games and exact identification}\label{sec:add}
+Suppose $c=H$ and $e<a$, so $m\ge1$. Write $L=ma+e$,
+$Q=\operatorname{lcm}(a,L)$ and
+\[
+ W(i)=i+a\fl{i/a}+b\fl{i/L}\quad(i\ge0),\qquad p=W(Q)=2Q+bQ/L.
+\]
+For this section write $Z=\{W(i):i\ge0\}$. We recall the relevant
+additive formulas of Manabe \cite[Theorem 31 and Remark 32]{manabe},
+including their proof to fix all initial boundaries and common divisors.
+
+\begin{lemma}\label{lem:add}
+The losing set is $Z$. The other value classes on the nonnegative
+integers are
+\[
+ Z_1=Z+a,\qquad Z_2=(Z-b)\cap\Z_{\ge0},\qquad
+ Z_3=(Z_2+a)\setminus Z.
+\]
+In particular every move safe for $Z$ is safe for the whole word.
+\end{lemma}
+\begin{proof}
+For $t>0$ a difference $W(i+t)-W(i)$ has the form
+$t+a\alpha+b\beta$ with the two floor increments $\alpha,\beta$.
+It cannot equal $a$, since $t=a$ already forces $\alpha\ge1$.
+If $\beta\ge1$ it exceeds $b$ and equality to $c$ would require $t=a$
+and $\alpha=0$. If $\beta=0$, then $t<L$, and equality to $b$ or $c$
+would require $t\equiv e\bmod a$. Thus $t\le(m-1)a+e$ and
+$\alpha\le m$, giving less than $b$.
+
+For coverage, define on all integers
+$\phi(x)=a\lfloor x/(2a)\rfloor+(x\bmod a)$. Then
+\[
+ x=\phi(x)+a\fl{\phi(x)/a}+\epsilon a,\quad \epsilon\in\{0,1\},\qquad
+ \phi(x)-\phi(x-b)\in\{L,L-a\}.
+\]
+The second identity follows by subtracting $2ma+e$ and separating the
+two halves of the residue interval modulo $2a$. For $x\ge0$ choose the
+first $k\ge0$ with $\phi(x-kb)-kL<L$. The expression starts nonnegative
+and each step decreases it by $2L$ or $2L-a$. Therefore it lies in
+$[-L,L)$ at that step. The index $i=\phi(x-kb)$ is nonnegative, and
+$\lfloor i/L\rfloor$ equals $k$ or $k-1$. This gives the coverage
+\begin{equation}\label{eq:cover}
+ \Z_{\ge0}=Z+\{0,a,b,c\},
+\end{equation}
+as required by Lemma~\ref{lem:witness}.
+
+For completeness, the least-move pairing $Z_1=Z+a$ follows by induction.
+If $x\in Z$, then $x+a$ reaches zero and cannot reach a one, since by
+induction such a move would carry $x$ to a zero. If $x\notin Z$, a move
+from $x$ to zero gives a move from $x+a$ to one. All heaps below $a$
+are zeros. Applying \eqref{eq:cover} to $x+b$ covers $x$ by the four
+translates with offsets $0,a,-b,a-b$. Only the first and last can
+overlap, by the three forbidden differences. On $Z_2$ there is no move
+back to $Z_2$, and every remaining heap in the fourth class moves by $a$
+to $Z_2$ since it is at least $a$. Induction distinguishes two from
+three. All four classes are subsets of translates of $Z$.
+\end{proof}
+
+\begin{proposition}\label{prop:horizons}
+The moves $a,b,c$ are all forced. If $m=1$, then
+$K_Z=K_g=c+2a-1$. If $m\ge2$, then $K_Z=p$ and $K_g=p-b$.
+\end{proposition}
+\begin{proof}
+Lemma~\ref{lem:base} already forces $a,b$ from $[0,b]$.
+
+\subcase{Upper bounds.}
+For $m=1$ use $X=c$. Smaller safe moves below $b$ are odd multiples
+of $a$ and the only such move is $a$. Neither $a$ nor $b$ reaches zero.
+The distances $b+1,\ldots,b+a-1$ are all forbidden by the prefix
+through $c+2a-1$. Indeed they are differences across the index $L$
+between the two groups
+\[
+ W([a,L))=[2a,2a+e),\qquad W([L,2a))=[2a+e+b,3a+b).
+\]
+Their differences form exactly the stated interval.
+
+For $m\ge2$ use $X=c+a-1$. A smaller move than $c$ reaching a zero
+must land in $[a,b)$, since $[b,c)$ wins by $b$ and $[c,X]$ by $c$.
+The destination is at least $2a$, so $d<b$ is an odd multiple of $a$.
+This is impossible since $X\bmod 2a=e-1<a$.
+For $1\le v<a$ the two floors drop by one at $Q$, so
+\begin{equation}\label{eq:drop}
+ W(Q)-W(Q-v)=c+v.
+\end{equation}
+These pairs of zeros forbid every larger candidate by heap $p$. Translating
+both endpoints by $-b$ gives nonnegative pairs of twos by Lemma~\ref{lem:add},
+forbidding them by heap $p-b$ for nim data. Here $Q/L=a/\gcd(a,e)\ge2$,
+so $p\ge2(2L+b)$, more than enough for the displayed indices.
+
+\subcase{A distance that fails late.}
+The first zero pair at distance $c+1$ ends at $p$.
+In the notation of Lemma~\ref{lem:add}, $\beta=0$ would give
+$t\le L-1$ and $\alpha\le m+1$, hence a difference at most $c-1$.
+For $\beta\ge1$, equality to $c+1$ requires $\beta=1$ and
+$t+a\alpha=a+1$, so $t=1$, $\alpha=1$. Both floors must jump together,
+first at $Q$. Thus $c+1$ is safe on $[0,p)$ for outcomes and on
+$[0,p-b)$ for nim values, by the translate descriptions.
+
+\subcase{Matching the prefixes for $m\ge2$.}
+The following finite competing table omits $c$.
+\begin{equation}\label{eq:rival}
+ T=\{a,b,c+1,(2m-1)a\}
+ \ \cup\ \{W(i)+c:0<i<Q,\ a\mid i\ \text{or}\ L\mid i\}.
+\end{equation}
+The odd multiple $(2m-1)a<b$ is globally safe. A difference that small
+must have $\beta=0$ and $t$ a multiple of $a$, so its value is $2t$,
+an even multiple of $a$.
+
+Each $W(i)+c$ in \eqref{eq:rival} is also globally safe. Suppose
+$W(k)=W(i)+W(j)+c$. At $k=i+j$ the excess over $W(i)+W(j)$ is at most
+$b$, since at least one floor has no carry. Thus $k=i+j+t$ with $t>0$.
+Now $c=t+a\alpha+b\beta$, where the increments subtract the two separate
+floors at $i,j$. For $\beta\ge1$ the former impossibility $t=a$,
+$\alpha=0$ persists. For $\beta=0$, we need $t<L$ and $t\equiv e\bmod a$,
+so $t\le(m-1)a+e$ and $\alpha\le m+1$ even allowing the extra carry.
+This gives at most $b$. Lemma~\ref{lem:add} transfers safety to nim values.
+
+To replace a move $c$ to $W(i)$ from a heap below $p$, use the following
+three choices.
+\begin{itemize}
+\item At $i=0$, subtract $(2m-1)a$ to reach $2a+e=W(a+e)$, using $m\ge2$.
+\item At $i>0$ divisible by $a$ or $L$, subtract $W(i)+c$ to reach zero.
+\item Otherwise subtract $c+1$ to reach $W(i)-1=W(i-1)$.
+\end{itemize}
+This proves outcome agreement on $[0,p)$. For nim agreement on $[0,p-b)$
+translate the same witnesses by $a$ when the required destination has
+value one. A move $c$ into $Z_2$ starts in $Z+a$ and cannot be required
+there. No requirement asks for a three. This proves both lower bounds.
+
+\subcase{Matching the prefixes for $m=1$.}
+Here $T=\{a,b,c-1,c+1\}$ suffices below $c+2a-1$ for both kinds of data.
+The move $c+1$ is safe there by $p-b>c+2a-1$. To check $c-1$, the lower
+endpoint lies in $[0,2a)$ and has value zero or one. There are no zeros
+in $[c-1,c+a-1)$, since $W(L-1)=b-1$ and $W(L)=b+2a+e$.
+Consequently there are no ones in its translate by $a$. This proves
+safety. A required subtraction $c$ to zero can only land in $[0,a)$.
+Replace it by $c-1$ for destination $0$ and $c+1$ otherwise, using $a\ge2$.
+The argument for higher requirements is unchanged.
+\end{proof}
+
+For the asymptotic estimate put $z=e/a$ and $g_0=\gcd(a,e)$. For $m\ge2$,
+\[
+ \frac p{c^2}=\frac{4m+3z}{g_0(2m+1+z)^2}
+ < \frac{4m}{(2m+1)^2}\le \frac8{25}.
+\]
+The fraction decreases with $z$ since $3-2m-3z<0$.
+Taking $m=2$, $e=1$, $a=\lfloor(C-1)/5\rfloor$ gives $p=8a^2+3a$ and
+$p-b=8a^2-a-1$. These are the required matching lower bounds.
+
+\section{Two large moves less than a block apart}\label{sec:close}
+Here $2a<b<c<H$, so $m\ge1$ and $\delta=c-b\in[1,a-1]$.
+There are no zeros in $[b,c+a)$, by $b$ and $c$. Below $b$ the zeros
+are exactly $B$.
+
+\subcase{Short last block, $e<a$.}
+The move $b$ is forced by Lemma~\ref{lem:base}. Force $c$ at
+$X=c+M-a-1$, which reaches the zero $t=M-a-1$.
+A safe $d<b$ must be an odd multiple of $a$ at most $M-a$, and then
+\[
+ X-d-b=M-a-1+\delta-d
+\]
+lies in $[0,M)$ with residue $\delta-1$ modulo $2a$. It is zero, so
+$X-d$ wins. A move $b\le d<c$ lands in the one-block $[M-a,M)$.
+
+For $d>c$ the proposed zero $y=X-d$ belongs to $B$ below $t$.
+The heap $X+1$ is zero. Subtracting $b$ or $c$ leads into $[M-a,M)$
+and subtracting $a$ leaves a win by $c$ to $M-2a$. Thus the shift
+$+1$ in \eqref{eq:shift} suffices unless $y=2ia+a-1$, $0\le i\le m-2$.
+Then $d=c+2ja$ with $j=m-1-i$. Put
+\[
+ v=\max(0,a-e-\delta),\qquad z=b+c+v.
+\]
+At $z$, the $b$- and $c$-options win by $c$ and $b$ to $v$,
+respectively. The $a$-option wins by $b$ to $c+v-a\in[M,M+e)$.
+Thus $z$ is zero, as is $z-d=b-2ja+v$ since $e+v<a$. This excludes $d$.
+
+\subcase{Full last block, $e\ge a$.}
+Force $b$ at $X=b+M$ with intended zero $M$.
+Both $X-1$ and $X+2a$ are zeros. For $X-1$, subtracting $b$ or $c$
+lands in $[M-a,M)$, and the $a$-option wins by $b$ to $M-a-1$.
+For $X+2a$, the $a$-option wins by $c$ to $M+a-\delta$. The other
+options are $M+2a$ and $M+2a-\delta$, both in $[M+a,c+a)$ and winning.
+For $y\in B$ other than $M$ use shift $-1$ unless $y$ starts a block,
+in which case use $2a$. A zero $y\ge b$ would mean a safe $d=X-y\le M$,
+an odd multiple of $a$ by $M\le b-a$. But $X-d-c=M-\delta-d\in B$,
+so $y$ wins.
+
+Force $c$ at $X=c+a-1$. The heap $X+1$ is zero, as its options are
+$c,a+\delta,a$. Shift $+1$ excludes all proposed zeros except block
+ends. For an end $y=2ia+a-1$ other than the intended $a-1$, $1\le i\le m$,
+write
+\[
+ d=X-y=q_0+f+\delta-a,\qquad q_0=M-2(i-1)a.
+\]
+Then $|d-q_0|<a$. Both $\max(d,q_0)$ and $\max(d,q_0)-d$ are in $B$,
+since the block at $q_0$ is full. This finishes the case. All heaps
+used in this section are below $3c$, as $M<b$ and $2a<b<c$.
+
+\section{A third move above the pair period}\label{sec:large}
+Suppose $c>H$. Write $r$ for the representative of $c\bmod H$ in
+$[1,H]$, so $c\ge H+r$. Below $c$ the zero indicator is $D$ from
+Section~\ref{sec:tests}. Every argument in this section uses only
+outcomes on $[0,c+H)$.
+
+\subsection{Reductions and the second move}
+If $r=a$ or $r=b$, then $c$ is safe for the pair word by periodicity.
+When $m=0$, the same holds for all $a\le r\le b$, since each symbol
+forms a single block of length at most $a$ modulo $H$.
+These cases reduce to the pair. If $e=a$ and $c$ is an odd multiple
+of $a$, the singleton $\{a\}$ suffices. Exclude all these reductions.
+
+When $e\ne a$, Lemma~\ref{lem:base} forces $b$. Suppose $e=a$, so
+$b=M+a$ and the entire prefix below $c$ alternates. Put $P=b+c$.
+Every heap $P+s$, $0\le s<a$, is zero. Its $b$-option wins by $c$
+to $s$, its $c$-option by $a$ to $M+s$, and its $a$-option by $c$ to
+$M+s$. Thus if $\ell=P-d$ lies in $[1,c-a]$ and is not an odd multiple
+of $a$, the prefix pair $z,z+\ell$ in Lemma~\ref{lem:base}, $z<a$,
+gives the forbidden pair $z+\ell,P+z$ for $d$.
+
+Consequently every safe $d<b$ is an odd multiple of $a$ by the alternating
+prefix, and safe $c\le d<P$ require $\ell$ an odd multiple of $a$.
+There is no safe $b<d<c$. Indeed if $d\le c-a$ it would have to be
+an odd multiple, hence at least $b+2a$. Then $\ell\le c-2a$ would
+also be odd in units of $a$, forcing $c$ to be odd in those units.
+If $c-a<d<c$, use $\ell\in(b,H)$ and the zero pair $H-\ell,H$
+to forbid $d$ by the same reflection.
+
+Let $z=c\bmod 2a$ and take $\lambda=z+1$ for $z<a$, or $\lambda=z-a$
+for $z>a$. Then $1\le\lambda\le a$ and $t=c-a-\lambda$ is a zero.
+Force $b$ at $X=b+t$. For safe $d<b$ the heap $X-d-c=b-d-a-\lambda$
+is a zero in $[0,c)$ of residue $a-\lambda$ modulo $2a$.
+For safe $c\le d\le X$ the proposed destination
+$\ell-a-\lambda$ is below $c$ with residue $2a-\lambda$, hence winning.
+
+\subsection{A local rule for zeros following the third move}
+Define $C(s)=\ind_{\{c+s\in Z_S\}}$ for $0\le s<H$.
+\begin{lemma}\label{lem:local}
+We have the following identities.
+\begin{equation}\label{eq:C}
+ C(s)=
+ \begin{cases}
+ 0 & s\in B,\\
+ 1-D(r+s+a) & 0\le s<b,\ s\notin B,\\
+ 1-C(s-a) & b\le s<H .
+ \end{cases}
+\end{equation}
+In the last line $D(r+s)=1$ implies $C(s)=1$.
+The residues $\ell$ for which $D(\ell)=D(\ell+a)=0$ form the interval
+\begin{equation}\label{eq:E}
+ E=\begin{cases}
+ [M-a+e,M)&e<a,\\
+ [M+a,b)&e\ge a.
+ \end{cases}
+\end{equation}
+\end{lemma}
+\begin{proof}
+In the first line subtract $c$. In the second, $s$ is winning and
+$s-a\in B$, so the $a$-option wins by $c$. The $b$-option is below $c$
+with residue $r+s+a$ modulo $H$. In the last line $s$ wins by $b$,
+and the $b$-option wins by $c$ to $s-b$. This leaves only the $a$-option.
+If $D(r+s)=1$ then either $s-a\in B$ or the second line gives
+$C(s-a)=0$. Finally the alternating blocks leave only the indicated
+gap where both $\ell$ and $\ell+a$ miss the zeros. For $\ell\in[b,H)$,
+$\ell+a$ wraps into the first block.
+\end{proof}
+
+We now give translations forcing $c$. In each case choose $t\in B$ with
+\begin{equation}\label{eq:choice}
+ D(r+t)=1,\qquad ((E-r)\bmod H)\cap[0,t)\subseteq B.
+\end{equation}
+Then $X=c+t$ is winning and $X-H$ is zero. For a zero $H\le y<X$,
+the shift $-H$ in \eqref{eq:shift} always works. Indeed for $y<c$ this is
+pair periodicity, while $y=c+s$ with $s<t$ requires $s\notin B$ and
+$D(r+s+a)=0$ by \eqref{eq:C}. Condition \eqref{eq:choice} forces
+$D(r+s)=1$, so $y-H$ is a zero below $c$. We are left with just
+$y\in B\setminus\{t\}$.
+
+\subsection{Choosing the heap}
+For $m=0$ use $t=0$ if $r<a$, and $t=a-1$ if $r>b$.
+In the first case use $w=-1$ for every remaining $y$. In the second
+use $w=1$, since $D(r+a-1)=1$ and $C(a)=1$ by $D(r+2a)=0$.
+These choices satisfy \eqref{eq:choice} since $[0,a)\subseteq B$.
+
+Let $m\ge1$. Write $r=2ja+u$ with $0\le u<2a$ and put $v=u-a$.
+Table~\ref{tab:t} specifies $t$ in order, using the first applicable row.
+Within the lower group of rows the only residue above $b$ still to
+consider is $r=M+a$ with $e<a$. There $j=m$ and $v=0$.
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}cll@{}}
+\toprule
+Case & Condition after preceding rows & $t$\\
+\midrule
+1 & $r=H$ & $0$ if $e<a$, else $a-1$\\
+2 & $b<r<H$, $r\ne M+a$ & $a-1$\\
+3 & $r<b$, $u<a$, $j=0$, $e>a$ & $M$\\
+4 & $r<b$, $0<u<a$ & $0$\\
+5 & $r<b$, $u=0$ & $0$ if $e<a$, else $a-1$\\
+\midrule
+6 & $e<a$, $v=0$ & $M-a-1$\\
+7 & $e<a$, $j=m-1$, $v=e$ & $M-a-1$\\
+8 & $e<a$, $j=m-1$, $v>e$ & $M$\\
+9 & $e>a$ and either $v=0$ or $j=m$ & $M$\\
+10 & remaining residues & $a-1$\\
+\bottomrule
+\end{tabular}
+\caption{Choice of $X=c+t$ after the reductions in Section~\ref{sec:large}.}
+\label{tab:t}
+\end{table}
+
+Here are the checks of \eqref{eq:choice}. If $t\le a-1$, the second
+condition is automatic. For cases 1, 2, 4 and 5 the first follows from
+the block containing $r$, or from $r+a-1\equiv r-b-1\pmod H$ in case 2.
+In case 10 we have $0<v<a$, $j\le m-1$, and $v<e$ if $e<a$ and
+$j=m-1$. Thus $r+t=2(j+1)a+v-1\in B$. For the other rows one can
+subtract $r$ from the single interval \eqref{eq:E}. The following list
+gives $(r+t)\bmod H$ and the portion of $(E-r)\bmod H$ below $t$.
+Empty intervals have their usual meaning.
+\begin{center}
+\small
+\begin{tabular}{@{}cll@{}}
+\toprule
+Case & $(r+t)\bmod H$ & $((E-r)\bmod H)\cap[0,t)$\\
+\midrule
+3 & $M+u$ & $\varnothing$\\
+6 & $2(j-1)a+a-e-1$ &
+ $[M-2(j+1)a+e,M-(2j+1)a)$ if $j<m$, else $\varnothing$\\
+7 & $(M-3a-1)\bmod H$ & $[0,a-e)$\\
+8 & $M-2a+v-e$ & $[0,a-v)$\\
+9 & $2(j-1)a+a+v-f$ &
+ $[M-2ja,M-2ja+f)$ if $v=0$, else $[0,f-v)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In cases 6 and 9, $v=0$ entails $j\ge1$ since $r=a$ was excluded.
+In case 7 with $m=1$, the residue in the middle column is $b-1$.
+All listed intervals are contained in $B$.
+
+\subsection{Translations for the remaining destinations}
+For $y\in B\setminus\{t\}$ we verify \eqref{eq:shift}. A start or end
+always means the first or last integer of a block of $B$, including a
+possibly short last block. For a proposed shift $w$, the test for $X+w$
+is $D(r+t+w)=1$ when $t+w<0$, and $C(t+w)=1$ otherwise. For $y+w$
+we use the initial blocks, including their copy beginning at $H$ below
+$c$ whenever indicated.
+
+\subcase{1. $r=H$.}
+For $y\ge2a$ use $w=H-2a$ except when $e=a$, in which case use $-2a$.
+In the former situation $y+w=H+(y-2a)<c$ is zero. If $e<a$ then
+$C(H-2a)=1$ by $D(b)=0$, and if $e>a$ then $C(b-1)=1$ by $D(H-1)=0$.
+For $e=a$ the negative shift uses $D(M+a-1)=1$.
+
+For $y<a$ and $e<a$ take $w=\max(M-y,M-a+e)$. Then
+$y+w\in[M,b)$, $w\in[M-a+e,M)$, and $D(w+a)=0$, so $C(w)=1$.
+For $y<a$ and $e\ge a$ use $w=M+1$, landing in the last block.
+Here $C(M+a)=1$ by $D(M+2a)=0$ if $e>a$, or by $C(b)=1-C(M)$
+if $e=a$.
+
+\subcase{2. $b<r<H$ away from $M+a$.}
+Set $d=r-b$ and $\eta=e+d\ne a$. For any non-end use $+1$, since
+$r+2a\equiv a+d\pmod H$ gives $C(a)=1$.
+At a full block end other than $a-1$, take
+\[
+ w=-2a-\lambda,\qquad
+ \lambda=\begin{cases}\eta&\eta<a,\\
+                 \max(0,\eta-2a)&\eta>a.\end{cases}
+\]
+Here $0\le\lambda<a$, so $y+w$ belongs to the preceding block.
+The test residue $r+t+w=M+\eta-a-1-\lambda$ equals $M-a-1$ if
+$\eta<a$ and lies in the last block if $\eta>a$.
+For a short last end $y=b-1$, use $w=-a-\max(e,d)$. This sends $y$
+into the preceding block and gives $r+t+w=M+\min(e,d)-1\in B$.
+
+\subcase{3. $r=u<a$, $e>a$.}
+Take $-1$ at non-starts, using $D(M+u-1)=1$.
+For starts below $M$ use $w=2a+\max(0,f-u)$. The next block is full,
+so $y+w\in B$. We have $b\le M+w<H$ and
+$r+M+w\equiv\max(0,u-f)\pmod H$, giving $C(M+w)=1$.
+
+\subcase{4. $0<u<a$ and $t=0$.}
+For non-starts use $-1$ since $r-1\in B$. At positive starts take
+$-2a$ if $j\ge1$, placing both tests in the preceding blocks.
+If $j=0$, we have $e\le a$. Use $w=-\min(a+e+u,2a)$. Then $y+w$
+is in the preceding block and $H+r+w=M+\max(0,e+u-a)$ is in the last.
+
+\subcase{5. $r=2ja$, $1\le j\le m$.}
+For $y\ge2a$ use $-2a$. Both tests lie in $B$, using the full block at
+$r-2a$ for $r+t-2a$. Suppose $y<a$.
+\begin{itemize}
+\item For $e<a$, $j<m$ use $w=M-r-1$. The heap $y+w$ is in the
+block at $M-r$, and $C(w)=1$ by $D(M+a-1)=0$.
+\item For $e<a$, $j=m$ use $w=\max(2a-y,a+e)$. Then
+$y+w\in[2a,2a+e)$, and $C(w)=1$ since $a\le w-e<2a$ and
+$r+w+a\equiv w-e\pmod H$.
+\item For $e>a$ use $w=M-r+1$. Then $y+w$ is in the block at $M-r$,
+and $C(t+w)=1$ by $D(M+2a)=0$. For $e=a$ use $w=M+1$, since
+$C(b)=1-C(M)=1$ and $y+w$ lies in the last block.
+\end{itemize}
+
+\subcase{6. $e<a$ and $r=2ja+a$, $1\le j\le m$.}
+At non-ends take $+1$. Indeed $C(M-a)=1$ since
+$r+M\equiv2ja-e\pmod H$ misses $B$. At every other end take $w=a+e+1$,
+so $t+w=b$. We have $C(b)=1-C(b-a)=1$ since $r+b\equiv2ja\pmod H$
+lies in $B$. Full ends below $t$ move to offset $e$ in the next full
+block, and the last short end moves to $H+e<c$.
+
+\subcase{7. $e<a$ and $r=M-a+e$.}
+For $y<M-2a$ or $y\ge M$ use $2a$. The former land in a full block,
+the latter in $[H+a-e,H+a)$ below $c$. For $M-2a\le y<t$ take
+$w=\max(a+e+1,M-y)$ to obtain $M\le y+w<b$. In all cases
+$b\le t+w\le M+a-1$ and
+\[
+ (r+t+w)\bmod H\in[M-2a+e,M-a),
+\]
+so $C(t+w)=1$.
+
+\subcase{8. $e<a$ and $r=M-a+v$, $e<v<a$.}
+For non-starts use $-1$, since $M-2a+v-e-1\in B$.
+For starts below $M$ use $w=e$. Here $t+w=b$ and
+$r+b\equiv M-2a+v\pmod H$ lies in $B$, so $C(b)=1$.
+
+\subcase{9. $e>a$ and either $v=0$ or $j=m$.}
+For $y<M$ use $2a$, since the next block is full. Here
+$b\le M+2a<H$ and $r+M+2a\equiv2ja+a+v-f\pmod H$ lies in $B$.
+For $y>M$ with $v=0$ take $w=H-1-M$. Then $y+w=H+(y-M)-1<c$
+is zero, and $C(H-1)=1$ since $r-1\in B$. If $v>0$, we have
+$j=m$ and $0<v<f$. Use $-1$ since the residue in the middle column
+of the preceding list has positive offset in its block.
+
+\subcase{10. The remaining residues.}
+We have $0<v<a$, $j\le m-1$, and $v<e$ when $e<a$, $j=m-1$.
+The possibility $e=a$, $v=0$ was a singleton reduction.
+For $y\ge2a$ use $-2a$, since $r+t-2a=2ja+v-1\in B$.
+For $y<a$ use $+1$. We have $r+2a=2(j+1)a+a+v<H$ and this misses
+$B$, so $C(a)=1$.
+
+This exhausts Table~\ref{tab:t}. In particular even the tests involving
+an extra copy $H+B$ used only those positions strictly below $c$.
+Together with the shift $-H$ for $y\ge H$, this forces $c$.
+
+\section{Conclusion and checks}
+In every rigid case we forced all three moves from a finite outcome
+prefix. In each reduction Lemma~\ref{lem:base} or the singleton test
+forces a table for the full word. In the two-part family,
+Proposition~\ref{prop:tests} supplies the same minimal tables for either
+kind of data by index $p+a-1=2c-r-1$. All the reductions and two-part
+words are periodic from zero. These facts and Theorem~\ref{thm:counts}
+prove Theorem~\ref{thm:main}. They imply $K_g\le K_Z$, since a full
+word fit is an outcome fit and their true minimal families agree.
+The local bounds and Proposition~\ref{prop:horizons} now prove
+Theorem~\ref{thm:horizon}.
+
+\subcase{Reproducibility.}
+The accompanying programs are independent checks of the argument.
+\texttt{verify\_rigidity.py 128} computes both recurrences and checks
+the displayed witnesses, translations and additive prefix bounds on
+all $341\,376$ triples with $c\le128$.
+\texttt{verify\_prefix.py 48} enumerates minimal hitting sets separately
+for the two kinds of prefix data for all $17\,296$ triples with $c\le48$.
+Of these, $103$ have a minimal table of size five.
+\texttt{verify\_counts.py} compares periodic minimal tables and the tests
+on $168$ two-part words, with $7\,658$ minimal tables in total.
+The optional \texttt{verify\_translations.py} checks the choices and
+shifts in Sections~6.3--6.4 by linear integer arithmetic without an
+upper bound on the parameters. It assumes the local rule of
+Lemma~\ref{lem:local}. The arguments above stand independently of these
+computations.
+
+\begin{thebibliography}{9}
+\bibitem{liu}
+Y.~Liu, \emph{Four moves suffice, yet arbitrarily many can be indispensable:
+Exact equivalence classes of pure subtraction games},
+\arxiv{2612.40476v1} (2026).
+\bibitem{maki}
+T.~Maki, \emph{Extremal elements of the family of subtraction sets with
+common $\mathcal P$-positions in subtraction games},
+\arxiv{2612.03786} (2026).
+\bibitem{manabe}
+H.~Manabe, \emph{Purely periodic three-move subtraction games},
+\arxiv{2609.05358v3} (2026).
+\end{thebibliography}
+\end{document}

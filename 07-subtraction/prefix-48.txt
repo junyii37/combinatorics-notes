@@ -1,0 +1,7 @@
+All 17,296 triples with 1 <= a < b < c <= 48.
+  largest minimal size 1 in 351 inputs
+  largest minimal size 2 in 5414 inputs
+  largest minimal size 3 in 10034 inputs
+  largest minimal size 4 in 1394 inputs
+  largest minimal size 5 in 103 inputs
+PASS. Both minimal families and the predicted multiplicities agree.

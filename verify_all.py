@@ -112,6 +112,9 @@ def main():
     run("06-finishing/verify_cuts.py")
     run("06-finishing/verify_siblings.py", record="06-finishing/check_siblings.txt")
     run("07-subtraction/verify.py")
+    run("07-subtraction/verify_counts.py", record="07-subtraction/counts.txt")
+    run("07-subtraction/verify_rigidity.py")
+    run("07-subtraction/verify_prefix.py")
     run("08-gradients/verify.py")
     run("08-gradients/verify_ladder.py", record="08-gradients/ladder.txt")
     run("09-chess-teams/verify.py")
@@ -129,6 +132,8 @@ def main():
         check_cubes()
         check_magic()
         run("07-subtraction/verify.py", "60", record="07-subtraction/verification-60.txt")
+        run("07-subtraction/verify_rigidity.py", "128", record="07-subtraction/rigidity-128.txt")
+        run("07-subtraction/verify_prefix.py", "48", record="07-subtraction/prefix-48.txt")
         run("06-finishing/verify_cuts.py", "--max-n", "6",
             record="06-finishing/verification_long.txt")
         print("\nPASS. Extended checks completed.")

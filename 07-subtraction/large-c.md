@@ -1,5 +1,7 @@
 # Why the large move is forced above the two-move period
 
+> **Earlier argument.** The [standalone paper](subtraction.pdf) now covers all triples, including positive preperiods, and proves the exact counts. See the [current guide and checks](README.md).
+
 [Back to the three-move theorem](note.md)
 
 Let $`a<b<c`$, $H=a+b$, $c>H$, and suppose that $b$ is not an odd multiple of $a$.

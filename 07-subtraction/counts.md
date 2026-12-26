@@ -1,5 +1,7 @@
 # Counting minimal tables for the two-part word
 
+> **Earlier argument.** The [standalone paper](subtraction.pdf) now covers all triples, including positive preperiods, and proves the exact counts. See the [current guide and checks](README.md).
+
 **Working derivation for review · 26 December 2026.** This extends [Section 2 of the five-move proof](note.md). The bounds there are independent of these counts. See [verify_counts.py](verify_counts.py) and its [output](counts.txt).
 
 Let $h=2ma$, $q=h-a+r>a$, $0\le r\le a$, $p=h+q$ and $A(x)=\lfloor x/a\rfloor\bmod 2$. The word has $A(x)$ for $`0\le x<h`$ and $2+A(t)$ at $h+t$ for $`0\le t<q`$. The period $p$ is least, since the cyclic word crosses from the first alphabet to the second exactly once.
