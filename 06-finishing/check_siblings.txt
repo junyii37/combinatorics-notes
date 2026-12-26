@@ -1,0 +1,7 @@
+n=2  connected=1  certified=0  max K=-
+n=3  connected=2  certified=0  max K=-
+n=4  connected=6  certified=2  max K=1
+n=5  connected=21  certified=10  max K=2
+n=6  connected=112  certified=78  max K=4
+n=7  connected=853  certified=697  max K=6
+PASS  787 connected graphs without a universal vertex

@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="498" viewBox="0 0 840 498" role="img" aria-labelledby="title desc">
+<title id="title">Nonattacking chess teams</title>
+<desc id="desc">Four teams of 24 bishops on a 12 by 12 board and five teams of three knights on a 5 by 5 board. Letters identify teams. Both placements are transcribed below in the note.</desc>
+<rect width="840" height="498" rx="12" fill="#f8f9f8"/>
+<g font-family="Arial,sans-serif" text-anchor="middle" fill="#172f3f">
+<path stroke="#ced6da" d="M448 28V470"/>
+<text x="224" y="36" font-size="23" font-weight="bold">Bishops</text>
+<text x="224" y="60" fill="#405966" font-size="16">12 × 12   ·   4 teams of 24</text>
+<rect x="32" y="82" width="384" height="384" fill="#e9eff1"/>
+<path fill="#cddadf" d="M64 82h32v32h-32ZM128 82h32v32h-32ZM192 82h32v32h-32ZM256 82h32v32h-32ZM320 82h32v32h-32ZM384 82h32v32h-32ZM32 114h32v32h-32ZM96 114h32v32h-32ZM160 114h32v32h-32ZM224 114h32v32h-32ZM288 114h32v32h-32ZM352 114h32v32h-32ZM64 146h32v32h-32ZM128 146h32v32h-32ZM192 146h32v32h-32ZM256 146h32v32h-32ZM320 146h32v32h-32ZM384 146h32v32h-32ZM32 178h32v32h-32ZM96 178h32v32h-32ZM160 178h32v32h-32ZM224 178h32v32h-32ZM288 178h32v32h-32ZM352 178h32v32h-32ZM64 210h32v32h-32ZM128 210h32v32h-32ZM192 210h32v32h-32ZM256 210h32v32h-32ZM320 210h32v32h-32ZM384 210h32v32h-32ZM32 242h32v32h-32ZM96 242h32v32h-32ZM160 242h32v32h-32ZM224 242h32v32h-32ZM288 242h32v32h-32ZM352 242h32v32h-32ZM64 274h32v32h-32ZM128 274h32v32h-32ZM192 274h32v32h-32ZM256 274h32v32h-32ZM320 274h32v32h-32ZM384 274h32v32h-32ZM32 306h32v32h-32ZM96 306h32v32h-32ZM160 306h32v32h-32ZM224 306h32v32h-32ZM288 306h32v32h-32ZM352 306h32v32h-32ZM64 338h32v32h-32ZM128 338h32v32h-32ZM192 338h32v32h-32ZM256 338h32v32h-32ZM320 338h32v32h-32ZM384 338h32v32h-32ZM32 370h32v32h-32ZM96 370h32v32h-32ZM160 370h32v32h-32ZM224 370h32v32h-32ZM288 370h32v32h-32ZM352 370h32v32h-32ZM64 402h32v32h-32ZM128 402h32v32h-32ZM192 402h32v32h-32ZM256 402h32v32h-32ZM320 402h32v32h-32ZM384 402h32v32h-32ZM32 434h32v32h-32ZM96 434h32v32h-32ZM160 434h32v32h-32ZM224 434h32v32h-32ZM288 434h32v32h-32ZM352 434h32v32h-32Z"/>
+<rect x="32" y="82" width="384" height="384" fill="none" stroke="#a3b4be"/>
+<g font-size="16" font-weight="bold" fill="white">
+<circle cx="48" cy="98" r="13.1" fill="#006d65"/><text x="48" y="104">A</text>
+<circle cx="80" cy="98" r="13.1" fill="#793c78"/><text x="80" y="104">D</text>
+<circle cx="112" cy="98" r="13.1" fill="#006d65"/><text x="112" y="104">A</text>
+<circle cx="144" cy="98" r="13.1" fill="#793c78"/><text x="144" y="104">D</text>
+<circle cx="176" cy="98" r="13.1" fill="#006d65"/><text x="176" y="104">A</text>
+<circle cx="272" cy="98" r="13.1" fill="#334f94"/><text x="272" y="104">C</text>
+<circle cx="304" cy="98" r="13.1" fill="#ad4924"/><text x="304" y="104">B</text>
+<circle cx="336" cy="98" r="13.1" fill="#334f94"/><text x="336" y="104">C</text>
+<circle cx="368" cy="98" r="13.1" fill="#ad4924"/><text x="368" y="104">B</text>
+<circle cx="400" cy="98" r="13.1" fill="#334f94"/><text x="400" y="104">C</text>
+<circle cx="48" cy="130" r="13.1" fill="#793c78"/><text x="48" y="136">D</text>
+<circle cx="80" cy="130" r="13.1" fill="#006d65"/><text x="80" y="136">A</text>
+<circle cx="112" cy="130" r="13.1" fill="#793c78"/><text x="112" y="136">D</text>
+<circle cx="144" cy="130" r="13.1" fill="#006d65"/><text x="144" y="136">A</text>
+<circle cx="176" cy="130" r="13.1" fill="#793c78"/><text x="176" y="136">D</text>
+<circle cx="208" cy="130" r="13.1" fill="#006d65"/><text x="208" y="136">A</text>
+<circle cx="240" cy="130" r="13.1" fill="#334f94"/><text x="240" y="136">C</text>
+<circle cx="272" cy="130" r="13.1" fill="#ad4924"/><text x="272" y="136">B</text>
+<circle cx="304" cy="130" r="13.1" fill="#334f94"/><text x="304" y="136">C</text>
+<circle cx="336" cy="130" r="13.1" fill="#ad4924"/><text x="336" y="136">B</text>
+<circle cx="368" cy="130" r="13.1" fill="#334f94"/><text x="368" y="136">C</text>
+<circle cx="400" cy="130" r="13.1" fill="#ad4924"/><text x="400" y="136">B</text>
+<circle cx="48" cy="162" r="13.1" fill="#006d65"/><text x="48" y="168">A</text>
+<circle cx="80" cy="162" r="13.1" fill="#793c78"/><text x="80" y="168">D</text>
+<circle cx="112" cy="162" r="13.1" fill="#006d65"/><text x="112" y="168">A</text>
+<circle cx="144" cy="162" r="13.1" fill="#793c78"/><text x="144" y="168">D</text>
+<circle cx="176" cy="162" r="13.1" fill="#006d65"/><text x="176" y="168">A</text>
+<circle cx="272" cy="162" r="13.1" fill="#334f94"/><text x="272" y="168">C</text>
+<circle cx="304" cy="162" r="13.1" fill="#ad4924"/><text x="304" y="168">B</text>
+<circle cx="336" cy="162" r="13.1" fill="#334f94"/><text x="336" y="168">C</text>
+<circle cx="368" cy="162" r="13.1" fill="#ad4924"/><text x="368" y="168">B</text>
+<circle cx="400" cy="162" r="13.1" fill="#334f94"/><text x="400" y="168">C</text>
+<circle cx="48" cy="194" r="13.1" fill="#793c78"/><text x="48" y="200">D</text>
+<circle cx="80" cy="194" r="13.1" fill="#006d65"/><text x="80" y="200">A</text>
+<circle cx="112" cy="194" r="13.1" fill="#793c78"/><text x="112" y="200">D</text>
+<circle cx="144" cy="194" r="13.1" fill="#006d65"/><text x="144" y="200">A</text>
+<circle cx="304" cy="194" r="13.1" fill="#334f94"/><text x="304" y="200">C</text>
+<circle cx="336" cy="194" r="13.1" fill="#ad4924"/><text x="336" y="200">B</text>
+<circle cx="368" cy="194" r="13.1" fill="#334f94"/><text x="368" y="200">C</text>
+<circle cx="400" cy="194" r="13.1" fill="#ad4924"/><text x="400" y="200">B</text>
+<circle cx="80" cy="226" r="13.1" fill="#793c78"/><text x="80" y="232">D</text>
+<circle cx="112" cy="226" r="13.1" fill="#006d65"/><text x="112" y="232">A</text>
+<circle cx="336" cy="226" r="13.1" fill="#334f94"/><text x="336" y="232">C</text>
+<circle cx="368" cy="226" r="13.1" fill="#ad4924"/><text x="368" y="232">B</text>
+<circle cx="80" cy="290" r="13.1" fill="#334f94"/><text x="80" y="296">C</text>
+<circle cx="112" cy="290" r="13.1" fill="#ad4924"/><text x="112" y="296">B</text>
+<circle cx="336" cy="290" r="13.1" fill="#793c78"/><text x="336" y="296">D</text>
+<circle cx="368" cy="290" r="13.1" fill="#006d65"/><text x="368" y="296">A</text>
+<circle cx="48" cy="322" r="13.1" fill="#334f94"/><text x="48" y="328">C</text>
+<circle cx="80" cy="322" r="13.1" fill="#ad4924"/><text x="80" y="328">B</text>
+<circle cx="112" cy="322" r="13.1" fill="#334f94"/><text x="112" y="328">C</text>
+<circle cx="144" cy="322" r="13.1" fill="#ad4924"/><text x="144" y="328">B</text>
+<circle cx="304" cy="322" r="13.1" fill="#793c78"/><text x="304" y="328">D</text>
+<circle cx="336" cy="322" r="13.1" fill="#006d65"/><text x="336" y="328">A</text>
+<circle cx="368" cy="322" r="13.1" fill="#793c78"/><text x="368" y="328">D</text>
+<circle cx="400" cy="322" r="13.1" fill="#006d65"/><text x="400" y="328">A</text>
+<circle cx="48" cy="354" r="13.1" fill="#ad4924"/><text x="48" y="360">B</text>
+<circle cx="80" cy="354" r="13.1" fill="#334f94"/><text x="80" y="360">C</text>
+<circle cx="112" cy="354" r="13.1" fill="#ad4924"/><text x="112" y="360">B</text>
+<circle cx="144" cy="354" r="13.1" fill="#334f94"/><text x="144" y="360">C</text>
+<circle cx="176" cy="354" r="13.1" fill="#ad4924"/><text x="176" y="360">B</text>
+<circle cx="272" cy="354" r="13.1" fill="#793c78"/><text x="272" y="360">D</text>
+<circle cx="304" cy="354" r="13.1" fill="#006d65"/><text x="304" y="360">A</text>
+<circle cx="336" cy="354" r="13.1" fill="#793c78"/><text x="336" y="360">D</text>
+<circle cx="368" cy="354" r="13.1" fill="#006d65"/><text x="368" y="360">A</text>
+<circle cx="400" cy="354" r="13.1" fill="#793c78"/><text x="400" y="360">D</text>
+<circle cx="48" cy="386" r="13.1" fill="#334f94"/><text x="48" y="392">C</text>
+<circle cx="80" cy="386" r="13.1" fill="#ad4924"/><text x="80" y="392">B</text>
+<circle cx="112" cy="386" r="13.1" fill="#334f94"/><text x="112" y="392">C</text>
+<circle cx="144" cy="386" r="13.1" fill="#ad4924"/><text x="144" y="392">B</text>
+<circle cx="176" cy="386" r="13.1" fill="#334f94"/><text x="176" y="392">C</text>
+<circle cx="208" cy="386" r="13.1" fill="#ad4924"/><text x="208" y="392">B</text>
+<circle cx="240" cy="386" r="13.1" fill="#793c78"/><text x="240" y="392">D</text>
+<circle cx="272" cy="386" r="13.1" fill="#006d65"/><text x="272" y="392">A</text>
+<circle cx="304" cy="386" r="13.1" fill="#793c78"/><text x="304" y="392">D</text>
+<circle cx="336" cy="386" r="13.1" fill="#006d65"/><text x="336" y="392">A</text>
+<circle cx="368" cy="386" r="13.1" fill="#793c78"/><text x="368" y="392">D</text>
+<circle cx="400" cy="386" r="13.1" fill="#006d65"/><text x="400" y="392">A</text>
+<circle cx="48" cy="418" r="13.1" fill="#ad4924"/><text x="48" y="424">B</text>
+<circle cx="80" cy="418" r="13.1" fill="#334f94"/><text x="80" y="424">C</text>
+<circle cx="112" cy="418" r="13.1" fill="#ad4924"/><text x="112" y="424">B</text>
+<circle cx="144" cy="418" r="13.1" fill="#334f94"/><text x="144" y="424">C</text>
+<circle cx="176" cy="418" r="13.1" fill="#ad4924"/><text x="176" y="424">B</text>
+<circle cx="272" cy="418" r="13.1" fill="#793c78"/><text x="272" y="424">D</text>
+<circle cx="304" cy="418" r="13.1" fill="#006d65"/><text x="304" y="424">A</text>
+<circle cx="336" cy="418" r="13.1" fill="#793c78"/><text x="336" y="424">D</text>
+<circle cx="368" cy="418" r="13.1" fill="#006d65"/><text x="368" y="424">A</text>
+<circle cx="400" cy="418" r="13.1" fill="#793c78"/><text x="400" y="424">D</text>
+<circle cx="48" cy="450" r="13.1" fill="#334f94"/><text x="48" y="456">C</text>
+<circle cx="80" cy="450" r="13.1" fill="#ad4924"/><text x="80" y="456">B</text>
+<circle cx="112" cy="450" r="13.1" fill="#334f94"/><text x="112" y="456">C</text>
+<circle cx="144" cy="450" r="13.1" fill="#ad4924"/><text x="144" y="456">B</text>
+<circle cx="304" cy="450" r="13.1" fill="#793c78"/><text x="304" y="456">D</text>
+<circle cx="336" cy="450" r="13.1" fill="#006d65"/><text x="336" y="456">A</text>
+<circle cx="368" cy="450" r="13.1" fill="#793c78"/><text x="368" y="456">D</text>
+<circle cx="400" cy="450" r="13.1" fill="#006d65"/><text x="400" y="456">A</text>
+</g>
+<text x="644" y="36" font-size="23" font-weight="bold">Knights</text>
+<text x="644" y="60" fill="#405966" font-size="16">5 × 5   ·   5 teams of 3</text>
+<rect x="494" y="124" width="300" height="300" fill="#e9eff1"/>
+<path fill="#cddadf" d="M554 124h60v60h-60ZM674 124h60v60h-60ZM494 184h60v60h-60ZM614 184h60v60h-60ZM734 184h60v60h-60ZM554 244h60v60h-60ZM674 244h60v60h-60ZM494 304h60v60h-60ZM614 304h60v60h-60ZM734 304h60v60h-60ZM554 364h60v60h-60ZM674 364h60v60h-60Z"/>
+<rect x="494" y="124" width="300" height="300" fill="none" stroke="#a3b4be"/>
+<g font-size="30" font-weight="bold" fill="white">
+<circle cx="524" cy="154" r="24.6" fill="#8b6104"/><text x="524" y="165">E</text>
+<circle cx="584" cy="154" r="24.6" fill="#006d65"/><text x="584" y="165">A</text>
+<circle cx="704" cy="154" r="24.6" fill="#ad4924"/><text x="704" y="165">B</text>
+<circle cx="764" cy="154" r="24.6" fill="#8b6104"/><text x="764" y="165">E</text>
+<circle cx="524" cy="214" r="24.6" fill="#334f94"/><text x="524" y="225">C</text>
+<circle cx="584" cy="214" r="24.6" fill="#ad4924"/><text x="584" y="225">B</text>
+<circle cx="704" cy="214" r="24.6" fill="#006d65"/><text x="704" y="225">A</text>
+<circle cx="764" cy="214" r="24.6" fill="#793c78"/><text x="764" y="225">D</text>
+<circle cx="524" cy="334" r="24.6" fill="#ad4924"/><text x="524" y="345">B</text>
+<circle cx="584" cy="334" r="24.6" fill="#334f94"/><text x="584" y="345">C</text>
+<circle cx="704" cy="334" r="24.6" fill="#793c78"/><text x="704" y="345">D</text>
+<circle cx="764" cy="334" r="24.6" fill="#006d65"/><text x="764" y="345">A</text>
+<circle cx="524" cy="394" r="24.6" fill="#8b6104"/><text x="524" y="405">E</text>
+<circle cx="584" cy="394" r="24.6" fill="#793c78"/><text x="584" y="405">D</text>
+<circle cx="704" cy="394" r="24.6" fill="#334f94"/><text x="704" y="405">C</text>
+</g>
+</g></svg>

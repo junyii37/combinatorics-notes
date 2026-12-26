@@ -1,6 +1,23 @@
-# Three problems in combinatorics
+# Combinatorics notes
 
-[Illustrated notes (PDF)](combinatorics-notes.pdf) · [Download notes and interactive boards (ZIP)](https://github.com/junyii37/combinatorics-notes/archive/refs/heads/main.zip) · [Verification log](verification.txt)
+[Original three notes (PDF)](combinatorics-notes.pdf) · [Download all notes and interactive boards (ZIP)](https://github.com/junyii37/combinatorics-notes/archive/refs/heads/main.zip) · [Verification log](verification.txt)
+
+## New notes · 26 December 2026
+
+These working proofs and computational certificates await independent mathematical review. Each note states which part of the source question it addresses. No claim of priority is intended.
+
+| Problem | Result | Further reading |
+|---|---|---|
+| [04 · Cubes built from slabs](04-cubes/cycles.md) | For $n\le 10$ the only feasible pairs of slab count and cube side are $(1,1)$ and $(3,6)$. | [An independent section argument through nine](04-cubes/note.md). Whether infinitely many sizes work remains open here. |
+| [05 · Entropy of weighted Bernoulli sums](05-entropy/note.md) | For arbitrary positive real weights and independent Bernoulli variables with common parameter $p$, exact rational bounds give $-p(1-p)H''(p)>1$ in nats for $2\le n\le6$. | [Four variables by hand](05-entropy/four.md) and [a sufficient condition in any dimension](05-entropy/sparse.md). |
+| [06 · Last vertex of a random walk](06-finishing/note.md) | The finishing matrix reconstructs a labelled tree within the class of trees. In any connected simple graph it determines [every edge incident to a cut vertex](06-finishing/cuts.md). | [Comparing a tree to arbitrary graphs](06-finishing/extension.md) gives uniqueness for trees with at most 15 leaves. The general question remains open here. |
+| [07 · Subtraction games](07-subtraction/note.md) | For purely periodic games whose shortest table has three moves, every inclusion-minimal table with the same nim sequence has at most five moves. Five is attainable. | [Large-move proof](07-subtraction/large-c.md) using [Manabe's classification](https://arxiv.org/abs/2609.05358v3). |
+| [08 · Equal harmonic gradients](08-gradients/note.md) | The recursively constructed 3-connected disk map has $`2\cdot4^{k-1}`$ marked edges with identical oriented gradients for every boundary assignment. | [Nie, Conjecture 2](https://arxiv.org/pdf/2612.40591v1#page=19) and the [four insertion faces](08-gradients/patch.svg). |
+| [09 · Nonattacking teams](09-chess-teams/note.md) | Four teams can place exactly $\lfloor n^2/6\rfloor$ bishops per team at optimum. Five teams on a $5\times5$ board can place exactly three knights each. | The [bishop conjecture on Friedman's page](https://erich-friedman.github.io/mathmagic/0305.html) predicts 22 on side 12. The [illustrated construction](09-chess-teams/teams.svg) places 24. |
+
+## Original notes · 20 December 2026
+
+The illustrated PDF covers the three topics below. The repository ZIP includes all nine topics and their offline checks.
 
 <img align="right" width="224" src="03-chess/queens.png" alt="Ten teal queens and six orange queens. Five lines connect the orange queen at row 5, column 2 to its targets.">
 
@@ -11,8 +28,6 @@ Counting visible pairs shows that the two populations must be in the ratio 5 to 
 To explore the seven boards, extract the ZIP and open `03-chess/atlas.html` in a browser. Select a piece to see its targets, then follow a target to see what it attacks.
 
 <br clear="all">
-
-## Results
 
 ### [Permutation Penney games](01-penney/rotation.md)
 
@@ -57,13 +72,23 @@ python3 verify_all.py
 | Permutations | Two implementations check the finite part for lengths 3 and 4. Direct enumeration of all $9!$ orderings verifies the example. Additional tests cover the overlap bounds. |
 | Set unions | All 65,536 families on a four-point ground set are screened for the covering hypothesis. The checker enumerates intersections in five small instances, constructs all 135,200 sets at $h=65$, and tests the affine blocks in the appendix. |
 | Chessboards | A separate checker tests visibility for all seven boards, totaling 608 pieces and 2,396 directed attacks. |
+| Slab cubes | The Python check uses three consistent axis projections through seven slabs. The C++17 checks are needed to reproduce the two longer exclusions. |
+| Entropy | The checker enumerates all equality patterns and certifies every parameter interval by rational arithmetic. It also checks the sparse examples. |
+| Finishing matrices | The programs reconstruct 200 trees through order ten, test recovery of edges incident to cut vertices on 771 connected labelled graphs through order five and exclude 787 candidate types of sibling components. |
+| Subtraction games | The default run checks all 7,140 triples with largest move at most 36, including nonprimitive triples. |
+| Gradients | Exact Dirichlet solves verify all marked edges through level four. Connectivity is checked by vertex deletions through level three. |
+| Chess teams | The verifier checks the illustration, all 53,130 five-hole patterns for knights, and the four-team optima for bishops through side 12. |
+
+For the two slab enumerations use `python3 verify_all.py --cpp`. This requires a C++17 compiler (`c++` or the executable named by `CXX`). It compiles in a temporary directory and compares every output line with [cycles.txt](04-cubes/cycles.txt) and [sections.txt](04-cubes/sections.txt).
+
+For the full run use `python3 verify_all.py --extended`. This includes both suites above and checks the larger transcripts for [34,220 move triples](07-subtraction/verification-60.txt) and [27,475 connected graphs](06-finishing/verification_long.txt). The default Python run is recorded in [verification.txt](verification.txt).
 
 The general arguments, including the asymptotic estimates and the geometric impossibility proofs, are in the notes. Passing the scripts certifies only the stated finite checks.
 
-## Related work and status
+## Related work and status of the original notes
 
 Roy Choudhury's [Theorem 1.3 and Table 5](https://arxiv.org/pdf/2611.28063) give the unconditional advantage and finite comparisons through draw 11. The [analysis of Question 7.2](https://isitsolved.com/journal/2611.00128/the-minimum-rotation-advantage-in-permutation-penney-games) concerns the unconditional minimum. A [Lean verification](https://github.com/rainwangphy/aftd/blob/efd9143ab7db0b28f6039b4f6875ce26d68bb5d5/lean/AFTD/Kb/Tcs/PenneyRotationAdvantageK3N4Direct.lean) covers the case $k=3$, $n=4$ of Question 7.1.
 
-On 20 December 2026, the linked MathOverflow question showed no posted answer and the ten chess entries were marked with question marks in the table dated 12 December 2026. A search of the original sources, arXiv, public problem discussions and GitHub found no equivalent general proofs or matching set of chess results. The search was limited to publicly accessible material and does not establish priority.
+On 20 December 2026, MathOverflow question 487716 showed no posted answer and the ten chess entries were marked with question marks in the table dated 12 December 2026. A search of the original sources, arXiv, public problem discussions and GitHub found no equivalent general proofs or matching set of chess results. The search was limited to publicly accessible material and does not establish priority.
 
 OpenAI Codex helped develop the arguments, write the notes and implement the checks. These are working notes awaiting independent mathematical review. Corrections and references to earlier work are welcome.

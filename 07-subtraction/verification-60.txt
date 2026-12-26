@@ -1,0 +1,16 @@
+Sharp example passed: period 23, shortest size 3, minimal size 5.
+All triples 1 <= a < b < c <= 60
+  above H: 5785
+  additive even quotient: 255
+  below H even quotient: 756
+  largest=3: 8879
+  largest=4: 2764
+  largest=5: 180
+  odd multiple: 1567
+  pure: 22895
+  shorter: 11072
+  shortest=3: 11823
+  shortest=3, nonprimitive: 2088
+  tested: 34220
+  two-part: 3460
+All minimal table sizes and forced-move witnesses passed.

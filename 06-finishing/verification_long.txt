@@ -1,0 +1,7 @@
+n=2  connected=1  by |B|={2: 1}
+n=3  connected=4  by |B|={2: 3, 3: 1}
+n=4  connected=38  by |B|={2: 12, 3: 16, 4: 10}
+n=5  connected=728  by |B|={2: 60, 3: 180, 4: 250, 5: 238}
+n=6  connected=26704  by |B|={2: 360, 3: 1920, 4: 4560, 5: 8496, 6: 11368}
+PASS  27475 labelled graphs, 2553 full recoveries for |B| <= 3
+Additional order-seven examples, |B| = [5, 4, 3, 5]

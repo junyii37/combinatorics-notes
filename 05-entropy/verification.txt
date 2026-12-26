@@ -1,0 +1,6 @@
+n  cones  profiles  intervals  min_width  result
+2      2         2          6       1/16  PASS
+3      6         5         20       1/32  PASS
+4     36        23         68      1/128  PASS
+5    695       216        173      1/256  PASS
+6  69806      6767        497     1/1024  PASS
