@@ -2,6 +2,8 @@
 
 **Research draft.** The proposed bound concerns equality of complete Sprague–Grundy sequences. It relies on [Hikaru Manabe's classification, version 3](https://arxiv.org/abs/2609.05358v3). The argument below has computational checks and awaits independent mathematical review.
 
+[Companion derivation](counts.md) · [Independent enumeration](verify_counts.py) · [Recorded counts](counts.txt)
+
 ## Question and result
 
 For a table $D$ of positive integers, the value of a heap is
