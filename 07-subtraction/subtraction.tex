@@ -105,11 +105,10 @@ but $g(36)=g(24)$. Thus the theorem cannot in general identify all
 outcome-equivalent tables with all nim-equivalent ones.
 
 \subcase{Finite data.}
-For $D=Z,g$, let $K_D(S)$ be the least $N$ such that every table matching
-the indicated data on $[0,N]$ contains a member of $\mathcal M_D(S)$.
-This also says that the minimal tables fitting the prefix are exactly the
-true minimal tables. Indeed the true tables fit, and any prefix fit can
-be reduced to a minimal one inside $[1,N]$.
+For $D=Z,g$, let $K_D(S)$ be the least $N$ (or $+\infty$ if none)
+such that each table matching $S$ on $[0,N]$ for $D$ contains a member
+of $\mathcal M_D(S)$. Equivalently the prefix and true minimal families
+agree, since every prefix fit reduces to a minimal fit inside $[1,N]$.
 
 \begin{theorem}\label{thm:horizon}
 Let $S=\{a,b,c\}$ with $a<b<c$. Then $K_g(S)\le K_Z(S)$.
@@ -659,7 +658,7 @@ We have the following identities.
  1-C(s-a) & b\le s<H .
  \end{cases}
 \end{equation}
-In the last line $D(r+s)=1$ implies $C(s)=1$.
+Whenever $s\notin B$, the condition $D(r+s)=1$ implies $C(s)=1$.
 The residues $\ell$ for which $D(\ell)=D(\ell+a)=0$ form the interval
 \begin{equation}\label{eq:E}
  E=\begin{cases}
@@ -671,7 +670,8 @@ The residues $\ell$ for which $D(\ell)=D(\ell+a)=0$ form the interval
 \begin{proof}
 In the first line subtract $c$. In the second, $s$ is winning and
 $s-a\in B$, so the $a$-option wins by $c$. The $b$-option is below $c$
-with residue $r+s+a$ modulo $H$. In the last line $s$ wins by $b$,
+of residue $r+s+a$. Here $D(r+s)=1$ implies $D(r+s+a)=0$ by the
+pair move $a$. In the last line $s$ wins by $b$,
 and the $b$-option wins by $c$ to $s-b$. This leaves only the $a$-option.
 If $D(r+s)=1$ then either $s-a\in B$ or the second line gives
 $C(s-a)=0$. Finally the alternating blocks leave only the indicated

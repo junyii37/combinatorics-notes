@@ -1,0 +1,1 @@
+PASS 475 words, 120003700 candidate subsets with a included, 23266 minimal tables.

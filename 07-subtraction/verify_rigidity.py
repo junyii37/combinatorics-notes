@@ -22,13 +22,6 @@ def alternative_example():
     assert prefix((4, 11, 12, 14), 37)[36] == 3
 
 
-def bits(mask):
-    while mask:
-        low = mask & -mask
-        yield low.bit_length() - 1
-        mask ^= low
-
-
 class Check:
     """Use ordinary, finite prefixes for both collisions and required moves."""
 
@@ -249,7 +242,8 @@ def triple(a, b, c):
         assert h-a <= q <= h and q > a
         expected = bytearray(x//a % 2 for x in range(h))
         expected.extend(2+(x//a % 2) for x in range(q))
-        assert prefix(moves, 2*(h+q)) == 2*expected
+        check = Check(moves, 2*(h+q)-1)
+        assert check.word == 2*expected
         return "two-part"
 
     if c > H:

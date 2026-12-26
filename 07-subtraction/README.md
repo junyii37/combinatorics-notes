@@ -34,6 +34,13 @@ python3 -B verify_prefix.py 48
 * [Local checks](rigidity-128.txt) cover 341,376 triples. The code computes both the mex and the binary recurrences, checks each branch, and checks the rival tables just below the exact additive thresholds.
 * [Independent enumeration](prefix-48.txt) constructs both families from all prefix constraints at a uniform upper bound. It uses no forcing witnesses or arithmetic case split. Among 17,296 inputs, 103 have a minimal table of size five.
 
+There is also a [C++17 exhaustive subset checker](verify_subsets.cpp). It runs through every two-part word with at most 20 optional safe moves, testing every candidate containing the mandatory least move. The three tests and both kinds of equivalence agree on [120,003,700 candidate tables across 475 words](subsets.txt), with 23,266 inclusion-minimal tables. Use GCC or Clang with assertions enabled.
+
+```sh
+c++ -O3 -std=c++17 verify_subsets.cpp -o /tmp/subtraction-subsets
+/tmp/subtraction-subsets
+```
+
 An **optional** [unbounded arithmetic check](verify_translations.py) uses the Python package `z3-solver` (tested with 5.5.0.0). Run `python3 -B verify_translations.py` with the package available. It checks the 12 choices of heap in Sections 6.3–6.4, including the two small-block cases. It uses a separate unsatisfiability test for each target, gap condition and common translation. Each domain is checked for nonemptiness. [All 36 tests pass](translations.txt).
 
 This last test replaces the multiples $2ma,2ja,2ia$ by independent integer variables with necessary spacing constraints. The domain is enlarged. To certify membership in a block, the program uses a finite list of expressions guaranteed to be multiples of $2a$ on genuine inputs. This is a sufficient test, so a missed block would obstruct verification. The resulting formulas use only linear integer arithmetic. The program assumes the local zero rule in Lemma 9. It does not formalize the entire paper.
