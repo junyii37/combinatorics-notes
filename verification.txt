@@ -153,4 +153,150 @@ Independent four-team maxima for n = 1 through 6: [0, 0, 1, 2, 4, 6]
 Four-team DP maxima for n = 1 through 12: [0, 0, 1, 2, 4, 6, 8, 10, 13, 16, 20, 24]
 PASS
 
-PASS. Python checks completed for all nine topics.
+[10-magic/verify.py]
+n=3  admissible lines by pair sums = 2
+n=4  admissible lines by pair sums = 7
+n=5  admissible lines by pair sums = 67
+n=6  admissible lines by pair sums = 384
+n=7  admissible lines by pair sums = 2128
+Order-nine samples: 4 distinct partitions, 6 pairs, none orthogonal.
+The order-ten checks require the C++17 programs.
+
+[11-pendants/verify.py]
+Hypergeometric identity and threshold: 1711 pairs, 68440 indices
+Disjoint-clique cases: 3252 transforms, including large reciprocal root magnitudes
+Direct strong-set enumeration: 34 hypergraph extensions
+All exact checks passed.
+
+[11-pendants/verify_joins.py]
+Input strictly unimodal, n=47556, transformed vertices=190224, k=70694
+Scaled increases (left, right), floor of 10^12 times relative increase: (26019, 2403)
+Window and concentration checks passed for 1 <= a <= 20, 3 <= b <= 30.
+
+[12-leaf-deletion/verify.py]
+arms (length, multiplicity) = [(17363, 16)], edges = 277808
+missing mass, units 1e-50: 100000000000000000001530764
+spider interval, units 1e-21: 1070412339815481462 1070412339815481463
+path interval, units 1e-21:   1070415758997161585 1070415758997161586
+PASS: spider < path
+arms (length, multiplicity) = [(17362, 16)], edges = 277792
+missing mass, units 1e-50: 100000000000000000001529536
+spider interval, units 1e-21: 1070447175675168707 1070447175675168708
+path interval, units 1e-21:   1070446584921103128 1070446584921103129
+PASS: spider > path
+arms (length, multiplicity) = [(17362, 15), (17363, 1)], edges = 277793
+missing mass, units 1e-50: 100000000000000000002816303
+spider interval, units 1e-21: 1070451840500737386 1070451840500737387
+path interval, units 1e-21:   1070444658222833335 1070444658222833336
+PASS: spider > path
+arms (length, multiplicity) = [(17362, 14), (17363, 2)], edges = 277794
+missing mass, units 1e-50: 100000000000000000002821025
+spider interval, units 1e-21: 1070455576012197195 1070455576012197196
+path interval, units 1e-21:   1070442731534967106 1070442731534967107
+PASS: spider > path
+arms (length, multiplicity) = [(17362, 13), (17363, 3)], edges = 277795
+missing mass, units 1e-50: 100000000000000000002824669
+spider interval, units 1e-21: 1070458385904622383 1070458385904622384
+path interval, units 1e-21:   1070440804857504345 1070440804857504346
+PASS: spider > path
+arms (length, multiplicity) = [(17362, 12), (17363, 4)], edges = 277796
+missing mass, units 1e-50: 100000000000000000002829737
+spider interval, units 1e-21: 1070460273859435222 1070460273859435223
+path interval, units 1e-21:   1070438878190444961 1070438878190444962
+PASS: spider > path
+arms (length, multiplicity) = [(17362, 11), (17363, 5)], edges = 277797
+missing mass, units 1e-50: 100000000000000000002833702
+spider interval, units 1e-21: 1070461243544458897 1070461243544458898
+path interval, units 1e-21:   1070436951533788859 1070436951533788860
+PASS: spider > path
+arms (length, multiplicity) = [(17362, 10), (17363, 6)], edges = 277798
+missing mass, units 1e-50: 100000000000000000002831148
+spider interval, units 1e-21: 1070461298613970187 1070461298613970188
+path interval, units 1e-21:   1070435024887535945 1070435024887535946
+PASS: spider > path
+arms (length, multiplicity) = [(17362, 9), (17363, 7)], edges = 277799
+missing mass, units 1e-50: 100000000000000000002831683
+spider interval, units 1e-21: 1070460442708751921 1070460442708751922
+path interval, units 1e-21:   1070433098251686127 1070433098251686128
+PASS: spider > path
+arms (length, multiplicity) = [(17362, 8), (17363, 8)], edges = 277800
+missing mass, units 1e-50: 100000000000000000002831661
+spider interval, units 1e-21: 1070458679456145219 1070458679456145220
+path interval, units 1e-21:   1070431171626239309 1070431171626239310
+PASS: spider > path
+arms (length, multiplicity) = [(17362, 7), (17363, 9)], edges = 277801
+missing mass, units 1e-50: 100000000000000000002833900
+spider interval, units 1e-21: 1070456012470101513 1070456012470101514
+path interval, units 1e-21:   1070429245011195400 1070429245011195401
+PASS: spider > path
+arms (length, multiplicity) = [(17362, 6), (17363, 10)], edges = 277802
+missing mass, units 1e-50: 100000000000000000002830516
+spider interval, units 1e-21: 1070452445351234354 1070452445351234355
+path interval, units 1e-21:   1070427318406554304 1070427318406554305
+PASS: spider > path
+arms (length, multiplicity) = [(17362, 5), (17363, 11)], edges = 277803
+missing mass, units 1e-50: 100000000000000000002831678
+spider interval, units 1e-21: 1070447981686871008 1070447981686871009
+path interval, units 1e-21:   1070425391812315929 1070425391812315930
+PASS: spider > path
+arms (length, multiplicity) = [(17362, 4), (17363, 12)], edges = 277804
+missing mass, units 1e-50: 100000000000000000002829387
+spider interval, units 1e-21: 1070442625051103831 1070442625051103832
+path interval, units 1e-21:   1070423465228480181 1070423465228480182
+PASS: spider > path
+arms (length, multiplicity) = [(17362, 3), (17363, 13)], edges = 277805
+missing mass, units 1e-50: 100000000000000000002824754
+spider interval, units 1e-21: 1070436379004841435 1070436379004841436
+path interval, units 1e-21:   1070421538655046966 1070421538655046967
+PASS: spider > path
+arms (length, multiplicity) = [(17362, 2), (17363, 14)], edges = 277806
+missing mass, units 1e-50: 100000000000000000002822414
+spider interval, units 1e-21: 1070429247095859643 1070429247095859644
+path interval, units 1e-21:   1070419612092016191 1070419612092016192
+PASS: spider > path
+arms (length, multiplicity) = [(17362, 1), (17363, 15)], edges = 277807
+missing mass, units 1e-50: 100000000000000000002814822
+spider interval, units 1e-21: 1070421232858852231 1070421232858852232
+path interval, units 1e-21:   1070417685539387762 1070417685539387763
+PASS: spider > path
+
+[12-leaf-deletion/verify_window.py]
+N=277792  b= 0  C(T) > C(P)  gap*10^15 in [590754,590755]  residual*10^22=98032528
+N=277793  b= 1  C(T) > C(P)  gap*10^15 in [7182277,7182279]  residual*10^22=98028670
+N=277794  b= 2  C(T) > C(P)  gap*10^15 in [12844477,12844478]  residual*10^22=98030562
+N=277795  b= 3  C(T) > C(P)  gap*10^15 in [17581047,17581048]  residual*10^22=98028000
+N=277796  b= 4  C(T) > C(P)  gap*10^15 in [21395668,21395670]  residual*10^22=98030196
+N=277797  b= 5  C(T) > C(P)  gap*10^15 in [24292010,24292011]  residual*10^22=98028113
+N=277798  b= 6  C(T) > C(P)  gap*10^15 in [26273726,26273727]  residual*10^22=98026660
+N=277799  b= 7  C(T) > C(P)  gap*10^15 in [27344457,27344458]  residual*10^22=98028481
+N=277800  b= 8  C(T) > C(P)  gap*10^15 in [27507829,27507831]  residual*10^22=98030536
+N=277801  b= 9  C(T) > C(P)  gap*10^15 in [26767458,26767460]  residual*10^22=98032007
+N=277802  b=10  C(T) > C(P)  gap*10^15 in [25126944,25126945]  residual*10^22=98031854
+N=277803  b=11  C(T) > C(P)  gap*10^15 in [22589874,22589875]  residual*10^22=98028435
+N=277804  b=12  C(T) > C(P)  gap*10^15 in [19159822,19159823]  residual*10^22=98027044
+N=277805  b=13  C(T) > C(P)  gap*10^15 in [14840349,14840351]  residual*10^22=98029067
+N=277806  b=14  C(T) > C(P)  gap*10^15 in [9635003,9635005]  residual*10^22=98030978
+N=277807  b=15  C(T) > C(P)  gap*10^15 in [3547319,3547320]  residual*10^22=98030080
+N=277808  b= 0  C(T) < C(P)  gap*10^15 in [-3419182,-3419181]  residual*10^22=98034304
+N=277809  b= 1  C(T) > C(P)  gap*10^15 in [3171806,3171808]  residual*10^22=98028989
+N=277810  b= 2  C(T) > C(P)  gap*10^15 in [8833548,8833550]  residual*10^22=98034754
+N=277811  b= 3  C(T) > C(P)  gap*10^15 in [13569739,13569740]  residual*10^22=98032519
+N=277812  b= 4  C(T) > C(P)  gap*10^15 in [17384058,17384059]  residual*10^22=98034636
+N=277813  b= 5  C(T) > C(P)  gap*10^15 in [20280174,20280175]  residual*10^22=98033494
+N=277814  b= 6  C(T) > C(P)  gap*10^15 in [22261740,22261742]  residual*10^22=98031588
+N=277815  b= 7  C(T) > C(P)  gap*10^15 in [23332398,23332399]  residual*10^22=98031838
+N=277816  b= 8  C(T) > C(P)  gap*10^15 in [23495773,23495774]  residual*10^22=98033512
+N=277817  b= 9  C(T) > C(P)  gap*10^15 in [22755479,22755480]  residual*10^22=98033827
+N=277818  b=10  C(T) > C(P)  gap*10^15 in [21115117,21115118]  residual*10^22=98032962
+N=277819  b=11  C(T) > C(P)  gap*10^15 in [18578273,18578275]  residual*10^22=98034475
+N=277820  b=12  C(T) > C(P)  gap*10^15 in [15148522,15148523]  residual*10^22=98036832
+N=277821  b=13  C(T) > C(P)  gap*10^15 in [10829423,10829424]  residual*10^22=98036682
+N=277822  b=14  C(T) > C(P)  gap*10^15 in [5624524,5624526]  residual*10^22=98039096
+N=277823  b=15  C(T) < C(P)  gap*10^15 in [-462640,-462639]  residual*10^22=98036604
+PASS  all 32 comparisons by integer bounds
+
+[12-leaf-deletion/verify_hubs.py]
+minimum second-branch test statistic >= 100370696/10^8 at c=9260
+PASS  arms >= 30, edges <= 277807, all 9260 minimum lengths
+
+PASS. Python checks completed for all twelve topics.

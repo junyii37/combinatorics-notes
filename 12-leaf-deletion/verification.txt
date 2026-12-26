@@ -1,0 +1,85 @@
+arms (length, multiplicity) = [(17363, 16)], edges = 277808
+missing mass, units 1e-50: 100000000000000000001530764
+spider interval, units 1e-21: 1070412339815481462 1070412339815481463
+path interval, units 1e-21:   1070415758997161585 1070415758997161586
+PASS: spider < path
+arms (length, multiplicity) = [(17362, 16)], edges = 277792
+missing mass, units 1e-50: 100000000000000000001529536
+spider interval, units 1e-21: 1070447175675168707 1070447175675168708
+path interval, units 1e-21:   1070446584921103128 1070446584921103129
+PASS: spider > path
+arms (length, multiplicity) = [(17362, 15), (17363, 1)], edges = 277793
+missing mass, units 1e-50: 100000000000000000002816303
+spider interval, units 1e-21: 1070451840500737386 1070451840500737387
+path interval, units 1e-21:   1070444658222833335 1070444658222833336
+PASS: spider > path
+arms (length, multiplicity) = [(17362, 14), (17363, 2)], edges = 277794
+missing mass, units 1e-50: 100000000000000000002821025
+spider interval, units 1e-21: 1070455576012197195 1070455576012197196
+path interval, units 1e-21:   1070442731534967106 1070442731534967107
+PASS: spider > path
+arms (length, multiplicity) = [(17362, 13), (17363, 3)], edges = 277795
+missing mass, units 1e-50: 100000000000000000002824669
+spider interval, units 1e-21: 1070458385904622383 1070458385904622384
+path interval, units 1e-21:   1070440804857504345 1070440804857504346
+PASS: spider > path
+arms (length, multiplicity) = [(17362, 12), (17363, 4)], edges = 277796
+missing mass, units 1e-50: 100000000000000000002829737
+spider interval, units 1e-21: 1070460273859435222 1070460273859435223
+path interval, units 1e-21:   1070438878190444961 1070438878190444962
+PASS: spider > path
+arms (length, multiplicity) = [(17362, 11), (17363, 5)], edges = 277797
+missing mass, units 1e-50: 100000000000000000002833702
+spider interval, units 1e-21: 1070461243544458897 1070461243544458898
+path interval, units 1e-21:   1070436951533788859 1070436951533788860
+PASS: spider > path
+arms (length, multiplicity) = [(17362, 10), (17363, 6)], edges = 277798
+missing mass, units 1e-50: 100000000000000000002831148
+spider interval, units 1e-21: 1070461298613970187 1070461298613970188
+path interval, units 1e-21:   1070435024887535945 1070435024887535946
+PASS: spider > path
+arms (length, multiplicity) = [(17362, 9), (17363, 7)], edges = 277799
+missing mass, units 1e-50: 100000000000000000002831683
+spider interval, units 1e-21: 1070460442708751921 1070460442708751922
+path interval, units 1e-21:   1070433098251686127 1070433098251686128
+PASS: spider > path
+arms (length, multiplicity) = [(17362, 8), (17363, 8)], edges = 277800
+missing mass, units 1e-50: 100000000000000000002831661
+spider interval, units 1e-21: 1070458679456145219 1070458679456145220
+path interval, units 1e-21:   1070431171626239309 1070431171626239310
+PASS: spider > path
+arms (length, multiplicity) = [(17362, 7), (17363, 9)], edges = 277801
+missing mass, units 1e-50: 100000000000000000002833900
+spider interval, units 1e-21: 1070456012470101513 1070456012470101514
+path interval, units 1e-21:   1070429245011195400 1070429245011195401
+PASS: spider > path
+arms (length, multiplicity) = [(17362, 6), (17363, 10)], edges = 277802
+missing mass, units 1e-50: 100000000000000000002830516
+spider interval, units 1e-21: 1070452445351234354 1070452445351234355
+path interval, units 1e-21:   1070427318406554304 1070427318406554305
+PASS: spider > path
+arms (length, multiplicity) = [(17362, 5), (17363, 11)], edges = 277803
+missing mass, units 1e-50: 100000000000000000002831678
+spider interval, units 1e-21: 1070447981686871008 1070447981686871009
+path interval, units 1e-21:   1070425391812315929 1070425391812315930
+PASS: spider > path
+arms (length, multiplicity) = [(17362, 4), (17363, 12)], edges = 277804
+missing mass, units 1e-50: 100000000000000000002829387
+spider interval, units 1e-21: 1070442625051103831 1070442625051103832
+path interval, units 1e-21:   1070423465228480181 1070423465228480182
+PASS: spider > path
+arms (length, multiplicity) = [(17362, 3), (17363, 13)], edges = 277805
+missing mass, units 1e-50: 100000000000000000002824754
+spider interval, units 1e-21: 1070436379004841435 1070436379004841436
+path interval, units 1e-21:   1070421538655046966 1070421538655046967
+PASS: spider > path
+arms (length, multiplicity) = [(17362, 2), (17363, 14)], edges = 277806
+missing mass, units 1e-50: 100000000000000000002822414
+spider interval, units 1e-21: 1070429247095859643 1070429247095859644
+path interval, units 1e-21:   1070419612092016191 1070419612092016192
+PASS: spider > path
+arms (length, multiplicity) = [(17362, 1), (17363, 15)], edges = 277807
+missing mass, units 1e-50: 100000000000000000002814822
+spider interval, units 1e-21: 1070421232858852231 1070421232858852232
+path interval, units 1e-21:   1070417685539387762 1070417685539387763
+PASS: spider > path
