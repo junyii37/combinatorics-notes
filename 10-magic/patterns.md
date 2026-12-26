@@ -12,7 +12,7 @@ If all parts are admissible, the partition must contain each of the following pa
 
 Equivalently, the first conclusion says that even under the admissibility conditions one cannot adjoin 0 to every part and have all ten enlarged sets be Sidon. Indeed the only possible new collision left is $0+2x=x+x$.
 
-These conditions apply separately to the row partition and to the column partition of any order-ten counterexample. In particular, it would contain two distinct doubling pairs and two distinct gap-two pairs, since a row and a column have only one entry in common. **The unrestricted order-ten conjecture remains open in this calculation.** A pair $x,2x$ alone does not violate the original requirement of three distinct summands and sum.
+These conditions apply separately to the row partition and to the column partition of any order-ten counterexample. In particular, it would contain two distinct doubling pairs and two distinct gap-two pairs, since a row and a column have only one entry in common. **The unrestricted order-ten conjecture remains open in this calculation.** A pair $x,2x$ alone does not give three distinct labels $a,b,c$ satisfying $a+b=c$.
 
 ## Second moments cannot be nearly constant
 
@@ -24,7 +24,7 @@ Consider either the ten rows or the ten columns of a hypothetical order-10 count
 
 Of the 208,606 admissible lines, 9,219 satisfy $|Q(L)-33\,835|\le500$. Exhaustive exact cover on this subfamily yields no partition. Since $Q(L)\equiv505\pmod 2$, at least one line has $|Q(L)-33\,835|\ge502$. The ten deviations sum to zero. Another line must therefore deviate in the opposite direction by at least the least even integer above $502/9$, namely 56. In particular the range of the ten sums of squares is at least 558.
 
-Equivalently, the within-line population variances $Q(L)/10-50.5^2$ have mean $833.25$. At least one differs from the mean by more than 6%, and their range is at least $55.8$. The conclusion holds separately for the row and column partitions and does not assume that the two diagonals satisfy any extra constraint. In particular it rules out order-10 bimagic squares as counterexamples.
+Equivalently, the within-line population variances $Q(L)/10-50.5^2$ have mean $833.25$. At least one differs from the mean by at least $50.2$ (more than $6\%$), and their range is at least $55.8$. The conclusion holds separately for the row and column partitions and does not assume that the two diagonals satisfy any extra constraint. In particular it rules out order-10 bimagic squares as counterexamples.
 
 ## How far from two Latin squares?
 

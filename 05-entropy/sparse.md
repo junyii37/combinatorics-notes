@@ -1,6 +1,6 @@
 # A collision criterion for concavity in every dimension
 
-Consider the positive-weight formulation of [MathOverflow 514729, answer by Amir](https://mathoverflow.net/a/518301), motivated by [Jörg Neunhäuserer's recursive overlap conjecture](https://arxiv.org/abs/2609.05546). The following sufficient condition applies to an arbitrary number of weights. It does not settle the unrestricted conjecture.
+Consider the positive-weight formulation of [MathOverflow 514729, answer by Amir](https://mathoverflow.net/a/515134), motivated by [Jörg Neunhäuserer's recursive overlap conjecture](https://arxiv.org/abs/2609.05546). The following sufficient condition applies to an arbitrary number of weights. It does not settle the unrestricted conjecture.
 
 ## Statement
 

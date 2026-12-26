@@ -19,7 +19,7 @@ These working proofs and computational certificates await independent mathematic
 | Problem | Result | Further reading |
 |---|---|---|
 | [04 · Cubes built from slabs](04-cubes/cycles.md) | For $n\le 10$ the only feasible pairs of slab count and cube side are $(1,1)$ and $(3,6)$. | [An independent section argument through nine](04-cubes/note.md). Whether infinitely many sizes work remains open here. |
-| [05 · Entropy of weighted Bernoulli sums](05-entropy/note.md) | For arbitrary positive real weights and independent Bernoulli variables with common parameter $p$, exact rational bounds give $-p(1-p)H''(p)>1$ in nats for $2\le n\le6$. | [Four variables by hand](05-entropy/four.md) and [a sufficient condition in any dimension](05-entropy/sparse.md). |
+| [05 · Entropy of weighted Bernoulli sums](05-entropy/note.md) | For arbitrary positive real weights and independent Bernoulli variables with common parameter $0<p<1$, exact rational bounds give $-p(1-p)H''(p)>1$ in nats for $2\le n\le6$. | [Four variables by hand](05-entropy/four.md) and [a sufficient condition in any dimension](05-entropy/sparse.md). |
 | [06 · Last vertex of a random walk](06-finishing/note.md) | The finishing matrix reconstructs a labelled tree within the class of trees. In any connected simple graph it determines [every edge incident to a cut vertex](06-finishing/cuts.md). | [Comparing a tree to arbitrary graphs](06-finishing/extension.md) gives uniqueness for trees with at most 15 leaves. The general question remains open here. |
 | [07 · Subtraction games](07-subtraction/note.md) | For purely periodic games whose shortest table has three moves, every inclusion-minimal table with the same nim sequence has at most five moves. Five is attainable. | [Large-move proof](07-subtraction/large-c.md) using [Manabe's classification](https://arxiv.org/abs/2609.05358v3). |
 | [08 · Equal harmonic gradients](08-gradients/note.md) | The recursively constructed 3-connected disk map has $`2\cdot4^{k-1}`$ marked edges with identical oriented gradients for every boundary assignment. | [Nie, Conjecture 2](https://arxiv.org/pdf/2612.40591v1#page=19) and the [four insertion faces](08-gradients/patch.svg). |
@@ -57,7 +57,7 @@ Suppose a game on permutations of length $k \ge 3$ ends on draw $n>k$. The right
 (k+1)\left(\Pr(B\text{ wins}\mid T=n)-\frac12\right)\ge\frac{1174}{11127}.
 ```
 
-The constant is sharp. Equality occurs on draw nine for the starting patterns 132 and 312. For 132 against 213 the exact counts are 5,270 and 5,857.
+The constant is sharp. Equality occurs on draw nine for the starting patterns 132 and 312. For 132 against 213, independent enumeration reproduces the counts 5,270 and 5,857 in [Roy Choudhury’s data](https://github.com/bvrtoverfitprimes/penney-rotation/blob/ec1bc1ab45be08ddd6130aa330d1a3af2f1d6fac/data/finite_horizon.json#L152-L161).
 
 ### [Distinct pairwise unions](02-set-unions/mo487716-en.md)
 

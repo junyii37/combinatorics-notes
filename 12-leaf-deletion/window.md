@@ -115,8 +115,9 @@ bound.
 All lower bounds use scale $`S=10^{22}`$. At a rational node $t$, set
 $m=\lfloor t\rfloor$, $K=2100$, and start relative Poisson masses at
 $`w_m=10^{34}`$. Extend $K$ indices in each direction using
-$`w_{k+1}/w_k=t/(k+1)`$ to the right and $`w_{k-1}/w_k=k/t`$ to the
-left, rounding each new mass down to an integer. Both outward ratios
+$`w_{k+1}=\lfloor tw_k/(k+1)\rfloor`$ to the right and
+$`w_{k-1}=\lfloor kw_k/t\rfloor`$ to the left. These recurrences
+remain valid when a rounded weight is zero. Both outward multipliers
 are at most one, so the absolute rounding loss at distance $j$ is
 at most $j$. The sum in the retained window has loss at most $K(K+1)$.
 For each omitted tail take the rounded endpoint plus $K$ and divide by

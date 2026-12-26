@@ -1,6 +1,6 @@
 # A certified 16-arm counterexample to path optimality under leaf deletion
 
-At each step of [Evan Drake's question](https://mathoverflow.net/questions/519876/does-the-path-minimize-the-collision-probability-of-the-survivor-under-random-le), delete a uniformly random leaf until one vertex survives. Write $`C(T)=\sum_v\pi_T(v)^2`$ for the probability that two independent survivors coincide. [Xiao Yichen, Theorem 1](https://aixiv.online/pdf/2612.10207) gives a spider with $729{,}000{,}000$ edges for which this probability is strictly smaller than on the path of the same order.
+At each step of [Evan Drake's question](https://mathoverflow.net/questions/519876/does-the-path-minimize-the-collision-probability-of-the-survivor-under-random-le), delete a uniformly random leaf until one vertex survives. Let $`\pi_T(v)`$ be the probability that $v$ survives. Write $`C(T)=\sum_v\pi_T(v)^2`$ for the probability that two independent survivors coincide. [Xiao Yichen, Theorem 1](https://aixiv.online/pdf/2612.10207) gives a spider with $729{,}000{,}000$ edges for which this probability is strictly smaller than on the path of the same order.
 
 **Finite result.** Let $T$ be a spider with 16 arms of 17,363 edges each, sharing just their common endpoint. Then $N=277{,}808$ edges, or $277{,}809$ vertices, suffice. The following are outward-rounded intervals in units of $`10^{-21}`$.
 
@@ -95,4 +95,4 @@ For the equal-arm example $`\delta<1.001\times10^{-24}`$. For the path the binom
 
 ## Reproduction
 
-Run `python3 verify.py` with Python 3.10 or later. The code uses only integers and the standard library's rational arithmetic. The [transcript](verification.txt) records both endpoints for each comparison. The result concerns the collision case $k=1$.
+Run `python3 verify.py` with Python 3.10 or later. The code uses only integers and the standard library's rational arithmetic. The [transcript](verification.txt) records both endpoints for each comparison. In Drake’s notation, $k$ is a distance threshold for two independent survivors $X,Y$. At $k=1$ the tail probability $`\Pr[d_T(X,Y)\ge1]`$ is $1-C(T)$.

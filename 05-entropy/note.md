@@ -1,6 +1,6 @@
 # Entropy curvature for weighted sums of up to six Bernoulli variables
 
-[Neunhäuserer's question](https://mathoverflow.net/questions/514729) and [preprint](https://arxiv.org/abs/2609.05546) concern the entropy of a sequence of overlapping probability vectors. [Amir's answer](https://mathoverflow.net/a/518301) formulates a weighted-sum version and reports numerical tests of 23 patterns for four variables. The following computer-assisted argument covers every positive real weight vector and the full parameter interval for each dimension through six.
+[Neunhäuserer's question](https://mathoverflow.net/questions/514729) and [preprint](https://arxiv.org/abs/2609.05546) concern the entropy of a sequence of overlapping probability vectors. [Amir's answer](https://mathoverflow.net/a/515134) formulates a weighted-sum version and reports numerical tests of 23 patterns for four variables. The following computer-assisted argument covers every positive real weight vector and the full parameter interval for each dimension through six.
 
 **Claim.** Let $`X_1,\dots,X_n`$ be independent Bernoulli variables with common success probability $p$. Fix $`w_i>0`$ and put $`S=\sum_i w_iX_i`$. With natural logarithms, the Shannon entropy $H(p)$ of $S$ satisfies
 

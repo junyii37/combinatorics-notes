@@ -74,4 +74,4 @@ The files in `found/` use a dot for an empty square. For the first three rows th
 | xRN | 2 rooks, 2 knights | $12\times12$ | 28 + 48 | 304 |
 | zRRN | 1 rook a, 1 rook b, 1 knight | $14\times14$ | 16 + 16 + 16 | 144 |
 
-We searched with Boolean constraints on square contents and the first visible target in each direction, sometimes imposing symmetry. The independent checker `verify.py` tests every ordered pair directly, including all intervening squares. It verifies 608 pieces and 2,396 directed attacks. Run `python3 verify.py -v found/Q35_09x08_I.txt` to see each target on the smallest board. The other six boards are existence certificates.
+We searched with Boolean constraints on square contents and the first visible target in each direction, sometimes imposing symmetry. The independent checker `verify.py` tests every ordered pair directly, including all intervening squares. It verifies 608 pieces and 2,396 directed attacks. Run `python3 verify.py -v found/Q35_09x08_I.txt` to see each target on the displayed $9\times8$ board. The other six boards are existence certificates.

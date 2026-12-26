@@ -4,7 +4,7 @@ Let $`P_{xy}`$ denote the probability that the last new vertex seen by a
 simple random walk from $x$ is $y$. The walk visits $x$ at time zero.
 We address [Philip Weiss's MathOverflow question 519774](https://mathoverflow.net/questions/519774)
 about this matrix for finite connected simple graphs on at least two
-vertices. A comment by Brendan McKay on the question records the symmetry
+vertices. [Brendan McKay’s comment](https://mathoverflow.net/questions/519774#comment1357447_519774) records the symmetry
 $LP=P^T L$ for the graph Laplacian $L$. The proof below also identifies
 the off-diagonal support of this product.
 
