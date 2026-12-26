@@ -182,6 +182,19 @@ Scaled increases (left, right), floor of 10^12 times relative increase: (26019, 
 Window and concentration checks passed for 1 <= a <= 20, 3 <= b <= 30.
 Prescribed orders: 37 attachment polynomials, 974 order checks, 40 uses of the preceding multiple.
 
+[11-pendants/verify_lc.py]
+Walk checks. 209 lists, 16302 first-hit identities, 16302 strict minors.
+b=3, 1 <= n <= 30. 18445 determinant polynomials certified.
+b=4, 1 <= n <= 30. 27900 determinant polynomials certified.
+b=5, 1 <= n <= 30. 37355 determinant polynomials certified.
+b=6, 1 <= n <= 30. 46810 determinant polynomials certified.
+b=7, 1 <= n <= 30. 56265 determinant polynomials certified.
+b=8, 1 <= n <= 30. 65720 determinant polynomials certified.
+b=9, 1 <= n <= 30. 75175 determinant polynomials certified.
+b=10, 1 <= n <= 30. 84630 determinant polynomials certified.
+PASS. 20220 positions, 412300 polynomials, 6820620 positive prefix sums.
+Every real a >= 1 is covered, for the indicated n and b.
+
 [12-leaf-deletion/verify.py]
 arms (length, multiplicity) = [(17363, 16)], edges = 277808
 missing mass, units 1e-50: 100000000000000000001530764

@@ -57,7 +57,10 @@ strictly log-concave whenever the original polynomial is real-rooted. The result
 repeated at each vertex. We group the linear factors of the original
 polynomial with copies of the polynomial counting the available pendant
 choices. The linear and leading coefficients ensure that enough
-copies are available. We also show that strict unimodality of the input alone cannot
+copies are available. For equal sizes, log-concavity after binomial
+normalization of the input suffices. For ordinary log-concave inputs
+we prove strict log-concavity through the original order, and at every
+index for one or two edges per vertex. Strict unimodality alone cannot
 guarantee unimodality of the output. Refining a construction of Pham and Vu,
 we give counterexamples at every sufficiently large order and an explicit
 example on \(47\,556\) original vertices.
@@ -136,10 +139,13 @@ For attachments by ordinary leaves, Wang and Zhu
 at each vertex. Galvin and Hilyard \cite[Proposition~1.10]{GH} proved
 log-concavity for every fixed graph once the number of leaves per vertex
 is sufficiently large. Their paper also groups polynomial factors in
-proofs of log-concavity. For graph coronas, Zhu's results \cite{Zhu}
-cover real-rooted inputs and attached graphs of independence number
-at most two. Our proof uses a uniform estimate for the grouped factors
-and a bound on how many copies of \(B\) they require.
+proofs of log-concavity. For graph coronas, Zhu \cite{Zhu} and
+Levit and Mandrescu \cite[Theorem~5.4]{Corona} cover real-rooted inputs
+with attachments of independence number two. Our proof uses a uniform
+estimate for grouped factors and a bound on the number of copies of
+\(B\) they require. Section~\ref{sec:weaker} gives results under weaker
+input hypotheses, including a first-hit decomposition for the first
+\(n\) indices and a one-parameter comparison for equal sizes.
 
 Theorem~\ref{thm:negative} uses a join of disjoint unions of cliques
 \cite{EP,PV}. Pham and Vu's characterization of universal
@@ -384,7 +390,13 @@ Theorem~\ref{thm:main}.\hfill\(\square\)
 
 For a polynomial of degree \(N\) with positive coefficients \(c_k\),
 ultra-log-concavity means log-concavity of \(c_k/\binom Nk\).
-The following obstruction requires no hypothesis on the zeros of \(P\).
+For equal sizes and \(b\ge3\), the existence of a nonreal zero already
+follows from \cite[Theorem~5.1]{Corona} and \cite[Theorem~3.5]{Baylar}.
+Indeed, replace each hyperedge by a clique. When the resulting base
+graph has an edge, a real-rooted corona would force a real-rooted
+base by the former theorem. For an edgeless base this is automatic.
+Baylar's theorem then gives a contradiction. The next proposition
+locates a specific failed Newton inequality for every input.
 
 \begin{proposition}\label{prop:ultra}
 If \(a_1=\cdots=a_b=a\) and \(b\ge3\), then \(Q\) fails a Newton
@@ -638,10 +650,243 @@ factor by the current one is
 We make no minimality claim. The input fails log-concavity
 at \(j=1087\), where
 \(\lfloor 10^8p_{1086}p_{1088}/p_{1087}^2\rfloor=104\,505\,775\).
-Thus it leaves a natural question. If the strong independence sequence
-of the base hypergraph is log-concave, must the sequence remain
-log-concave after the same list of pendant edges is attached at every
-vertex?
+This raises the question of what follows from log-concavity of the input.
+
+\section{Weaker hypotheses on the input}\label{sec:weaker}
+
+We now work directly with the coefficients of \eqref{eq:transform}.
+Assume \(p_0=1\), the coefficients are positive through degree
+\(d\le n\), and \(p_j=0\) for \(d<j\le n\). In this section
+\emph{log-concavity} allows equality. For strong independent sets
+we also have
+\begin{equation}\label{eq:down}
+ (j+1)p_{j+1}\le(n-j)p_j\qquad(0\le j<n),
+\end{equation}
+by counting pairs of nested sets of consecutive sizes. We will specify
+where this bound is used.
+
+\subsection{A first-hit argument for the lower coefficients}
+
+\begin{theorem}\label{thm:left}
+For any positive real \(a_i\), if the input is log-concave then
+\(c_k^2>c_{k-1}c_{k+1}\) for \(1\le k\le n\) with \(k<bn\).
+For \(b\le2\) this strict inequality holds at every interior index.
+\end{theorem}
+
+We need a comparison for products of positive linear factors. Write
+\(f_j=[x^j]f\). Each occurrence of a linear factor has its own label,
+even if several of them coincide.
+
+\begin{lemma}\label{lem:ratio}
+Let \(f\) be a product of factors \(1+u x\), \(u>0\), containing
+\(j\ge1\) disjoint copies of \(B\). Put \(g=fB\). Then
+\[
+        \frac{g_{j+1}}{g_j}<\frac{f_j}{f_{j-1}}.
+\]
+\end{lemma}
+\begin{proof}
+Denote deletion of one factor \(v\), of weight \(u_v\), by a superscript
+\(\widehat v\). For an old factor the induction hypothesis, applied to
+\(f^{\widehat v}\) with \(j-1\) copies, gives
+\[
+  \frac{g^{\widehat v}_j}{g_j}
+   <\frac{f^{\widehat v}_{j-1}}{f_{j-1}}.
+\]
+Indeed each side is \(1/(1+u_v/R)\), where \(R\) is the corresponding
+ratio of consecutive coefficients after deletion. For \(j=1\) the
+right side is one and the inequality is immediate. Each new factor
+may be compared with any old copy of the same weight. There are at
+least \(j\) such copies for each new occurrence, counted separately
+in the \(j\) disjoint copies of \(B\). Marking a chosen factor gives
+\[
+ (j+1)\frac{g_{j+1}}{g_j}
+   =\sum_{v\text{ in }g}u_v\frac{g^{\widehat v}_j}{g_j}
+   <\left(1+\frac1j\right)
+     \sum_{v\text{ in }f}u_v\frac{f^{\widehat v}_{j-1}}{f_{j-1}}
+   =(j+1)\frac{f_j}{f_{j-1}} .\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:left}]
+For \(\ell,r\ge0\) put \(K_{\ell,r}=[x^{\ell-r}]B^\ell\).
+For fixed \(r\), \(K_{\ell,r+1}/K_{\ell,r}\) increases strictly in
+\(\ell\ge r\). The first ratio is zero. For \(\ell>r\) apply
+Lemma~\ref{lem:ratio} with \(f=B^\ell,\ j=\ell-r\) and take reciprocals.
+Hence for \(\ell<m\),
+\begin{equation}\label{eq:minor}
+ K_{\ell,r}K_{m,r+1}-K_{\ell,r+1}K_{m,r}\ge0,
+\end{equation}
+strictly if \(\ell\ge r\).
+
+Interpret \(K_{\ell,r}\) as the total weight of walks from zero to
+\(r\) in \(\ell\) steps, a step of size \(1-i\) having weight
+\([x^i]B\). A walk ending at \(r+1\) must hit one. If \(\tau_s\)
+is the weight of first hits at time \(s\), then
+\[
+ K_{\ell,r+1}=\sum_{s=1}^\ell \tau_s K_{\ell-s,r},
+ \qquad \tau_1=1.
+\]
+Put \(w_\ell=p_{n-\ell}\) for \(0\le\ell\le n\), extended by zero, and
+\(h_\ell=\sum_{s\ge1}\tau_s w_{\ell+s}\). For \(0\le r<n\),
+\[
+ c_{n-r}=\sum_\ell w_\ell K_{\ell,r},
+ \qquad c_{n-r-1}=\sum_\ell h_\ell K_{\ell,r}.
+\]
+Log-concavity gives \(h_\ell w_m-w_\ell h_m\ge0\) for \(\ell<m\)
+by applying decreasing ratios at each fixed shift \(s\). This remains
+true across any initial zeros of \(w\). For
+\((\ell,m)=(n-1,n)\) it equals one. For \(0\le r\le n-2\), multiplying these
+differences by \eqref{eq:minor} and summing over \(\ell<m\) gives
+\[
+ c_{n-r-1}^2-c_{n-r}c_{n-r-2}>0.
+\]
+
+For \(b\ge2\), choose \(t>0\) so that
+\(\sum_i a_i t/(1+a_i t)=1\). Each \(x^j B(tx)^{n-j}\), normalized
+at one, is the generating function of a sum of independent Bernoulli
+variables plus \(j\), with integer mean \(n\). Its unique mode is \(n\)
+by Darroch's theorem \cite{Darroch}, with the deterministic case
+immediate. The sum \(Q(tx)\) therefore has a strict
+peak at \(n\), which implies the claim there. Finally, for \(b=2\),
+\(B(tx)\) is palindromic because \(a_1a_2t^2=1\). Thus \(Q(tx)\)
+is symmetric about \(n\), giving the remaining inequalities.
+\end{proof}
+
+
+\subsection{Equal sizes and a comparison of three coefficients}
+
+Now suppose \(B(x)=(1+ax)^b\) with \(a\ge1\). Substituting \(x/a\)
+in \(Q\) replaces \(B\) by \((1+x)^b\) and \(p_j\) by \(p_j/a^j\).
+This preserves log-concavity, including after binomial normalization,
+and preserves \eqref{eq:down}. We work with these rescaled coefficients.
+
+\begin{theorem}\label{thm:ulcin}
+Assume \eqref{eq:down}. If \(p_j/\binom nj\) is log-concave, then
+in the equal-size case \(Q\) is strictly log-concave at every interior index.
+\end{theorem}
+
+Newton's inequalities imply this hypothesis for real-rooted inputs
+of degree at most \(n\). The converse fails for the claw, with
+polynomial \(1+4x+3x^2+x^3\) and normalized sequence
+\(1,1,1/2,1/4,0\). Its discriminant is \(-31\).
+
+We use a two-crossing comparison, as in Yu \cite[Theorem~12]{Yu}
+and Levit \cite[Lemma~4.1]{Levit}. The quantity whose mean we match
+here is a ratio of two entries of the binomial array.
+
+Fix \(n<k<bn\), put \(s=k-n\), and define
+\[
+ M_{ij}=\binom{b(n-j)}{i-j},\qquad
+ D_j=M_{k-1,j},\quad R_j=\frac{M_{k,j}}{D_j},\quad
+ V_j=\frac{M_{k+1,j}}{D_j}.
+\]
+Keep only \(j\) with \(D_j>0\), an initial interval starting at zero.
+The omitted columns vanish in all three rows. With \(\ell=n-j\),
+\(u=bs-1>0\) and \(v=b-1\), direct division gives
+\[
+ R_j=v-\frac{u}{\ell+s},\qquad
+ V_j=R_j\left(v-\frac{(u+b)(v-R_j)}{u+v-R_j}\right)=:\Phi(R_j).
+\]
+In particular \(R_j\) strictly decreases with \(j\). The expression
+in parentheses is increasing and convex in \(R_j\), so \(\Phi\) is
+convex for \(0\le R_j\le v\). The formulas also hold at \(R_j=0\).
+
+For an input \(z=(z_j)\) with \(z_0>0\), give \(j\) mass proportional
+to \(z_jD_j\). Then the first and second ratios
+\(c_k/c_{k-1},\,c_{k+1}/c_{k-1}\) for this input are the expectations
+of \(R\) and \(\Phi(R)\), respectively.
+
+\begin{lemma}\label{lem:crossing}
+Suppose an input \(z\) and a positive comparison sequence \(y\) give
+the same mean of \(R\). If \(z_j/y_j\) is unimodal, then
+\(\E_z\Phi(R)\le\E_y\Phi(R)\). In particular strict log-concavity
+of the comparison output at \(k\) implies it for the output from \(z\).
+\end{lemma}
+\begin{proof}
+Unless the probability measures agree, their difference is positive
+on one interval of indices and nonpositive elsewhere. The same holds
+in the order of the \(R_j\). Subtract from \(\Phi\) its secant line
+across the positive interval, using a supporting line for a singleton.
+The remainder is nonpositive inside and nonnegative outside. The line
+has equal expectations since the means agree. This proves the claim,
+as strict log-concavity is \((\E R)^2>\E\Phi(R)\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ulcin}]
+The input is log-concave, so Theorem~\ref{thm:left} reduces the
+proof to the three rows just considered. Compare with
+\(y_j=\binom nj t^j\), \(0\le t\le1\). At zero the mean is \(R_0\).
+At one the mean is at most the input mean, since
+\(p_j/\binom nj\) and \(R_j\) are both decreasing by
+\eqref{eq:down} and the formula above. This last comparison is the
+nonnegativity of their covariance under the comparison law.
+Continuity gives a matching \(t\). If the input mean is \(R_0\), only
+column zero contributes and strictness follows from the binomial row.
+Otherwise \(t>0\) and \(p_j/y_j\) is log-concave. The comparison
+output is \(((1+x)^b+tx)^n\), strictly log-concave by
+Lemmas~\ref{lem:block} and~\ref{lem:product}. Apply
+Lemma~\ref{lem:crossing}.
+\end{proof}
+
+
+\subsection{A one-parameter reduction for ordinary log-concavity}
+
+\begin{proposition}\label{prop:reduction}
+Fix \(n,b\), with \(b\ge3\). Strict log-concavity of the output for
+all log-concave inputs satisfying \eqref{eq:down} and every \(a\ge1\)
+is equivalent to the assertion for \(a=1\) and the one-parameter family
+\begin{equation}\label{eq:comparison}
+ y_0(r)=1,\qquad
+ \frac{y_j(r)}{y_{j-1}(r)}=\min\left\{r,\frac{n-j+1}{j}\right\},
+ \quad 0<r\le n .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Every member of the family satisfies the input hypotheses. Conversely,
+rescale as before and apply Theorem~\ref{thm:left}. For each
+remaining \(k\) choose \(r\) matching the mean of \(R\) as in
+Theorem~\ref{thm:ulcin}. The family tends to the single column zero
+as \(r\downarrow0\) and gives the binomial row at \(r=n\).
+The ratio \(p_j/y_j(r)\) is unimodal. As long as the denominator
+grows by \(r\), the successive ratios of this quotient decrease.
+Once the binomial bound takes over, the quotient is nonincreasing
+by \eqref{eq:down}. Lemma~\ref{lem:crossing} finishes the proof.
+\end{proof}
+
+\begin{corollary}[Finite certificate]\label{cor:finite}
+For every log-concave strong independence sequence on at most \(30\)
+vertices the equal-size transform is strictly log-concave for
+\(1\le b\le10\), for every positive integer private size \(a\).
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:left} handles \(b\le2\) and \(k\le n\). For \(3\le b\le10\)
+and \(n<k<bn\), split \eqref{eq:comparison} into \(n\) intervals
+\[
+ \frac{n-m}{m+1}\le r\le \frac{n-m+1}{m},\qquad 1\le m\le n .
+\]
+On such an interval \(y_j=r^j\) through \(j=m\), followed by
+\(r^m\binom nj/\binom nm\). Put \(r=z(n-m+1)/m\).
+For \(i=k-1,k,k+1\) compute the integer polynomials
+\[
+ H_i(z)=m^m\binom nm\sum_{j=0}^n y_j M_{ij}.
+\]
+For each of the \(412\,300\) choices of \(n,b,k,m\), the program
+\texttt{verify\_lc.py} checks that every partial sum of the coefficients
+of \(H_k^2-H_{k-1}H_{k+1}\), in ascending powers, is positive.
+Indeed, for coefficients \(d_0,\ldots,d_L\) and partial sums \(S_j\),
+\[
+ \sum_{j=0}^L d_jz^j=(1-z)\sum_{j=0}^{L-1} S_jz^j+S_Lz^L.
+\]
+This gives strict positivity throughout \([0,1]\), which includes the
+required interval in \(z\).
+\end{proof}
+
+These results leave open here whether ordinary log-concavity alone
+suffices at all indices \(k>n\) for arbitrary lists of length \(b\ge3\).
+The reduction concerns a larger class of sequences. Failure of a
+comparison sequence would still require a realizability argument
+to produce a hypergraph counterexample.
+
 
 \paragraph{Reproducibility.}
 The \href{https://github.com/junyii37/combinatorics-notes/tree/main/11-pendants}{companion repository}
@@ -649,13 +894,14 @@ contains the source, integer checks and recorded outputs.
 The proofs in Sections~\ref{sec:group}--\ref{sec:corona} are independent
 of the computer calculations. The checks in \texttt{verify\_mixed.py}
 expand the marked monomials in Section~\ref{sec:estimate} for small
-parameters and enumerate strong independent sets directly. This
-research manuscript has not undergone independent human review.
+parameters and enumerate strong independent sets directly. The checks
+in \texttt{verify\_lc.py} include the polynomial certificates of
+Corollary~\ref{cor:finite}. This manuscript awaits independent human review.
 
-\clearpage
-\begin{thebibliography}{10}
+\begin{thebibliography}{15}
+\small
 \raggedright
-\setlength{\itemsep}{7pt}
+\setlength{\itemsep}{4pt}
 
 \bibitem{EP}
 Anonymous.
@@ -675,6 +921,11 @@ The roots of the independence polynomial of a clawfree graph.
 \emph{J. Combin. Theory Ser. B} \textbf{97} (2007), 350--357.
 \href{https://doi.org/10.1016/j.jctb.2006.06.001}{doi:10.1016/j.jctb.2006.06.001}.
 
+\bibitem{Darroch}
+J. N. Darroch.
+\href{https://doi.org/10.1214/aoms/1177703287}{On the distribution of the number of successes in independent trials}.
+\emph{Ann. Math. Statist.} \textbf{35} (1964), 1317--1321.
+
 \bibitem{GH}
 D. Galvin and J. Hilyard.
 The independent set sequence of some families of trees.
@@ -686,10 +937,20 @@ I. Gutman.
 \href{https://ftp.gwdg.de/pub/EMIS/journals/PIMB/066/n066p005.pdf}{Independent vertex sets in some compound graphs}.
 \emph{Publ. Inst. Math. (Beograd) (N.S.)} \textbf{52}(66) (1992), 5--9.
 
+\bibitem{Levit}
+V. E. Levit.
+\emph{Variance bounds and strict log-concavity for forest coronas}.
+Preprint, 2026. \arxiv{2610.41102}.
+
 \bibitem{LM}
 V. E. Levit and E. Mandrescu.
 \emph{On \(f\)-symmetries of the independence polynomial}.
 Preprint, 2013. \arxiv{1303.2564v1}.
+
+\bibitem{Corona}
+V. E. Levit and E. Mandrescu.
+\href{https://doi.org/10.1016/j.dam.2015.09.021}{On the independence polynomial of the corona of graphs}.
+\emph{Discrete Appl. Math.} \textbf{203} (2016), 85--93.
 
 \bibitem{McBee}
 J. McBee.
@@ -708,6 +969,11 @@ Y. Wang and B.-X. Zhu.
 On the unimodality of independence polynomials of some graphs.
 \emph{European J. Combin.} \textbf{32} (2011), 10--20.
 \href{https://doi.org/10.1016/j.ejc.2010.08.003}{doi:10.1016/j.ejc.2010.08.003}.
+
+\bibitem{Yu}
+Y. Yu.
+\href{https://doi.org/10.3150/09-BEJ216}{Relative log-concavity and a pair of triangle inequalities}.
+\emph{Bernoulli} \textbf{16} (2010), 459--470.
 
 \bibitem{Zhu}
 B.-X. Zhu.

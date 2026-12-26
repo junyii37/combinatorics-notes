@@ -4,6 +4,20 @@
 
 At each vertex attach the same list of pendant edges, with $a_i$ private vertices in the $i$th edge. If the original strong independence polynomial is real-rooted, the new sequence is strictly log-concave. For three or more edges of equal size per vertex, even this strictly log-concave sequence fails a Newton inequality.
 
+## What survives under weaker assumptions?
+
+Write $n$ for the original number of vertices and $b$ for the number of pendant edges attached at each vertex. Every row concerns the same list of sizes repeated at every vertex.
+
+| Hypothesis on the input | Attachments | Where the output is strictly log-concave |
+|---|---|---|
+| Real-rooted polynomial | Any list | Every interior index |
+| $p_j/\binom nj$ log-concave | Equal sizes | Every interior index |
+| $p_j$ log-concave | One or two edges, possibly of different sizes | Every interior index |
+| $p_j$ log-concave | Any list | Every interior index through $n$ |
+| $p_j$ log-concave, $n\le30$ | Equal sizes, $b\le10$ | Every interior index, certified for all private sizes |
+
+The claw has coefficients $1,4,3,1$ and a nonreal pair of zeros. Its coefficients divided by $\binom{4}{j}$ are $1,1,1/2,1/4,0$, so the second row applies. The fourth row follows from a walk that can rise by at most one per step, together with a comparison of ratios after adding a block of linear factors. Ordinary log-concavity for general lists with $b\ge3$ at all indices above $n$ remains open here.
+
 ## Reading guide
 
 | Paper | Argument | Checks |
@@ -12,10 +26,14 @@ At each vertex attach the same list of pendant edges, with $a_i$ private vertice
 | Section 4 | Three high-degree coefficients rule out ultra-log-concavity in the equal-size case. | [Direct enumeration](verify_mixed.py) |
 | Section 5 | For every sufficiently large prescribed order, the base graph can have a strictly unimodal sequence while its corona loses unimodality. | [Rounding and variance bounds](verify_joins.py) · [Log](joins.txt) |
 | Section 6 | Attaching three leaves at every vertex of a 47,556-vertex graph produces a strict local minimum at index 70,694. | [Exact integer certificate](verify_joins.py) |
+| Section 7.1 | First hits and a strict ratio inequality control the lower coefficients. A change of variable gives the center and symmetry in the two-edge case. | [Walk checks](verify_lc.py) · [Log](lc.txt) |
+| Sections 7.2–7.3 | Comparing three output coefficients reduces the equal-size question to a one-parameter family. Integer prefix sums prove positivity over full intervals. | [412,300 polynomial certificates](verify_lc.py) · [Log](lc.txt) |
 
 The [original note](note.md) gives a second proof for equal sizes via a hypergeometric identity, with [its own checks](verify.py) and [log](verification.txt). The [companion note](joins.md) gives the two-part join construction for equal sizes. The paper treats a common list of possibly different sizes and adds a clique to allow a prescribed order.
 
-The proofs address the coefficient question raised in [Baylar, Section 7](https://arxiv.org/pdf/2612.40931v1#page=17). The counterexamples build on [Evidence Press, Sections 4–5](https://doi.org/10.5281/zenodo.24733843) and [Pham and Vu, Lemma 2.4 and Remark 2.6](https://arxiv.org/abs/2612.26438v2). The concrete input in Section 6 fails log-concavity. That example leaves open here whether log-concavity alone suffices as an input condition.
+The proofs address the coefficient question raised in [Baylar, Section 7](https://arxiv.org/pdf/2612.40931v1#page=17). The counterexamples build on [Evidence Press, Sections 4–5](https://doi.org/10.5281/zenodo.24733843) and [Pham and Vu, Lemma 2.4 and Remark 2.6](https://arxiv.org/abs/2612.26438v2). The concrete input in Section 6 fails log-concavity. Section 7 treats log-concave inputs separately.
+
+[Levit and Mandrescu, Theorem 5.1](https://doi.org/10.1016/j.dam.2015.09.021) together with [Baylar, Theorem 3.5](https://arxiv.org/pdf/2612.40931v1#page=9) already implies the existence of a nonreal zero for three or more equal-size attachments on any nonempty base. Section 4 locates the failed Newton inequality at $k=bn-b+2$. Theorem 5.1 assumes the base has an edge. The [separate note on coning](../13-corona/README.md) examines what happens when that assumption is dropped.
 
 ## Build and verify
 
@@ -31,7 +49,8 @@ The scripts use only Python 3.10 or later and the standard library. Keep asserti
 ```sh
 python3 -B verify_mixed.py
 python3 -B verify_joins.py
+python3 -B verify_lc.py
 python3 -B verify.py
 ```
 
-The repository's `python3 verify_all.py` compares each run with its recorded output. The finite tests support the calculations and the example. The general results rely on the proofs in the paper. This manuscript awaits independent human review.
+The repository's `python3 verify_all.py` compares each run with its recorded output. The finite certificate in Section 7.3 checks 6,820,620 positive prefix sums for 20,220 coefficient positions. The general results rely on the proofs in the paper. This manuscript awaits independent human review.

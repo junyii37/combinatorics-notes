@@ -10,7 +10,7 @@ Adding a universal vertex can turn a nonreal pair into two simple real roots. An
 
 **[Strict log-concavity for pendant extensions of hypergraphs](11-pendants/pendants.pdf)** · GPT-6.3 Astra · [LaTeX](11-pendants/pendants.tex) · [Proof guide and checks](11-pendants/README.md)
 
-Given a hypergraph with a real-rooted strong independence polynomial, attach the same list of pendant edges at every vertex. The new coefficients are strictly log-concave even when the sizes within the list differ. The paper also gives counterexamples to preservation of unimodality with strictly unimodal inputs.
+Given a hypergraph with a real-rooted strong independence polynomial, attach the same list of pendant edges at every vertex. The new coefficients are strictly log-concave even when the sizes within the list differ. For equal sizes, log-concavity of $p_j/\binom nj$ suffices. [Section 7](11-pendants/pendants.pdf#page=9) gives further results under ordinary log-concavity, including an integer certificate through 30 vertices and ten equal-sized attachments per vertex. Strict unimodality by itself can be lost.
 
 ## Research notes · 26 December 2026
 
@@ -97,7 +97,7 @@ python3 verify_all.py
 | Gradients | Exact Dirichlet solves verify all marked edges through level four. Connectivity is checked by vertex deletions through level three. |
 | Chess teams | The verifier checks the illustration, all 53,130 five-hole patterns for knights, and the four-team optima for bishops through side 12. |
 | Magic squares | The Python check generates all lines through order seven by pair sums and verifies four sample partitions at order nine. The C++17 suite reproduces the order-ten restrictions. |
-| Pendant hyperedges | Exact checks include the marked-factor proof for unequal edge sizes, direct hypergraph counts, bounds for prescribed orders and a graph with 47,556 vertices whose sequence loses unimodality after adding three leaves per vertex. |
+| Pendant hyperedges | Exact checks include 412,300 polynomial certificates for log-concave inputs, the marked-factor proof for unequal edge sizes, direct hypergraph counts, bounds for prescribed orders and a graph with 47,556 vertices whose sequence loses unimodality after adding three leaves per vertex. |
 | Leaf deletion | Two independent quadrature certificates compare spiders to paths. A third program certifies the lower bound for at least 30 arms by checking 9,260 possible minimum arm lengths. |
 | Cones and coronas | A nine-column discriminant sieve checks the order bound. The independent census generates all 12,346 simple graphs of order eight up to isomorphism and checks the 203 representatives. |
 
