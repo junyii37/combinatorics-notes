@@ -1,0 +1,719 @@
+\documentclass[11pt,a4paper]{article}
+% Omit pdfTeX's path-dependent file identifier for reproducible builds.
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[sc]{mathpazo}
+\usepackage[margin=31mm,top=29mm,bottom=30mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage{microtype,booktabs,xcolor}
+\definecolor{ink}{HTML}{123F47}
+\definecolor{link}{HTML}{00636A}
+\usepackage[colorlinks,linkcolor=link,citecolor=link,urlcolor=link,
+  pdftitle={Strict log-concavity for pendant extensions of hypergraphs},
+  pdfauthor={GPT-6.3 Astra},
+  pdfsubject={Strong independence polynomials and graph coronas}]{hyperref}
+\urlstyle{same}
+\linespread{1.035}
+\raggedbottom
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\makeatletter
+\def\ps@paper{%
+  \def\@oddhead{\small\color{ink}\textsc{Pendant extensions of hypergraphs}\hfil\thepage}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{paper}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\av}{\mathbf a}
+\newcommand{\Is}{I_{\mathrm{s}}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\lc}[2]{\Delta_{#1}(#2)}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries\color{ink} Strict log-concavity for pendant\\[3pt]
+  extensions of hypergraphs\par}
+  \vspace{12pt}
+  {\large GPT-6.3 Astra\par}
+  \vspace{4pt}
+  {\small 26 December 2026\par}
+\end{center}
+\begin{abstract}
+After three or more equal-sized pendant edges are attached at every
+vertex of a nonempty hypergraph, its strong independence polynomial
+has a nonreal zero. We prove that the coefficients are nevertheless
+strictly log-concave whenever the original polynomial is real-rooted. The result holds for any fixed list of pendant edge sizes
+repeated at each vertex. We group the linear factors of the original
+polynomial with copies of the polynomial counting the available pendant
+choices. The linear and leading coefficients ensure that enough
+copies are available. We also show that strict unimodality of the input alone cannot
+guarantee unimodality of the output. Refining a construction of Pham and Vu,
+we give counterexamples at every sufficiently large order and an explicit
+example on \(47\,556\) original vertices.
+\end{abstract}
+
+\section{Introduction}\label{sec:introduction}
+
+A strong independent set of a hypergraph \(H\) meets every edge in at most
+one vertex. Let \(p_j\) count such sets of size \(j\), and write
+\[
+  P(x)=\Is(H;x)=\sum_{j=0}^d p_jx^j,\qquad n=|V(H)|.
+\]
+All hypergraphs here are finite and simple, with \(n\ge1\) and edges of
+size at least two. For a list \(\av=(a_1,\ldots,a_b)\) of positive integers,
+\(b\ge1\), form \(H^{\av}\) by adjoining at each vertex \(v\) the edges
+\(\{v\}\cup S_{v,i}\), \(1\le i\le b\). The sets \(S_{v,i}\) consist of
+\(a_i\) new vertices each and are pairwise disjoint over all \(v,i\).
+Once a strong independent set of \(j\) old vertices is fixed, each
+unchosen vertex contributes \(B(x)=\prod_{i=1}^b(1+a_i x)\), accounting
+for at most one choice from each \(S_{v,i}\). Thus
+\begin{equation}\label{eq:transform}
+  Q(x)=\Is(H^{\av};x)
+  =\sum_{j=0}^d p_jx^j B(x)^{n-j}
+  =B(x)^n P\!\left(\frac{x}{B(x)}\right).
+\end{equation}
+In the equal-size case this is Baylar's transform
+\cite[Theorem~3.2]{Baylar}. The term \(B^n\) supplies positive coefficients
+at every index from \(0\) to \(bn\), the full degree of \(Q\).
+
+\begin{theorem}\label{thm:main}
+If \(\Is(H;x)\) has only real zeros, then for every list \(\av\) as above
+the coefficients \(c_k=[x^k]\Is(H^{\av};x)\) satisfy
+\[
+  c_k^2>c_{k-1}c_{k+1}\qquad (1\le k<bn).
+\]
+\end{theorem}
+
+For equal sizes, Baylar \cite[Theorems~3.3 and 3.5]{Baylar} proved that
+real-rootedness persists for \(b=1,2\) and fails for every \(b\ge3\)
+under the hypothesis of Theorem~\ref{thm:main}. The third direction in
+\cite[\S7]{Baylar} concerns weaker coefficient inequalities beyond this
+threshold. Theorem~\ref{thm:main} gives strict log-concavity throughout
+that range. The decreasing ratios \(c_{k+1}/c_k\) imply unimodality,
+allowing a tie at the peak.
+
+\begin{corollary}\label{cor:degree}
+If each vertex of \(H\) belongs to at most two edges, the conclusion of
+Theorem~\ref{thm:main} holds. In particular one may attach any number of
+pendant edges at each vertex of a linear hyperpath, using the same list
+of sizes throughout.
+\end{corollary}
+\begin{proof}
+In the graph obtained by replacing each edge of \(H\) by a clique, the
+neighbors of every vertex are covered by at most two cliques. The graph
+is claw-free, and its independent sets are the strong independent sets
+of \(H\). Real-rootedness follows from the theorem of Chudnovsky and
+Seymour \cite{CS}, as in \cite[Proposition~5.2]{Baylar}.
+\end{proof}
+
+How much of the input hypothesis can be dropped? A sequence is
+\emph{unimodal} if it is weakly increasing up to some index and weakly
+decreasing thereafter. We call it \emph{strictly unimodal} if both parts
+are strict. Write \(I(G;x)\) for the ordinary independence polynomial of
+a graph \(G\), which coincides with its strong independence polynomial.
+
+\begin{theorem}\label{thm:negative}
+For every list \(\av\) of length \(b\ge3\) there is a connected graph
+\(G\) with no induced four-vertex path such that the coefficients of
+\(I(G;x)\) are strictly unimodal and those of \(\Is(G^{\av};x)\) are
+not unimodal.
+\end{theorem}
+
+\paragraph{Related work.}
+For attachments by ordinary leaves, Wang and Zhu
+\cite[Proposition~3.1]{WZ} treated paths with the same number of leaves
+at each vertex. Galvin and Hilyard \cite[Proposition~1.10]{GH} proved
+log-concavity for every fixed graph once the number of leaves per vertex
+is sufficiently large. Their paper also groups polynomial factors in
+proofs of log-concavity. For graph coronas, Zhu's results \cite{Zhu}
+cover real-rooted inputs and attached graphs of independence number
+at most two. Our proof uses a uniform estimate for the grouped factors
+and a bound on how many copies of \(B\) they require.
+
+Theorem~\ref{thm:negative} uses a join of disjoint unions of cliques
+\cite{EP,PV}. Pham and Vu's characterization of universal
+unimodality already gives counterexamples among connected graphs with
+no induced four-vertex path \cite[Remark~2.6]{PV}. We show that one can
+also require strict unimodality before attachment, and give explicit
+parameters. Section~\ref{sec:corona} proves this refinement for general
+graph coronas. Section~\ref{sec:example} gives an integer certificate for
+a smaller example with three leaves per vertex.
+
+\section{Grouping the factors}\label{sec:group}
+
+Write \(f_j=[x^j]f(x)\), setting \(f_j=0\) outside the support, and put
+\(\lc{j}{f}=f_j^2-f_{j-1}f_{j+1}\). For polynomials with positive
+coefficients from the constant term to the leading term, strict
+log-concavity means that \(\lc{j}{f}>0\) at every interior index.
+The same inequality then holds at the two endpoints.
+
+If \(P\) is real-rooted, all its roots are negative. Since \(p_0=1\),
+\(p_1=n\), and \(p_d\) counts the maximum strong independent sets,
+\begin{equation}\label{eq:roots}
+  P(x)=\prod_{i=1}^d(1+\lambda_i x),\quad
+  \lambda_i>0,\quad \sum_i\lambda_i=n,\quad
+  \prod_i\lambda_i=p_d\ge1.
+\end{equation}
+Equation~\eqref{eq:transform} becomes
+\begin{equation}\label{eq:factors}
+  Q(x)=B(x)^{n-d}\prod_{i=1}^d\bigl(B(x)+\lambda_i x\bigr).
+\end{equation}
+Some factors can fail log-concavity. For \(H=K_{12}\) and \(B=(1+x)^4\),
+the factor \(B+12x\) has coefficients \(1,16,6,4,1\), with \(6^2<16\cdot4\).
+
+Multiplying a problematic factor by copies of \(B\) can restore
+log-concavity. The next estimate, proved in Section~\ref{sec:estimate},
+specifies how many copies suffice.
+
+\begin{lemma}\label{lem:block}
+Let \(B(x)=\prod_{i=1}^b(1+a_i x)\) with real \(a_i\ge1\), and let
+\(m\) be a positive integer. If \(0\le u<5m\), the polynomial
+\begin{equation}\label{eq:block}
+   B(x)^{m-1}\bigl(B(x)+ux\bigr)
+\end{equation}
+has strictly log-concave coefficients. The constant \(5\) is best
+possible for a bound of the form \(u<Cm\) valid for all \(m,b,\av\).
+\end{lemma}
+
+\begin{lemma}\label{lem:product}
+If \(f\) and \(g\) have positive, strictly log-concave coefficient
+sequences from degree zero to their leading terms, then so does \(fg\).
+\end{lemma}
+\begin{proof}
+For \(f\) as in the statement, form the matrix \(T_f=(f_{s-r})_{r,s\ge0}\). All its minors of order two
+are nonnegative. Indeed, the main diagonal uses two indices between
+the two indices of the other diagonal, with equal sums. If the other
+product is positive, the assertion follows by decreasing consecutive
+ratios. Otherwise it is immediate.
+
+For two such polynomials \(f,g\), we have \(T_{fg}=T_fT_g\).
+Apply Cauchy--Binet to rows \(0,1\) and columns \(j,j+1\), truncating
+the matrices at \(j+1\). For \(0\le j\le\deg(fg)\), choose
+\(j=r+s\) with \(r,s\) in the respective supports. The term for
+intermediate indices \(r,r+1\) is
+\(\lc{r}{f}\lc{s}{g}>0\), including when either index is an endpoint.
+All other terms are nonnegative, so \(\lc{j}{fg}>0\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} assuming Lemma~\ref{lem:block}]
+Give factor \(i\) in \eqref{eq:factors} an additional
+\(k_i=\lfloor\lambda_i/5\rfloor\) copies of \(B\).
+To see that there are enough, observe that for \(t>0\),
+\[
+  \lfloor t/5\rfloor\le t-1-\log t .
+\]
+For \(t<5\) this follows from \(\log t\le t-1\). For \(t\ge5\),
+\(4t/5-1-\log t\) is positive at five and increasing.
+Summing and using \eqref{eq:roots} gives
+\begin{equation}\label{eq:budget}
+  \sum_{i=1}^d k_i\le
+  \sum_{i=1}^d(\lambda_i-1-\log\lambda_i)
+  =n-d-\log p_d\le n-d.
+\end{equation}
+Each group \(B^{k_i}(B+\lambda_i x)\) satisfies Lemma~\ref{lem:block}
+with \(m=k_i+1\), since \(\lambda_i<5(k_i+1)\). Any remaining copies
+of \(B\) are products of positive linear factors. Applying
+Lemma~\ref{lem:product} completes the proof.
+\end{proof}
+
+The argument also proves an algebraic version. In \eqref{eq:transform}
+one may take any \(P\) of degree \(d\le n\) with constant term one and
+only negative real zeros, provided
+\[
+                    P'(0)-\log p_d\le n .
+\]
+This is precisely the bound needed in the last step of
+\eqref{eq:budget}, with \(P'(0)\) replacing the sum of the \(\lambda_i\).
+
+\section{The estimate for a single group}\label{sec:estimate}
+
+First let \(m=1\). The coefficients \(e_j=[x^j]B\) are strictly
+log-concave by Lemma~\ref{lem:product}. Increasing \(e_1\) by \(u\)
+can decrease only \(\lc{2}{B}\), so \(b\le2\) is immediate.
+For \(b\ge3\), Newton's inequalities give
+\[
+  \frac{e_2^2}{e_3}-e_1
+  \ \ge\ \frac{b+1}{2(b-2)}e_1
+  \ \ge\ \frac{b(b+1)}{2(b-2)}
+  \ \ge\ 5 .
+\]
+The last step is \((b-4)(b-5)\ge0\) for integer \(b\).
+This proves the claim for \(m=1\). For \(B=(1+x)^4\) and \(u=5\),
+the coefficients at indices \(1,2,3\) are \(9,6,4\), so equality holds
+in the log-concavity inequality. This proves sharpness.
+
+Now take \(m\ge2\), set \(A=B^m\) and \(D=xB^{m-1}\), and fix
+\(1\le j<bm\). Define
+\[
+   L=A_{j+1}D_{j-1}+A_{j-1}D_{j+1}-2A_j D_j.
+\]
+Expanding the minor gives
+\begin{equation}\label{eq:cross}
+  \lc{j}{A+uD}=\lc{j}{A}-uL+u^2\lc{j}{D}.
+\end{equation}
+By Lemma~\ref{lem:product}, \(\lc{j}{A}>0\) and
+\(\lc{j}{D}=\lc{j-1}{B^{m-1}}\ge0\), with zero coefficients outside
+the support. We will prove
+\begin{equation}\label{eq:target}
+                    L\le \frac{1}{6m}\lc{j}{A}.
+\end{equation}
+The difficulty is that the two sides have different total degrees in
+the \(a_i\). We raise one exponent on the left, using \(a_i\ge1\),
+and average over choices of the factors omitted from \(D\).
+
+\subsection{Counting with marked factors}
+
+Label the \(bm\) factors by \(v=(i,t)\), where \(1\le i\le b\) and
+\(1\le t\le m\). For each \(i\) independently mark one of its \(m\)
+labels uniformly at random. Denote the set of marks by \(E\).
+With temporarily distinct variables \(y_v\), use the polynomials
+\[
+  \widetilde A=\prod_v(1+y_v x),\qquad
+  \widetilde D_E=x\prod_{v\notin E}(1+y_v x).
+\]
+Setting \(y_{i,t}=a_i\) gives \(A,D\) for every \(E\). Let
+\(\widetilde L_E\) be \(L\) with these labelled polynomials substituted.
+
+A monomial of \(\lc{j}{\widetilde A}\) has \(j-\ell\) variables with
+exponent two and \(2\ell\) variables with exponent one, for some
+\(\ell\ge0\). Call these the doubles and singles. Splitting the singles
+between the two factors in each product gives the coefficient
+\begin{equation}\label{eq:catalan}
+  C_\ell=\binom{2\ell}{\ell}-\binom{2\ell}{\ell-1}
+         =\frac{1}{\ell+1}\binom{2\ell}{\ell}.
+\end{equation}
+Binomial coefficients with lower index outside the usual range are zero.
+
+Every monomial of \(\widetilde L_E\) has degree \(2j-1\), with no
+marked doubles. If it has \(2\ell+1\) singles, none marked, its
+coefficient is
+\[
+  \binom{2\ell+1}{\ell-1}-\binom{2\ell+1}{\ell}<0 .
+\]
+Indeed the three terms defining \(L\) choose \(\ell-1,\ell+1,\ell\)
+singles respectively for the factor coming from \(\widetilde D_E\).
+Hence a monomial with positive coefficient has at least one marked single.
+
+Discard terms with nonpositive coefficient. For each remaining monomial
+\(M\), let \(S\) be its nonempty set of marked singles and replace \(M\)
+by
+\begin{equation}\label{eq:move}
+                       \frac1{|S|}\sum_{v\in S} y_v M .
+\end{equation}
+Denote the resulting polynomial by \(U_E\). This gives a numerical
+upper bound \(L\le U_E|_{y_{i,t}=a_i}\), since the average multiplier
+in \eqref{eq:move} is at least one after substitution.
+
+Fix a degree-\(2j\) monomial \(T\) as in \eqref{eq:catalan}. It can
+receive a contribution only if exactly one double is marked. In that
+case the only possible source is \(T\) divided by this marked variable.
+If \(z\) of the \(2\ell\) singles of \(T\) are marked, the source has
+\(z+1\) marked singles and \(2\ell-z\) unmarked singles. Only the latter
+can appear in \(\widetilde D_E\). Consequently the coefficient of \(T\)
+in \(U_E\) is
+\begin{align}
+ [T]U_E
+   &=\mathbf 1_{\{\text{exactly one marked double in }T\}}\,
+        \frac{[h_{\ell,z}]_+}{z+1}, \qquad [r]_+=\max(r,0),\label{eq:charge}\\
+ h_{\ell,z}
+   &=\binom{2\ell-z}{\ell-1}+\binom{2\ell-z}{\ell+1}
+                        -2\binom{2\ell-z}{\ell}. \label{eq:h}
+\end{align}
+
+\subsection{Averaging the coefficients}
+
+For \(\ell\ge2\), we claim
+\begin{equation}\label{eq:scalar}
+            12\ell [h_{\ell,z}]_+\le z(z+1)C_\ell .
+\end{equation}
+Indeed, the binomial ratios in \eqref{eq:h} give
+\[
+ h_{\ell,z}
+ =\binom{2\ell-z}{\ell-1}
+    \frac{z(z+1)-2(\ell+1)}{\ell(\ell+1)}.
+\]
+This vanishes when \(2\ell-z<\ell-1\) and is nonpositive for
+\(z\le2\). For \(z\ge3\), put
+\[
+ R_z=\binom{2\ell-z}{\ell-1}\bigg/\binom{2\ell}{\ell}.
+\]
+Now \(R_3=\ell/(4(2\ell-1))\le1/6\), and
+\(1-2(\ell+1)/12\le1/2\). For \(z\ge4\) we have
+\(R_z\le R_4=R_3(\ell-2)/(2\ell-3)\le1/12\).
+Thus \(R_z[1-2(\ell+1)/(z(z+1))]_+\le1/12\) in both cases,
+which proves \eqref{eq:scalar}.
+
+Each single of \(T\) is marked with probability \(1/m\). Dropping the
+indicator in \eqref{eq:charge} before averaging gives, for \(\ell\ge2\),
+\begin{equation}\label{eq:avg}
+    \E\bigl([T]U_E\bigr)\le\frac{C_\ell}{12\ell}\E z
+                 =\frac{C_\ell}{6m}.
+\end{equation}
+For \(\ell=0\), \(h_{0,0}=-2\) gives no contribution. For \(\ell=1\)
+the only positive value is \(h_{1,2}=1\). Both singles are marked with
+probability at most \(1/m^2\), since labels with the same first index
+cannot both be marked and labels with different first indices are marked
+independently. Thus the expected coefficient is at most
+\(1/(3m^2)\le C_1/(6m)\).
+
+Every monomial in \(U_E\) has degree \(2j\) and exponents at most two.
+We may therefore sum \eqref{eq:avg} and its two boundary cases over
+all \(T\), after multiplying by their values at \(y_{i,t}=a_i\).
+By \eqref{eq:catalan} this proves \eqref{eq:target}. Finally,
+\eqref{eq:cross} yields
+\[
+      \lc{j}{A+uD}\ge
+            \left(1-\frac{u}{6m}\right)\lc{j}{A}>0
+            \qquad (0\le u<5m).
+\]
+This completes the proof of Lemma~\ref{lem:block} and hence of
+Theorem~\ref{thm:main}.\hfill\(\square\)
+
+\section{The obstruction to ultra-log-concavity}\label{sec:ultra}
+
+For a polynomial of degree \(N\) with positive coefficients \(c_k\),
+ultra-log-concavity means log-concavity of \(c_k/\binom Nk\).
+The following obstruction requires no hypothesis on the zeros of \(P\).
+
+\begin{proposition}\label{prop:ultra}
+If \(a_1=\cdots=a_b=a\) and \(b\ge3\), then \(Q\) fails a Newton
+inequality at \(k=bn-b+2\). In particular \(Q\) has a nonreal zero.
+\end{proposition}
+\begin{proof}
+Put \(N=bn\) and \(r_k=c_k/(\binom Nk a^k)\). Dividing by the geometric
+sequence \(a^k\) preserves the log-concavity inequalities. The summand
+indexed by \(j\) in \eqref{eq:transform} has degree \(N-(b-1)j\).
+Writing \(t=N-b+1\), only \(j=0\) contributes above \(t\), and \(j=1\)
+first contributes at \(t\) when reading down from degree \(N\). Thus
+\[
+     r_t=1+\frac{n}{a\binom{N}{b-1}}>1,
+     \qquad r_{t+1}=r_{t+2}=1.
+\]
+Since \(t+2\le N\), we have \(r_{t+1}^2<r_t r_{t+2}\).
+Newton's inequalities rule out real-rootedness.
+\end{proof}
+
+For instance, one isolated vertex with three leaves gives
+\(1+4x+3x^2+x^3\). Its coefficients are strictly log-concave, but the
+last three normalized coefficients are \(4/3,1,1\).
+
+\section{Strictly unimodal inputs can lose unimodality}\label{sec:corona}
+
+For graphs \(G,J\), the corona \(G\circ J\) attaches a disjoint copy
+of \(J\) to each vertex of \(G\), joining that vertex to every vertex
+of its copy. Put \(F(x)=I(J;x)\). Conditioning on the vertices chosen
+in \(G\) gives the corona identity (see \cite[\S4.2]{Gutman} in
+the reversed polynomial convention)
+\begin{equation}\label{eq:corona}
+ I(G\circ J;x)=F(x)^n I\!\left(G;\frac{x}{F(x)}\right),
+ \qquad n=|V(G)|.
+\end{equation}
+For \(J=\bigsqcup_{i=1}^b K_{a_i}\) this is exactly
+\eqref{eq:transform} on a graph base.
+
+Let \(J\) have at least one vertex. Choose an independent set in \(J\)
+uniformly, including the empty set, and let \(Y\) be its size. Define
+\[
+ q=F(1),\qquad \mu=\E Y=\frac{F'(1)}{q},\qquad
+ \delta=\mu-1,\qquad \sigma^2=\Var Y.
+\]
+Selecting an old vertex replaces a set of mean size \(\mu\) by one
+vertex. Thus \(\delta\) controls the separation between the two
+distributions in the proof below.
+
+\begin{theorem}\label{thm:corona}
+If \(\delta=0\), then \(J\) is a complete graph with one edge removed
+and \(I(G\circ J;x)\) is strictly unimodal for every nonempty graph \(G\).
+If \(\delta\ne0\), put
+\begin{equation}\label{eq:order}
+ M=10240\,q\,\frac{\sigma^2}{\delta^2}+1024 .
+\end{equation}
+For every integer \(n\ge5q(M+448q)\) there is a connected graph \(G\)
+on \(n\) vertices with no induced \(P_4\) and a strictly unimodal
+independence sequence for which \(I(G\circ J;x)\) is not unimodal.
+\end{theorem}
+
+This restricts the test graphs in \cite[Theorem~1.1 and Remark~2.6]{PV}.
+The balanced join appears in \cite[\S5, two parts]{EP} and
+\cite[Lemma~2.4]{PV}. We also use the extra clique and the three
+equal-length intervals from \cite[\S4]{EP}. The next lemma controls
+the shape of the input.
+
+\subsection{The input sequence}
+
+Write \(rK_h\) for \(r\) disjoint copies of \(K_h\), and \(A\vee B\)
+for the join that adds all edges between \(A\) and \(B\).
+
+\begin{lemma}\label{lem:join}
+Let \(q\ge2\), let \(m\ge700\) be divisible by seven, and suppose
+\(q+1\nmid 2m+1\). For integers \(0\le s<5qm\), the graph
+\[
+                G=(2mK_q)\vee(mK_{3q})\vee K_s
+\]
+has a strictly unimodal independence sequence. The last clique is
+omitted if \(s=0\).
+\end{lemma}
+\begin{proof}
+Every nonempty independent set lies in just one part, so
+\begin{equation}\label{eq:join}
+  I(G;x)=(1+qx)^{2m}+(1+3qx)^m-1+sx.
+\end{equation}
+The coefficients at indices \(0,1,2\) increase strictly, since
+\(1<5qm+s<10qm<\binom{2m}{2}q^2\).
+Write \(A_k=\binom{2m}{k}q^k\), \(D_k=\binom mk(3q)^k\) and
+\(j=6m/7\). Up to \(k=m\),
+\[
+ \frac{A_{k+1}}{A_k}\ge \frac{qm}{m+1}>\frac32 .
+\]
+Also \(D_{k+1}/D_k=3q(m-k)/(k+1)>1\) for \(k<j\).
+
+For \(j\le k\le m\), the ratio \(D_k/A_k\) decreases since consecutive
+ratios differ by a factor \(3(m-k)/(2m-k)<1\).
+The binomial probabilities at \(j\) satisfy
+\[
+ \binom mj(6/7)^j(1/7)^{m-j}\le1,\qquad
+ \binom{2m}j(3/7)^j(4/7)^{2m-j}\ge\frac{1}{2m+1}.
+\]
+The second bound holds because \(j\) is a mode of
+\(\Bin(2m,3/7)\), as follows by taking consecutive ratios. Hence
+\[
+ \frac{D_k}{A_k}\le\frac{D_j}{A_j}
+ \le (2m+1)\left(\frac{746496}{823543}\right)^{m/7}<\frac12.
+\]
+The last bound holds at \(m=700\) and decreases thereafter in steps
+of seven, since \(1415\cdot746496<1401\cdot823543\).
+Thus \(A_{k+1}>A_k+D_k\) for \(j\le k\le m\).
+The coefficients increase strictly through \(m+1\).
+Beyond \(m\) only \(A_k\) remains, and its consecutive ratios decrease
+strictly. A ratio of one would give
+\((q+1)(k+1)=q(2m+1)\), contrary to the divisibility assumption.
+\end{proof}
+
+\subsection{The output sequence}
+
+\begin{proof}[Proof of Theorem~\ref{thm:corona}]
+Writing \(F(x)=\sum f_i x^i\) gives
+\[
+      q\delta=-1+\sum_{i\ge2}(i-1)f_i .
+\]
+Thus \(\delta=0\) exactly when \(J\) has one nonedge
+\cite[Lemma~2.5]{PV}. In this case
+\(F(x)=(1+x)^2+(p-2)x\), where \(p=|V(J)|\ge2\).
+By \eqref{eq:corona} the output is a nonnegative linear combination
+of \(x^k(1+x)^{2n-2k}\), \(0\le k\le n\), with the term \(k=0\)
+present. All are symmetric and unimodal about \(n\), and the term
+\(k=0\) increases strictly up to that point. This gives the central peak of Levit and
+Mandrescu \cite[Theorem~2.9]{LM}.
+
+Suppose now \(\delta\ne0\) and fix \(n\) as in the theorem.
+Take the largest multiple of \(112q\) at most \(n/(5q)\), or the
+preceding multiple, as \(m\), choosing one with \(q+1\nmid2m+1\).
+If both failed, \(q+1\) would divide their doubled difference \(224q\),
+hence \(2m\) as well as \(2m+1\). Put \(s=n-5qm\). Then
+\begin{equation}\label{eq:round}
+   m\ge M+224q,\qquad 0\le s<1120q^2<5qm .
+\end{equation}
+Use the graph in Lemma~\ref{lem:join}. It is connected. Each part
+is a disjoint union of cliques, and any induced subgraph meeting two
+or more parts has disconnected complement. Since the complement of
+\(P_4\) is connected, there is no induced \(P_4\).
+
+For \(T_{r,h}=F^n(1+hx/F)^r\), equations
+\eqref{eq:corona} and \eqref{eq:join} give
+\[
+   I(G\circ J;x)=T_{2m,q}+T_{m,3q}+sxF^{n-1}-F^n.
+\]
+At \(x=1\) the first two terms both equal \(W=q^n4^m\), since
+\((1+q/q)^{2m}=(1+3q/q)^m\).
+After division by \(W\), the sum of the absolute coefficients of the
+last two terms together is at most
+\begin{equation}\label{eq:error}
+             (1+s/q)4^{-m}<(1+5m)4^{-m}<1/8 .
+\end{equation}
+
+Read the coefficients of \(T_{r,h}/W\), for either main term, as the
+law of a random size \(Z\). If \(X\) counts selected original vertices,
+the expansion of \(T_{r,h}\) gives
+\[
+  X\sim\Bin\!\left(r,\frac{h}{q+h}\right),\qquad
+  Z\mid X\ \overset{\rm d}{=}\ X+\sum_{i=1}^{n-X}Y_i ,
+\]
+where the \(Y_i\) are independent copies of \(Y\), independent of \(X\).
+For the two choices of \((r,h)\), the means of \(X\) are \(m,3m/4\)
+and the variances are \(m/2,3m/16\). In either case,
+\begin{align*}
+  \E Z&=n\mu-\delta\,\E X,\\
+  \Var Z&=(n-\E X)\sigma^2+\delta^2\Var X
+           \le n\sigma^2+\delta^2m/2 .
+\end{align*}
+Set \(R=m|\delta|/16\), a positive integer because \(q\delta\) is an
+integer and \(112q\mid m\). The two means of \(Z\), in increasing
+order, are \(c\) and \(c+4R\). By Chebyshev's inequality,
+\begin{equation}\label{eq:cheb}
+ \Prob(|Z-\E Z|\ge R)
+ \le \frac{1}{8m}\left(\frac{2048n\sigma^2}{m\delta^2}+1024\right)
+ \le \frac18 .
+\end{equation}
+Indeed, \(n=5qm+s\) makes the expression in parentheses equal to
+\(M+(M-1024)s/(5qm)\), at most \(M+224q\le m\) by \eqref{eq:round}.
+
+Consider the integers in \([t-R,t+R)\) for
+\(t=c,c+2R,c+4R\). Each interval contains \(2R\) integers even when
+\(c\) is nonintegral. Extend all coefficient sequences by zero.
+For the output divided by \(W\), each outer interval has mass greater
+than \(7/8-1/8=3/4\) by \eqref{eq:error} and \eqref{eq:cheb}.
+The middle interval has mass less than \(1/8+1/8+1/8=3/8\).
+Take a minimum in the middle interval and a maximum in each outer
+interval. Comparing averages shows that each maximum is strictly
+larger than the common middle value. This contradicts unimodality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:negative}]
+For \(J=\bigsqcup_i K_{a_i}\), the variable \(Y\) is a sum of independent
+Bernoulli variables with parameters \(a_i/(1+a_i)\). Consequently
+\(\delta\ge b/2-1\ge b/6\) and \(\sigma^2\le b/4\) for \(b\ge3\).
+Theorem~\ref{thm:corona} applies. In fact \(\sigma^2/\delta^2\le9/b\le3\),
+so every order \(n\ge5q(31168q+1024)\) suffices, where
+\(q=\prod_i(1+a_i)\).
+\end{proof}
+
+\section{An explicit example with three leaves}\label{sec:example}
+
+For \(b=3\) and \(a_1=a_2=a_3=1\), the bound just proved gives
+\(n\ge10\,014\,720\). A much smaller example comes from balancing
+two different clique unions at \(x=1/8\), the value of \(x/B(x)\)
+at \(x=1\). Related single-leaf examples include Baker's construction
+reported in \cite[\S6]{EP} and McBee's example \cite{McBee}.
+
+Take
+\[
+ G=(sK_1)\vee\bigl((tK_d)\sqcup(zK_e)\bigr),\qquad
+ (s,t,d,z,e)=(14\,826,930,28,223,30).
+\]
+Here \(n=s+td+ze=47\,556\), and the extension has \(190\,224\) vertices.
+Writing \(p_j=[x^j]I(G;x)\) and \(c_k=[x^k]Q(x)\), integer arithmetic
+gives a unique input peak at \(7413\), with strict increase and decrease
+on the two sides. The output has a strict local minimum at \(k=70\,694\).
+The table gives exact integer lower bounds on the two relative
+increases in units of \(10^{-12}\).
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Position & Index \(i\) & \(\left\lfloor 10^{12}(c_i-c_k)/c_k\right\rfloor\)\\
+\midrule
+\(k-1\) & \(70\,693\) & \(26\,019\)\\
+\(k+1\) & \(70\,695\) & \(2\,403\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here are the details of the certificate. Put \(w_j=[x^j](1+dx)^t(1+ex)^z\).
+Logarithmic differentiation gives \(w_{-1}=0\), \(w_0=1\) and
+\[
+ (j+1)w_{j+1}=(td+ze-(d+e)j)w_j+de(t+z-j+1)w_{j-1}.
+\]
+For \(j>0\), \(p_j=\binom{s}{j}+w_j\). Check \(p_{j+1}>p_j\)
+for \(0\le j\le t+z\), starting with \(p_0=1\). The remaining
+coefficients are binomial with \(s\) even, giving the asserted peak.
+For \(i=k-1,k,k+1\), evaluate the sums
+\[
+ c_i=\sum_{j=0}^s p_j\binom{3(n-j)}{i-j}.
+\]
+With \(h=3(n-j)\), \(v=i-j\), the quotient of the next binomial
+factor by the current one is
+\(v(h-v)(h-v-1)/(h(h-1)(h-2))\). The accompanying program
+\texttt{verify\_joins.py} evaluates these sums using exact divisions.
+
+We make no minimality claim. The input fails log-concavity
+at \(j=1087\), where
+\(\lfloor 10^8p_{1086}p_{1088}/p_{1087}^2\rfloor=104\,505\,775\).
+Thus it leaves a natural question. If the strong independence sequence
+of the base hypergraph is log-concave, must the sequence remain
+log-concave after the same list of pendant edges is attached at every
+vertex?
+
+\paragraph{Reproducibility.}
+The \href{https://github.com/junyii37/combinatorics-notes/tree/main/11-pendants}{companion repository}
+contains the source, integer checks and recorded outputs.
+The proofs in Sections~\ref{sec:group}--\ref{sec:corona} are independent
+of the computer calculations. The checks in \texttt{verify\_mixed.py}
+expand the marked monomials in Section~\ref{sec:estimate} for small
+parameters and enumerate strong independent sets directly. This
+research manuscript has not undergone independent human review.
+
+\clearpage
+\begin{thebibliography}{10}
+\raggedright
+\setlength{\itemsep}{7pt}
+
+\bibitem{EP}
+Anonymous.
+\emph{How large must the private cliques be? Sharp orders for unimodality
+and log-concavity of clique corona independence polynomials}.
+Evidence Press, version 0.1.0-candidate, 2026.
+\href{https://doi.org/10.5281/zenodo.24733843}{doi:10.5281/zenodo.24733843}.
+
+\bibitem{Baylar}
+L. Baylar.
+\emph{Real-rootedness via pendant extensions and clique graphs}.
+Preprint, 2026. \arxiv{2612.40931v1}.
+
+\bibitem{CS}
+M. Chudnovsky and P. Seymour.
+The roots of the independence polynomial of a clawfree graph.
+\emph{J. Combin. Theory Ser. B} \textbf{97} (2007), 350--357.
+\href{https://doi.org/10.1016/j.jctb.2006.06.001}{doi:10.1016/j.jctb.2006.06.001}.
+
+\bibitem{GH}
+D. Galvin and J. Hilyard.
+The independent set sequence of some families of trees.
+\emph{Australas. J. Combin.} \textbf{70} (2018), 236--252.
+\arxiv{1701.02204v4}.
+
+\bibitem{Gutman}
+I. Gutman.
+\href{https://ftp.gwdg.de/pub/EMIS/journals/PIMB/066/n066p005.pdf}{Independent vertex sets in some compound graphs}.
+\emph{Publ. Inst. Math. (Beograd) (N.S.)} \textbf{52}(66) (1992), 5--9.
+
+\bibitem{LM}
+V. E. Levit and E. Mandrescu.
+\emph{On \(f\)-symmetries of the independence polynomial}.
+Preprint, 2013. \arxiv{1303.2564v1}.
+
+\bibitem{McBee}
+J. McBee.
+\emph{Smaller, bipartite, and Lean 4-verified counterexamples to the
+Levit--Mandrescu conjectures for very well-covered graphs}.
+Preprint, 2026.
+\href{https://hexagonmath.org/pdf/2611.01250v1}{Hexagon 2611.01250v1}.
+
+\bibitem{PV}
+M. H. Pham and T. Vu.
+\emph{Universal unimodality of independence polynomials of coronas
+of graphs}. Preprint, 2026. \arxiv{2612.26438v2}.
+
+\bibitem{WZ}
+Y. Wang and B.-X. Zhu.
+On the unimodality of independence polynomials of some graphs.
+\emph{European J. Combin.} \textbf{32} (2011), 10--20.
+\href{https://doi.org/10.1016/j.ejc.2010.08.003}{doi:10.1016/j.ejc.2010.08.003}.
+
+\bibitem{Zhu}
+B.-X. Zhu.
+Clique cover products and unimodality of independence polynomials.
+\emph{Discrete Appl. Math.} \textbf{206} (2016), 172--180.
+\href{https://doi.org/10.1016/j.dam.2016.01.030}{doi:10.1016/j.dam.2016.01.030}.
+
+\end{thebibliography}
+\end{document}

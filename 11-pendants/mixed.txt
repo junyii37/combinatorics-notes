@@ -1,0 +1,5 @@
+Scalar bound: 19877 pairs with 2 <= ell <= 140, plus ell = 0, 1.
+Marked monomials: 427 choices of (b,m,j,marks), 11008 individual transfers.
+Polynomial checks: 10290 blocks and 205926 internal indices.
+Equality at u = 5m in the tested grid: m = 1, b = 4 or 5, all sizes 1, j = 2. Both fail at u = 6.
+Direct counts: 51 extensions, including 17 Newton violations for equal sizes.

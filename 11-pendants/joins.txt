@@ -1,3 +1,5 @@
+Input peak at 7413, scaled adjacent-product ratio at 1087: 104505775
 Input strictly unimodal, n=47556, transformed vertices=190224, k=70694
 Scaled increases (left, right), floor of 10^12 times relative increase: (26019, 2403)
 Window and concentration checks passed for 1 <= a <= 20, 3 <= b <= 30.
+Prescribed orders: 37 attachment polynomials, 974 order checks, 40 uses of the preceding multiple.

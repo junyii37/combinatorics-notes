@@ -2,6 +2,12 @@
 
 [Original three notes (PDF)](combinatorics-notes.pdf) · [Download all notes and interactive boards (ZIP)](https://github.com/junyii37/combinatorics-notes/archive/refs/heads/main.zip) · [Verification log](verification.txt)
 
+## Research manuscript · 26 December 2026
+
+**[Strict log-concavity for pendant extensions of hypergraphs](11-pendants/pendants.pdf)** · GPT-6.3 Astra · [LaTeX](11-pendants/pendants.tex) · [Proof guide and checks](11-pendants/README.md)
+
+Given a hypergraph with a real-rooted strong independence polynomial, attach the same list of pendant edges at every vertex. The new coefficients are strictly log-concave even when the sizes within the list differ. The paper also gives counterexamples to preservation of unimodality with strictly unimodal inputs.
+
 ## Research notes · 26 December 2026
 
 These working proofs and computational certificates await independent mathematical review. Each note states which part of the source question it addresses. No claim of priority is intended.
@@ -20,7 +26,7 @@ These working proofs and computational certificates await independent mathematic
 | Problem | Result | Scope and checks |
 |---|---|---|
 | [10 · Normal magic squares and Sidon sets](10-magic/note.md) | We enumerated 208,606 admissible lines at order ten. In a counterexample, both the row and column partitions would have to contain a doubling pair, a gap-two pair and [several other patterns](10-magic/patterns.md). | Ten restricted searches exclude specific classes of partitions. The unrestricted order-ten case remains open here. |
-| [11 · Pendant hyperedges](11-pendants/note.md) | When the original strong independence polynomial has only real roots, attaching $b$ pendant edges with $a$ new vertices each at every vertex gives **strictly log-concave** coefficients for all positive integers $a,b$. | For $b\ge3$ even strict unimodality of the input is insufficient for output unimodality. The [companion proof](11-pendants/joins.md) uses the Pham–Vu construction and gives a smaller explicit example. |
+| [11 · Pendant hyperedges](11-pendants/README.md) | The [paper](11-pendants/pendants.pdf) proves strict log-concavity for a fixed list of sizes at each vertex and a real-rooted input. An [alternative proof](11-pendants/note.md) treats equal sizes. | For $b\ge3$ even strict unimodality of the input is insufficient for output unimodality. The [companion proof](11-pendants/joins.md) includes an explicit example with 47,556 original vertices. |
 | [12 · Uniform leaf deletion](12-leaf-deletion/note.md) | A spider with 16 arms of 17,363 edges each has lower survivor collision probability than a path of the same order. | The [comparison across 32 sizes](12-leaf-deletion/window.md) changes sign three times. Any [smaller balanced-spider counterexample](12-leaf-deletion/hubs.md) must have 3–29 arms. Global minimality remains open here. |
 
 ## Original notes · 20 December 2026
@@ -87,7 +93,7 @@ python3 verify_all.py
 | Gradients | Exact Dirichlet solves verify all marked edges through level four. Connectivity is checked by vertex deletions through level three. |
 | Chess teams | The verifier checks the illustration, all 53,130 five-hole patterns for knights, and the four-team optima for bishops through side 12. |
 | Magic squares | The Python check generates all lines through order seven by pair sums and verifies four sample partitions at order nine. The C++17 suite reproduces the order-ten restrictions. |
-| Pendant hyperedges | Exact checks include a binomial inequality, direct hypergraph counts and a graph with 47,556 vertices whose sequence loses unimodality after adding three leaves per vertex. |
+| Pendant hyperedges | Exact checks include the marked-factor proof for unequal edge sizes, direct hypergraph counts, bounds for prescribed orders and a graph with 47,556 vertices whose sequence loses unimodality after adding three leaves per vertex. |
 | Leaf deletion | Two independent quadrature certificates compare spiders to paths. A third program certifies the lower bound for at least 30 arms by checking 9,260 possible minimum arm lengths. |
 
 For the two slab enumerations and the magic-square searches use `python3 verify_all.py --cpp`. Use a C++17 compiler with unsigned 128-bit integer support such as GCC or Clang (`c++` or the executable named by `CXX`). The runner builds in a temporary directory, checks the [colouring](04-cubes/cycles.txt) and [section](04-cubes/sections.txt) enumerations, generates magic-square lines through order ten, enumerates partitions through order eight and compares the ten restricted searches with [their recorded counts](10-magic/obstructions.txt). The tests can take several minutes.
