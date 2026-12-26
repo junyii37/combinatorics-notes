@@ -28,6 +28,8 @@ The graph with all its bounded faces is a disk map. Choose $k$ large
 enough and take any $m$ of the indicated edges. This answers Conjecture 2
 and makes no assertion about Conjecture 1.
 
+The [standalone paper](gradients.pdf) gives a different construction with $2m+6$ vertices for every $m$ and a fixed gradient ratio $1/3$. Its [guide](README.md) also describes the counting consequence for simple squared rectangles.
+
 ## The construction
 
 ![A seven-vertex patch. The two marked edges point from y to x and from w to z. Each touches two shaded triangular faces.](patch.svg)

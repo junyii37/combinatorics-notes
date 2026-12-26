@@ -133,6 +133,11 @@ k=2, vertices=23, arrows=8, gradient=1/258*(B-C)
 k=3, vertices=87, arrows=32, gradient=3/17284*(B-C)
 k=4, vertices=343, arrows=128, gradient=3/453806*(B-C)
 
+[08-gradients/verify_ladder.py]
+Disk embedding and exact harmonic equations checked for m=1,...,32,64,128,256,512.
+Every two-vertex deletion checked for m=1,...,32.
+PASS. 36 graphs, 3192 vertices, 1488 marked edges. Common difference (B-C)/3.
+
 [09-chess-teams/verify.py]
 Knights: largest occupied component over 53,130 hole sets {10: 2, 16: 21, 17: 40, 18: 924, 19: 6004, 20: 46139}
 Bishops: diagrams and constructions for n = 1 through 60 passed
