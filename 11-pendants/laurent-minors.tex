@@ -1,0 +1,463 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[sc]{mathpazo}
+\usepackage[margin=30mm,top=28mm,bottom=29mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage{microtype,booktabs,xcolor,enumitem}
+\definecolor{ink}{HTML}{18364A}
+\definecolor{link}{HTML}{006C66}
+\usepackage[colorlinks,linkcolor=link,citecolor=link,urlcolor=link,
+ pdftitle={Minors of powers of a Laurent polynomial},
+ pdfsubject={Strict positivity in every order allowed by the support}]{hyperref}
+\urlstyle{same}
+\linespread{1.03}
+\raggedbottom
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=1pt,topsep=5pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\makeatletter
+\def\ps@paper{%
+  \def\@oddhead{\small\color{ink}\textsc{Minors of powers of a Laurent polynomial}\hfil\thepage}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{paper}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\sv}{\operatorname{var}^{+}}
+\newcommand{\coef}[1]{[x^{#1}]}
+\newcommand{\R}{\mathbb R}
+\newcommand{\subcase}[1]{\par\smallskip\noindent\textbf{\color{ink}#1}\enspace}
+\newcommand{\ints}[2]{[ #1\mathbin{:}#2 ]}
+\newcommand{\mi}[3]{\Delta_{#1}(#2,#3)}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+ {\LARGE\bfseries\color{ink} Minors of powers of a Laurent polynomial\par}
+ \vspace{8pt}
+ {\large Strict positivity in every order allowed by the support\par}
+ \vspace{7pt}
+ {\small\color{link} Research draft \enspace$\cdot$\enspace 26 December 2026
+ \enspace$\cdot$\enspace For independent review}
+\end{center}
+\begin{abstract}
+Let $A(x)=x^{-1}\prod_{i=1}^b(1+a_i x)$ with $b\ge2$ and $a_i>0$.
+We prove that the array $([x^s]A(x)^\ell)_{\ell,s\ge0}$ is totally
+nonnegative. A minor is positive precisely when every diagonal entry
+of the selected submatrix is positive. The proof transfers negative
+coefficients of a polynomial in $A$ to its positive coefficients.
+A symmetry of this transfer gives control of a finite rectangle of
+its matrix at each step of a double induction. A determinant with
+the wrong sign would then give a kernel vector with too few sign changes.
+\end{abstract}
+
+\section{Statement and notation}
+Write
+\[
+ B(x)=\prod_{i=1}^b(1+a_i x)=\sum_{j=0}^b e_jx^j,\quad
+ A(x)=x^{-1}B(x),\quad d=b-1,\quad K_{\ell,s}=\coef{s}A(x)^\ell.
+\]
+Here $b\ge2$, $a_i>0$, $e_j=0$ outside $[0,b]$, and $\ell$ is a
+nonnegative integer. The coefficients at $-\ell\le s\le d\ell$
+are positive and all others vanish. We reserve $K$ for the matrix
+on nonnegative row and column indices.
+
+For increasing index lists $I=(i_1,\ldots,i_p)$ and
+$J=(j_1,\ldots,j_p)$ let $\mi{M}{I}{J}=\det M[I,J]$.
+Write $[k]=\{1,\ldots,k\}$ and $\ints{u}{v}=\{u,u+1,\ldots,v\}$.
+A matrix is \emph{totally nonnegative} if all its finite minors are
+nonnegative. A minor is \emph{solid} if both index lists are consecutive.
+
+\begin{theorem}\label{thm:main}
+The matrix $K$ is totally nonnegative. In every order,
+\[
+ \mi{K}{I}{J}>0
+ \quad\Longleftrightarrow\quad j_h\le d i_h
+ \quad\text{for all } 1\le h\le p.
+\]
+In particular, every solid minor whose upper left entry is positive
+has positive determinant.
+\end{theorem}
+
+The negative powers matter even though the theorem concerns only
+nonnegative columns. Multiplication by $A$ can bring a negative power
+back to a positive one. To control this boundary we first record three
+finite matrix facts.
+
+\section{Minors and sign changes}
+Consider a nonnegative matrix in which the positive positions of row $i$
+form an interval $[L_i,R_i]$, with both endpoints nondecreasing in $i$.
+Call a minor \emph{admissible} when every diagonal position of the
+selected submatrix is positive. Every inadmissible minor vanishes.
+For instance, $j_h>R_{i_h}$ makes the first $h$ selected rows zero
+from column $h$ of the submatrix onward. The other violation is analogous.
+
+\begin{lemma}[Filling gaps]\label{lem:gaps}
+If every admissible solid minor is positive, then every admissible minor
+is positive. If the admissible minors on consecutive rows and arbitrary
+columns are already positive, it suffices to fill row gaps.
+\end{lemma}
+\begin{proof}
+Induct on the order $p$, then on the sum of the spans of $I$ and $J$.
+The case $p=1$ is immediate. If for some $h<p$ we have
+$j_h<L_{i_{h+1}}$ or $j_{h+1}>R_{i_h}$, a zero block makes the
+determinant a product of two smaller admissible ones. Otherwise both
+immediate off-diagonals of the submatrix are positive.
+
+Suppose the selected rows have a gap. Let $x=i_1$, $y=i_p$, take
+an unused row $u$ strictly between $x$ and $y$, and put
+$F=I\setminus\{x,y\}$, $J'=J\setminus\{j_p\}$. Write $D$ for the
+minor of the given matrix and concatenate indices to denote sorted union.
+The determinant exchange identity gives
+\begin{equation}\label{eq:exchange}
+\begin{aligned}
+ D(Fxy,J)D(Fu,J')={}&D(Fxu,J)D(Fy,J')\\
+                    &+D(Fuy,J)D(Fx,J').
+\end{aligned}
+\end{equation}
+For a proof, keep the rows in $F$ first and restrict to the columns in
+$J$. If these $p-2$ rows are dependent every term vanishes. Otherwise
+quotient by their span. The two determinants with one or two extra
+rows now give a linear form $\lambda$ and an alternating form $\omega$
+on a plane. Apply
+$\omega(x,y)\lambda(u)=\omega(x,u)\lambda(y)+\omega(u,y)\lambda(x)$.
+Sorting the rows introduces the same sign in each product.
+
+All the other minors in \eqref{eq:exchange} are admissible, since the
+indices move by at most one selected position and the two adjacent
+diagonals are positive. The two new minors of order $p$ have smaller
+row span. The induction proves the claim for a row gap. Transposition
+handles a column gap. In this last version all smaller minors use the
+first $p-1$ of the selected rows, a fact we will use later.
+\end{proof}
+
+\begin{lemma}[Initial rows and columns]\label{lem:flags}
+Suppose the matrix has the interval support above and all available
+main diagonal entries are positive. If every admissible minor on the
+first $k$ rows or the first $k$ columns is positive for each $k$, then
+all admissible minors are positive.
+\end{lemma}
+\begin{proof}
+It suffices to work with a finite rectangle. Trailing zero rows or
+columns can be removed. The positive leading principal minors give
+Gaussian elimination without row exchanges, hence a factorization
+$M=LDU$ with $D$ positive diagonal of size the smaller dimension.
+The factors $L$ and $U$ are respectively unit lower and upper
+trapezoidal. A minor of $U$ on the first $k$ rows equals the
+corresponding minor of $M$ divided by $\prod_{i=1}^k D_{ii}$.
+The analogous statement holds for $L^{\mathsf T}$ and $M^{\mathsf T}$.
+
+For $j\ge i$, the entry $U_{ij}$ is the first-$i$-row minor of $U$
+on columns $1,\ldots,i-1,j$. Hence its row support is $[i,R_i]$.
+For an admissible minor of $U$ on consecutive rows beginning at $i$,
+adjoin the first $i-1$ rows and the first $i-1$ columns. This adds
+a unit triangular block and preserves the determinant. The enlarged
+minor is positive by the initial-row hypothesis. Lemma~\ref{lem:gaps}
+fills the row gaps. The same argument applies to $L^{\mathsf T}$.
+
+Cauchy--Binet gives nonnegative minors of $M$. For an admissible
+minor, use the strictly increasing intermediate indices
+$t_h=\min(i_h,j_h)$. If $t_h=i_h$, the position in $L$ is diagonal
+and the one in $U$ is positive since $j_h\le R_{i_h}$. If $t_h=j_h$,
+use the transposed argument. Thus this summand is positive.
+\end{proof}
+
+Let $\sv(v)$ be the maximum number of sign changes in a finite real
+list $v$ after assigning signs freely at all zeros, including endpoints.
+For a nonzero Laurent polynomial use the list between its lowest and
+highest nonzero exponents, inclusive.
+
+\begin{lemma}[Kernel variation]\label{lem:kernel}
+Let $M$ be an $m\times n$ totally nonnegative matrix of rank $m$.
+Every nonzero $v\in\ker M$ satisfies $\sv(v)\ge m$.
+\end{lemma}
+\begin{proof}
+First suppose all minors are strictly positive. Delete the zero entries
+of $v$ and group its remaining entries into runs of constant sign.
+If there were only $q\le m$ runs, sum the columns of $M$ in each run
+with weights $|v_i|$. The resulting $q$ columns have positive determinant
+on the first $q$ rows by multilinearity. This contradicts their signed
+dependence.
+
+For the general case let $T$ be the $n\times n$ upper shift, with ones
+just above the diagonal, and put
+\[
+ P_\varepsilon=(I+\varepsilon T^{\mathsf T})^n(I+\varepsilon T)^n
+ \qquad (\varepsilon>0).
+\]
+The bidiagonal factors have nonnegative minors since the only possible
+nonzero permutation in a minor is the increasing one. Every minor of
+$(I+\varepsilon T)^n$ on the first $k$ rows is positive. Indeed for
+target columns $j_1<\cdots<j_k$ take intermediate indices
+$\min(h+t,j_h)$ for $1\le h\le k$ after $t$ factors. Each step gives
+a positive minor. Cauchy--Binet through $[k]$ now gives strict positivity
+of all minors of $P_\varepsilon$.
+
+Every subset of the rows of $M$ is independent. Thus Cauchy--Binet also
+gives strict positivity of all minors of $MP_\varepsilon$.
+Apply the first paragraph to $P_\varepsilon^{-1}v\to v$. Signs at the
+nonzero entries of $v$ stabilize, so its zeros admit an assignment with
+at least $m$ changes.
+\end{proof}
+
+\section{Recovering the positive coefficients}
+Set
+\[
+ H(x,z)=\sum_{i,j\ge1} e_{i+j} x^i z^j,\qquad
+ G_{u,t}=t[x^u z^t]\sum_{k\ge1}\frac{H(x,z)^k}{k}
+ \quad(u,t\ge1).
+\]
+Only finitely many terms contribute to each coefficient. We call $G$
+the transfer matrix.
+
+\begin{lemma}\label{lem:transfer}
+If $X$ is a polynomial in $A$ and $X_j=\coef{j}X$, then
+\begin{equation}\label{eq:transfer}
+ X_u=\sum_{t\ge1}G_{u,t}X_{-t}\qquad(u\ge1).
+\end{equation}
+The entries of $G$ are nonnegative, with
+\[
+ G_{u,t}>0\quad\Longleftrightarrow\quad u\le dt\ \text{ and }\ t\le du.
+\]
+For every increasing list $J$ of $k$ positive integers,
+\begin{equation}\label{eq:flags}
+ \mi{G}{J}{[k]}=\mi{K}{[k]}{J},\qquad
+ \mi{G}{[k]}{J}=\frac{\prod_{j\in J}j}{k!}\mi{K}{[k]}{J}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Define the monic polynomial $F_t(v)=-t[z^t]\log(B(z)-vz)$ of degree $t$.
+The factorization
+\[
+ B(z)-zA(x)=(1-z/x)(1-H(x,z))
+\]
+holds coefficientwise. Taking formal logarithms in $z$ yields
+\[
+ F_t(A(x))=x^{-t}+\sum_{u\ge1}G_{u,t}x^u .
+\]
+The constant polynomial and the $F_t$ form a basis. In this basis the
+coefficient of $F_t$ for the polynomial defining $X$ is $X_{-t}$,
+which proves \eqref{eq:transfer}.
+
+Each monomial of $H$ has both exponents in $[1,d]$. Conversely, if
+$t\le u\le dt$, express $u$ as a sum of $t$ integers between one and $d$.
+The corresponding terms $e_{i+1}x^i z$ give a positive contribution
+from $H^t$. Symmetry supplies the other half of the support statement
+and gives $uG_{u,t}=tG_{t,u}$.
+
+On positive powers of $x$, passage from $A,\ldots,A^k$ to
+$F_1(A),\ldots,F_k(A)$ is a unit lower triangular row operation.
+This proves the first equality in \eqref{eq:flags} after transposition.
+The weighted symmetry gives the second one.
+\end{proof}
+
+\begin{lemma}\label{lem:factor}
+For $a>0$ and a nonzero Laurent polynomial $Y$,
+$\sv((1+ax)Y)\le\sv(Y)$.
+\end{lemma}
+\begin{proof}
+Assign signs to the output to maximize the number of changes.
+For each output $Y_i+aY_{i-1}$, select a nonzero parent with the
+assigned sign if either parent is nonzero. This is possible even for
+a zero output, since its nonzero parents have opposite signs.
+If both parents vanish, assign the desired sign to $Y_i$ and select it.
+Such a zero is internal and can be selected this way only once.
+The selected indices are nondecreasing, and repeated selections of
+the same index have the same sign. Assign the unused zeros arbitrarily.
+The input list then contains all the changes of the output.
+\end{proof}
+
+\section{Induction for the positive columns}\label{sec:ind}
+First restrict to $i,j\ge1$. We prove positivity of all admissible
+minors by induction on the greatest row $N$. Row 1 is immediate.
+Fix $N\ge2$ and assume the assertion through row $N-1$ for all
+positive columns. For this $N$, prove all admissible solid minors
+ending at row $N$ in order of increasing first column $s\ge1$,
+taking all sizes together. Size one is automatic. After the solid
+minors are established, Lemma~\ref{lem:gaps} supplies all minors
+through row $N$.
+
+\subsection{The rectangle available at column \texorpdfstring{$s$}{s}}
+At this step only solid minors beginning at columns strictly less
+than $s$ have been proved for greatest row $N$. Put $L=N+s-2$.
+
+\begin{proposition}\label{prop:rect}
+At this stage of the induction the rectangle $G[[L],[N]]$ is totally
+nonnegative, with every admissible minor positive.
+\end{proposition}
+\begin{proof}
+The support intervals of Lemma~\ref{lem:transfer} have nondecreasing
+endpoints, and the diagonal entries are positive.
+We may discard trailing zero rows or columns. Apply
+Lemma~\ref{lem:flags} and the identities \eqref{eq:flags}. For an
+initial minor of order $k<N$ the required admissible minor of $K$
+is positive by the outer induction. Indeed an increasing positive
+list $J$ has $j_h\ge h$, so admissibility in either orientation
+is exactly $j_h\le dh$.
+
+Order $N$ can occur only if $L\ge N$, or $s\ge2$. We need only
+\begin{equation}\label{eq:lastflag}
+ \mi{K}{[N]}{J}>0
+ \qquad\text{for admissible }J\subseteq[L],\quad |J|=N.
+\end{equation}
+For consecutive $J$ the first index is at most $L-N+1=s-1$, so the
+inner induction applies. For general $J$ induct on its span, as in the
+column version of Lemma~\ref{lem:gaps}. All the smaller minors in
+\eqref{eq:exchange} then use rows $1,\ldots,N-1$. The two new minors
+of order $N$ stay in $[L]$ and have smaller span.
+
+It remains to handle a block split in this argument, which can occur
+only when $j_{h+1}>dh$ for some $h<N$. The upper left block is covered
+by the outer induction. The lower right block begins at a column
+strictly greater than $d$. At every such column the recurrence is
+\begin{equation}\label{eq:step}
+ K_{i,j}=\sum_{t\ge1}K_{i-1,t}\,e_{j-t+1},\qquad j>d.
+\end{equation}
+Indeed $t\ge j-d>0$ for every nonzero summand. The matrix
+$(e_{j-t+1})_{t,j\ge1}$ is totally nonnegative. The bi-infinite
+coefficient matrix $(e_{v-t})_{t,v\in\mathbb Z}$ is the product of the
+upper bidiagonal matrices for $1+a_i x$, and we select $v=j+1$.
+All sums relevant to a fixed minor are finite.
+
+Apply Cauchy--Binet to \eqref{eq:step} on the lower right block.
+The minors after shifting the rows down by one in index are known by
+the outer induction. All terms are nonnegative, and the intermediate
+indices $j-d$ give a positive term. The shifted minor is admissible
+since $j-d\le d(i-1)$ on its diagonal, and the coefficient minor is
+triangular with diagonal $e_b$. This proves \eqref{eq:lastflag} and
+completes the rectangle argument.
+\end{proof}
+
+\subsection{The sign bound}
+Take an admissible solid minor on rows $\ell,\ldots,N$ beginning
+at column $s$, and write $m=N-\ell\ge1$. Thus $m\le N-1$ and
+$s\le d\ell$. Replace the last column of the minor by the indicated
+powers of $A$, forming the Laurent polynomial
+\begin{equation}\label{eq:X}
+ X(x)=\det\begin{pmatrix}
+ K_{\ell,s}&\cdots&K_{\ell,s+m-1}&A^\ell\\
+ \vdots&&\vdots&\vdots\\
+ K_{N,s}&\cdots&K_{N,s+m-1}&A^N
+ \end{pmatrix}
+ =A^\ell P_m(A).
+\end{equation}
+The leading coefficient of $P_m$ is the admissible minor on rows
+$\ell,\ldots,N-1$ and columns $s,\ldots,s+m-1$, positive by the
+outer induction. In particular $X_{-N}$ and $X_{dN}$ are positive.
+The entries
+\[
+ X_s=\cdots=X_{s+m-1}=0
+\]
+vanish by repeated columns, and $X_{s+m}$ is the desired determinant.
+
+\begin{lemma}\label{lem:bound}
+Let $m\ge1$. If all admissible minors using rows in $[m]$ and positive
+columns of $K$ are positive, then for every degree-$m$ polynomial $P_m$
+with positive leading coefficient and every $\ell\ge0$,
+\[
+ \sv\big(A^\ell P_m(A)\big)\le2m .
+\]
+\end{lemma}
+\begin{proof}
+The list of coefficients of $P_m(A)$ on exponents $1,\ldots,dm$
+is a linear combination of rows $1,\ldots,m$ of $K$ on these columns.
+Its last entry is positive. Suppose some assignment of signs at zeros
+produces at least $m$ changes. Take $m+1$ alternating positions
+$j_1<\cdots<j_{m+1}=dm$, using the last $m+1$ sign runs.
+
+Let $h$ be the largest $i\in[m]$ with $j_i>di$, or zero if there is
+none. Necessarily $h<m$. The first $h$ rows vanish on columns
+$j_{h+1},\ldots,j_{m+1}$. On rows $h+1,\ldots,m$ these columns have
+nonnegative maximal minors. The first $m-h$ columns among them give
+a positive determinant since $j_i\le di$ for $h<i\le m$.
+Thus the alternating vector of maximal minors, formed by deleting
+one column at a time, is in the right kernel and has nonzero last entry.
+Its scalar product with the selected coefficient list cannot vanish.
+Every nonzero product has the same sign, and the last product is
+nonzero. This contradicts the row combination above.
+
+Consequently the positive exponents contribute at most $m-1$ changes.
+The $m+1$ positions from $-m$ to zero and the junction at exponent one
+contribute at most $m+1$ more. Apply Lemma~\ref{lem:factor} to the
+factors of $B^\ell$ and shift exponents by $-\ell$.
+\end{proof}
+
+\subsection{Closing both inductions}
+Suppose $X_{s+m}\le0$. Since $s+m\le dN$ and $X_{dN}>0$, we must
+have $s+m<dN$. Assign alternating signs to positions $s,\ldots,s+m$,
+ending with a minus. These positions give $m$ changes, followed by
+at least one further change before the last positive coefficient.
+By Lemma~\ref{lem:bound}, the negative coefficients in reverse order
+therefore satisfy
+\begin{equation}\label{eq:z}
+ z=(X_{-1},\ldots,X_{-N})^{\mathsf T},\qquad z_N>0,\qquad
+ \sv(z)\le m-1 .
+\end{equation}
+This bound allows arbitrary signs at the zeros of $z$ because all
+such positions are internal to the full Laurent list.
+
+By \eqref{eq:transfer} we have
+\[
+ G[\ints{s}{s+m-1},[N]]\,z=0 .
+\]
+This matrix belongs to the rectangle of Proposition~\ref{prop:rect},
+as $s+m-1\le N+s-2$. It has full row rank. Indeed, take the $m$
+columns $\lceil s/d\rceil+j$ for $0\le j<m$. They lie in $[N]$ since
+$\lceil s/d\rceil\le\ell$, and the diagonal inequalities
+\[
+ s+j\le d(\lceil s/d\rceil+j),\qquad
+ \lceil s/d\rceil+j\le d(s+j)
+\]
+show admissibility. Lemma~\ref{lem:kernel} contradicts \eqref{eq:z}.
+We have proved the solid minors at $s$ without using later starting
+columns. This completes the induction on $s$, and then the induction
+on $N$ by Lemma~\ref{lem:gaps}.
+
+\section{The zeroth column and row}
+The result for positive columns has the following consequence.
+
+\begin{corollary}\label{cor:G}
+The transfer matrix $G$ is totally nonnegative. A minor on increasing
+indices $(u_h)$ and $(t_h)$ is positive precisely when $u_h\le dt_h$
+and $t_h\le du_h$ for each $h$.
+\end{corollary}
+\begin{proof}
+Apply \eqref{eq:flags} and Lemma~\ref{lem:flags} to every finite
+leading rectangle, using only the result of Section~\ref{sec:ind}.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+For solid minors beginning at $s=0$ and with $\ell\ge1$, induct on
+the greatest row $N$. Size one is immediate. For $m=N-\ell\ge1$
+form $X$ as in \eqref{eq:X}. Its leading cofactor is positive by this
+induction. Lemma~\ref{lem:bound} still applies, since its hypothesis
+uses positive columns only. If $X_m\le0$, the same alternating sign
+assignment gives \eqref{eq:z}.
+
+The transfer now gives
+\[
+ G[[m],[N]]z=(0,\ldots,0,X_m)^{\mathsf T}.
+\]
+By Corollary~\ref{cor:G} the matrix is totally nonnegative and its
+leading $m$-row square has positive determinant. If $X_m=0$,
+Lemma~\ref{lem:kernel} is already a contradiction. If $X_m<0$, append
+the column $(0,\ldots,0,1)^{\mathsf T}$ at the right and the coordinate
+$-X_m$ at the end of $z$. The enlarged matrix stays totally
+nonnegative by expansion along the new column. Its new kernel vector
+has the same upper variation, since its last two coordinates are
+positive. Lemma~\ref{lem:kernel} again gives a contradiction.
+
+Finally, the zeroth row has its only positive entry at column zero.
+An admissible solid minor containing this row expands to a positive
+minor on positive rows and columns, or is the entry $K_{0,0}=1$.
+All admissible solid minors are now positive.
+Lemma~\ref{lem:gaps} proves the assertion for arbitrary index lists.
+\end{proof}
+\end{document}

@@ -1,0 +1,3 @@
+PASS: cycles of orders 4 through 11 by separation
+PASS: cycles of orders 12 through 202, grid 1/32
+Integral lower bound times 10^9, rounded down: 513396

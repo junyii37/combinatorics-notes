@@ -1,0 +1,10 @@
+n=2 all=2 connected=1 deg1=1 universal=0 certified=0 maxK=0
+n=3 all=4 connected=2 deg1=1 universal=1 certified=0 maxK=0
+n=4 all=11 connected=6 deg1=3 universal=2 certified=1 maxK=2
+n=5 all=34 connected=21 deg1=10 universal=7 certified=4 maxK=3
+n=6 all=156 connected=112 deg1=51 universal=23 certified=38 maxK=4
+n=7 all=1044 connected=853 deg1=346 universal=122 certified=385 maxK=5
+n=8 all=12346 connected=11117 deg1=3675 universal=888 certified=6554 maxK=7
+n=9 all=274668 connected=261080 deg1=63308 universal=11302 certified=186470 maxK=8
+n=10 all=12005168 connected=11716571 deg1=1908362 universal=262322 certified=9545887 maxK=11
+PASS

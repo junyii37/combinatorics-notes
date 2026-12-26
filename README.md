@@ -4,6 +4,15 @@
 
 ## Research manuscripts · 26 December 2026
 
+**[Pendant extensions with unequal sizes](11-pendants/mixed-ordinary.pdf)** · [Proof guide and checks](11-pendants/README.md) · [All-order determinant theorem](11-pendants/laurent-minors.pdf)
+
+A log-concave strong independence sequence becomes strictly log-concave after attaching a common list of pendant edges of arbitrary sizes at every vertex. The numerical version includes a deletion bound. A rational certificate covers the continuous parameters. A [separate argument](11-pendants/mixed-lc.pdf) handles equal sizes without enumeration.
+
+**[Finishing matrices and tree reconstruction](06-finishing/README.md)** · [Component certificate](06-finishing/certificate.md)
+
+A labelled tree with at most 21 leaves is determined among all connected simple graphs on the same labels. The unrestricted case remains open here. These manuscripts are research drafts for independent review. The new checks for topics 06 and 11 are documented in their respective directories.
+
+
 **[Minimal rules for three-move subtraction games](07-subtraction/subtraction.pdf)** · [LaTeX](07-subtraction/subtraction.tex) · [Proof guide and checks](07-subtraction/README.md)
 
 Every three-move game has only inclusion-minimal realizations of size at most five, even with a positive preperiod. This gives a negative answer to [Liu's question](https://arxiv.org/pdf/2612.40476v1#page=4). The paper classifies these tables, counts them by size and proves a sharp worst-case bound of $(8/25)C^2+O(C)$ on the heap index needed to recover them from initial data, for largest move at most $C$.
@@ -28,7 +37,7 @@ These working proofs and computational certificates await independent mathematic
 |---|---|---|
 | [04 · Cubes built from slabs](04-cubes/cycles.md) | For $n\le 10$ the only feasible pairs of slab count and cube side are $(1,1)$ and $(3,6)$. | [An independent section argument through nine](04-cubes/note.md). Whether infinitely many sizes work remains open here. |
 | [05 · Entropy of weighted Bernoulli sums](05-entropy/note.md) | For arbitrary positive real weights and independent Bernoulli variables with common parameter $0<p<1$, exact rational bounds give $-p(1-p)H''(p)>1$ in nats for $2\le n\le6$. | [Four variables by hand](05-entropy/four.md) and [a sufficient condition in any dimension](05-entropy/sparse.md). |
-| [06 · Last vertex of a random walk](06-finishing/note.md) | The finishing matrix reconstructs a labelled tree within the class of trees. In any connected simple graph it determines [every edge incident to a cut vertex](06-finishing/cuts.md). | [Comparing a tree to arbitrary graphs](06-finishing/extension.md) gives uniqueness for trees with at most 15 leaves. The general question remains open here. |
+| [06 · Last vertex of a random walk](06-finishing/note.md) | The finishing matrix reconstructs a labelled tree within the class of trees. In any connected simple graph it determines [every edge incident to a cut vertex](06-finishing/cuts.md). | [The extended certificate](06-finishing/README.md) gives uniqueness for trees with at most 21 leaves. The general question remains open here. |
 | [07 · Subtraction games](07-subtraction/README.md) | All three-move tables, including positive preperiods, have the same minimal realizations for outcomes and for nim values. The sharp maximum size is five. | [Original pure-period proof](07-subtraction/note.md) and [exact counts](07-subtraction/counts.md). |
 | [08 · Equal harmonic gradients](08-gradients/note.md) | The recursively constructed 3-connected disk map has $`2\cdot4^{k-1}`$ marked edges with identical oriented gradients for every boundary assignment. | [Nie, Conjecture 2](https://arxiv.org/pdf/2612.40591v1#page=19) and the [four insertion faces](08-gradients/patch.svg). |
 | [09 · Nonattacking teams](09-chess-teams/note.md) | Four teams can place exactly $\lfloor n^2/6\rfloor$ bishops per team at optimum. Five teams on a $5\times5$ board can place exactly three knights each. | The [bishop conjecture on Friedman's page](https://erich-friedman.github.io/mathmagic/0305.html) predicts 22 on side 12. The [illustrated construction](09-chess-teams/teams.svg) places 24. |
@@ -102,7 +111,7 @@ python3 verify_all.py
 | Entropy | The checker enumerates all equality patterns and certifies every parameter interval by rational arithmetic. It also checks the sparse examples. |
 | Finishing matrices | The programs reconstruct 200 trees through order ten, test recovery of edges incident to cut vertices on 771 connected labelled graphs through order five and exclude 787 candidate types of sibling components. |
 | Subtraction games | The default run checks local certificates through maximum move 40, enumerates prefix fits through 20 and compares 7,658 minimal tables across 168 two-part words. The older pure-period test runs through 36. |
-| Gradients | Exact Dirichlet solves verify all ladder rungs for 36 choices of $m$ through 512. The earlier recursive construction is checked through level four. Vertex deletions test connectivity for $mle32$ and through level three, respectively. |
+| Gradients | Exact Dirichlet solves verify all ladder rungs for 36 choices of $m$ through 512. The earlier recursive construction is checked through level four. Vertex deletions test connectivity for $m\le32$ and through level three, respectively. |
 | Chess teams | The verifier checks the illustration, all 53,130 five-hole patterns for knights, and the four-team optima for bishops through side 12. |
 | Magic squares | The Python check generates all lines through order seven by pair sums and verifies four sample partitions at order nine. The C++17 suite reproduces the order-ten restrictions. |
 | Pendant hyperedges | Exact checks include 412,300 polynomial certificates for log-concave inputs, the marked-factor proof for unequal edge sizes, direct hypergraph counts, bounds for prescribed orders and a graph with 47,556 vertices whose sequence loses unimodality after adding three leaves per vertex. |

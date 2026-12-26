@@ -1,0 +1,9 @@
+  comparison outputs: 15669
+  lists: 328
+  minors of order 2: 45548
+  minors of order 3: 34489
+  minors of order 4: 24963
+  minors of order 5: 16970
+  minors of order 6: 10510
+  transfer identities: 98112
+PASS. Laurent coefficients, transfer, consecutive minors and sampled inputs.

@@ -1,0 +1,3 @@
+K: 205904 minors, 203664 gapped, 113157 positive, 92747 zero.
+G: 205904 minors, 203664 gapped, 100374 positive, 105530 zero.
+PASS. All orders 1 to 8, both support tests and the triangular transfer.

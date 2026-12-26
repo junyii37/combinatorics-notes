@@ -1,0 +1,974 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[sc]{mathpazo}
+\usepackage[margin=30mm,top=28mm,bottom=29mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage{microtype,booktabs,xcolor,enumitem}
+\definecolor{ink}{HTML}{18364A}
+\definecolor{link}{HTML}{006C66}
+\usepackage[colorlinks,linkcolor=link,citecolor=link,urlcolor=link,
+ pdftitle={Pendant extensions with unequal sizes},
+ pdfsubject={Strict log-concavity from ordinary log-concavity and a deletion bound}]{hyperref}
+\urlstyle{same}
+\linespread{1.03}
+\raggedbottom
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=1pt,topsep=5pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\makeatletter
+\def\ps@paper{%
+  \def\@oddhead{\small\color{ink}\textsc{Pendant extensions with unequal sizes}\hfil\thepage}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{paper}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\sv}{\operatorname{var}^{+}}
+\newcommand{\coef}[1]{[x^{#1}]}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\subcase}[1]{\par\smallskip\noindent\textbf{\color{ink}#1}\enspace}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pin}[1]{p_{#1}^{\rm in}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+ {\LARGE\bfseries\color{ink} Pendant extensions with unequal sizes\par}
+ \vspace{8pt}
+ {\large Strict log-concavity from an ordinary log-concave input\par}
+ \vspace{7pt}
+ {\small\color{link} Research draft \enspace$\cdot$\enspace 26 December 2026
+ \enspace$\cdot$\enspace Computer-assisted proof for review}
+\end{center}
+\begin{abstract}
+Attaching a common list of pendant edges at every vertex of a hypergraph
+makes its strong independence sequence strictly log-concave whenever
+the initial sequence is log-concave. The list may have any length and
+its entries may differ. We prove a numerical version with a deletion
+bound in place of the underlying set system. The argument uses two
+exponential tilts. The first gives necessary local inequalities for a
+failure of strict log-concavity. The second turns such a failure into
+a comparison between two sums of probabilities for a walk and their
+omitted tails. A rational interval certificate connects the two
+estimates for all orders and all real weights at least
+one. Both the low-degree argument and the required determinant inequalities
+are included.
+\end{abstract}
+
+\section{Statement and structure of the proof}
+Let $n,b\ge1$ be integers. Let $\pin{0}=1$, let $\pin{j}>0$ through
+some degree at most $n$, and put $\pin{j}=0$ thereafter.
+For real $a_1,\ldots,a_b\ge1$ set
+\begin{equation}\label{eq:q}
+ B(x)=\prod_{i=1}^b(1+a_i x),\quad
+ Q(x)=\sum_{j=0}^n \pin{j} x^j B(x)^{n-j}=\sum_{k=0}^{bn} c_k x^k .
+\end{equation}
+All these $c_k$ are positive, by the summand $B^n$.
+\begin{theorem}\label{thm:main}
+Suppose $(\pin{j})$ is log-concave, allowing equality, and satisfies
+the deletion bound
+\begin{equation}\label{eq:down}
+ (j+1)\pin{j+1}\le(n-j)\pin{j}\qquad (0\le j<n).
+\end{equation}
+Then $c_k^2>c_{k-1}c_{k+1}$ for $1\le k<bn$.
+\end{theorem}
+
+\begin{corollary}\label{cor:hyper}
+Let a nonempty finite hypergraph have log-concave counts of strong
+independent sets by size. At each vertex attach $b$ edges, with
+$a_i$ new private vertices in the $i$th edge. Use the same list at
+all vertices and disjoint private sets. The resulting counts are
+strictly log-concave at all interior indices.
+\end{corollary}
+\begin{proof}
+A strong independent set meets each edge in at most one vertex.
+Let $\pin{j}$ count these sets on the $n$ old vertices. Count pairs
+of nested sets of sizes $j,j+1$ to get \eqref{eq:down}. A chosen old
+vertex rules out all its private vertices. At an unchosen old vertex
+at most one private vertex may be used in each edge. This gives
+\eqref{eq:q}.
+\end{proof}
+
+For equal sizes the transformation occurs in Baylar
+\cite[Theorem~3.2 and Section~7]{baylar}. Its zeros need not all be
+real. The earlier paper \cite{pendants} treats real-rooted inputs and
+gives counterexamples for strictly unimodal inputs. A companion proof
+\cite{mixed} handles equal weights under the present hypotheses
+without a computer. Theorem~\ref{thm:main} covers unequal weights
+without a restriction on $n$ or $b$. A different list at each vertex
+would give a different transformation.
+
+\subcase{Example.}
+The star $K_{1,4}$ has polynomial $(1+x)^4+x$ with coefficients
+$1,5,6,4,1$. These are log-concave. Dividing by $\binom5j$ gives
+$1,1,3/5,2/5,1/5,0$, which fails log-concavity at $j=2$.
+For the list $(1,2,3)$, the new counts at sizes $8,9,10,11$ are
+$1\,531\,823$, $2\,019\,815$, $2\,017\,379$, $1\,506\,486$.
+The theorem applies to this star for every list, including this one
+with its two nearly equal largest terms.
+
+\subcase{Guide to the proof.}
+By Appendix~\ref{app:lower}, only $b\ge3$, $k=n+s$ with
+$1\le s<(b-1)n$ remains. Put
+\[
+ K_{\ell,j}=[x^{\ell+j}]B(x)^\ell,\qquad
+ c_{n+j}=\sum_{\ell=0}^n \pin{n-\ell} K_{\ell,j}.
+\]
+The consecutive minor theorem in Appendix~\ref{app:minor} will be
+used for the columns at $s-1,s,s+1$. It gives monotone ratios
+and a convex interpolation, including when the first column index is
+zero.
+
+\begin{enumerate}
+\item At the tilt making $K_{n,s-1}$ and $K_{n,s}$ equal after scaling,
+a failed inequality forces a lower bound on the variance of column
+ratios. The deletion bound gives upper bounds in the opposite direction.
+Section~\ref{sec:boundary} settles $s=1$ this way.
+\item At the tilt making $c_{n+s-1}$ and $c_{n+s}$ equal after scaling,
+the input can be compared to geometric weights. Section~\ref{sec:green}
+proves strictness on an explicit parameter region.
+\item Section~\ref{sec:join} proves that any putative failure for $s\ge2$
+must fall in that region. This last step uses
+\texttt{verify\_ordinary.py}. Its subdivisions are in two continuous
+parameters. The sizes $n,b$ range over finite and infinite bands.
+\end{enumerate}
+
+\section{Bernoulli sums and ratios}\label{sec:bernoulli}
+Let $g_m$ be the probability of $m$ successes in $N$ independent
+Bernoulli trials with parameters $p_i\in(0,1)$ and $q_i=1-p_i$.
+Write $m_0=\sum_i p_i$ and $W_0=\sum_i p_i q_i$.
+The list $(g_m)$ is log-concave, for instance by Newton's inequalities.
+Write $\pi_i(m)$ for the conditional inclusion probability of label $i$
+given $m$ successes, and let
+\[
+ \delta_i(m)=\pi_i(m)-\pi_i(m-1),\quad
+ \gamma(m)=\sum_i p_i\delta_i(m),\quad Q_m=\sum_i q_i\pi_i(m).
+\]
+For $1\le m\le N$ the increments $\delta_i(m)$ are nonnegative.
+Indeed the conditional odds are the original odds times the ratio
+of masses at $m-1,m$ with label $i$ deleted, an increasing function
+of $m$ by log-concavity. The endpoints are immediate. The increments
+sum to one. Thus $\gamma(m)$ lies between the smallest and largest $p_i$.
+
+Put $R=g_m/g_{m-1}$. Counting the other successes gives
+$q_i R\pi_i(m)=p_i(1-\pi_i(m-1))$. Summing, or solving for
+$\pi_i(m)$, gives respectively
+\begin{equation}\label{eq:mode}
+ (R-1)Q_m=m_0-m+\gamma(m),\qquad
+ \pi_i(m)=\frac{p_i(1+\delta_i(m))}{1+q_i(R-1)}.
+\end{equation}
+In particular an integer mean is the unique mode, and equal consecutive
+masses bracket the mean, as in Darroch \cite{darroch}. At $m=N+1$
+we may put $R=0$, $\delta_i=1/N$ and $\pi_i=1+1/N$ as auxiliary
+numbers. Both identities then still hold.
+
+For any $t>0$ put $p_i=a_it/(1+a_it)$, $q_i=1-p_i$ for $1\le i\le b$.
+For $\ell$ independent copies of this block write $f_\ell(j)$ for
+the mass at $\ell+j$ successes, and use the notation
+\[
+ C=\sum_{i=1}^b p_i,\quad \mu=C-1,\quad V=\sum_{i=1}^b p_iq_i,
+ \quad f_\ell(j)=\frac{t^{\ell+j}K_{\ell,j}}{B(t)^\ell}.
+\]
+On the rows $(b-1)\ell\ge s-1$ define $R_\ell=f_\ell(s)/f_\ell(s-1)$.
+For $\ell>0$, summing the second formula of \eqref{eq:mode} over the
+$b\ell$ labels at $m=\ell+s$ gives
+\begin{equation}\label{eq:transfer}
+ \ell\phi(R_\ell-1)=\mu\ell-s+\gamma_\ell^*,\quad
+ \phi(x)=\sum_{i=1}^b\frac{p_i q_i x}{1+q_i x},\quad
+ \gamma_\ell^*=\sum_{i=1}^{b\ell}\frac{p_i\delta_i(m)}{1+q_i(R_\ell-1)} .
+\end{equation}
+In sums over all labels the parameters are repeated periodically.
+When $R_\ell>0$, each fraction multiplying $\delta_i(m)$ lies in
+$(0,1)$, so $0<\gamma_\ell^*<1$. At $R_\ell=0$ the auxiliary
+convention gives $\gamma_\ell^*=1$.
+
+\subcase{A curvature estimate.} Let $g_h$ be the mass at $h$ of
+a sum of independent Bernoulli variables with probabilities
+$u_i\in(0,1)$, mean $m_0$ and variance $W_0$. Then for $g_h>0$,
+\begin{equation}\label{eq:green-gap}
+ 1-\frac{g_{h-1}g_{h+1}}{g_h^2}
+ \ge\frac1{1+W_0+|h-m_0|}.
+\end{equation}
+To see this, take two independent success sets $U_1,U_2$ conditional
+on size $h$, and put $r=|U_1\setminus U_2|$.
+Fixing the intersection and symmetric difference of an ordered pair
+fixes the product of its unconditioned probabilities.
+There are $\binom{2r}r$ assignments giving sizes $h,h$, and
+$\binom{2r}{r-1}$ giving $h-1,h+1$. Thus the left side is
+\begin{equation}\label{eq:pair}
+ \E[1/(1+r)]\ge1/(1+\textstyle\sum_i\pi_i(1-\pi_i))
+\end{equation}
+by Jensen,
+where $\pi_i$ is the conditional inclusion probability.
+
+In increasing order of $u_i$, the differences $\pi_i-u_i$ can change
+sign only from negative to positive. Indeed, for two labels $i,j$,
+delete both to obtain a coefficient list $c$. The conditional odds at
+$i$ divided by the original odds equal
+\[
+ \frac{c_{h-1}+y_jc_{h-2}}{c_h+y_jc_{h-1}},\qquad y_j=u_j/(1-u_j).
+\]
+This decreases weakly in $y_j$ by log-concavity of $c$. Interchanging
+$i,j$ proves the sign assertion, and the endpoint sizes are immediate.
+Consequently
+\[
+ \sum_i\big(\pi_i(1-\pi_i)-u_i(1-u_i)\big)
+ \le\sum_i(1-2u_i)(\pi_i-u_i)\le |h-m_0|,
+\]
+where we bound the multiplier $1-2u_i$ by a common value at the
+crossing, taking account of the signs. This proves \eqref{eq:green-gap}.
+
+\section{Local estimates at the last row}\label{sec:local}
+Here and in the next two sections use the tilt
+$t_0=K_{n,s-1}/K_{n,s}$, so $R_n=1$. Denote the preceding block
+parameters at $t_0$ by lower-case letters $c,h,v$ in place of
+$C,\mu,V$. Write
+\[
+ D=b-c,\qquad \beta=\max_i p_i-\min_i p_i,\qquad
+ \lambda=nv,\qquad h=c-1.
+\]
+In particular $nh=s-\gamma_n>0$ by \eqref{eq:mode}, where $\gamma_\ell$
+denotes $\gamma(\ell+s)$ for row $\ell$. Give $J=j$ probability
+proportional to $\pin{j}K_{n-j,s-1}$ and write $\ell=n-J$ in expectations.
+On the rows with $K_{\ell,s-1}>0$ put
+\[
+ R_\ell^{+}=\frac{f_\ell(s+1)}{f_\ell(s)},\qquad
+ \epsilon_j=1-R_{n-j},\qquad e=\E\epsilon_J .
+\]
+Use $R_\ell^+=0$ when $f_\ell(s)=0$. By Theorem~\ref{thm:minor}
+both ratios are nondecreasing in $\ell$, so $0\le\epsilon_j\le1$.
+We have $\epsilon_0=0$ and $e<1$.
+
+\begin{lemma}\label{lem:necessary}
+If $c_{n+s}^2\le c_{n+s-1}c_{n+s+1}$, then
+\begin{equation}\label{eq:necessary}
+ e\ge \frac1{\lambda+5/4},\qquad
+ \Var\epsilon_J\ge\frac{(1-e)^3}{\lambda+5/4}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The failed strict inequality reads $(\E R_\ell)^2\le\E[R_\ell R_\ell^+]$.
+When $R_\ell>0$, at $m=\ell+s$ we have $\pi_i(m)\ge p_i$ by
+\eqref{eq:mode}. Thus $\sum_i\pi_i(m)(1-\pi_i(m))\le Q_m$. Also
+\[
+ R_\ell Q_m\le\sum_{i=1}^{b\ell}p_i q_i(1+\delta_i(m))\le\ell v+1/4,
+\]
+since $1+q_i(R_\ell-1)\ge R_\ell$ and the increments sum to one.
+By \eqref{eq:pair},
+\[
+ 1-R_\ell^+/R_\ell\ge\frac1{1+Q_m}\ge\frac{R_\ell}{\lambda+5/4}.
+\]
+Consequently $1-e=\E R_\ell\le R_n^+\le1-1/(\lambda+5/4)$, and
+\[
+ \Var\epsilon_J\ge\E[R_\ell(R_\ell-R_\ell^+)]
+ \ge\frac{\E R_\ell^3}{\lambda+5/4}
+ \ge\frac{(1-e)^3}{\lambda+5/4}.
+\]
+A zero $R_\ell$ contributes zero to both middle numerators.
+\end{proof}
+
+\subcase{Upper bounds on the differences.}
+For $\ell=n-j>0$, Jensen's inequality with weights $p_i/c$ over
+the $b$ types gives
+\[
+ Q_{\ell+s}\ge\ell\sum_{i=1}^b\frac{p_i q_i}{1-q_i\epsilon_j}
+       \ge\frac{\ell v}{1-(v/c)\epsilon_j}.
+\]
+This also holds at $\ell+s=b\ell+1$ with the auxiliary convention.
+Put $Y_j=\epsilon_j Q_{\ell+s}=hj+\gamma_n-\gamma_\ell$ by
+\eqref{eq:mode}. Solving and using $Y_j\le hj+\beta$ gives
+\begin{equation}\label{eq:score}
+ \epsilon_j\le\frac c v\frac{Y_j}{c\ell+Y_j}
+             \le\frac c v\frac{hj+\beta}{cn-j+\beta}.
+\end{equation}
+
+For two successive retained rows $\ell,\ell-1$, $\ell\ge2$, one has
+\begin{equation}\label{eq:step}
+ 0\le\epsilon_{j+1}-\epsilon_j
+ \le\frac{(h+\beta)/v+2\epsilon_j}{\ell-1}.
+\end{equation}
+Indeed put $F(u)=-\phi(-u)=\sum_i p_iq_i u/(1-q_i u)$, summing over
+types. Then $\ell F(\epsilon_j)=s-h\ell-\gamma_\ell^*$, with
+\[
+ \min_i p_i\le\gamma_\ell^*\le\max_i p_i+F(\epsilon_j)
+\]
+by \eqref{eq:transfer}. Subtracting the two identities yields
+$(\ell-1)(F(\epsilon_{j+1})-F(\epsilon_j))\le h+\beta+2F(\epsilon_j)$.
+Use convexity, $F'(u)\ge v$ and $F(u)\le uF'(u)$.
+
+\subcase{Deleting an old vertex.}
+Put $r_\ell=K_{\ell-1,s-1}/K_{\ell,s-1}$ on retained rows with
+$\ell>0$, and $r_0=0$. By \eqref{eq:down}, for every nonnegative $g$,
+\begin{equation}\label{eq:delete}
+ \E[Jg(J)]\le\E[\ell r_\ell g(J+1)] .
+\end{equation}
+Terms with $r_\ell=0$ on the right are omitted, including when the
+shifted index is undefined. If $r_\ell\le r$ throughout, this gives
+$\E[J/(\ell+1)]\le r$.
+
+There is a useful probability interpretation. Choose exactly
+$\ell+s-1$ labels from $\ell$ blocks, with probability proportional to
+the product of the chosen weights. The probability of exactly one
+chosen label in the last block is $r_\ell\sum_i a_i$. In particular
+$r_\ell\le1/\sum_i a_i\le1/b$. Write
+\[
+ y=1-c/b,\qquad z=v/(cy)\le1,\qquad
+ \xi=\frac{1-\beta/c}{1+\beta/D}.
+\]
+Cauchy--Schwarz gives $\sum_i a_i=\sum_i(p_i/q_i)/t_0\ge c^2/(v t_0)$.
+Since $a_i\ge1$,
+\[
+ t_0\le\frac{p_{\min}}{q_{\max}}\le
+ \min\left\{\frac{bv}{D^2},\,\frac{c-\beta}{D+\beta}\right\}.
+\]
+Here $p_{\min}D\le v$, $q_{\max}\ge D/b$ and
+$bp_{\min}\le c-\beta$, $bq_{\max}\ge D+\beta$. It follows that
+\begin{equation}\label{eq:sum}
+ \frac1{\sum_i a_i}\le\frac1b\min(z^2,z\xi).
+\end{equation}
+
+\section{The boundary case \texorpdfstring{$s=1$}{s=1}}\label{sec:boundary}
+Suppose strictness fails. Take $r=1/\sum_i a_i$. At $n=1$,
+$e\le\Prob(J>0)\le r\le1/b$ by \eqref{eq:delete}, contradicting
+\eqref{eq:necessary} since $v\le b/4$ and $b\ge3$. Hence $n\ge2$.
+Now $nh=1-\gamma_n$ gives
+\[
+ c\le1+\frac1n,\qquad c\le1+\frac{(b-1)(1+\beta)}{bn+1},
+\]
+using $\gamma_n\ge p_{\min}\ge(c-(b-1)\beta)/b$.
+
+Put $a=h+\beta$, $H_1=\max\{1/n,na/(n-1+a)\}$. Since
+$Y_j=1-h\ell-\gamma_\ell\le\min(1,aj)$, \eqref{eq:score} yields
+\[
+ \epsilon_j\le\frac c{v(\ell+1)},\qquad
+ \epsilon_j\le\frac{c H_1}v\frac j{\ell+1}.
+\]
+Indeed one may weaken $c\ell+Y_j$ to $\ell+Y_j$.
+The function $a(n-j+1)/(n-j+aj)$ has its maximum on $1\le j\le n$
+at an endpoint. Both bounds hold at $\ell=0$ since $\epsilon_n=1$
+and $c\ge v$. Thus \eqref{eq:delete} and \eqref{eq:sum} give
+\begin{equation}\label{eq:bound-q}
+ e\le\frac{c H_1 r}v\le Q_*^{\rm act}:=
+ \frac{1-\beta/c}{b-c+\beta}H_1 .
+\end{equation}
+
+\begin{center}
+\small
+\begin{tabular}{@{}ccc@{\qquad\qquad}ccc@{}}
+\toprule
+$n$&$b$&upper bound $Q_*$&$n$&$b$&upper bound $Q_*$\\
+\midrule
+2&3&$1/3$&5&$\ge3$&$1/5$\\
+2&$\ge4$&$3/10$&6&$\ge3$&$113/625$\\
+3&$\ge3$&$36/125$&7 or 8&$\ge3$&$17/100$\\
+4&$\ge3$&$23/100$&$\ge9$&$\ge3$&$31/200$\\
+\bottomrule
+\end{tabular}
+\end{center}
+We give details verifying $Q_*^{\rm act}<Q_*$ in the table.
+Use the smallest $b$ indicated, and $c=1+1/n$, except at $(n,b)=(2,3)$
+where $c=1+2(1+\beta)/7$ suffices. These substitutions increase
+the bound. In the last two ranges of $n$, if $a\le1$, use the
+smallest $n$ in the range first, since $na/(n-1+a)$ is then
+nonincreasing in $n$. If $a>1$ there, use $\beta>6/7$, $c\le8/7$,
+$H_1\le8/7$ directly to get $Q_*^{\rm act}\le2/19$.
+
+For the $1/n$ branch of $H_1$, $1/(n(b-c))$ suffices except at
+$(2,3)$ where $1/(2(b-c+\beta))\le7/24$. For the other branch check
+\[
+ Q_* c(b-c+\beta)(n-1+a)-(c-\beta)na>0.
+\]
+At $(2,3)$ the left side is
+$(30\beta^3+867\beta^2-463\beta+72)/343$. Its quadratic part has
+negative discriminant. In each other case the polynomial is quadratic
+with positive leading coefficient and negative discriminant.
+
+For $n\le6$ we get $(\lambda+5/4)Q_*^{\rm act}<1$, contradicting
+\eqref{eq:necessary}. At $(2,3)$ use $v\le3/4$. Otherwise the product
+of the last expression in \eqref{eq:bound-q} with $nc(1-c/b)+5/4$
+is nondecreasing in $c\le b/2$ and decreasing in $b$ for
+$c\le3/2$. For the latter assertion differentiate
+$(b-c)/(b(b-c+\beta))$ and use $(b-c)^2\ge c\beta$. At the same
+endpoint values as above the product with $Q_*$ in place of
+$Q_*^{\rm act}$ is at most one.
+
+For $n\ge7$ use \eqref{eq:delete} again to get
+\[
+ \E\frac1{\ell+1}\le\frac{1+r}{n+1},\qquad
+ \E\frac{J}{(\ell+1)^2}
+ \le r\E\left[\frac{\ind_{\ell\ge1}}\ell\right]\le\frac{r(1+2r)}n ,
+\]
+with the indicator term taken as zero at $\ell=0$. The second
+estimate uses $J/\ell\le2J/(\ell+1)$ for $\ell\ge1$.
+Since $(n+1)/(\ell+1)^2=1/(\ell+1)+J/(\ell+1)^2$ and $r\le1/3$,
+\[
+ \E\epsilon_J^2\le \frac{c^2}{\lambda^2}K_n^*,\qquad
+ K_n^*=\frac43\left(\frac n{n+1}\right)^2+\frac59\frac n{n+1}.
+\]
+By \eqref{eq:necessary}, $\lambda\ge1/Q_*-5/4$. Hence
+\[
+ 1\le\frac{c^2 K_n^* Q_*}{(1-5Q_*/4)^2(1-Q_*)^3}.
+\]
+For $n=7,8$ this right side is below $0.97$ using $c\le8/7$ and
+$K_n^*\le K_8^*$. For $n\ge9$ it is below $0.93$ using
+$c\le10/9$ and $K_n^*\le17/9$. This finishes the boundary case.
+\section{Concentration and deletion ratios for higher indices}\label{sec:high}
+
+Suppose from now on that $s\ge2$ and strictness fails.
+Then $nh=s-\gamma_n>1$. Also $n\ge2$, since at $n=1$
+only the last row contributes to all three coefficients and $e=0$.
+Keep the last-row tilt $t_0$. We need two controls on deletion.
+The first uses the probability of exactly one success in a block.
+The second compares to a block of all ones.
+
+\subsection{A singleton estimate}
+Put $E_b=(b/(b-1))^{b-1}$ and $\rho_\ell=1+(s-1)/\ell$ for $\ell>0$.
+\begin{lemma}\label{lem:one}
+For $0\le x_i\le1$, $\sum_{i=1}^b x_i=C_0\ge1$,
+\[
+ \sum_i x_i\prod_{j\ne i}(1-x_j)
+ \le \max(E_b,C_0)(1-C_0/b)^{b-1}.
+\]
+\end{lemma}
+\begin{proof}
+Choose a maximizer with the fewest coordinates strictly between zero
+and one. If one coordinate is one, use the arithmetic-geometric
+mean bound on the other $b-1$ failure probabilities. Otherwise fix
+the sum of two coordinates. The expression is affine in their
+product, with slope
+\[
+ \prod_{\rm other}(1-x_i)
+ \left(\sum_{\rm other}\frac{x_i}{1-x_i}-2\right).
+\]
+Two interior coordinates must have positive slope and be equal,
+since a nonpositive slope permits a boundary choice.
+There are at least two interior coordinates because $C_0\ge1$.
+Pairing one of these with a zero would increase the sum in the parentheses while keeping the prefactor positive,
+so making this pair equal would improve the maximum. Thus there are
+no zero coordinates and all entries are equal.
+\end{proof}
+
+Condition the sample in Section~\ref{sec:local} on the numbers of labels
+chosen from each of the $b$ types. If these numbers are $\ell x_i$,
+membership in the last block is independent across types with
+probabilities $x_i$. Now $\sum_i x_i=\rho_\ell\ge \rho_n\ge1$ and
+both $E_b(1-x/b)^{b-1}$ and $x(1-x/b)^{b-1}$ decrease on $[1,b]$.
+Writing $y_n=1-\rho_n/b$ and $P=\max(1,E_b/c)$, we get from
+\eqref{eq:sum} and Lemma~\ref{lem:one}
+\begin{equation}\label{eq:r}
+ r_\ell\le r:=\max_i r_i\le
+ \min\left\{\frac1b,\,\frac{cP}b y_n^{b-1}\min(z^2,z\xi)\right\}.
+\end{equation}
+Indeed $\rho_n=c-(1-\gamma_n)/n\le c$.
+
+\subsection{Comparison with the all-ones block}
+For a list of $b$ nonnegative weights $Y$, let $M_\ell(j;Y)$
+be the $j$th elementary symmetric function on $\ell$ copies of $Y$
+divided by $\binom{b\ell}j$. Take $M_\ell=0$ for infeasible $j$.
+For fixed $j\ge0$, $M_\ell(j;Y)$ is nondecreasing in $\ell\ge1$.
+We give the proof since this comparison will be used near equal weights.
+
+Induct on $b+j$. The cases $j=0$ or $b=1$ are immediate. First, if
+one weight vanishes, drop it to get a list $Y'$ of length $b-1$.
+The new normalized function is multiplied by
+\[
+ \frac{\binom{(b-1)\ell}j}{\binom{b\ell}j}
+ =\prod_{i=0}^{j-1}\frac{(b-1)\ell-i}{b\ell-i}
+\]
+to recover the old one when $(b-1)\ell\ge j$.
+Each factor is nondecreasing in $\ell$ and before feasibility the old
+function is zero. For general weights subtract their minimum, then
+add it back by integrating
+$\frac{d}{dt}M_\ell(j;Y+t)=j M_\ell(j-1;Y+t)$ on feasible rows.
+This derivative follows by marking one of the $j$ factors.
+The two rows being compared are feasible whenever the smaller one
+is, and induction applies to their derivatives.
+
+For $a_i\ge1$, $M_\ell(j;\mathbf a)$ is also nondecreasing in $j$
+within its support, by multiplying one more factor in a random
+permutation. With $m=\ell+s-1$ we obtain
+\begin{align}
+ r_\ell&\le\frac{\binom{b(\ell-1)}{m-1}}{\binom{b\ell}m}
+ \le\frac{\rho_\ell}{b}
+       \left(\frac{b-\rho_\ell}{b-1/\ell}\right)^{b-1}
+ \le\frac cb y_n^{b-1}(1+2/\ell).
+ \label{eq:equal}
+\end{align}
+For $r_\ell>0$ we have $\ell\ge2$. The first step compares
+$M_{\ell-1}(m-1;\mathbf a)$ with $M_\ell(m;\mathbf a)$.
+After cancelling factorials the product after $\rho_\ell/b$ has factors
+$(b\ell-m-i)/(b\ell-1-i)$ for $0\le i<b-1$, all bounded by the first.
+Finally use the same monotonicity on $[1,b]$ as before, and
+$(1-1/(b\ell))^{-(b-1)}\le e^{1/\ell}\le1+2/\ell$.
+
+\subsection{Scalar bounds}
+
+Put $w=1/n$, $u=1/\lambda$, $M_0=cn+\beta$, and define
+\begin{equation}\label{eq:defg}
+ g=\frac c v\max_{\ell}\frac{\ell r_\ell}{M_0-n+\ell-1},\qquad
+ m_*=\frac c{c-(1-\beta)w}.
+\end{equation}
+The maximum is over the retained rows. Since $nh>1$, we have
+$g\le m_*r/v$. If $nh+\beta\ge3$, then
+$(\ell+2)/(M_0-n+\ell-1)$ is nondecreasing in $\ell$, so
+\eqref{eq:equal} also gives $g\le m_*(1+2w)c y_n^{b-1}/(bv)$.
+Write
+\[
+ \Phi_1=\frac{y_n^{b-1}}{by},\qquad \Phi_2=\frac{y_n^{b-1}}{by^2}.
+\]
+Recall $v=zcy$. From \eqref{eq:r}, and multiplying the two bounds
+on $g$ to cancel $z$ in the last case, we have
+\begin{gather}
+ r\le\min(1/b,v\Phi_1 P\xi),\qquad
+ g\le m_*\Phi_1 P\xi,\qquad g/v\le m_*\Phi_2 P/c,
+ \label{eq:g}\\
+ g\le m_*\Phi_1\sqrt{P(1+2w)}\qquad\text{if }nh+\beta\ge3 .
+ \label{eq:gextra}
+\end{gather}
+
+We now eliminate the law of $J$ from the necessary conditions.
+Use the scalars
+\begin{gather}
+ a=hg,\enspace d=\beta(1+gv/c),\enspace E_2=g(h+\beta),\enspace
+ \alpha=g(h+\beta/M_0),\enspace H=\min(E_2,a+du),\label{eq:aux}\\
+ \sigma=r\min\{3,1+8(1+r)w/(1+w)\},\enspace
+ T=\frac{(h+\beta)(1+\sigma)+2v(H+\sigma)}{1-w}.
+ \label{eq:aux2}
+\end{gather}
+The letter $d$ in this section is a scalar error bound.
+
+\begin{lemma}\label{lem:variance}
+We have $e\le H$ and $H(\lambda+5/4)\ge1$. If $H<1$, put
+\begin{equation}\label{eq:omega}
+ W=\frac{(1-H)^3}{1+5u/4},\qquad
+ \Omega=4(W-\alpha T)-2ad-d^2u .
+\end{equation}
+Then
+\begin{equation}\label{eq:local}
+ W\le\lambda E_2^2/4+E_2 T,\qquad
+ \Omega\le\lambda a^2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+By \eqref{eq:score} and $\epsilon_0=0$, for either pair below,
+\begin{equation}\label{eq:a01}
+ \epsilon_j\le a_0+a_1\frac j{M_0-j},\qquad
+ (a_0,a_1)=\left(0,\frac c v(h+\beta)\right)
+ \quad\text{or}\quad
+ \left(\frac{c\beta}{v M_0},\frac c v(h+\beta/M_0)\right).
+\end{equation}
+For the first pair use $hj+\beta\le(h+\beta)j$ when $j\ge1$.
+The second follows by division. Let $A_1=a_1 gv/c$ and
+$B_1=a_0+A_1$. Using \eqref{eq:delete} and \eqref{eq:defg}
+gives $e\le B_1$. These bounds are respectively $E_2$ and
+$c\beta/(vM_0)+\alpha\le a+du$, so $e\le H$.
+The first claim now follows by \eqref{eq:necessary}.
+
+Multiply \eqref{eq:a01} by $\epsilon_j$ and use \eqref{eq:delete}
+again on the second term to obtain
+\[
+ \E\epsilon_J^2\le a_0 e+
+ A_1\E[\epsilon_{J+1}\ind_{r_\ell>0}].
+\]
+Only shifts to a retained row occur. In particular $\ell\ge2$ on the
+indicator. By \eqref{eq:step} the expectation on the right is at most
+$e+Tu$. In detail, use $(n-1)/(\ell-1)=1+J/(\ell-1)$, $e\le H$,
+$\epsilon_J\le1$ and
+\[
+ \E\left[\frac J{\ell-1}\ind_{\ell\ge2}\right]\le\sigma .
+\]
+Here and below restricted expressions are evaluated only on the
+indicated set. This last bound follows both from
+$1/(\ell-1)\le3/(\ell+1)$ there and from
+\[
+ \frac1{\ell-1}\le\frac1{\ell+1}+\frac8{(\ell+1)(\ell+2)},\qquad
+ \E\frac J{(\ell+1)(\ell+2)}
+ \le r\E\frac1{\ell+1}\le\frac{r(1+r)}{n+1}.
+\]
+The expectation bound uses \eqref{eq:delete}. We conclude that
+$\Var\epsilon_J\le e(B_1-e)+A_1Tu\le B_1^2/4+A_1Tu$.
+On the other hand \eqref{eq:necessary} implies
+$\lambda\Var\epsilon_J\ge W$. The two choices in \eqref{eq:a01}
+give \eqref{eq:local}, expanding $\lambda(a+du)^2$ in the second.
+\end{proof}
+
+\input{green-estimate}
+\section{Connecting the two estimates}\label{sec:join}
+
+Return to the parameters $c,h,v,\lambda$ at $t_0$ and use primes
+for the parameters in Section~\ref{sec:green} at $t'=c_{n+s-1}/c_{n+s}$.
+We have $t'=t_0/(1-e)$ by the definition of $J$, so
+$p_i'=p_i/(1-q_i e)$. Consequently
+\begin{gather}
+ c\le C'\le c+\frac{ve}{1-e}\le\frac c{1-e},\qquad
+ v(1-e)\le V'\le\frac v{1-e},\qquad
+ \frac{V'}{(C')^2}\ge(1-e)\frac v{c^2}.
+ \label{eq:prime}
+\end{gather}
+For the last estimate put $U_i=1/(1-q_i e)$.
+Under probabilities $p_i/c$, the functions $q_i$ and $U_i^2$
+have nonnegative covariance. Thus $\sum_i p_iq_i U_i^2/v$
+is at least $\sum_i p_i U_i^2/c$, which in turn is at least
+$(C'/c)^2$ by Jensen.
+
+Under a failure of strictness the matched output tilt gives
+$f_n(s+1)\ge f_n(s)$ as in \eqref{eq:green-fail}, since
+$f_\ell(s+1)/f_\ell(s)$ increases on its support. By \eqref{eq:mode}
+at $n+s+1$ the mean $nC'$ exceeds $n+s$. Thus
+\begin{equation}\label{eq:delta}
+ 1<\Delta'=\mu'n-s+1\le1+\frac{\lambda e}{1-e},
+\end{equation}
+using $nh=s-\gamma_n$ and \eqref{eq:prime}.
+
+\subsection{Seven sufficient inequalities}
+Suppose $H<1$ and $\Omega>0$. In this section put
+\begin{equation}\label{eq:join}
+ k_*=\frac{g^2}\Omega,\qquad F=1-H,\qquad
+ A=hk_*+\frac{g+hk_*d}F,\qquad
+ \eta=\min\left(\frac1{4v},\frac{5F^2}{c^3}\right).
+\end{equation}
+In particular $\Omega\le\lambda a^2$ gives
+\begin{equation}\label{eq:refine}
+ u\le h^2 k_*,\qquad
+ w\le vh^2 k_*,\qquad
+ e\le h(g+hk_* d).
+\end{equation}
+
+\begin{lemma}\label{lem:seven}
+A failure of strictness is impossible if $H<1$, $\Omega>0$ and
+\begin{align}
+ 8h^2 k_*c^2&\le F,&4h A&\le F,& v(3A+hk_*)&\le1,\label{eq:seven1}\\
+ 30h k_*&\le\eta,& 6h A^2&\le\eta F,\label{eq:seven2}
+\end{align}
+together with
+\begin{equation}\label{eq:seven3}
+ \frac{Ac k_*}{F^2\eta^3}\le128,\qquad
+ \frac{Ac(g/v)}{\sqrt\Omega F^{3/2}\eta^3}\le128 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+By \eqref{eq:prime}--\eqref{eq:refine},
+\[
+ \frac{L'}{(C')^2}\ge\frac{\lambda F}{c^2},\quad
+ L'\ge\lambda F,\quad
+ \Delta'\le\lambda h A,\quad
+ \mu'\ge h,\quad \tau'\ge v\eta .
+\]
+Thus \eqref{eq:seven1} gives $L'\ge8(C')^2$, $4\Delta'\le L'$
+and $3\Delta'+1\le nh<s$, so $4\Delta'\le\mu'n$.
+Write $Y=\tau' s\ge\eta h\lambda$. Then
+\[
+ Y\ge\frac{\eta}{hk_*}\ge30,\qquad
+ (Z')^2=\frac{(\Delta')^2}{L'}\le\frac{hA^2}{\eta F}Y\le Y/6
+\]
+by \eqref{eq:seven2}. Since $\Delta'\le AY/\eta$,
+$L'\le Y/(h\eta F)$ and $M'\ge\mu'\tau'$, we get
+\begin{align*}
+ \frac{C'}{M'}\Delta'(V'+\mu'\sqrt{L'})
+ &\le \frac{AcY}{F^2h\eta^2}
+      +\frac{AcY^{3/2}}{F^{3/2}v\eta^{5/2}\sqrt h}\\
+ &\le Y^2\left(\frac{Ac k_*}{F^2\eta^3}
+        +\frac{Ac(g/v)}{\sqrt\Omega F^{3/2}\eta^3}\right)
+ \le256Y^2.
+\end{align*}
+Here $1/Y\le hk_*/\eta$ and $\sqrt{k_*}=g/\sqrt\Omega$.
+For $Y\ge30$,
+\[
+ \log(640000Y^2)+\tfrac23(1+\sqrt{Y/6})^2<Y .
+\]
+At 30 the left side is below 28, and its derivative is less than one
+thereafter. Both hypotheses of Lemma~\ref{lem:analytic} follow.
+\end{proof}
+
+\subsection{The unbounded range of the block mean}
+Since $1-\gamma_n\le q_{\max}$, we have
+\begin{equation}\label{eq:yn}
+ q_*=\min\{1,D,(D+(b-1)\beta)/b\},\quad
+ \frac{y_n}y\le1+\frac{q_*}D w,\quad
+ b(1-y_n)\ge\max(1+w,c-q_* w).
+\end{equation}
+The last term in the bound on $q_{\max}$ follows since every other $q_i$
+is at least $q_{\max}-\beta$.
+
+For $c\ge12$ use $b\ge c$, $q_*\le D$, $w\le1/2$, $P=1$ and
+$m_*\le24/23$. For $i=1,2$ we have
+\[
+ \Phi_i\le \frac{(3/2)^i}{b}
+       \exp\!\left[-(1-(1+i)/b)(c-1/2)\right]
+ \le\frac{(3/2)^i}{c}\exp(i+3/2-c).
+\]
+Hence \eqref{eq:g} yields
+\[
+ g\le 2\exp(5/2-c)/c\le c^{-4},\qquad
+ g/v\le3\exp(7/2-c)/c^2\le16c^{-6}.
+\]
+For the last inequalities check $c=12$ and use that $c^j e^{-c}$
+is decreasing there and beyond for $j=3,4$.
+Thus $H\le E_2\le c^{-3}$ and $u\le2c^{-3}$ by
+$E_2(\lambda+5/4)\ge1$. Also $d\le2$, $a,\alpha\le c^{-3}$ and
+$T\le4c$ using $r\le1/b$ and $v\le c$. Substitution gives
+\[
+ \Omega\ge3,\qquad k_*\le1/(3c^8),\quad F\ge0.99,\quad
+ A\le2/c^4,\quad \eta\ge4/c^3.
+\]
+These imply \eqref{eq:seven1}--\eqref{eq:seven3} directly.
+In the second fraction of \eqref{eq:seven3}, for example, the
+numerator is at most $32/c^9$ and the denominator at least
+$\sqrt3(0.99)^{3/2}64/c^9$.
+
+\subsection{The bounded range of the block mean}\label{sec:certificate}
+It remains to prove the implication for $1<c\le12$. Here we use the
+exact arithmetic certificate \texttt{verify\_ordinary.py}, with the
+following complete specification of the interval bounds.
+Take $b=3,\ldots,9$ individually and $b\ge10$ as one band.
+For each take the ten ranges of $n$
+\[
+ 2,\ 3,\ 4,\ 5,\ 6,\ [7,8],\ [9,12],\ [13,20],\ [21,40],\
+ [41,\infty).
+\]
+All boxes are closed. For fixed $b$ begin with the unit squares of
+$[1,b]\times[0,1]$ in coordinates $(c,\beta)$. For the last band
+use $[1,12]\times[0,1]$. On a box write $c_-,c_+$ and
+$\beta_-,\beta_+$ for its endpoints. Below we describe the
+bounds as if the box contained a failure.
+
+\subcase{Initial bounds.}
+Use $w_+=1/n_-$, $w_-=1/n_+$ with $1/\infty=0$, and
+$h_\pm=c_\pm-1$. If $h_+<w_-$ the box is empty of failures by $nh>1$.
+For fixed $b$ write $D_-=b-c_+$, $D_+=b-c_-$. Discard
+$\beta_->D_+$ and restrict $\beta_+$ to at most $D_+$ since
+$\beta\le q_{\max}\le D$. Take $v_+$ to be the maximum of
+$c(1-c/b)$ on the interval for $c$, at an endpoint or $b/2$.
+In \eqref{eq:yn} bound $q_*$ above by replacing $D,\beta$ by
+$D_+,\beta_+$. Call this bound $q$. Use
+\[
+ B_*=\min(1,q/D_-),\quad
+ \xi_+=\frac{1-\beta_-/c_+}{1+\beta_-/D_+},\qquad
+ P_+=\max(1,E_b/c_-),
+\]
+taking $B_*=1$ if $D_-=0$. For $b\ge10$ use instead $v_+=c_+$,
+$q=1$, $B_*=1/\max(1,10-c_+)$, $\xi_+=1-\beta_-/c_+$ and
+$P_+=\max(1,11/(4c_-))$ since $E_b<\exp(1)<11/4$.
+
+\subcase{Bounding the deletion ratios.}
+Put $x=\max(1+w_-,c_--q w_+)$. For fixed $b$, upper bounds on
+$\Phi_i$, $i=1,2$, are
+\[
+ \frac{(1+B_*w_+)^i}b(1-x/b)^{b-1-i}.
+\]
+For $b\ge10$ replace the factor $1/b$ by $1/10$ and the last
+power by $(1+(1-(1+i)/10)x/16)^{-16}$, using $1-t\le e^{-t}$
+and $e^{-t}\le(1+t/16)^{-16}$ for $t\ge0$.
+Use $m_*\le c_-/(c_--(1-\beta_-)w_+)$ in
+\eqref{eq:g}--\eqref{eq:gextra}. Bound $g$ and $g/v$ separately.
+Use \eqref{eq:gextra} only when $h_-\ge(3-\beta_-)w_+$ or $nh\ge3$
+has already been proved on the box under failure.
+
+\subcase{Exclusion tests and refinement.}
+Use upper bounds in all the nonnegative sums and products in
+\eqref{eq:aux}--\eqref{eq:aux2}. In particular use
+$\alpha\le g(h+\beta w/c)$, and the function $w/(1+w)$ is increasing.
+For $E_2<4/5$ we have the further upper bound
+\[
+ u\le E_2/(1-5E_2/4)
+\]
+by Lemma~\ref{lem:variance}. This initializes $u_+$, without a
+positive lower bound on $v$. If no finite bound is available, subdivide.
+For finite $n_+$ use $\lambda_+=n_+v_+$.
+A box is certified if $H_+(\lambda_++5/4)<1$. Otherwise, when $H_+<1$
+use lower bounds $W_-,\Omega_-$ from \eqref{eq:omega}.
+The two further exclusions are
+\[
+ W_->\lambda_+ E_{2,+}^2/4+E_{2,+}T_+,\qquad
+ \Omega_->\lambda_+ a_+^2.
+\]
+These three exclusions are used only when $n_+$ is finite.
+
+Whenever $\Omega_->0$, form $k_{*,+}=g_+^2/\Omega_-$ and test
+Lemma~\ref{lem:seven} with upper bounds for $A,k_*,g/v$ and lower
+bounds for $F,\eta,\Omega$. Square the last comparison to use only
+rationals. A success certifies the box. Otherwise use
+$u_+\gets\min(u_+,h_+^2 k_{*,+})$ by \eqref{eq:refine}, and record
+$nh\ge3$ if $3v_+h_+ k_{*,+}\le1$. We may always decrease $w_+$
+to $v_+u_+$ when smaller. All bounds carried between passes are valid
+for any putative failure.
+
+New caps on $u,w$ are rounded upwards to multiples of $10^{-6}$.
+A square root is bounded above by taking the integer square root of
+the floor of its squared value times $10^{12}$, adding one and
+dividing by $10^6$. Other calculations are exact. After at most eight
+passes on a box, or earlier if no refinement is available, an unresolved
+box is bisected on its longer side, with ties split along $c$.
+Any unresolved box at depth 28 causes the program to fail.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+$b$&Empty&Mean&Variance&$\Omega$&Lemma~\ref{lem:seven}&Total\\
+\midrule
+3&17&379&40&353&71&860\\
+4&3&101&22&80&12&218\\
+5&2&65&21&39&10&137\\
+6&2&59&16&21&7&105\\
+7&0&56&10&19&8&93\\
+8&0&63&17&8&9&97\\
+9&0&66&19&4&9&98\\
+$\ge10$&0&74&43&7&12&136\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:main}]
+The table records the exhaustive check. The program certifies
+all $1\,744$ terminal boxes. Each exclusion contradicts
+Lemma~\ref{lem:variance} or proves the hypotheses of
+Lemma~\ref{lem:seven}, so strict log-concavity cannot fail in this
+remaining region. Together with $c\ge12$, the case $s=1$ and
+Appendix~\ref{app:lower}, this proves the theorem.
+\end{proof}
+
+Run both checks using Python 3.10 or later with assertions enabled.
+\begin{quote}\ttfamily\small
+python3 -B verify\_ordinary.py\\
+python3 -B audit\_ordinary.py
+\end{quote}
+\noindent The second script checks all division and
+power operations in the first for exact arithmetic and independently
+sweeps the terminal rectangles to check closed coverage of all 80
+domains. This audit checks the arithmetic and partition. The
+implications linking them to the theorem are the mathematical
+arguments above.
+
+\appendix
+\section{The lower coefficients}\label{app:lower}
+We include the first-hit argument of \cite[Section~7.1]{pendants}.
+In this appendix the deletion bound is unnecessary. The notation
+$\bar K_{\ell,r}=K_{\ell,-r}$ reverses the offsets.
+
+\begin{theorem}\label{thm:left}
+For any positive real \(a_i\), if the input is log-concave then
+\(c_k^2>c_{k-1}c_{k+1}\) for \(1\le k\le n\) with \(k<bn\).
+For \(b\le2\) this strict inequality holds at every interior index.
+\end{theorem}
+
+We need a comparison for products of positive linear factors. Write
+\(f_j=[x^j]f\). Each occurrence of a linear factor has its own label,
+even if several of them coincide.
+
+\begin{lemma}\label{lem:ratio}
+Let \(f\) be a product of factors \(1+u x\), \(u>0\), containing
+\(j\ge1\) disjoint copies of \(B\). Put \(g=fB\). Then
+\[
+        \frac{g_{j+1}}{g_j}<\frac{f_j}{f_{j-1}}.
+\]
+\end{lemma}
+\begin{proof}
+Denote deletion of one factor \(v\), of weight \(u_v\), by a superscript
+\(\widehat v\). For an old factor the induction hypothesis, applied to
+\(f^{\widehat v}\) with \(j-1\) copies, gives
+\[
+  \frac{g^{\widehat v}_j}{g_j}
+   <\frac{f^{\widehat v}_{j-1}}{f_{j-1}}.
+\]
+Indeed each side is \(1/(1+u_v/R)\), where \(R\) is the corresponding
+ratio of consecutive coefficients after deletion. For \(j=1\) the
+right side is one and the inequality is immediate. Each new factor
+may be compared with any old copy of the same weight. There are at
+least \(j\) such copies for each new occurrence, counted separately
+in the \(j\) disjoint copies of \(B\). Marking a chosen factor gives
+\[
+ (j+1)\frac{g_{j+1}}{g_j}
+   =\sum_{v\text{ in }g}u_v\frac{g^{\widehat v}_j}{g_j}
+   <\left(1+\frac1j\right)
+     \sum_{v\text{ in }f}u_v\frac{f^{\widehat v}_{j-1}}{f_{j-1}}
+   =(j+1)\frac{f_j}{f_{j-1}} .\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:left}]
+For \(\ell,r\ge0\) put \(\bar K_{\ell,r}=[x^{\ell-r}]B^\ell\).
+For fixed \(r\), \(\bar K_{\ell,r+1}/\bar K_{\ell,r}\) increases strictly in
+\(\ell\ge r\). The first ratio is zero. For \(\ell>r\) apply
+Lemma~\ref{lem:ratio} with \(f=B^\ell,\ j=\ell-r\) and take reciprocals.
+Hence for \(\ell<m\),
+\begin{equation}\label{eq:minor}
+ \bar K_{\ell,r}\bar K_{m,r+1}-\bar K_{\ell,r+1}\bar K_{m,r}\ge0,
+\end{equation}
+strictly if \(\ell\ge r\).
+
+Interpret \(\bar K_{\ell,r}\) as the total weight of walks from zero to
+\(r\) in \(\ell\) steps, a step of size \(1-i\) having weight
+\([x^i]B\). A walk ending at \(r+1\) must hit one. If \(\tau_s\)
+is the weight of first hits at time \(s\), then
+\[
+ \bar K_{\ell,r+1}=\sum_{s=1}^\ell \tau_s \bar K_{\ell-s,r},
+ \qquad \tau_1=1.
+\]
+Put \(w_\ell=\pin{n-\ell}\) for \(0\le\ell\le n\), extended by zero, and
+\(h_\ell=\sum_{s\ge1}\tau_s w_{\ell+s}\). For \(0\le r<n\),
+\[
+ c_{n-r}=\sum_\ell w_\ell \bar K_{\ell,r},
+ \qquad c_{n-r-1}=\sum_\ell h_\ell \bar K_{\ell,r}.
+\]
+Log-concavity gives \(h_\ell w_m-w_\ell h_m\ge0\) for \(\ell<m\)
+by applying decreasing ratios at each fixed shift \(s\). This remains
+true across any initial zeros of \(w\). For
+\((\ell,m)=(n-1,n)\) it equals one. For \(0\le r\le n-2\), multiplying these
+differences by \eqref{eq:minor} and summing over \(\ell<m\) gives
+\[
+ c_{n-r-1}^2-c_{n-r}c_{n-r-2}>0.
+\]
+
+For \(b\ge2\), choose \(t>0\) so that
+\(\sum_i a_i t/(1+a_i t)=1\). Each \(x^j B(tx)^{n-j}\), normalized
+at one, is the generating function of a sum of independent Bernoulli
+variables plus \(j\), with integer mean \(n\). Its unique mode is \(n\)
+by \eqref{eq:mode}, with the deterministic case
+immediate. The sum \(Q(tx)\) therefore has a strict
+peak at \(n\), which implies the claim there. Finally, for \(b=2\),
+\(B(tx)\) is palindromic because \(a_1a_2t^2=1\). Thus \(Q(tx)\)
+is symmetric about \(n\), giving the remaining inequalities.
+\end{proof}
+
+
+
+\section{The consecutive minors}\label{app:minor}
+This appendix gives the determinant argument used in \cite{mixed}.
+\newcommand{\minorheading}{\subsection}
+\input{laurent-basic}
+
+\begingroup
+\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{baylar}
+L.~Baylar, \emph{Real-rootedness via pendant extensions and clique
+graphs}, \href{https://arxiv.org/abs/2612.40931v1}{arXiv:2612.40931v1}
+(2026).
+\bibitem{darroch}
+J.~N.~Darroch, \href{https://doi.org/10.1214/aoms/1177703287}{On the
+distribution of the number of successes in independent trials},
+\emph{Ann. Math. Statist.} \textbf{35} (1964), 1317--1321.
+\bibitem{pendants}
+\emph{Strict log-concavity for pendant extensions of hypergraphs},
+\href{https://github.com/junyii37/combinatorics-notes/blob/826a909a53aa7d6b44d404900157fd2efd07385c/11-pendants/pendants.pdf}{companion manuscript}
+(26 December 2026), Sections 5--7.
+\bibitem{mixed}
+\emph{Log-concavity of pendant extensions}, companion research draft,
+\texttt{mixed-lc.pdf} (2026).
+\bibitem{allorders}
+\emph{Minors of powers of a Laurent polynomial},
+companion research note, \texttt{laurent-minors.pdf} (2026).
+\end{thebibliography}
+\endgroup
+\end{document}

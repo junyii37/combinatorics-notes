@@ -1,0 +1,176 @@
+Put $d=b-1$, $e_0=1$, and
+\[
+ B(x)=\prod_{i=1}^b(1+a_i x)=\sum_{j=0}^b e_j x^j,\qquad
+ A(x)=x^{-1}B(x),\qquad K_{\ell,s}=\coef{s}A(x)^\ell.
+\]
+Take $a_i>0$, $b\ge2$ and integers $\ell\ge0$. Extend $e_j$ by zero
+outside its support. Thus $K_{\ell,s}>0$ exactly for $-\ell\le s\le d\ell$.
+
+\begin{theorem}\label{thm:minor}
+For $0\le s\le d\ell$ and $p=2,3$,
+\[
+ \det\big(K_{\ell+i,s+j}\big)_{0\le i,j<p}>0.
+\]
+For fixed $s\ge0$, consider $\ell\ge\lceil s/d\rceil$ and put
+\[
+ R_\ell=K_{\ell,s+1}/K_{\ell,s},\qquad
+ V_\ell=K_{\ell,s+2}/K_{\ell,s}.
+\]
+Then $R_\ell$ increases strictly, and the slopes joining successive
+points $(R_\ell,V_\ell)$ increase strictly.
+\end{theorem}
+
+The companion note on all orders \cite{allorders} proves a stronger
+matrix result. We give a short direct proof of the two orders needed
+here. If the $a_i$ are equal, binomial division gives the ratios explicitly.
+The proof for an arbitrary list uses two features of $A$. It has just
+one negative power, so the positive coefficients of any polynomial
+in $A$ can be recovered from its negative coefficients. Its numerator
+is a product of positive linear factors, which controls the number of
+sign changes after a linear combination of consecutive powers.
+
+\minorheading{From negative coefficients to positive ones}
+
+\begin{lemma}\label{lem:transfer}
+If $X(x)$ is any polynomial in $A(x)$, write $X_s=\coef{s}X(x)$.
+For $s\ge1$ we have
+\[
+ X_s=\sum_{t\ge1}G_{s,t}X_{-t},\quad
+ G_{s,t}=t[x^s z^t]\sum_{k\ge1}\frac{H(x,z)^k}{k},\quad
+ H(x,z)=\sum_{i,j\ge1}e_{i+j}x^i z^j .
+\]
+All entries are nonnegative. If $1\le s\le dL$ then
+$G_{s,t}>0$ for some $1\le t\le L$.
+\end{lemma}
+\begin{proof}
+Define the monic degree-$t$ polynomial
+$F_t(u)=-t[z^t]\log(B(z)-uz)$ for $t\ge1$.
+The identity
+\[
+ B(z)-zA(x)=(1-z/x)(1-H(x,z))
+\]
+holds term by term. Taking formal logarithms in $z$ gives
+\[
+ F_t(A(x))=x^{-t}+\sum_{s\ge1}G_{s,t}x^s .
+\]
+The constant polynomial and the $F_t$ form a basis, so expansion in
+this basis gives the assertion, with a finite sum for each $X$.
+For $t=\lceil s/d\rceil$, write $s$ as a sum of $t$ integers between
+one and $d$. The corresponding terms $e_{i+1}x^i z$ in $H$ give a
+positive contribution from $H^t$.
+\end{proof}
+
+\begin{lemma}\label{lem:two}
+For $1\le t\le b-1$ the ratios $G_{2,t}/G_{1,t}$ increase strictly
+with $t$. For $t>b-1$ we have $G_{1,t}=0$.
+\end{lemma}
+\begin{proof}
+From the first two rows of the expansion,
+\[
+ G_{1,t}=t e_{t+1},\qquad
+ G_{2,t}=t\left(e_{t+2}+\frac12\sum_{i=1}^{t-1}e_{i+1}e_{t-i+1}\right).
+\]
+Compare the ratios at $t$ and $t+1$ for $1\le t\le b-2$.
+After division by $e_{t+1}$, each existing summand in the sum is
+nondecreasing in $t$ by log-concavity of the elementary symmetric
+functions. The new summand, including its factor $1/2$, is
+$e_{t+1}e_2/(2e_{t+2})$. It exceeds the entire old first term
+$e_{t+2}/e_{t+1}$, since
+\[
+ 2(e_{t+2}/e_{t+1})^2\le 2(e_3/e_2)^2
+ \le \tfrac49 e_2< e_2 .
+\]
+Here Newton's inequalities give $3e_1e_3\le2e_2^2$ and $2e_2\le e_1^2$.
+\end{proof}
+
+For a nonzero Laurent polynomial $X$, define $\sv(X)$ as the largest
+number of sign changes in its coefficient list from the lowest to
+the highest exponent, after arbitrarily assigning a sign to each
+internal zero.
+
+\begin{lemma}\label{lem:var}
+For $a>0$ one has $\sv((1+ax)X)\le\sv(X)$.
+\end{lemma}
+\begin{proof}
+Each output coefficient is $X_i+aX_{i-1}$. Choose signs for the
+output realizing the maximum. For each $i$, one of its nonzero parent
+entries has the chosen sign unless both parents vanish. In the latter
+case give $X_i$ that sign and use it. The indices of the selected
+parents are nondecreasing, and any repeated index carries the same
+sign. Fill unused zeros arbitrarily. Every sign change of the output
+is represented in the input.
+\end{proof}
+
+\minorheading{Proof of the minor theorem}
+
+\subcase{Order two.}
+Let $X=A^{\ell+1}-q A^\ell$ where $q>0$ gives $X_s=0$.
+The outer coefficients are positive, and $\sv(X)\le2$ by
+Lemma~\ref{lem:var} applied to $B-qx$ and the factors of $B^\ell$.
+If $X_{s+1}\le0$, every coefficient before index $s$ must be strictly
+positive. Otherwise we can assign a negative sign to an earlier
+nonpositive entry, then a positive sign at $s$ and a negative sign
+at $s+1$, making at least four changes. But all negative-index
+coefficients being positive gives $X_{s+1}>0$ by
+Lemma~\ref{lem:transfer}, since $1\le s+1\le d(\ell+1)$.
+This proves the positive two-row determinant.
+
+\subcase{Order three.}
+Fix $\ell$. For $0\le s\le d\ell$, form the Laurent polynomial $X$
+given by the determinant
+\[
+ X(x)=
+ \det\begin{pmatrix}
+ K_{\ell,s}&K_{\ell,s+1}&A^\ell\\
+ K_{\ell+1,s}&K_{\ell+1,s+1}&A^{\ell+1}\\
+ K_{\ell+2,s}&K_{\ell+2,s+1}&A^{\ell+2}
+ \end{pmatrix}.
+\]
+The first and last cofactors of the last column are positive by the
+order-two result. The middle one is negative by transitivity of the
+strict ratios. Thus $X$ is a positive multiple of
+$A^\ell(A^2-q A+u)$ with $q,u>0$. We have
+\begin{equation}\label{eq:sign}
+ X_s=X_{s+1}=0,\qquad \sv(X)\le4.
+\end{equation}
+Indeed $B^2-qxB+ux^2$ starts and ends positive and has arbitrary
+coefficients at degrees one and two. From degree three on it has at
+most one sign change, from negative to positive. For $3\le j\le b+1$
+this follows because $\coef{j}B^2/e_{j-1}$ increases strictly by
+the order-two result for rows $1,2$ and offsets $j-2$. For $j>b+1$
+all coefficients in the support are positive. Any zero in the stated
+tail is isolated at its transition. Now apply Lemma~\ref{lem:var}.
+
+We prove $X_{s+2}>0$ by induction on $s$. If $X_{s-1}>0$ and
+$X_{s+2}\le0$, assign the signs $-,+,-$ at $s,s+1,s+2$.
+Together with the positive last coefficient this uses all four changes
+in \eqref{eq:sign}. Thus all earlier coefficients must be strictly
+positive. This contradicts $X_{s+1}=0$ by Lemma~\ref{lem:transfer}.
+When $s\ge1$, $X_{s-1}$ is exactly the three-row determinant at $s-1$
+after a cyclic column permutation. This settles the induction step.
+
+\subcase{The boundary $s=0$.}
+Assume $X_2\le0$. The preceding paragraph rules out $X_{-1}>0$.
+If $X_{-1}=0$, all $X_{-t}$ for $2\le t\le\ell+2$ must be positive.
+Indeed an earlier nonpositive entry would allow a negative sign
+there, followed by $+,-,+,-$ at $-1,0,1,2$, and then a positive last
+entry. This would give six changes. For $b\ge3$ we now get $X_1>0$
+from $G_{1,2}>0$. For $b=2$, $X_2=e_2^2X_{-2}>0$ directly.
+
+Finally suppose $X_{-1}<0$. There is at most one change of sign from
+the first coefficient through $X_{-1}$, even allowing arbitrary signs
+at zeros. Indeed we can spend three further changes by choosing $+$ at
+zero, $-$ at one and ending positive. Thus in increasing $t$ the list
+$X_{-t}$ starts negative and ends positive, with only one crossing.
+Since $X_1=0$ and $G_{1,1}>0$, there must be a positive entry with
+$t\le b-1$. By Lemma~\ref{lem:two},
+\[
+ X_2=\sum_{t\ge1}G_{2,t}X_{-t}>0 .
+\]
+To see strictness, subtract from $G_{2,t}$ a constant times $G_{1,t}$,
+with the constant strictly between the ratios at the last negative and
+first positive terms. Every product becomes nonnegative, and the
+product at $t=1$ is positive. This is the last contradiction.
+Dividing the determinants by their positive first-column entries gives
+the ratio and slope assertions of Theorem~\ref{thm:minor}.
+\hfill$\square$

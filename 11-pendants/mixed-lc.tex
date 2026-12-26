@@ -1,0 +1,629 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[sc]{mathpazo}
+\usepackage[margin=30mm,top=28mm,bottom=29mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage{microtype,booktabs,xcolor,enumitem}
+\definecolor{ink}{HTML}{18364A}
+\definecolor{link}{HTML}{006C66}
+\usepackage[colorlinks,linkcolor=link,citecolor=link,urlcolor=link,
+ pdftitle={Log-concavity of pendant extensions},
+ pdfsubject={Coefficient comparisons and a tilted random walk}]{hyperref}
+\urlstyle{same}
+\linespread{1.03}
+\raggedbottom
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=1pt,topsep=5pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\makeatletter
+\def\ps@paper{%
+  \def\@oddhead{\small\color{ink}\textsc{Log-concavity of pendant extensions}\hfil\thepage}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{paper}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\sv}{\operatorname{var}^{+}}
+\newcommand{\coef}[1]{[x^{#1}]}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\subcase}[1]{\par\smallskip\noindent\textbf{\color{ink}#1}\enspace}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+ {\LARGE\bfseries\color{ink} Log-concavity of pendant extensions\par}
+ \vspace{8pt}
+ {\large Coefficient comparisons and a tilted random walk\par}
+ \vspace{7pt}
+ {\small\color{link} Research draft \enspace$\cdot$\enspace 26 December 2026
+ \enspace$\cdot$\enspace For independent review}
+\end{center}
+\begin{abstract}
+Let $B(x)$ be a product of $b\ge2$ linear factors $1+a_i x$ with
+$a_i>0$. For the array $K_{\ell,s}=[x^s](B(x)/x)^\ell$, $s\ge0$,
+we prove strict positivity of the consecutive minors of orders two
+and three whenever their top left entry is positive. Consequently
+the ratios of three consecutive entries describe a strictly convex
+polygonal line as $\ell$ varies. This extends a binomial comparison
+argument to unequal pendant edge sizes. For inputs log-concave after
+binomial normalization and satisfying the usual deletion bound, the
+output coefficients are strictly log-concave. For ordinary log-concavity
+we obtain a one-parameter reduction for arbitrary lists of sizes.
+For equal sizes we prove strict log-concavity under ordinary
+log-concavity and the deletion bound for every order and every number
+of attachments. A tilted walk controls the upper coefficients even
+when the conditional mixture is far from a binomial row.
+\end{abstract}
+
+\section{Statement}
+\newcommand{\minorheading}{\section}
+\input{laurent-basic}
+\section{Application to pendant edges}
+Let $n\ge1$, $p_0=1$, and let $p_j$ be positive through some degree
+at most $n$ and zero thereafter. Suppose
+\begin{equation}\label{eq:down}
+ (j+1)p_{j+1}\le(n-j)p_j\qquad(0\le j<n).
+\end{equation}
+For the strong independence polynomial of a hypergraph on $n$ vertices
+this follows by counting nested independent sets of adjacent sizes.
+Attach at every vertex the same list of $b$ pendant edges with
+$a_i$ private vertices in edge $i$. The new strong independence
+polynomial is
+\begin{equation}\label{eq:q}
+ Q(x)=\sum_{j=0}^n p_j x^j B(x)^{n-j}=\sum_{k=0}^{bn}c_k x^k .
+\end{equation}
+Indeed, a chosen old vertex excludes all its private vertices, while
+an unchosen one permits at most one choice in each of its pendant
+edges. This includes the transformation in Baylar \cite{baylar}.
+We allow real $a_i\ge1$ in the coefficient assertion.
+
+\begin{theorem}\label{thm:ulc}
+If $p_j/\binom nj$ is log-concave and \eqref{eq:down} holds, then
+$c_k^2>c_{k-1}c_{k+1}$ for every $0<k<bn$, for every common list
+of weights $a_i\ge1$.
+\end{theorem}
+
+We use two facts from the companion paper \cite{pendants}.
+First, for ordinary log-concave input the conclusion through $k=n$
+holds for every positive list, and covers the entire range for
+$b\le2$ \cite[Section~7.1]{pendants}.
+Second, for $0<t\le1$ the polynomial $(B(x)+tx)^n$ is strictly
+log-concave \cite[Lemmas~4 and 5]{pendants}. Only the single-factor
+case of the block estimate and closure under multiplication are used.
+For clarity, strictness of $B+tx$ at index one follows from
+$e_1^2>e_2$, and at index two from
+$e_2^2\ge\frac32 e_1 e_3>(e_1+t)e_3$ for $b\ge3$. Higher inequalities
+are Newton's. The convolution assertion follows by applying
+Cauchy--Binet to the order-two minors of the coefficient Toeplitz
+matrices.
+
+\subcase{The comparison.}
+Fix $n<k<bn$, put $s=k-1-n$, and retain the initial interval of $j$
+with $D_j=K_{n-j,s}>0$. All omitted indices contribute zero at $k-1,k,k+1$.
+Give $j$ mass proportional to $p_jD_j$. Then
+\[
+ c_k/c_{k-1}=\E_p R_{n-j},\qquad c_{k+1}/c_{k-1}=\E_p V_{n-j}.
+\]
+By Theorem~\ref{thm:minor}, $V$ is a convex, piecewise-linear function
+of $R$ on this finite set after interpolation, and $R_{n-j}$ decreases
+strictly with $j$. For a single retained index there is nothing to
+interpolate.
+
+Suppose $y_j>0$ on the retained interval, $p_j/y_j$ is unimodal,
+and $\E_y R=\E_p R$. Then
+\begin{equation}\label{eq:convex}
+ \E_p V\le\E_y V .
+\end{equation}
+Indeed the difference of the two laws is positive on an interval
+and nonpositive outside it, unless they coincide. Subtract the secant
+of the convex interpolant through the endpoints of the positive
+interval, or a supporting line for a singleton. Its expectation
+cancels, and each remaining term has the right sign. This is the
+two-crossing comparison used in \cite{yu,pendants}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:ulc}]
+The input is log-concave. For $k>n$ compare it to $y_j=\binom nj t^j$,
+$0<t\le1$. As $t\downarrow0$, the mean tends to the largest ratio $R_n$.
+At $t=1$ it is at most the input mean, by nonnegative covariance of
+the two nonincreasing sequences $p_j/\binom nj$ and $R_{n-j}$ under
+the comparison law. If the input mean is $R_n$ only column zero
+contributes, and Newton's inequalities apply to $B^n$.
+Otherwise choose a matching $t$ by continuity. The quotient $p_j/y_j$
+is log-concave. The comparison output is $(B+tx)^n$, so
+\[
+ (\E_p R)^2=(\E_y R)^2>\E_y V\ge \E_p V,
+\]
+which is exactly the required inequality.
+\end{proof}
+
+\begin{corollary}\label{cor:ordinary}
+Fix $n$ and a common list $a_i\ge1$. For ordinary log-concave inputs
+satisfying \eqref{eq:down}, strict log-concavity of all outputs
+\eqref{eq:q} is equivalent to the same assertion for the family
+\[
+ y_0(t)=1,\qquad
+ \frac{y_j(t)}{y_{j-1}(t)}=\min\left(t,\frac{n-j+1}{j}\right)
+ \quad (1\le j\le n),\qquad 0<t\le n .
+\]
+\end{corollary}
+\begin{proof}
+Each member satisfies the hypotheses. Conversely, for $k>n$, the
+family again interpolates between column zero and the binomial row.
+For a matching $t$, the quotient $p_j/y_j(t)$ is unimodal. Its
+successive ratios decrease while the denominator grows by $t$ and
+are at most one thereafter by \eqref{eq:down}. Apply
+\eqref{eq:convex}. The lower range follows from \cite[Section~7.1]{pendants}.
+\end{proof}
+
+The comparison family consists of numerical inputs. Its terms need
+not be the coefficients of an actual independence polynomial.
+Corollary~\ref{cor:ordinary} does not by itself prove ordinary
+log-concavity preservation for general lists. The companion paper
+\cite{ordinary} proves that result by a different comparison with an
+exact interval certificate. We next give a direct proof for equal
+weights, independent of that certificate.
+
+\section{Ordinary log-concavity for equal weights}\label{sec:equal}
+
+\begin{theorem}\label{thm:equal}
+Suppose $a_1=\cdots=a_b=a\ge1$. If the input $p_j$ is log-concave
+and satisfies \eqref{eq:down}, then the coefficients in \eqref{eq:q}
+satisfy $c_k^2>c_{k-1}c_{k+1}$ for every $0<k<bn$.
+\end{theorem}
+
+In particular, ordinary log-concavity suffices for a strong independence
+polynomial and any common number of equal-sized pendant edges.
+Substituting $x/a$ replaces the common weight by one and $p_j$ by
+$p_j/a^j$, preserving both hypotheses and the desired conclusion.
+By \cite[Section~7.1]{pendants} it remains to consider $b\ge3$,
+$a=1$ and $k=n+s$ with $1\le s<dn$, where $d=b-1$ as before.
+
+We tilt the output to make its coefficients at $k-1,k$ equal.
+If strict log-concavity fails at $k$, the deletion bound forces
+$s$ to be large. In the resulting parameter range two infinite
+sums of binomial differences are exponentially small. We will show that cutting these sums
+off at $n$ makes both of the required expressions strictly negative.
+Log-concavity of the input enters through the comparison
+\eqref{eq:convex}.
+
+\subsection{A necessary condition for failure}
+
+Put $t=c_{k-1}/c_k$, $p=t/(1+t)$, $q=1-p$, $C=bp$, $\mu=C-1$.
+For integers $\ell\ge0$ write
+\begin{gather*}
+ f_\ell(i)=\binom{b\ell}{\ell+i}p^{\ell+i}q^{d\ell-i},\\
+ D_\ell=f_\ell(s)-f_\ell(s-1),\qquad
+ E_\ell=f_\ell(s+1)-f_\ell(s).
+\end{gather*}
+Let $\Lambda=(1+t)^b/t$ and $w_\ell=p_{n-\ell}\Lambda^\ell$ for
+$0\le\ell\le n$. Then
+$t^i c_{n+i}=\sum_{\ell=0}^n w_\ell f_\ell(i)$.
+Suppose for contradiction that strict log-concavity fails at $k$.
+Thus
+\begin{equation}\label{eq:tilt-fail}
+ \sum_{\ell=0}^n w_\ell D_\ell=0,\qquad
+ \sum_{\ell=0}^n w_\ell E_\ell\ge0.
+\end{equation}
+
+Define $A_\ell=(b\ell)!/((\ell+s)!(d\ell-s+1)!)$ when
+$d\ell\ge s-1$, and zero otherwise. Give $J=j$ probability
+proportional to $p_j A_{n-j}$, and put
+$m=\E J$, $N=n-m$ and $K=n+s+1$.
+Binomial division gives
+\begin{align*}
+ \Lambda^\ell D_\ell&=t^{s-1} A_\ell(\mu\ell-s+p)/q,\\
+ \Lambda^\ell E_\ell&=t^s A_\ell
+ \frac{d\ell-s+1}{\ell+s+1}(\mu\ell-s+p-1)/q.
+\end{align*}
+These formulas also cover $d\ell=s-1$. It follows that
+\begin{equation}\label{eq:tilt-mean}
+ \mu N=s-p>0,\qquad p=\frac{N+s}{bN+1},\qquad
+ \Delta:=\mu n-s+p=\mu m\ge1.
+\end{equation}
+Indeed $N>0$ since $p_0 A_n>0$. If $\Delta<1$, all $E_\ell$
+with $\ell\le n$ are nonpositive and $E_n<0$.
+
+On the positive support of $A_\ell$ put $r_\ell=A_{\ell-1}/A_\ell$,
+with $A_{-1}=0$. By \eqref{eq:down}, for any nonnegative $g$,
+\begin{equation}\label{eq:tilt-down}
+ \E[Jg(J)]\le\E[(n-J)r_{n-J}g(J+1)].
+\end{equation}
+If $s=1$, canceling factorials gives
+$r_\ell\le(\ell+1)/(b\ell)\le2/b$ for $\ell\ge1$, so $m\le2N/b$.
+This contradicts $\Delta\ge1$ since $\mu N=1-p$. Hence $s\ge2$.
+Also $n\ge2$, since otherwise $m=0$.
+
+For $s\ge2$, when $r_\ell>0$ we have
+\begin{equation}\label{eq:tilt-product}
+ \frac{\ell r_\ell}{\ell+s}=\frac1b\prod_{i=0}^{d-1}
+ \frac{d\ell-s+1-i}{b\ell-1-i}.
+\end{equation}
+Each factor increases with $\ell$, since its derivative has numerator
+$b(s-1)-d+i>0$. Thus $\ell r_\ell/(\ell+s)$ and $\ell r_\ell$
+are nondecreasing on the positive support of $A_\ell$.
+Set $r=r_n$ and $\eta=nr/(n+s)$.
+Taking $g(j)=1$ and $g(j)=j/(K-j)$ in \eqref{eq:tilt-down} gives
+\begin{equation}\label{eq:tilt-spread}
+ m\le nr,\qquad \E\frac{J^2}{K-J}\le\eta(m+1),\qquad
+ \E\frac{(J-m)^2}{K-J}\le\eta+\frac{\eta^2K}{4}.
+\end{equation}
+Indeed $J$ and $1/(K-J)$ have nonnegative covariance, so the
+centered expression is at most $\eta(m+1)-m^2/K$.
+
+For $T=bs+b-2$, the second relation in \eqref{eq:tilt-fail} gives
+\[
+ 0\le\E\left[(\mu(m-J)-1)\left(d-\frac{T}{K-J}\right)\right].
+\]
+Using $\E[(J-m)/(K-J)]=\E[(J-m)^2/(K-J)]/(K-m)$, we obtain
+\begin{equation}\label{eq:tilt-necessary}
+ (bN+1)q=dN-s+1\le
+ \left(\mu+\frac1{K-m}\right)T\E\frac{(J-m)^2}{K-J}.
+\end{equation}
+
+\subsection{The range left by the deletion bound}
+
+Write
+\[
+ u=\frac{n+s}{bn+1},\quad y=1-u,\quad c=bu,\quad h=c-1,\qquad
+ X=\frac{sq}{C^2},\quad L=nCq,\quad Z=\frac{\Delta}{\sqrt L}.
+\]
+Thus $s=hn+u$ and $p-u=\Delta/(bn+1)$.
+
+\begin{lemma}\label{lem:tilt-range}
+Under \eqref{eq:tilt-fail} the parameters satisfy
+\begin{gather*}
+ r<1/6,\quad s>4b^2,\quad X>b^2/2,\quad
+ \Delta<3X,\quad Z^2<X/3,\\
+ L>\frac{C^3}{\mu}X\ge\frac{27}{4}X>27,\qquad
+ \Delta/L<1/5,\qquad C/c\le13/12 .
+\end{gather*}
+\end{lemma}
+\begin{proof}
+We give the estimates explicitly to cover all orders without
+enumeration. First, on $1/b\le u\le1$,
+\begin{equation}\label{eq:tilt-max}
+ \begin{gathered}
+ u y^d\le\frac4{9b},\qquad h u y^d\le\frac1{12},\qquad
+ h y^d\le\frac16,\\
+ h c y^{b-2}<\frac34,\qquad h^2 y^{b-2}\le\frac25,\qquad
+ c^2 y^{b-2}\le\frac43 .
+ \end{gathered}
+\end{equation}
+Indeed $u y^d$ is largest at $u=1/b$. The maxima of $h y^d,h^2 y^d$
+are respectively
+\[
+ (d/b)^{2b-1}\le e^{-2},\qquad
+ 4(d/b)^d(d/(d+2))^{d+2}\le16/(9e^2)<1/4.
+\]
+The first exponential bound follows from
+$\log(1-x)\le-2x/(2-x)$. Adding these bounds and dividing by $b$
+proves $h u y^d\le1/12$ for $b\ge5$.
+For $b=3,4$ substitute into the same two exact maxima before adding
+and dividing. Further, $h y^{b-2}$ and $c^2 y^{b-2}$ are maximized
+at $c=2$, giving at most $1/3$ and $4/3$, respectively. The maximum
+of $h^2 y^{b-2}$ is $4(d/b)^b((b-2)/b)^{b-2}$, at most $2/5$ for
+$b=3$ by substitution and at most $1/e$ for $b\ge4$.
+Thus $h c y^{b-2}\le2/5+1/3<3/4$. We will use
+\begin{equation}\label{eq:tilt-max2}
+ h c y^{2b-3}\le1/6,\qquad h c^3 y^{2b-4}<1,
+\end{equation}
+by $c y^{b-2}\le1$ from its maximum at $c=b/(b-1)$, and by multiplying
+bounds in \eqref{eq:tilt-max}.
+
+The product in \eqref{eq:tilt-product} gives
+\[
+ r\le u y^d\left(1+\frac1{bn}\right)\left(1+\frac2{bn-1}\right)^d
+ \le e^{2/n}u y^d,
+\]
+since $1/(bn)+2d/(bn-1)\le2/n$ for $n\ge2$.
+This implies $r<1$ and $\mu=h(bn+1)/(bN+1)\le h/(1-r)$
+by \eqref{eq:tilt-spread}. Consequently $1\le\Delta\le hnr/(1-r)$
+requires
+\[
+ 1\le(hn+1)r\le e^{2/n}(n/12+4/27).
+\]
+The last expression is below one on $2\le n\le7$, as seen by checking
+the endpoints since its derivative changes sign only from negative to
+positive. Thus $n\ge8$.
+
+It follows that $r\le(4/3)u y^d<1/5$, $\mu\le5h/4$ and
+\[
+ \frac{q}{y}\ge 1-\frac{\mu r}{by}\ge1-\frac{5}{4b^2}>6/7.
+\]
+Also $s=hn+u>4$ since $(hn+1)r\ge1$.
+Using $\mu(bN+1)=bs-1$, $\mu(K-m)>s-1$ and
+$T/(bs-1)\le1+1/s$ in \eqref{eq:tilt-necessary},
+then applying \eqref{eq:tilt-spread}, gives
+\begin{equation}\label{eq:tilt-bootstrap}
+ 1\le M\left(1+\frac{\eta K}{4}\right),\qquad
+ M=\frac32\frac{\mu^2\eta}{q},
+\end{equation}
+where $(1+1/(s-1))(1+1/s)\le3/2$. As $\eta\le r/c$,
+\[
+ M\le\frac32(5/4)^2(4/3)(7/6)\frac{h^2 y^{b-2}}b<1/2 .
+\]
+Consequently $4<\eta K\le(14/13)nr$, which forces $n\ge19$.
+
+Since $e^{2/19}<9/8$, the bounds improve to
+\[
+ r<(9/8)u y^d\le1/(2b),\quad
+ \mu\le6h/5,\quad q\ge7y/8,\quad C\le13c/12 .
+\]
+For the last two, use $q\ge y-\mu r/b$ and $C\le c+\mu r$
+with \eqref{eq:tilt-max}. Substitution gives
+\[
+ M\le\frac32(6/5)^2(9/8)(8/7)\frac{h^2 y^{b-2}}{b}<3/8.
+\]
+By \eqref{eq:tilt-bootstrap}, $K\le(25/24)(n+s)$ and $n<s/h$,
+\[
+ \frac58<\frac38\frac{\mu^2\eta^2 K}{q}
+ \le \frac{25}{64}\frac{\mu^2 n r^2}{qc}
+ \le\frac{729}{896}\frac{h c y^{2b-3}}{b^2}s .
+\]
+Apply \eqref{eq:tilt-max2} to the last expression, first directly
+and then with $s=C^2 X/q$. In the second application we also use
+$C\le13c/12$ and $q\ge7y/8$. This gives
+$s/b^2>1120/243>4$ and $X/b^2>7840/13689>1/2$.
+Finally, using $\Delta\le\mu nr$,
+\begin{align*}
+ \frac{\Delta}{X}&\le
+ (6/5)(9/8)(13/12)^2(8/7)\frac{c^3 y^{b-2}}b<3,\\
+ \frac{Z^2}{X}&\le
+ (6/5)^2(9/8)^2(13/12)(8/7)^2\frac{h c^3 y^{2b-4}}{b^2}<1/3,\\
+ \frac{\Delta}{L}&\le\frac{\mu r}{Cq}\le
+ (6/5)(9/8)(8/7)\frac{h y^{b-2}}b<1/5 .
+\end{align*}
+Here we used $h y^{b-2}\le1/3$ again.
+The bound on $L$ follows from $\mu n=s-p+\Delta>s$ and
+$C^3/(C-1)\ge27/4$.
+\end{proof}
+
+\subsection{A comparison with geometric weights}
+
+For $d\ell\ge s-1$ write
+\[
+ R_\ell=\frac{f_\ell(s)}{f_\ell(s-1)}
+ =\frac{p(d\ell-s+1)}{q(\ell+s)},\qquad
+ S(R_\ell)=\frac{E_\ell}{f_\ell(s-1)}
+ =R_\ell\left(\frac{p(d\ell-s)}{q(\ell+s+1)}-1\right).
+\]
+Use the rational formulas to extend these definitions to real
+$\ell\ge(s-1)/d$. Then $R_\ell$ increases strictly, and $S$ is convex.
+Indeed the second factor in $S$ has the form $a'-b'z/(1+z)$
+for $b'>0$, with $z=1/(\ell+s)$ a decreasing affine function
+of $R_\ell$. Thus it is increasing and convex in $R_\ell\ge0$.
+By \eqref{eq:tilt-mean},
+\[
+ R_N=1,\qquad S(1)=-\frac1{q(N+s+1)},\qquad
+ R_n-1=\frac{\Delta}{q(n+s)}>0.
+\]
+For integers $\ell\ge0$ put $U_\ell=(R_n-1)E_\ell-S(R_n)D_\ell$.
+
+\begin{lemma}\label{lem:tilt-signs}
+The two signs
+\begin{equation}\label{eq:tilt-signs}
+ \sum_{\ell=0}^n D_\ell<0,\qquad \sum_{\ell=0}^n U_\ell<0
+\end{equation}
+are incompatible with \eqref{eq:tilt-fail} for a log-concave input.
+\end{lemma}
+\begin{proof}
+Since $D_n>0$, the first sign gives some $\rho>1$ for which
+$\sum_{\ell=0}^n\rho^\ell D_\ell=0$.
+On $0\le\ell\le n$ the signs of $U_\ell$ are first nonnegative
+and then nonpositive, allowing either part to be empty.
+Indeed $(R_n-1)S(R)-S(R_n)(R-1)$ is convex, vanishes at $R_n$
+and is strictly negative at one. Terms with $d\ell<s-1$ vanish.
+Multiplying by the increasing weights $\rho^\ell$ therefore preserves
+the second strict sign. We get $\sum_{\ell=0}^n\rho^\ell E_\ell<0$.
+
+Compare the laws proportional to $w_\ell f_\ell(s-1)$ and
+$\rho^\ell f_\ell(s-1)$ for $0\le\ell\le n$. Both give $R_\ell$ mean
+one, and $w_\ell/\rho^\ell$ is log-concave, hence unimodal.
+By the argument of \eqref{eq:convex} applied to $S$, its expectation
+under the first law cannot exceed its expectation under the second.
+Thus $\sum_{\ell=0}^n w_\ell E_\ell<0$, contradicting \eqref{eq:tilt-fail}.
+\end{proof}
+
+To prove \eqref{eq:tilt-signs}, we compare infinite sums with the
+part omitted above $n$. Define
+\[
+ \mathcal B=\sum_{\ell>n} f_\ell(s-1)\frac{\mu(\ell-n)}{q(\ell+s)}
+ =\sum_{\ell>n} f_\ell(s)\frac{\mu(\ell-n)}{p(d\ell-s+1)}.
+\]
+Then $\sum_{\ell>n}D_\ell\ge\mathcal B$ since
+$R_\ell-1=(\Delta+\mu(\ell-n))/(q(\ell+s))$.
+For $\ell>n$, convexity of $S$ at $1<R_n<R_\ell$ gives
+\[
+ \frac{U_\ell}{f_\ell(s-1)}
+ =(R_n-1)S(R_\ell)-S(R_n)(R_\ell-1)
+ \ge -S(1)(R_\ell-R_n).
+\]
+Using $R_\ell-R_n=(N+s)\mu(\ell-n)/(q(n+s)(\ell+s))$, we get
+\[
+ \sum_{\ell>n} U_\ell
+ \ge\frac{N+s}{N+s+1}\frac{\mathcal B}{q(n+s)}
+ \ge\frac{\mathcal B}{2q(n+s)} .
+\]
+Also $R_n<2$ since $R_n-1\le (C/c)\Delta/L$
+by $n+s\ge cn$ and Lemma~\ref{lem:tilt-range}. Therefore
+\[
+ 0\le S(R_n)=\frac{R_n(\Delta-1)}{q(n+s+1)}
+ \le\frac{2\Delta}{q(n+s)} .
+\]
+If $\mathcal E$ bounds both
+$|\sum_{\ell\ge0}D_\ell|$ and $|\sum_{\ell\ge0}E_\ell|$, then
+$|\sum_{\ell\ge0}U_\ell|\le3\Delta\mathcal E/(q(n+s))$.
+Hence for \eqref{eq:tilt-signs} it suffices to prove
+\begin{equation}\label{eq:tilt-target}
+ \mathcal B>6\Delta\mathcal E .
+\end{equation}
+
+\subsection{The infinite sums}
+
+Let $G(x)=(q+px)^b/x$, so $f_\ell(i)=\coef{i} G(x)^\ell$.
+Since $G(1)=1$ and $G'(1)=\mu>0$, we have $G(r')<1$ for $r'$
+slightly below one. On $|x|=r'$, the bound $|G(x)|\le G(r')$
+gives the absolutely convergent expansion
+\[
+ \sum_{\ell\ge0}G(x)^\ell=\frac{x}{x-(q+px)^b}.
+\]
+The denominator has exactly one root inside the unit circle,
+counting multiplicity, by Rouch\'e's theorem on all such circles.
+The strict triangle inequality away from one shows that its only
+root on the unit circle is one. Every root is simple. Indeed a multiple
+root $z$ would satisfy $dpz=q$, hence $|z|<1$ since $bp>1$.
+
+For any root $z$ with $|z|>1$, put $w=q+pz$, so $z=w^b$
+and $|w|=a'>1$. We claim
+\[
+ |\arg w|\ge2\pi/(b-1).
+\]
+There is no real root $z>1$ by strict convexity of $(q+pz)^b-z$
+and its positive derivative at one. By conjugation take
+$\theta=\arg w\in(0,\pi]$. For $0<\theta<\pi$, the argument
+$\psi=\arg(a'e^{i\theta}-q)$ lies strictly above $\theta$ and
+below $b\theta$. The latter follows by integrating
+$\psi'(\theta)\le a'/(a'-q)<1/p<b$ with $a'$ held fixed.
+Since $b\theta=\psi+2\pi j$, we have $j\ge1$ and
+$(b-1)\theta>2\pi$. The case $\theta=\pi$ is immediate.
+
+Now $b\sin(\pi/(b-1))\ge3$, with equality at $b=3$ and the
+remaining cases following from $\sin x\ge x-x^3/6$. Thus
+\[
+ p^2|z|^2=|w-q|^2=(a'-q)^2+4a'q\sin^2(\theta/2)
+ \ge p^2+36q/b^2 .
+\]
+The partial fraction at a root $z$ is
+\[
+ \frac{q+pz}{dpz-q}\frac1{1-x/z}.
+\]
+The inner root contributes only negative Laurent powers.
+The root one cancels in both consecutive differences.
+For the remaining roots we use
+\[
+ \frac{|1-z|}{|dpz-q|}\le\frac2{dp+q}\le2 .
+\]
+Indeed $2(dpz-q)=(dp+q)(z-1)+(dp-q)(z+1)$ and the real part of
+$(z-1)\overline{(z+1)}$ is positive. Since $|q+pz|=|z|^{1/b}$,
+the contribution of $z$ to $\sum_{\ell\ge0}D_\ell$ has absolute
+value at most $2|z|^{1/b-s}$, and the contribution to
+$\sum_{\ell\ge0}E_\ell$ has one more factor $1/|z|$.
+We may therefore take
+\[
+ \mathcal E=2b e^{-W},\qquad
+ W=\frac{s-1/b}{2}\log(1+36X/s).
+\]
+In particular
+\begin{equation}\label{eq:tilt-exponent}
+ W\ge\max\{16b^2/5,\ 7X/4\}.
+\end{equation}
+Indeed $(s-1/b)/(2s)>0.49$ by Lemma~\ref{lem:tilt-range}.
+The function $s\log(1+36X/s)$ is increasing in both positive
+variables, so the first bound follows from $s>4b^2$ and $X>b^2/2$.
+For the second, $0<X/s<1$ and $\log(1+36X/s)\ge(X/s)\log 37$.
+
+\subsection{The omitted tail}
+
+Let $a_*>0$ solve $\mu a_*=\sqrt{(n+a_*)Cq}$ and put
+$L_*=(n+a_*)Cq$. Then $a_*>\sqrt{L}/\mu>\sqrt X>2$ by
+Lemma~\ref{lem:tilt-range}. For integers $1\le i\le a_*$
+put $\ell=n+i$, $L_\ell=\ell Cq$, so $\mu i\le\sqrt{L_\ell}$.
+
+Consider a binomial variable with $b\ell$ trials and success
+probability $\alpha=(\ell+s)/(b\ell)$. Its integer mean $\ell+s$
+is a mode by binomial division. Its variance is at most
+$L_\ell+\Delta+\mu i<2L_\ell$, since
+$b\ell(p-\alpha)=\Delta+\mu i-p>0$, the function $x(1-x)$
+is $1$-Lipschitz on $[0,1]$, and $\Delta<L/5$ with $L>27$.
+Chebyshev's inequality puts at least $2/3$ of the mass within
+$\sqrt{6L_\ell}$ of the mean, an interval containing at most
+$6\sqrt{L_\ell}$ integers. Thus the mass at the mean is at least
+$1/(10\sqrt{L_\ell})$.
+
+Changing the success probability back to $p$ multiplies this mass by
+$\exp[-b\ell D(\alpha\Vert p)]$, where
+$D(\alpha\Vert p)=\alpha\log(\alpha/p)
+ +(1-\alpha)\log((1-\alpha)/q)$. By $\log x\le x-1$,
+\[
+ b\ell D(\alpha\Vert p)\le\frac{b\ell(\alpha-p)^2}{pq}
+ \le\frac{(\Delta+\mu i)^2}{L_\ell}\le(Z+1)^2 .
+\]
+Also $p(d\ell-s+1)=L_\ell+p(\Delta+\mu i+q)<2L_\ell$.
+Using $\sum_{i=1}^{\lfloor a_*\rfloor}i\ge a_*^2/4$ gives
+\[
+ \mathcal B\ge\frac{\mu e^{-(Z+1)^2}}{20L_*^{3/2}}
+ \sum_{i=1}^{\lfloor a_*\rfloor}i
+ \ge\frac{e^{-(Z+1)^2}}{80\mu\sqrt{L_*}}.
+\]
+Since $\mu n\le s/(1-r)\le6s/5$,
+\[
+ \mu\sqrt{L_*}\le Cq+\mu\sqrt L
+ \le C^2(1+\sqrt{6X/5})<2b^2\sqrt X .
+\]
+The first inequality follows by solving the quadratic for
+$\mu\sqrt{L_*}$.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:equal}]
+Lemma~\ref{lem:tilt-range} gives $(Z+1)^2\le X/2+3$ and $\Delta<3X$.
+Combining the last two displays with \eqref{eq:tilt-exponent},
+we see that \eqref{eq:tilt-target} follows if
+\[
+ 5760 b^3 X^{3/2}\exp\left(3+X/2-\max\{16b^2/5,7X/4\}\right)<1.
+\]
+For $X\ge b^2/2$ the left side is maximized at $X=64b^2/35<2b^2$,
+where it is below $17280 b^6\exp(3-16b^2/7)$.
+This decreases for $b\ge3$ and is less than one at three.
+Thus \eqref{eq:tilt-target} proves \eqref{eq:tilt-signs}, contradicting
+\eqref{eq:tilt-fail} by Lemma~\ref{lem:tilt-signs}.
+\end{proof}
+
+\section{Scope and reproducibility}
+The inequalities in Section~\ref{sec:equal} allow every $n\ge1$ and
+$b\ge1$. For instance the ordinary log-concave coefficients
+$1,5,6,4,1$ of $K_{1,4}$ cease to be log-concave after division by
+$\binom5j$. Theorem~\ref{thm:equal} still covers every equal-size
+attachment to this graph. Strict unimodality can fail
+to be preserved even for a repeated list of three unit weights,
+as shown in \cite[Section~6]{pendants}.
+
+The standard-library program \texttt{verify\_laurent.py} checks
+the coefficient transfer and consecutive minors through order six
+on finite arrays from 328 lists. It also checks $15\,669$ output
+sequences from the one-parameter reduction. The independent
+determinant test \texttt{verify\_minors.py} allows gaps in the row
+and column indices. These calculations provide tests of the
+identities and examples. The results of this paper follow from the
+proofs without a finite enumeration.
+
+\begingroup
+\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{baylar}
+L.~Baylar, \emph{Real-rootedness via pendant extensions and clique
+graphs}, \href{https://arxiv.org/abs/2612.40931v1}{arXiv:2612.40931v1}
+(2026).
+\bibitem{pendants}
+\emph{Strict log-concavity for pendant extensions of hypergraphs},
+\href{https://github.com/junyii37/combinatorics-notes/blob/826a909a53aa7d6b44d404900157fd2efd07385c/11-pendants/pendants.pdf}{companion manuscript}
+(26 December 2026), Sections 2 and 7.
+\bibitem{allorders}
+\emph{Minors of powers of a Laurent polynomial},
+companion research note, \texttt{laurent-minors.pdf} (2026).
+\bibitem{ordinary}
+\emph{Pendant extensions with unequal sizes}, companion research draft,
+\texttt{mixed-ordinary.pdf} (2026).
+\bibitem{yu}
+Y.~Yu, \href{https://doi.org/10.3150/09-BEJ216}{Relative log-concavity
+and a pair of triangle inequalities}, \emph{Bernoulli} \textbf{16}
+(2010), 459--470.
+\end{thebibliography}
+\endgroup
+\end{document}

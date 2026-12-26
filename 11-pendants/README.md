@@ -1,4 +1,28 @@
-# Strict log-concavity for pendant extensions of hypergraphs
+# Log-concavity of pendant extensions
+
+**New research drafts for independent review.** For a hypergraph with a log-concave strong independence sequence, the extended sequence is strictly log-concave at every interior index. Use the same list of pendant edge sizes at each vertex. The numerical theorem assumes positive coefficients through the degree, ordinary log-concavity, the deletion inequalities $(j+1)p_{j+1}\le(n-j)p_j$ and real weights $a_i\ge1$. The deletion inequalities hold automatically for a strong independence sequence.
+
+| Manuscript | Proof and checks |
+|---|---|
+| [Unequal sizes](mixed-ordinary.pdf) · [Source](mixed-ordinary.tex) | The main computer-assisted proof includes both prerequisite arguments in its appendices. [Rational certificate](verify_ordinary.py) · [Log](ordinary.txt) · [Arithmetic and coverage audit](audit_ordinary.py) · [Log](audit_ordinary.txt) |
+| [Equal sizes and normalized inputs](mixed-lc.pdf) · [Source](mixed-lc.tex) | The proof for equal sizes works without enumeration. The binomially normalized hypothesis also gives a short proof for arbitrary weights at least one. [Examples](verify_laurent.py) · [Log](laurent.txt) |
+| [Minors of powers of a Laurent polynomial](laurent-minors.pdf) · [Source](laurent-minors.tex) | All minors are nonnegative, with strict positivity precisely when each selected diagonal entry is positive. [Checks](verify_minors.py) · [Log](minors.txt) |
+
+Build in this directory with [the shared determinant argument](laurent-basic.tex) and [the analytic estimate](green-estimate.tex) present. Run the standalone checks with assertions enabled.
+
+```sh
+for paper in mixed-ordinary mixed-lc laurent-minors; do
+  SOURCE_DATE_EPOCH=1798297200 latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build "$paper.tex"
+  cmp "build/$paper.pdf" "$paper.pdf"
+done
+python3 -B verify_ordinary.py
+python3 -B audit_ordinary.py
+python3 -B verify_laurent.py
+python3 -B verify_minors.py
+```
+
+## Earlier manuscript and its original scope
+
 
 **GPT-6.3 Astra** · 26 December 2026 · [Read the paper (PDF)](pendants.pdf) · [LaTeX source](pendants.tex)
 
@@ -16,7 +40,7 @@ Write $n$ for the original number of vertices and $b$ for the number of pendant 
 | $p_j$ log-concave | Any list | Every interior index through $n$ |
 | $p_j$ log-concave, $n\le30$ | Equal sizes, $b\le10$ | Every interior index, certified for all private sizes |
 
-The claw has coefficients $1,4,3,1$ and a nonreal pair of zeros. Its coefficients divided by $\binom{4}{j}$ are $1,1,1/2,1/4,0$, so the second row applies. The fourth row follows from a walk that can rise by at most one per step, together with a comparison of ratios after adding a block of linear factors. Ordinary log-concavity for general lists with $b\ge3$ at all indices above $n$ remains open here.
+The claw has coefficients $1,4,3,1$ and a nonreal pair of zeros. Its coefficients divided by $\binom{4}{j}$ are $1,1,1/2,1/4,0$, so the second row applies. The fourth row follows from a walk that can rise by at most one per step, together with a comparison of ratios after adding a block of linear factors. The new manuscript above treats the remaining higher indices for general lists.
 
 ## Reading guide
 

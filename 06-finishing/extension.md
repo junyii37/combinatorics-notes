@@ -1,5 +1,7 @@
 # Restrictions on adding edges between leaves
 
+**Update.** The [new component certificate](README.md) extends Section 5 to components of order ten and proves uniqueness for trees with up to 21 leaves.
+
 This supplementary argument concerns a tree $T$ of order at least three
 with leaves $B$, and a graph $G=T+F$ obtained by adding a simple graph
 $F$ on $B$. In this note $F$ includes its isolated vertices. We assume

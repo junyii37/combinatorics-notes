@@ -1,0 +1,324 @@
+\section{The analytic estimate at the output tilt}\label{sec:green}
+
+Write $c_k=\coef{k}\sum_{j=0}^n p_j^{\rm in}x^j B(x)^{n-j}$, where
+$p_j^{\rm in}$ are the input coefficients. In this section use the tilt
+$t=c_{n+s-1}/c_{n+s}$, with
+$1\le s<(b-1)n$. All parameters below refer to this tilt. Write
+\[
+ p_i=\frac{a_it}{1+a_it},\quad q_i=1-p_i,\quad
+ C=\sum_i p_i,\quad \mu=C-1,\quad V=\sum_i p_iq_i,\quad L=nV.
+\]
+Put $G(z)=z^{-1}\prod_i(q_i+p_i z)$ and $f_\ell(j)=[z^j]G(z)^\ell$.
+For $C>1$ define
+\[
+ \tau=\min\{1/4,5V/C^3\},\quad M=\log G(e^\tau),\quad
+ \Delta=\mu n-s+1,\quad Z=\Delta/\sqrt L.
+\]
+
+\begin{lemma}\label{lem:analytic}
+Suppose the input coefficients are log-concave with no internal zeros
+and with positive constant term. Strict log-concavity holds at $n+s$
+if $C>1$ and
+\begin{gather}
+ L\ge8C^2,\qquad 1<\Delta\le\tfrac14\min\{L,\mu n\},
+ \label{eq:green-range}\\
+ \tau s>\log\!\left(2500\,\frac C M\,\Delta(V+\mu\sqrt L)\right)
+            +\tfrac23(Z+1)^2.\label{eq:green-test}
+\end{gather}
+One may replace $M$ in this sufficient condition by
+$\mu\tau+(11/24)V\tau^2$.
+\end{lemma}
+
+The proof compares two sums of consecutive differences on
+$0\le\ell\le n$ with their infinite extensions. We first bound the
+infinite sums, then prove that the omitted tail dominates both errors.
+
+\subsection{A bound on the infinite sums}
+
+\begin{lemma}\label{lem:green}
+For $C>1$ we have $M\ge\mu\tau+(11/24)V\tau^2$ and, for every
+integer $j\ge1$,
+\[
+ \left|\sum_{\ell\ge0}\big(f_\ell(j)-f_\ell(j-1)\big)\right|
+ \le 11\frac C M e^{-\tau j}.
+\]
+\end{lemma}
+\begin{proof}
+For $0<v\le\tau$, write $r=e^v$, $m=\log G(r)$ and
+$z=re^{i\theta}$, where by conjugation $0\le\theta\le\pi$.
+We prove the uniform estimate
+\begin{equation}\label{eq:green-circle}
+ \left|\frac{1-z}{1-G(z)}\right|\le11C/m .
+\end{equation}
+
+\subcase{Radial bounds.}
+Put $P_i=p_i r/(q_i+p_i r)$, $U=\sum_i P_i$ and
+$W=\sum_i P_i(1-P_i)$. The first two derivatives of $m$ in $v$
+are $U-1$ and $W$, with $V/r\le W\le rV$ and $U\le rC$. Hence
+\[
+ \mu v+V(v-1+e^{-v})\le m\le
+ \min\{C(e^v-1),\mu v+V(e^v-1-v)\}.
+\]
+The lower bound at $\tau$ proves the assertion about $M$, since
+$v-1+e^{-v}\ge v^2(1/2-v/6)$. We use
+\begin{equation}\label{eq:green-radial}
+ m<0.285C,\quad m<1.28,\quad m\le0.78V,\quad C^2m/V\le5 .
+\end{equation}
+Indeed $e^v-1\le1.14v$ and
+$Cv\le\min(C/4,5/C)\le\sqrt{5/4}$. The third estimate follows from
+$5\mu/C^3\le20/27$ and $e^{1/4}-1-1/4<0.035$. Finally
+$e^v-1-v\le0.55v^2$ gives
+\[
+ C^2m/V\le 5-5/C+0.55\min\{C^2/16,25/C^2\}\le5
+\]
+by splitting at $C=3$.
+
+\subcase{The angular range.}
+Let $w_i=1-P_i+P_i e^{i\theta}$, $S=-\sum_i\log|w_i|$ and
+$u=\sin(\theta/2)$. If any $w_i$ vanishes, \eqref{eq:green-circle}
+is immediate. Since $|G(z)|=e^{m-S}$, for $|m-S|\ge m/4$ we have
+$|1-G(z)|\ge1-e^{-m/4}\ge m/(4+m)$.
+Now $(1+r)(4+m)<10C$ suffices.
+
+Otherwise $0.75m<S<1.25m$. From
+$|w_i|^2=1-4P_i(1-P_i)u^2$ we have $S\ge2Wu^2$, so
+\[
+ u^2\le1.25\cdot0.78\cdot1.285/2<0.63,\qquad
+ C^2u^2\le1.25\cdot5\cdot1.285/2.
+\]
+In particular $0<\theta<\pi$ and $\sin\theta>1.21u$. By convexity
+of $-\log(1-x)$ on $[0,u^2]$ and $-\log(0.37)/0.63<1.6$,
+\begin{equation}\label{eq:green-angular}
+ S\le2W[-\log(1-u^2)]\le3.2rVu^2 .
+\end{equation}
+
+Put $\phi_i=\arg w_i\in[0,\theta]$ and $\Psi=\sum_i\phi_i-\theta$.
+The chord inequality
+$(1+|w_i|)\sin(\phi_i/2)\le|1-w_i|=2P_i u$ follows by squaring.
+Since $\sin x/x$ decreases on $(0,\pi/2]$,
+\[
+ \phi_i\le\theta\frac{2P_i}{1+|w_i|}
+ \le\theta\big(P_i-\tfrac12\log|w_i|\big).
+\]
+The last step uses $(1-y)/(1+y)\le-\tfrac12\log y$ for
+$0<y\le1$. Thus $-\theta\le\Psi\le\theta(D-1)$, where $D=U+S/2$.
+If $\Psi\ge2\pi-0.1$, then $D>3$ and
+\[
+ Du\ge\left(1-\frac{0.1}{2\pi}\right)D\sin\frac\pi{D-1}
+ \ge3\left(1-\frac{0.1}{2\pi}\right)>2.95.
+\]
+Here $\theta<2\arcsin\sqrt{0.63}<2$ gives $D>3$.
+The first inequality uses concavity and monotonicity of sine on
+$[0,\pi/2]$. For the second, $\sin x+\pi\sin x/x$ is concave on that
+interval, since $\sin x/x=\int_0^1\cos(tx)\,dt$, and its endpoint
+values are $\pi$ and $3$. But
+\[
+ Du\le(1.285+1.25\cdot0.285/2)\sqrt{1.25\cdot5\cdot1.285/2}<2.94 .
+\]
+For $\pi<\Psi<2\pi-0.1$, the distance from $1$ to the ray of angle
+$\Psi$ is at least $\sin(0.1)$. The quotient in \eqref{eq:green-circle}
+is then below $23<11C/m$.
+
+\subcase{The remaining arc.}
+For $|\Psi|\le\pi$ put $\mathcal L=m-S+i\Psi$,
+$P=\max_i p_i$ and $h(y)=\#\{i:p_i\ge y\}-1$.
+Integrating the principal logarithms along the segments from $1$
+to $1+(z-1)p_i$ and to $z$ gives
+\[
+ \frac{\mathcal L}{z-1}=\int_0^1\frac{h(y)}{1+(z-1)y}\,dy .
+\]
+After multiplication by $1+(z-1)P$, the imaginary part is
+\[
+ \operatorname{Im}(z)\int_0^1
+ \frac{(P-y)h(y)}{|1+(z-1)y|^2}\,dy .
+\]
+The numerator in the integral is nonnegative and integrates to
+$P\mu-(C-V-1)/2\ge V/(2C)$, using $P\ge\sum p_i^2/C=1-V/C$.
+Consequently
+$|\mathcal L|\ge|z-1|\operatorname{Im}(z)V/(2Cr^3)$.
+Since $\Re\mathcal L>-m/4>-0.32$, the identity
+\[
+ |1-e^{\mathcal L}|^2=4e^{\Re\mathcal L}
+ \big(\sinh^2(\Re\mathcal L/2)+\sin^2(\Psi/2)\big)
+\]
+gives $|1-G(z)|\ge(2/\pi)e^{-0.16}|\mathcal L|$.
+Cancel $|1-z|$ and use $\sin\theta>1.21u$,
+$0.75m<S\le3.2rVu^2$ and $m/V\le0.78$. This yields
+\[
+ \left|\frac{1-z}{1-G(z)}\right|
+ \le\frac{\pi e^{0.16}Cr^2}{1.21Vu}
+ \le\frac{\pi e^{0.16}1.285^2}{1.21}
+ \sqrt{\frac{3.2\cdot1.285\cdot0.78}{0.75}}\,\frac C m
+ <11\frac C m .
+\]
+
+On circles slightly inside the unit circle the geometric series for
+$1/(1-G(z))$ converges absolutely and uniformly, since $G'(1)=\mu>0$
+and $G$ has nonnegative coefficients. The sum in the lemma is the
+Laurent coefficient of $z^j$ in $(1-z)/(1-G(z))$ there.
+The singularity at $1$ is removable, there is no other singularity on
+the unit circle by strict triangle inequality, and \eqref{eq:green-circle}
+excludes every pole up to radius $e^\tau$. Cauchy's formula on that
+circle proves the estimate.
+\end{proof}
+
+\subsection{The sign at the interpolated ratio}
+
+\begin{proof}[Proof of Lemma~\ref{lem:analytic}]
+Put
+\[
+ w_\ell=p_{n-\ell}^{\rm in}(B(t)/t)^\ell,\quad
+ D_\ell=f_\ell(s)-f_\ell(s-1),\quad E_\ell=f_\ell(s+1)-f_\ell(s).
+\]
+Since $t^j c_{n+j}=\sum_{\ell=0}^n w_\ell f_\ell(j)$, failure of the
+claimed inequality implies
+\begin{equation}\label{eq:green-fail}
+ \sum_{\ell=0}^n w_\ell D_\ell=0,\qquad
+ \sum_{\ell=0}^n w_\ell E_\ell\ge0.
+\end{equation}
+For $f_\ell(s-1)>0$ set
+\[
+ R_\ell=\frac{f_\ell(s)}{f_\ell(s-1)},\qquad
+ S(R_\ell)=\frac{E_\ell}{f_\ell(s-1)},\qquad x_\ell=R_\ell-1 .
+\]
+Other indices give $D_\ell=E_\ell=0$. By Theorem~\ref{thm:minor},
+$R_\ell$ increases strictly and $S$ is convex under linear interpolation.
+Here the tilt only scales the rows and columns by positive factors,
+and subtracting $R_\ell$ preserves convexity. The ratio
+$f_\ell(s+1)/f_\ell(s)$ also increases on its support, so
+\eqref{eq:green-fail} gives $E_n\ge0$.
+
+\subcase{Bracketing one.}
+For $f_\ell(s)>0$ we recall \eqref{eq:transfer} in the form
+\[
+ v_\ell:=\mu\ell-s+\gamma_\ell^*=\ell\phi(x_\ell),\qquad
+ \phi(x)=\sum_i\frac{p_iq_i x}{1+q_i x},\qquad 0<\gamma_\ell^*<1 .
+\]
+In particular $R_n>1$ since $\Delta>1$.
+Put $\ell_0=\lfloor(s-1)/\mu\rfloor\ge3n/4-1$.
+By \eqref{eq:green-range}, $\ell_0 V\ge5L/8$ and
+$-C\le\mu\ell_0-s\le-1$. Thus
+$(b-1)\ell_0-s\ge\ell_0 V-C>0$ using $b-C\ge V$.
+We have $R_{\ell_0}<1$ and can take adjacent indices
+$\ell_-,\ell_+$ in $[\ell_0,n]$ with $R_-\le1<R_+$,
+abbreviating subscripts by signs. Then $v_-\le0<v_+$,
+$v_+-v_-\le\mu+1=C$ and $|\mu\ell_\pm-s|\le C$. Since
+$|\phi(x)|\ge V|x|$ for $-1<x\le0$ and
+$\phi(x)\ge Vx/(1+x)$ for $x\ge0$, we get
+\[
+ |x_-x_+|\le\frac{|v_-|v_+}{\ell_-V(\ell_+V-C)}
+ \le\frac{C^2}{4(5L/8)(L/2)}\le\frac1{10L}.
+\]
+For the two bracketing rows, \eqref{eq:green-gap} at $h=\ell+s$ gives
+\[
+ x_\ell-S(R_\ell)
+ =R_\ell^2\left(1-\frac{f_\ell(s-1)f_\ell(s+1)}{f_\ell(s)^2}\right)
+   -x_\ell^2
+ \ge \frac{R_\ell^2}{1+L+C}-x_\ell^2 .
+\]
+Interpolate at ratio one. The weighted average of $R_\ell^2$ is at
+least one and that of $x_\ell^2$ is exactly $|x_-x_+|$. Hence
+\begin{equation}\label{eq:green-one}
+ -S(1)\ge\frac1{1+L+C}-\frac1{10L}\ge\frac7{10L}.
+\end{equation}
+
+\subcase{Two unweighted sums.}
+Put $a=R_n-1$, $b'=S(R_n)$ and $U_\ell=aE_\ell-b'D_\ell$.
+The ratio formula and log-concavity of a Bernoulli sum give
+\[
+ 0<a\le\frac{\Delta}{L-\Delta}\le\frac13,\qquad
+ 0\le b'\le R_na,\qquad a+b'\le\frac{28\Delta}{9L}.
+\]
+For $\ell>n$ convexity at $1<R_n<R_\ell$ gives
+\[
+ U_\ell\ge-S(1)f_\ell(s-1)(R_\ell-R_n),\qquad
+ D_\ell\ge f_\ell(s-1)(R_\ell-R_n).
+\]
+By Lemma~\ref{lem:green}, the infinite sums of $D_\ell,E_\ell$ each
+have absolute value at most $\mathcal E=11(C/M)e^{-\tau s}$.
+By \eqref{eq:green-one} and $28/9<5\cdot7/10$, the bound
+\begin{equation}\label{eq:green-target}
+ \mathcal B:=\sum_{\ell>n}f_\ell(s-1)(R_\ell-R_n)>5\Delta\mathcal E
+\end{equation}
+would imply that the two sums of $D_\ell,U_\ell$ over $0\le\ell\le n$
+are strictly negative.
+
+These signs contradict \eqref{eq:green-fail}. Indeed $D_n>0$, so
+there exists $\rho>1$ with $\sum_{\ell=0}^n\rho^\ell D_\ell=0$.
+The convex function $aS(R)-b'(R-1)$ vanishes at $R_n$ and is negative
+at one. Thus the signs of $U_\ell$ through $n$ are first nonnegative
+and then nonpositive, allowing zeros. Its sum stays negative after
+weighting by $\rho^\ell$, so $\sum_{\ell=0}^n\rho^\ell E_\ell<0$.
+
+The laws proportional to $w_\ell f_\ell(s-1)$ and
+$\rho^\ell f_\ell(s-1)$ through $n$ both give $R_\ell$ mean one.
+Their likelihood ratio is unimodal by log-concavity of the input.
+Hence the expectation of $S$ under the first law is at most that under
+the second, by the convex comparison in \cite[Section~4]{mixed}.
+Explicitly, the first law exceeds the second on an interval. Subtract
+the secant of $S$ through its endpoints, or a supporting line at a
+singleton. The affine part cancels and every other term has the desired
+sign. Coincident laws give equality. Thus $\sum_{\ell=0}^n w_\ell E_\ell<0$.
+
+\subcase{The omitted tail.}
+It remains to prove \eqref{eq:green-target}.
+Choose $A>0$ by $\mu A=\sqrt{(n+A)V}=\sqrt{L_*}$.
+Take all integers $1\le i\le A$, and put $\ell=n+i$, $L_\ell=\ell V$.
+Then $\mu i\le\sqrt{L_\ell}$ since $i/\sqrt{n+i}$ increases.
+Using $0<x_n<x_\ell$, $\phi'(x)\le V$ for $x\ge0$, and
+$s-1\ge3\mu n/4$, we obtain
+\[
+ L_\ell(R_\ell-R_n)\ge
+ \ell\big(\phi(x_\ell)-\phi(x_n)\big)
+ \ge (s-1)i/n-1,\qquad
+ R_\ell-R_n\ge\frac{(3\mu i/4-1)_+}{L_\ell}.
+\]
+
+For a lower bound on $f_\ell(s-1)$ decrease the log odds by a common
+amount so that the new mean is $\ell+s-1$. The mean drop is
+$D=\Delta+\mu i$ and
+$x=D/L_\ell\le1/4+1/\sqrt8<5/8$.
+At any intermediate mean drop $v$ the variance lies between
+$L_\ell-v$ and $L_\ell+v$, by the Lipschitz bound for $p(1-p)$
+and monotonicity of each success probability.
+Let $H$ denote the original log moment generating function of the
+success count and define $u(v)$ by $H'(-u(v))=H'(0)-v$.
+Then $u'(v)\le1/(L_\ell-v)$, so $u(v)\le-\log(1-v/L_\ell)$.
+The cost $-u(v)(H'(0)-v)-H(-u(v))$ has derivative $u(v)$ and starts
+at zero. Thus at the new mean the original mass equals the tilted mass
+times the exponential of minus a cost bounded above by
+\[
+ L_\ell\big[x+(1-x)\log(1-x)\big]
+ \le\frac{2D^2}{3L_\ell}\le\tfrac23(Z+1)^2 .
+\]
+Indeed the bracket divided by $x^2$ has a power series with nonnegative
+coefficients and is less than $2/3$ at $5/8$.
+
+An integer-valued law of variance $W$ has maximum mass
+$m\ge1/\sqrt{12W+1}$. Add an independent uniform variable on
+$[-1/2,1/2]$. The new density is bounded by $m$, so
+\[
+ W+1/12\ge\int_0^{1/(2m)}2y(1-2my)\,dy=1/(12m^2).
+\]
+By \eqref{eq:mode} the tilted integer mean is a mode. The variance
+there is at most $(1+x)L_\ell$, hence
+\[
+ f_\ell(s-1)\ge\frac{2}{9\sqrt{L_*}}e^{-2(Z+1)^2/3}.
+\]
+Finally, summing an increasing function dominates its integral up to
+$A-1$. Since $\mu+4/3=C+1/3\le4C/3<\sqrt{L_*}$, we have
+\[
+ \sum_{1\le i\le A}(3\mu i/4-1)_+
+ \ge\frac38\mu A^2\left(1-\frac{\mu+4/3}{\sqrt{L_*}}\right)^2
+ \ge\frac38\mu A^2\left(1-\frac4{3\sqrt8}\right)^2 .
+\]
+The defining quadratic gives $\mu\sqrt{L_*}\le V+\mu\sqrt L$.
+Combining the estimates yields
+\[
+ \mathcal B\ge\frac{(1-4/(3\sqrt8))^2}{12}
+ \frac{e^{-2(Z+1)^2/3}}{V+\mu\sqrt L}
+ >\frac{e^{-2(Z+1)^2/3}}{45(V+\mu\sqrt L)} .
+\]
+Now \eqref{eq:green-test} proves \eqref{eq:green-target} since
+$45\cdot5\cdot11=2475<2500$.
+\end{proof}
