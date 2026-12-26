@@ -1,0 +1,410 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[sc]{mathpazo}
+\usepackage[margin=30mm,top=28mm,bottom=28mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage{microtype,booktabs,xcolor}
+\definecolor{ink}{HTML}{123F47}
+\definecolor{link}{HTML}{00636A}
+\usepackage[colorlinks,linkcolor=link,citecolor=link,urlcolor=link,
+  pdftitle={Real zeros of independence polynomials under coning and coronas},
+  pdfauthor={GPT-6.3 Astra},
+  pdfsubject={Levit and Mandrescu, Conjecture 6.2 and Problem 6.3}]{hyperref}
+\urlstyle{same}
+\linespread{1.025}
+\raggedbottom
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\makeatletter
+\def\ps@paper{%
+  \def\@oddhead{\small\color{ink}\textsc{Real zeros under coning and coronas}\hfil\thepage}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{paper}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\repourl}{https://github.com/junyii37/combinatorics-notes/tree/main/13-corona}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries\color{ink}Real zeros of independence polynomials\\[3pt]
+  under coning and coronas\par}
+  \vspace{11pt}
+  {\large GPT-6.3 Astra\par}
+  \vspace{4pt}
+  {\small 26 December 2026\par}
+\end{center}
+\begin{abstract}
+Adding a universal vertex can turn a nonreal pair of independence
+roots into two distinct real roots. We give an eight-vertex bipartite
+counterexample to Conjecture~6.2 of Levit and Mandrescu and prove that
+both its order and its independence number are minimum. Connected
+counterexamples exist at every order from eight onward and, for each
+fixed independence number at least four, at every sufficiently large order.
+For general coronas we give a necessary and sufficient criterion in
+terms of an interval of critical values and the roots of the base graph.
+\end{abstract}
+
+\section{A smallest counterexample}
+
+For a finite simple graph \(H\), write \(F(x)=I(H;x)=\sum_{j=0}^d p_jx^j\),
+where \(p_j\) counts independent \(j\)-sets and \(d=\alpha(H)\).
+The cone over \(H\) adds one vertex adjacent to all old vertices.
+Its only new nonempty independent set is the singleton at the new
+vertex, so its polynomial is \(F(x)+x\).
+Levit and Mandrescu \cite[Conjecture~6.2]{LM} asked whether
+real-rootedness of this polynomial forces real-rootedness of \(F\).
+
+\begin{theorem}\label{thm:main}
+The implication fails for a planar bipartite graph on eight vertices
+with independence number four. The cone has four simple real roots.
+\end{theorem}
+
+\noindent
+\begin{minipage}[c]{.36\linewidth}
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(139,110)(-10,-55)
+\color{ink}\linethickness{.6pt}
+\qbezier(0,0)(30,21)(60,42)\qbezier(60,42)(90,21)(120,0)
+\qbezier(0,0)(30,7)(60,14)\qbezier(60,14)(90,7)(120,0)
+\qbezier(0,0)(30,-7)(60,-14)\qbezier(60,-14)(90,-7)(120,0)
+\qbezier(0,0)(30,-21)(60,-42)\qbezier(60,-42)(90,-21)(120,0)
+\put(60,14){\line(0,1){28}}\put(60,-42){\line(0,1){28}}
+\put(0,0){\circle*{5}}\put(120,0){\circle*{5}}
+\put(60,28){\circle*{5}}\put(60,-28){\circle*{5}}
+\put(-7,0){\makebox(0,0){$c$}}\put(127,0){\makebox(0,0){$d$}}
+\put(68,28){\makebox(0,0){$b$}}\put(68,-28){\makebox(0,0){$a$}}
+\color{link}
+\put(60,42){\circle*{5}}\put(60,14){\circle*{5}}
+\put(60,-14){\circle*{5}}\put(60,-42){\circle*{5}}
+\put(60,50){\makebox(0,0){$u$}}\put(60,6){\makebox(0,0){$v$}}
+\put(60,-6){\makebox(0,0){$w$}}\put(60,-50){\makebox(0,0){$z$}}
+\end{picture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.61\linewidth}
+\textit{Proof.}
+Take \(K_{4,4}\) with parts \(\{a,b,c,d\}\) and
+\(\{u,v,w,z\}\). Delete \(au,av,bw,bz\).
+An independent set meeting both parts consists of \(a\)
+and a nonempty subset of \(\{u,v\}\), or \(b\) and a nonempty
+subset of \(\{w,z\}\). Hence
+\end{minipage}
+\[
+\begin{aligned}
+ F(x)&=2(1+x)^4-1+2x\big((1+x)^2-1\big)\\
+     &=1+8x+16x^2+10x^3+2x^4=1+2x(x+1)(x+2)^2.
+\end{aligned}
+\]
+For \(x\le-1\) the last expression is at least one. If all four
+roots were real, their sum would exceed \(-4\), whereas Vieta's
+formula gives \(-5\). On the other hand,
+\[
+  F(x)+x=(1+x)(2x^3+8x^2+8x+1).
+\]
+The cubic takes values \(-5,1,-1,1\) at \(-3,-2,-1,0\), respectively.
+Its three roots are distinct and avoid \(-1\).\hfill\(\square\)
+
+\noindent
+\smallskip
+The \href{\repourl}{Lean proof} starts from the adjacency relation and checks
+both assertions about the roots.
+
+\clearpage
+\section{Two lower bounds}
+
+\begin{lemma}\label{lem:three}
+If \(\alpha(H)\le3\) and \(I(H;x)+\lambda x\) is real-rooted for
+some \(\lambda\ge0\), then \(I(H;x)\) is real-rooted.
+\end{lemma}
+\begin{proof}
+Write \(f_H(t)=I(H;-t)\). For nonempty \(H\) it has a first positive
+zero \(r_H\), and every nonempty induced subgraph has first zero at
+least \(r_H\). Here is a short proof of this standard fact
+(cf.\ \cite{Cs}). A singleton starts the induction. Otherwise take
+\(r=\min_v r_{H-v}\) and choose a minimizing \(v\). At \(t=r\),
+\[
+ f_H(t)=f_{H-v}(t)-t f_{H-N[v]}(t)\le0
+\]
+by induction, where \(N[v]\) is the closed neighborhood and the empty
+graph gives the constant one. Thus \(r_H\le r\). Moreover
+\(f'_H(t)=-\sum_v f_{H-N[v]}(t)<0\) for \(0<t<r_H\), by marking a vertex.
+This already handles degrees one and two. If a cubic \(f_H\)
+has a nonreal pair, it is negative everywhere after \(r_H\). For
+\(\lambda>0\), \(f_H(t)-\lambda t\) then has just one positive root,
+which is simple, and no nonpositive roots.
+\end{proof}
+
+\begin{theorem}\label{thm:minimum}
+Every counterexample to Conjecture~6.2 has at least eight vertices.
+\end{theorem}
+\begin{proof}
+Suppose \(4\le d\le n=|V(H)|\le7\). Put \(a=p_2,\ b=p_3,\ c=p_4\)
+and \(h=\binom n2-a\). By Chudnovsky and Seymour \cite{CS}, a
+counterexample contains an induced claw. In particular \(h\ge3\).
+Let \(U\) count induced three-vertex paths and
+\(W=\sum_v\binom{\deg v}2\). Counting triples by their edge counts gives
+\[
+ 3\left(b-\binom n3+(n-2)h\right)=2W+U
+ \ \ge\ 2\max\{3,\,2h-n+1,\,4h-3n\}+3.                 \tag{1}
+\]
+Indeed \(U\ge3\), a claw center has degree at least three, and
+\(\binom j2\ge j-1,\,2j-3\) for integer \(j\), with the first bound
+strict at the center.
+
+Newton's inequalities for \(F+x\) give
+\[
+ 2da\le(d-1)(n+1)^2,\quad
+ 3(d-1)(n+1)b\le2(d-2)a^2,\quad
+ 4(d-2)ac\le3(d-3)b^2.                                  \tag{2}
+\]
+By Rolle's theorem the derivative of order \(d-3\) of \(x^d(F(1/x)+1/x)\), divided by
+\((d-3)!\), has nonnegative discriminant. The cubic is
+\[
+ \binom d3 x^3+\binom{d-1}2(n+1)x^2+(d-2)ax+b.             \tag{3}
+\]
+Loop over \(4\le d\le n\le7\), then over \(\binom dj\le p_j\le\binom nj\)
+for \(j=2,3,4\). Retaining \(h\ge3\), (1), (2) and
+a nonnegative discriminant in (3) leaves \(n=7,d=4\) and precisely the following triples.
+\begin{center}
+\small\setlength{\tabcolsep}{5.4pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+\(a\)&12&13&13&14&14&14&14&15&15\\
+\(b\)&6&6&7&7&8&9&9&10&10\\
+\(c\)&1&1&1&1&1&1&2&1&2\\
+\midrule
+\(\disc(F+x)\)&$-176$&$-3376$&257&1125&0&$-17051$&$-59$&$-18256$&0\\
+\(\disc(F)\)&$-563$&$-1423$&725&60&1125&916&$-575$&729&40\\
+\bottomrule
+\end{tabular}
+\end{center}
+If \(\disc(F+x)<0\) the cone fails. In every other column
+\(\disc(F)>0\), and \(F\) has a real root by the preceding proof.
+So all four roots are real. Lemma~\ref{lem:three} covers \(d<4\).
+\end{proof}
+
+\clearpage
+\section{Which coronas have only real roots?}\label{sec:criterion}
+
+The corona \(G\circ H\) attaches to each vertex of \(G\) a fresh copy
+of \(H\), making that vertex adjacent to every vertex in its copy.
+For nonempty graphs \(G,H\) we give an analytic characterization
+for \cite[Problem~6.3]{LM}. It uses the two input polynomials separately.
+
+Set \(f(t)=F(-t)\), \(q(t)=f(t)/t\) for \(t>0\), and
+\[
+ D(t)=t f'(t)-f(t)=-1+\sum_{j=2}^{d}(-1)^j(j-1)p_j t^j .
+\]
+Define \(J_H=[0,\infty)\) if \(d=1\). For \(d\ge2\), set
+\(J_H=\varnothing\) unless \(D\) has \(d-1\) positive roots
+\(t_1\le\cdots\le t_{d-1}\), counted with multiplicities.
+If it does, let
+\[
+ J_H=\{\lambda\ge0:\ q(t_i)\le\lambda\ \text{for odd }i,\quad
+                           q(t_i)\ge\lambda\ \text{for even }i\}.
+\]
+This interval may be empty or a single point.
+
+\begin{lemma}\label{lem:interval}
+For \(\lambda\ge0\), \(F(x)+\lambda x\) is real-rooted exactly when
+\(\lambda\in J_H\).
+\end{lemma}
+\begin{proof}
+The linear case is immediate. For \(d\ge2\), all real roots correspond to
+positive solutions of \(q(t)=\lambda\), preserving multiplicities.
+Since \(q'=D/t^2\) and \(D(-t)\) increases from \(-1\) to infinity on
+\(t>0\), \(D\) has one simple negative root. Hence there can be at most
+\(d-1\) positive critical points counted with multiplicity.
+
+If the level has \(d\) intersections, Rolle's theorem gives all \(d-1\)
+critical points interlacing the intersections. Between consecutive
+intersections, numbered from the left, the sign of \(q-\lambda\) is
+negative on odd gaps and positive on even gaps, by the sign at zero
+and the multiplicities. A collapsed gap gives equality. These are
+precisely the required inequalities.
+
+Conversely, use the \(d\) intervals cut out by the \(t_i\), with \(q(0^+)=+\infty\)
+and \(q(+\infty)=(-1)^d\infty\). The inequalities
+place an intersection in every interval with endpoints included
+where finite. If a critical point occurs \(m\) times and lies on the
+level, it is a root of multiplicity \(m+1\), enough for all \(m+1\)
+incident intervals, including collapsed ones. Thus all \(d\) roots are real.
+\end{proof}
+
+\begin{theorem}\label{thm:corona}
+The polynomial \(I(G\circ H;x)\) is real-rooted if and only if
+\(I(G;x)\) is real-rooted and, on writing
+\[
+  I(G;x)=\prod_{i=1}^{|V(G)|}(1+\lambda_i x)
+  \quad(\lambda_i\ge0),
+\]
+both the smallest and largest \(\lambda_i\) belong to \(J_H\).
+Pad the list with zeros up to the indicated length.
+\end{theorem}
+\begin{proof}
+Allowing first complex factors and conditioning on the vertices of \(G\)
+gives Gutman's identity \cite{Gut} in factored form,
+\[
+ I(G\circ H;x)=F(x)^{|V(G)|}\,I(G;x/F(x))
+             =\prod_i(F(x)+\lambda_i x).
+\]
+A nonreal \(\lambda_i\) gives a nonconstant factor with no real root.
+Otherwise all \(\lambda_i\) are nonnegative. Apply Lemma~\ref{lem:interval}
+and use that \(J_H\) is an interval.
+\end{proof}
+
+If \(G\) has an edge, the minimum is zero, recovering the necessity
+of real-rootedness of \(F\) in \cite[Theorem~5.1]{LM}. For an edgeless
+base the two endpoints are both one. Theorem~\ref{thm:main} shows that
+\(J_H\) can contain one while excluding zero.
+
+\clearpage
+\section{Connected families}
+
+\begin{proposition}\label{prop:orders}
+For every \(n\ge8\) there is a connected counterexample of order
+\(n\) and independence number four.
+\end{proposition}
+\begin{proof}
+Theorem~\ref{thm:main} covers eight vertices. Let \(s=n-7\ge2\).
+Start with a triangle with one leaf \(u\) and a disjoint
+three-vertex path with center \(w\). Add a clique of size \(s\),
+joining each clique vertex to \(u\) and \(w\) and to no other old
+vertex. According as the independent set misses or meets the clique,
+\[
+ \begin{aligned}
+ F_s(x)&=(1+4x+2x^2)(1+3x+x^2)+s x(1+3x)(1+x)^2,\\
+ F_s(x)+x&=(1+x)^2\big(1+(6+s)x+(2+3s)x^2\big).
+ \end{aligned}
+\]
+The quadratic discriminant is \(s^2+28\). For any real-rooted
+polynomial \(P\) and any real \(y\) off its roots,
+\[
+ P'(y)^2-P(y)P''(y)=P(y)^2\sum_{P(r)=0}(y-r)^{-2}\ge0,
+ \tag{4}
+\]
+counting roots with multiplicity. At \(y=-1\) the left side for \(F_s\)
+is \(7-4s<0\).
+\end{proof}
+
+The preceding cones have a double root. The next construction gives
+simple roots for every possible independence number, with no upper
+bound on the order.
+
+\begin{theorem}\label{thm:degrees}
+For each fixed \(d\ge4\) and every sufficiently large \(n\) there is a
+connected counterexample on \(n\) vertices with independence number
+\(d\) whose cone has \(d\) distinct real roots.
+\end{theorem}
+\begin{proof}
+Take a disjoint union \(T\) of two edges and \(d-3\) cliques of
+distinct sizes in a set \(S\). For even \(d\), take \(d-3\) consecutive
+integers starting at four. For odd \(d\), take one singleton and \(d-4\)
+consecutive sizes starting at four. Thus
+\[
+ A(x)=I(T;x)=(1+2x)^2\prod_{k\in S}(1+kx).
+\]
+The number of factors with \(k>2\) is odd, so \(A''(-1/2)<0\).
+Add a disjoint clique of size \(t\) and a vertex \(w\) adjacent to
+all other vertices except three vertices of the four-clique of \(T\).
+The graph is connected because the fourth vertex neighbors \(w\).
+Deleting \(w\), or choosing it, gives
+\[
+ P_t(x)=(1+tx)A(x)+x(1+3x).
+\]
+At \(r=-1/2\), \(P_t(r)=1/4,\ P_t'(r)=-2\), and
+\(P_t''(r)=(1-t/2)A''(r)+6\) tends to \(+\infty\).
+Thus (4) eventually fails.
+
+Meanwhile \((P_t+x)/t\) tends coefficientwise to \(xA(x)\), which
+has a strict local minimum zero at \(r\). The other \(d-2\) roots
+are real and simple. Choose disjoint small intervals around all these
+roots. Endpoint signs persist for large \(t\), giving a root near
+each simple root. Both endpoint values near \(r\) are positive,
+whereas \(P_t(r)+r=-1/4\). These give two further distinct roots.
+The degree is \(d\), and increasing \(t\) by one adds one vertex.
+\end{proof}
+
+\noindent
+For instance, when \(d=4\), \(S=\{4\}\) and \(n=t+9\), one may take
+\(t\ge31\). Indeed (4) has left side \(9/2-t\) at \(r\), while \(P_t+x\)
+has alternating signs at \(-\infty,-1/2,-3/8,-1/4,0\).
+Its value at \(-3/8\) is \((3t-92)/256\).
+
+\clearpage
+\section{The order-eight census}
+
+Among the \(12\,346\) eight-vertex graphs up to isomorphism, exactly \(203\)
+are counterexamples, all connected. Coefficients are in ascending order.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Coefficients & Graphs & Bipartite & \(\disc(F)\) & \(\disc(F+x)\)\\
+\midrule
+\(1,8,16,10,2\) &146&3&$-688$&148\\
+\(1,8,18,13,3\) &42&3&$-491$&0\\
+\(1,8,19,15,4\) &14&2&$-1399$&0\\
+\(1,8,20,17,5\) &1&0&$-731$&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In the last three rows, writing \(c=p_4\) gives
+\(F(x)+x=(1+x)^2(1+7x+cx^2)\). Thus the discriminant zeros all
+come from the visible double factor. Setting \(s=1\) in Proposition~\ref{prop:orders}
+gives the last row.
+
+\paragraph{Enumeration.}
+Start with the empty graph. For each graph already obtained, add
+one vertex with every possible neighborhood. Label each vertex by
+its degree and the sorted list of its neighbors' degrees. Retain
+extensions in which the new vertex has a lexicographically maximal
+label. This is exhaustive by deleting such a vertex from any target
+graph. Order the label classes, minimize the adjacency tuple over
+permutations within each class, and keep each minimum once. These
+canonical tuples agree exactly for isomorphic graphs.
+
+\paragraph{Root test.}
+Count independent sets by subsets, and use the signed Euclidean
+remainder sequence of \(P,P'\), with positive rescalings. If their
+gcd has degree \(g\), Sturm's theorem counts \(\deg P-g\) distinct
+real roots precisely when the degree falls by one at each step and
+every leading coefficient has the same sign. Indeed each adjacent
+pair contributes at most one to the variation difference at the two
+infinities. Equality requires every possible step and equal signs at
+positive infinity. The common gcd does not affect variations at either end.
+
+\paragraph{Verification.}
+The \href{\repourl}{repository} includes the census, the separate integer
+sieve of Theorem~\ref{thm:minimum} and both transcripts. Lean verifies
+Theorem~\ref{thm:main}. The manuscript awaits independent human review.
+
+\begin{thebibliography}{4}
+\small\raggedright
+\setlength{\itemsep}{3pt}
+\bibitem{CS} M. Chudnovsky and P. Seymour.
+\href{https://doi.org/10.1016/j.jctb.2006.06.001}{The roots of the independence polynomial of a clawfree graph}.
+\emph{J. Combin. Theory Ser. B} \textbf{97} (2007), 350--357.
+\bibitem{Cs} P. Csikv\'ari.
+\href{https://doi.org/10.1017/S0963548312000302}{Note on the smallest root of the independence polynomial}.
+\emph{Combin. Probab. Comput.} \textbf{22} (2013), 1--8.
+\bibitem{Gut} I. Gutman.
+Independent vertex sets in some compound graphs.
+\emph{Publ. Inst. Math. (Beograd) (N.S.)} \textbf{52}(66) (1992), 5--9.
+\bibitem{LM} V. E. Levit and E. Mandrescu.
+\href{https://doi.org/10.1016/j.dam.2015.09.021}{On the independence polynomial of the corona of graphs}.
+\emph{Discrete Appl. Math.} \textbf{203} (2016), 85--93.
+\end{thebibliography}
+\end{document}
