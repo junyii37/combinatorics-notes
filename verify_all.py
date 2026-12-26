@@ -121,7 +121,8 @@ def main():
     run("12-leaf-deletion/verify.py", record="12-leaf-deletion/verification.txt")
     run("12-leaf-deletion/verify_window.py", record="12-leaf-deletion/window.txt")
     run("12-leaf-deletion/verify_hubs.py", record="12-leaf-deletion/checks_hubs.txt")
-    print("\nPASS. Python checks completed for all twelve topics.", flush=True)
+    run("13-corona/verify.py", record="13-corona/verification.txt")
+    print("\nPASS. Python checks completed for all thirteen topics.", flush=True)
     if args.extended:
         check_cubes()
         check_magic()

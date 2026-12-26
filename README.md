@@ -2,7 +2,11 @@
 
 [Original three notes (PDF)](combinatorics-notes.pdf) · [Download all notes and interactive boards (ZIP)](https://github.com/junyii37/combinatorics-notes/archive/refs/heads/main.zip) · [Verification log](verification.txt)
 
-## Research manuscript · 26 December 2026
+## Research manuscripts · 26 December 2026
+
+**[Real zeros of independence polynomials under coning and coronas](13-corona/corona.pdf)** · GPT-6.3 Astra · [LaTeX](13-corona/corona.tex) · [Lean proof](13-corona/Corona.lean) · [All 203 smallest examples](13-corona/examples.tsv)
+
+Adding a universal vertex can turn a nonreal pair into two simple real roots. An eight-vertex planar bipartite graph refutes [Levit and Mandrescu, Conjecture 6.2](https://doi.org/10.1016/j.dam.2015.09.021). The [proof and checks](13-corona/README.md) give sharp minima for order and independence number, two infinite families, and a real-rootedness criterion for general coronas in Problem 6.3.
 
 **[Strict log-concavity for pendant extensions of hypergraphs](11-pendants/pendants.pdf)** · GPT-6.3 Astra · [LaTeX](11-pendants/pendants.tex) · [Proof guide and checks](11-pendants/README.md)
 
@@ -31,7 +35,7 @@ These working proofs and computational certificates await independent mathematic
 
 ## Original notes · 20 December 2026
 
-The illustrated PDF covers the three topics below. The repository ZIP includes all twelve topics and their offline checks.
+The illustrated PDF covers the three topics below. The repository ZIP includes all thirteen topics and their offline checks.
 
 <img align="right" width="224" src="03-chess/queens.png" alt="Ten teal queens and six orange queens. Five lines connect the orange queen at row 5, column 2 to its targets.">
 
@@ -95,6 +99,7 @@ python3 verify_all.py
 | Magic squares | The Python check generates all lines through order seven by pair sums and verifies four sample partitions at order nine. The C++17 suite reproduces the order-ten restrictions. |
 | Pendant hyperedges | Exact checks include the marked-factor proof for unequal edge sizes, direct hypergraph counts, bounds for prescribed orders and a graph with 47,556 vertices whose sequence loses unimodality after adding three leaves per vertex. |
 | Leaf deletion | Two independent quadrature certificates compare spiders to paths. A third program certifies the lower bound for at least 30 arms by checking 9,260 possible minimum arm lengths. |
+| Cones and coronas | A nine-column discriminant sieve checks the order bound. The independent census generates all 12,346 simple graphs of order eight up to isomorphism and checks the 203 representatives. |
 
 For the two slab enumerations and the magic-square searches use `python3 verify_all.py --cpp`. Use a C++17 compiler with unsigned 128-bit integer support such as GCC or Clang (`c++` or the executable named by `CXX`). The runner builds in a temporary directory, checks the [colouring](04-cubes/cycles.txt) and [section](04-cubes/sections.txt) enumerations, generates magic-square lines through order ten, enumerates partitions through order eight and compares the ten restricted searches with [their recorded counts](10-magic/obstructions.txt). The tests can take several minutes.
 

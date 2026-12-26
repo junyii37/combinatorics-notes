@@ -308,4 +308,33 @@ PASS  all 32 comparisons by integer bounds
 minimum second-branch test statistic >= 100370696/10^8 at c=9260
 PASS  arms >= 30, edges <= 277807, all 9260 minimum lengths
 
-PASS. Python checks completed for all twelve topics.
+[13-corona/verify.py]
+Coefficient sieve. n d a b c disc(F+x) disc(F)
+7 4 12 6 1 -176 -563
+7 4 13 6 1 -3376 -1423
+7 4 13 7 1 257 725
+7 4 14 7 1 1125 60
+7 4 14 8 1 0 1125
+7 4 14 9 1 -17051 916
+7 4 14 9 2 -59 -575
+7 4 15 10 1 -18256 729
+7 4 15 10 2 0 40
+PASS. Bipartite witness and connected order family through 14 vertices.
+PASS. Simple-root family for d = 4,...,16 at t = 10^10.
+Census. n graphs polynomials real(F) real(F+x) exceptions
+1 1 1 1 1 0
+2 2 2 2 2 0
+3 4 4 4 3 0
+4 11 9 8 5 0
+5 34 21 16 10 0
+6 156 54 35 19 0
+7 1044 152 77 40 0
+8 12346 471 177 83 203
+All connected. Coefficients, count, bipartite count, disc(F), disc(F+x)
+(1, 8, 16, 10, 2) 146 3 -688 148
+(1, 8, 18, 13, 3) 42 3 -491 0
+(1, 8, 19, 15, 4) 14 2 -1399 0
+(1, 8, 20, 17, 5) 1 0 -731 0
+PASS. All 203 canonical representatives match examples.tsv.
+
+PASS. Python checks completed for all thirteen topics.
