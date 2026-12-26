@@ -18,6 +18,12 @@ The proof reconstructs the components of every single-vertex deletion
 directly from ratios of hitting probabilities. It does not need branch
 lengths or an assumption that degree-two vertices have been suppressed.
 
+The first-step comparison below is related to the last and penultimate
+visit decomposition in [Buchanan, Horn and Rombach, Lemma 1](https://arxiv.org/pdf/2209.08079#page=2).
+[Gernandt and Rohleder, Theorem 3.4](https://arxiv.org/pdf/2002.03670#page=5)
+study tree recovery from boundary Dirichlet-to-Neumann data. Here the
+observations are last-visit probabilities for every starting vertex.
+
 ## 1. Recovering first hits from last hits
 
 The case $n=2$ has only one possible edge. Assume $n\ge 3$.

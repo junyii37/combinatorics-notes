@@ -14,7 +14,7 @@ Put $N=n^2$ and $M=n(N+1)/2$. A line is an $n$-subset of $`\{1,\ldots,N\}`$ with
 
 For the second test, two pairs with equal positive difference either share the middle entry of a three-term progression or give two equal sums using four distinct entries. Both implications reverse. The third test allows a number and its double on the same line.
 
-The rows must partition all $N$ labels into admissible lines. The columns form another such partition. The partitions are **orthogonal** when every row meets every column in exactly one label. Conversely, an orthogonal pair yields an array with the required rows and columns by placing the unique common label at each intersection. The diagonal conditions still require a suitable ordering of both partitions. Finding no orthogonal pair therefore suffices for exclusion.
+[Shahrooz Janbaz](https://mathoverflow.net/questions/519933/a-conjecture-about-any-normal-magic-square-satisfying-one-of-four-conditions#comment1357860_519933) pointed out the orthogonal-partition formulation. The rows must partition all $N$ labels into admissible lines. The columns form another such partition. The partitions are **orthogonal** when every row meets every column in exactly one label. Conversely, an orthogonal pair yields an array with the required rows and columns by placing the unique common label at each intersection. The diagonal conditions still require a suitable ordering of both partitions. Finding no orthogonal pair therefore suffices for exclusion.
 
 ## Counts
 

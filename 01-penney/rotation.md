@@ -13,7 +13,7 @@
 \qquad (1)
 ```
 
-Equality occurs only for $k=3$, $n=9$ and $A=132$ or $312$. For $132$ against $213$, the counts are 5,270 to 5,857. At $n=k$ there is exactly one ordering on each side. The probability interpretation follows because all $n!$ relative orders are equally likely.
+Equality occurs only for $k=3$, $n=9$ and $A=132$ or $312$. For $132$ against $213$, [Roy Choudhury’s data](https://github.com/bvrtoverfitprimes/penney-rotation/blob/ec1bc1ab45be08ddd6130aa330d1a3af2f1d6fac/data/finite_horizon.json#L152-L161) already give the counts 5,270 and 5,857. Our [direct enumeration](audit_rotation.py) reproduces these values. The result above gives the sharp bound for all ending times and classifies equality. At $n=k$ there is exactly one ordering on each side. The probability interpretation follows because all $n!$ relative orders are equally likely.
 
 ## The overlap at shift one
 
