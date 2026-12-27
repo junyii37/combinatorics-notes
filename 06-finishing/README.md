@@ -1,10 +1,16 @@
 # Finishing matrices and tree reconstruction
 
-**Research draft for independent review.** The finishing matrix of a labelled tree determines it among connected simple graphs on the same labels if the tree has at most **21 leaves**, or if some parent has between one and ten leaf children. The general question remains open here.
+**Research draft for independent review.** A labelled tree with **at least two internal vertices** is determined by its finishing matrix among all connected simple graphs on the same labels. There is no leaf-count restriction in this result. [The proof](nonstar.md) uses an exact interval calculation. The separate order-ten certificate also covers every star with at most 21 leaves.
 
-## Uniform bound on the remaining candidates
+## Why an internal edge matters
 
-[The excursion-clock argument](clocks.md) bounds **every** possible added component by an absolute constant. Its maximum degree grows at most logarithmically in the relevant component order, in conflict with the earlier degree bound for sufficiently large orders. The explicit cutoff of $10^{18}$ concerns individual components. The tree can still have arbitrarily many vertices. For stars the proof also bounds the number of leaves. The result gives no practical enumeration of the remaining cases.
+For a proposed added component with parent $c$, choose a leaf reached from $c$ through an internal edge. The time to cover the outside in the excursion clock has distribution function $G(t)$ with $G(t)/(1-e^{-t})$ nondecreasing. [The clock identities](clocks.md) convert the finishing matrix data into two integrals. [The nonstar argument](nonstar.md) uses two independent path segments from each suitable excursion to show that a particular combination of the integrals would have to be too large.
+
+The only finite checks needed for this argument are [the original certificate through order seven](verify_siblings.py) and [the new integral certificate](verify_nonstar.py). The latter covers four degree ranges in 673 parameter boxes. The [transcript](nonstar.txt) records the mesh sizes.
+
+## Remaining stars
+
+The argument using an internal edge does not apply to a star. [The clock bounds](clocks.md) give a finite upper bound for this case. If an impostor exists then every component of the added graph has order between 11 and $10^{18}-1$. The number of leaves is smaller than the eighth power of the largest component order. This is far too large for the current enumeration.
 
 ## Why ten vertices suffice for the 21-leaf result
 
@@ -21,6 +27,8 @@ Use Python 3.10 or later with assertions enabled. The C++17 verifier requires 12
 
 ```sh
 python3 -B verify_siblings.py
+python3 -B verify_nonstar.py > nonstar.run
+diff -u nonstar.txt nonstar.run
 python3 -B verify_clocks.py > clocks.run
 diff -u clocks.txt clocks.run
 python3 -B verify_cycles.py > cycles.run
