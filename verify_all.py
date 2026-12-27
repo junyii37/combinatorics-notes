@@ -272,6 +272,9 @@ def main():
             record="06-finishing/terminal-recovery.txt")
         run("06-finishing/verify_constant.py", record="06-finishing/constant-loglog.txt")
         run("06-finishing/verify_lengths.py", record="06-finishing/lengths.txt")
+        run("06-finishing/verify_decorated.py", record="06-finishing/decorated.txt")
+        run("06-finishing/verify_diverging.py", record="06-finishing/all-diverging.txt")
+        run("06-finishing/check_polygons.py", record="06-finishing/polygons.txt")
         run("06-finishing/verify_bounded_recovery.py", record="06-finishing/bounded-recovery.txt")
         run("06-finishing/verify_sparse_recovery.py", record="06-finishing/sparse-recovery.txt")
         for name in ("precise", "closure", "estimator"):

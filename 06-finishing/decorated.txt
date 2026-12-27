@@ -1,0 +1,19 @@
+exact conditional queue identities 60
+order 2 graphs 1 marked trees 2 ordered pairs 0
+order 3 graphs 4 marked trees 18 ordered pairs 0
+order 4 graphs 38 marked trees 204 ordered pairs 24
+order 5 graphs 728 marked trees 3060 ordered pairs 960
+order 6 graphs 26704 marked trees 63870 ordered pairs 34560
+connected graphs 27475 edge-count tilt identities 20
+two-arm energy minima 192
+deterministic asymptotic parameters at d=log Lambda+c
+c   log Lambda    m*rho      shifted volume term
+-1         10   1.7983836       2.7186173
+-1         40   1.5000520       2.7182818
+-1        100   1.4252966       2.7182818
+ 0         10   0.6496020       1.0000454
+ 0         40   0.5507955       1.0000000
+ 0        100   0.5241374       1.0000000
+ 1         10   0.2352186       0.3678856
+ 1         40   0.2022593       0.3678794
+ 1        100   0.1927472       0.3678794

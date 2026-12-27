@@ -1,0 +1,10 @@
+independent object comparisons 2040
+simplex objective checks 196 infeasible systems 1
+order 3 branches {'second': 3, 'first': 1} correct {'second': 3, 'first': 1}
+order 4 branches {'second': 16, 'LP': 12, 'first': 10} correct {'second': 4, 'LP': 12, 'first': 1}
+order 5 branches {'second': 430, 'LP': 180, 'first': 58, 'undefined': 60} correct {'second': 125, 'LP': 180, 'first': 11, 'undefined': 0}
+oriented penultimate identities 15040
+cycle with two leaves 6 variables 1 1 correct False
+cycle with two leaves 7 variables 4 1 correct True
+cycle with two leaves 8 variables 9 3 correct True
+cycle with two leaves 9 variables 15 0 correct True

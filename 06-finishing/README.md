@@ -68,6 +68,34 @@ The demo uses a four-vertex clique with a leaf attached at vertex 0. Supply a sq
 
 This is an asymptotic guarantee. The [end-to-end test](verify_random_rule.py) recovers 331 of the 728 connected labelled graphs of order five with the default rule and 136 with the one-inverse option. A failed recovery does not establish ambiguity. The [other checker](verify_window_recovery.py) covers 1,602 conditional rates, Green identities and a local potential comparison. See [its output](window-recovery.txt). Neither check is used to prove the theorems.
 
+## All diverging mean degrees
+
+[Recognition (14 pages)](all-diverging.pdf) · [LaTeX](all-diverging.tex) · [Proof](all-diverging.md) · [Recovery](reconstruct_diverging.py) · [Checks](verify_diverging.py) · [Output](all-diverging.txt)
+
+Take $H=G(n,p)$ conditioned to be connected and suppose only $d=np\to\infty$. The probability that its finishing matrix determines $H$ among **all** connected simple graphs on the same labels is
+$$
+ 1-p^{\binom n2}+o(1).
+$$
+This conditional result includes regimes in which the event of connectivity has probability tending to zero. The proof controls the penultimate vertex even after conditioning on an exceptionally unlikely final vertex. It resamples the middle sections of random walk bridges. Most bridges can be changed freely because the few remaining discoveries can be certified by a small subset.
+
+[Section 8](all-diverging.md#8-a-polynomial-reconstruction-rule) gives a reconstruction rule with conditional success probability tending to one. It uses only the exact rational matrix. In one branch it returns the complete graph on the uniform input. In the other, two rounds of linear programming determine the edges. Polynomial time in the input bit length follows with a polynomial-time rational linear programming algorithm. The supplied program uses the same JSON format as above and an exact two-phase simplex implementation for small examples. Its pivot count can be exponential. The [polygon checks](check_polygons.py) compare it independently to line intersections on [3,000 systems](polygons.txt). The finite checks include a wrong reconstruction at order six. These results are asymptotic.
+
+[Large fixed mean degree (3 pages)](fixed-large.pdf) · [LaTeX](fixed-large.tex) · [Proof](fixed-large.md)
+
+For sufficiently large **fixed** $d$ this argument gives a lower limit of at least $1-Ce^{-cd}$ for simultaneous determination and recovery, with absolute positive $C,c$. It leaves open convergence to one at fixed $d$.
+
+[Decorated paths (13 pages)](decorated.pdf) · [LaTeX](decorated.tex) · [Proof](decorated.md) · [Checks](verify_decorated.py) · [Output](decorated.txt)
+
+For $1\ll d\ll\log n$ the final fixed number of discoveries have a joint limit. The label comparison holds in total variation, and the times in jump counts couple on the scale of the fluctuations. At $d=\log\log n+c$ with fixed $c$ the number of side branches along the final path tends to a Poisson variable of mean $e^{-c}/2$. Using $nd$ for the time normalization in place of the corrected volume shifts the limiting Gumbel variable by $e^{-c}$. The [connectivity estimate](decorated.md#2-connectivity-on-a-slightly-smaller-vertex-set) and the high-degree subgraph estimates also enter the recognition proof.
+
+~~~sh
+python3 -ESB reconstruct_diverging.py < matrix.json
+python3 -ESB verify_diverging.py | diff -u all-diverging.txt -
+python3 -ESB check_polygons.py | diff -u polygons.txt -
+python3 -ESB verify_decorated.py | diff -u decorated.txt -
+SOURCE_DATE_EPOCH=1798297200 latexmk -pdf all-diverging.tex decorated.tex fixed-large.tex
+~~~
+
 ## Conditional reconstruction below the threshold
 
 In the next two papers, sample $G(n,p)$ **conditional on connectivity**. The probability that the finishing matrix determines the graph against arbitrary connected simple competitors is
