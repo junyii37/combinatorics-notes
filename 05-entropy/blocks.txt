@@ -1,0 +1,2 @@
+PASS  245 two-block laws, including the loss bounds.
+PASS  6 larger convolutions, each with scaled loss below one.

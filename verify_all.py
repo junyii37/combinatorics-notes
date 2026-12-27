@@ -134,6 +134,7 @@ def main():
         run("07-subtraction/verify.py", "60", record="07-subtraction/verification-60.txt")
         run("07-subtraction/verify_rigidity.py", "128", record="07-subtraction/rigidity-128.txt")
         run("07-subtraction/verify_prefix.py", "48", record="07-subtraction/prefix-48.txt")
+        run("05-entropy/verify_blocks.py", record="05-entropy/blocks.txt")
         run("05-entropy/verify_distinct.py", record="05-entropy/distinct.txt")
         run("05-entropy/verify_relations.py", record="05-entropy/relations.txt")
         for check in ("verify_ordinary", "audit_ordinary", "verify_scale", "verify_laurent", "verify_minors"):

@@ -14,7 +14,7 @@ A labelled tree is determined among **all connected simple graphs** by the distr
 
 **[Entropy with separate success probabilities](05-entropy/README.md)** · [One relation](05-entropy/heterogeneous.md) · [Overlapping relations](05-entropy/separated.md)
 
-For three distinct weights $u,v,u+v$ the entropy of the weighted sum has a negative definite Hessian in the open cube. This answers Case 2 of [Amir’s update](https://mathoverflow.net/a/515134). The [five-weight example](05-entropy/distinct.md) fails joint concavity. The original common-parameter problem remains open here.
+For three distinct weights $u,v,u+v$ the entropy of the weighted sum has a negative definite Hessian in the open cube. This answers Case 2 of [Amir’s update](https://mathoverflow.net/a/515134). The [five-weight example](05-entropy/distinct.md) fails joint concavity. With one common probability, strict concavity holds for [two blocks of arbitrary size](05-entropy/two-blocks.md). [Adding a block of large weights](05-entropy/large-block.md) also preserves concavity under an explicit size condition. The unrestricted common-parameter problem remains open here.
 
 **[Minimal rules for three-move subtraction games](07-subtraction/subtraction.pdf)** · [LaTeX](07-subtraction/subtraction.tex) · [Proof guide and checks](07-subtraction/README.md)
 

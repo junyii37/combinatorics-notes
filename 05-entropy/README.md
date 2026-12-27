@@ -18,13 +18,15 @@ A reduced relation is an equality between sums of two disjoint nonempty sublists
 
 [Neunhäuserer's original question](https://mathoverflow.net/questions/514729) concerns concavity along the diagonal. It remains open here in general. The five-weight counterexample above varies two probabilities in opposite directions.
 
+* [Two blocks of arbitrary size](two-blocks.md) give strictly negative curvature for $n$ unit weights and $m$ copies of $n$, for every $n\ge2$ and $m\ge1$.
+* [Adding repeated large weights](large-block.md) preserves concavity and makes it strict. After normalizing the initial $n$ weights to have maximum one, any number of copies of $W\ge 2+\sqrt{6n\log n}$ suffices. For a binomial base the threshold can be lowered to $2+\sqrt{4n\log(2n)}$.
 * [All positive real weights through dimension six](note.md) satisfy the stronger curvature inequality $-p(1-p)H''(p)>1$ for $n\ge2$ in this range.
 * [A proof for four weights](four.md) needs no numerical check.
 * [An average fibre-size criterion](sparse.md) applies in every dimension.
 
 ## Checks
 
-Run in this directory with Python 3.10 or later. The one-relation and separated-relation proofs are analytic. The second script checks examples, the diagonal allocation on all configurations of a 16-variable example and the numerical constants of the scalar estimate.
+Run in this directory with Python 3.10 or later. The one-relation, separated-relation and two block arguments are analytic. The second script checks examples, the diagonal allocation on all configurations of a 16-variable example and the numerical constants of the scalar estimate.
 
 ~~~sh
 set -e
@@ -32,6 +34,8 @@ python3 -B verify_distinct.py > distinct.run
 diff -u distinct.txt distinct.run
 python3 -B verify_relations.py > relations.run
 diff -u relations.txt relations.run
+python3 -B verify_blocks.py > blocks.run
+diff -u blocks.txt blocks.run
 python3 -B verify.py > verification.run
 diff -u verification.txt verification.run
 python3 -B check_sparse.py
