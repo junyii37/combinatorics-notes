@@ -1,0 +1,17 @@
+order 3 has cuts False graphs 1 with a separating B-pair 0 rule succeeds 1
+order 3 has cuts True graphs 3 with a separating B-pair 0 rule succeeds 3
+order 4 has cuts False graphs 10 with a separating B-pair 9 rule succeeds 1
+order 4 has cuts True graphs 28 with a separating B-pair 0 rule succeeds 28
+order 5 has cuts False graphs 238 with a separating B-pair 212 rule succeeds 11
+order 5 has cuts True graphs 490 with a separating B-pair 120 rule succeeds 310
+K3,3 has cuts False separating B-pairs 0 rule succeeds True
+cube has cuts False separating B-pairs 0 rule succeeds True
+two K4 sharing an edge has cuts False separating B-pairs 1 rule succeeds True
+subdivided K4 has cuts False separating B-pairs 1 rule succeeds False
+path with eight vertices has cuts True separating B-pairs 0 rule succeeds True
+two triangles joined by a path has cuts True separating B-pairs 0 rule succeeds True
+square with two opposite leaves has cuts True separating B-pairs 1 rule succeeds True
+triangle with three attached leaves has cuts True separating B-pairs 0 rule succeeds True
+synthetic rows 8020 changed 5011 with negative Q 2834
+grounded comparisons 14754 with cuts 1822 disconnected 3944
+column bound 7352 also sign bound 1126 changed 528

@@ -40,6 +40,10 @@ The complete graph shares its matrix with the cycle. At $np=\log n+c$ the expres
 
 Delete at least one edge from $K_n$, with $o(n/\log n)$ deletions incident to each vertex uniformly. For all sufficiently large $n$ the finishing matrix determines the resulting graph among all connected simple graphs. The proof covers arbitrary components and unequal degrees, extending the [regular case](06-finishing/regular-full-range.pdf) and the [earlier square-root bound](06-finishing/small-complements.pdf).
 
+**[Last discoveries on bounded-degree expanders](06-finishing/bounded-recovery.pdf)** · [Proof](06-finishing/bounded-recovery.md) · [Recovery rule](06-finishing/reconstruct_bounded.py) · [Checks](06-finishing/bounded-recovery.txt)
+
+Fix a maximum degree bound and a positive lower bound on the combinatorial Laplacian gap. Every sufficiently large graph satisfying these two bounds is determined among all connected simple graphs. The graph can have many cut vertices and short cycles. This covers [two cycles joined by a uniformly random matching](06-finishing/bounded-recovery.md#two-cycles-joined-by-a-random-matching) with probability tending to one.
+
 **[Last discoveries determine sparse random graphs](06-finishing/sparse-recovery.pdf)** · [LaTeX](06-finishing/sparse-recovery.tex) · [Proof](06-finishing/sparse-recovery.md) · [Examples](06-finishing/sparse-recovery.txt)
 
 The distribution of the last vertex discovered by a simple random walk from each start determines a uniform random $d$-regular graph for every fixed $d\ge3$ with probability tending to one. The [same conclusion](06-finishing/sparse-recovery.md#10-random-graphs) holds in $G(n,p)$ when $np\ge(1+\epsilon)\log n$ and $p\le1-\epsilon$. Competing graphs can be arbitrary connected simple graphs.

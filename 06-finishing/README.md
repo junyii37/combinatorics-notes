@@ -126,6 +126,20 @@ python3 -ESB check_nonregular.py | diff -u check_nonregular.txt -
 SOURCE_DATE_EPOCH=1798297200 latexmk -pdf dense-recovery.tex
 ~~~
 
+## Bounded-degree expanders
+
+[Research draft (13 pages)](bounded-recovery.pdf) · [LaTeX](bounded-recovery.tex) · [Proof](bounded-recovery.md) · [Reconstruction program](reconstruct_bounded.py) · [Verifier](verify_bounded_recovery.py) · [Transcript](bounded-recovery.txt)
+
+Fix $\Delta<\infty$ and $\kappa>0$. For sufficiently large $n$, every graph $H$ of maximum degree at most $\Delta$ and combinatorial Laplacian gap at least $\kappa$ is determined among all connected simple graphs. The competing graph need not satisfy either bound. [Examples](bounded-recovery.md#9-applications-and-finite-checks) include graphs with linearly many cut vertices and, with high probability, two cycles joined by a uniformly chosen perfect matching between them.
+
+The [algorithm](bounded-recovery.md#5-inversion-and-the-recovery-rule) needs neither constant. Invert the principal block on the noncut vertices. When cuts are present, also solve a system on the cuts to find their incident edges. A comparison with the indirect conductances then determines the other edges. The CLI accepts a square JSON array with integers or rational strings such as "2/3". It returns zero-based candidate edges or a null result when necessary consistency tests fail. Successful checks alone cannot certify a candidate at small orders. For example, the rule fails on a copy of $K_4$ with one edge subdivided.
+
+~~~sh
+python3 -ESB reconstruct_bounded.py --demo
+python3 -ESB verify_bounded_recovery.py | diff -u bounded-recovery.txt -
+SOURCE_DATE_EPOCH=1798297200 latexmk -pdf bounded-recovery.tex
+~~~
+
 ## Sparse random graphs and fixed regular degree
 
 [Research draft (12 pages)](sparse-recovery.pdf) · [LaTeX](sparse-recovery.tex) · [Proof](sparse-recovery.md) · [Exact checks](verify_sparse_recovery.py)
