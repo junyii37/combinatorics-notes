@@ -10,7 +10,7 @@ $$
  =1-p^{\binom n2}+o(1).
  \tag{1}
 $$
-In particular if $n^2(1-p)\to\lambda\in[0,\infty)$ the limit is $1-e^{-\lambda/2}$. If $n^2(1-p)\to\infty$ the limit is one.
+In particular if $n^2(1-p)\to\lambda\in[0,\infty)$ the limit is $1-e^{-\lambda/2}$. Under the same lower bound on $np$, if $n^2(1-p)\to\infty$ the limit is one.
 
 The exception in (1) is necessary. The complete graph and the cycle both have the uniform last-vertex law off the diagonal, as in [Lovász and Winkler](https://doi.org/10.1002/jgt.3190170505). A [previous argument for sparse random graphs](sparse-recovery.md) covers $p$ bounded away from one. The new issue is that, as $p\to1$, the matrices approach that of the complete graph.
 
@@ -22,6 +22,8 @@ All estimates are uniform over vertices. Write $F$ for the complement of $H$, le
 * The graph $F$ has at least one edge and $\Delta(F)\le n^{o(1)}$. Either $F$ has an isolated vertex, or the number of minimum-degree vertices of $F$ is at most $n^{o(1)}$.
 
 In the second case the other components can be arbitrary, subject to the degree bound. For example deleting just one edge, or a nonempty matching leaving at least one vertex untouched, already gives uniqueness for sufficiently large orders. The [separate regular-complement result](near_complete.md) handles other cases, including a perfect matching.
+
+Section 9 removes the multiplicity restriction for all nonregular $F$ with $\Delta(F)\le n^{o(1)}$. This extension uses a further cancellation for two starts of the same complement degree at distance at least three in $F$ from the target.
 
 The proof has three ingredients. Differences between rows are bounded accurately enough to detect missing edges. When the complement expands, these differences force a competing graph to retain nearly all edges at each vertex. For very sparse complements a second-order computation first produces just **one** vertex of nearly full degree. We then use a bound for the walk traced on its neighborhood to control every degree.
 
@@ -39,7 +41,7 @@ $$
 $$
 Indeed after the first step, counting $x$ as already seen can only help $y$ be last. In particular, if $xy$ is missing from $G$, all entries on the right are off the diagonal.
 
-We will use the following consequence of [the reconstruction rule](recovery.md). If $\delta(G)=n-o(n)$, then $G=H$ eventually. In fact both graphs have Laplacian gap $n-o(n)$ by applying the same complement bound, and $P$ is nearly uniform off the diagonal by [the probability estimates](mixing.md). Thus the same inverse rule recovers both graphs. Alternatively both satisfy the hypotheses of [the unequal-degree theorem](precise.md) with reference degree $n$.
+If $\delta(G)=n-o(n)$, then $G=H$ eventually. Indeed both graphs have Laplacian gap $n-o(n)$ by the complement bound and satisfy [Theorem 4 of the unequal-degree note](precise.md) with reference degree $n$, lower degree and gap constants $1/2$, and upper degree constant one.
 
 For later use let $\Delta=\Delta(F)$. For $i\ne j$ and $l\ge1$ we have
 $$
@@ -130,7 +132,7 @@ $$
 
 ### Testing one vertex at a time
 
-Fix $z\ne y$ and let $B'=B\setminus\{z\}$. Conditional on starting in $B'$, count failure to visit $z$ by time $s$, with $T=s$. While avoiding $z$, the trace on $B'$ has the following representation. Direct proposals for labels of $B'$ are unchanged. Excursions returning to $B'$ without hitting $z$ again have symmetric rates. In addition the process is killed at rates $k_i$ corresponding to hits of $z$, including the direct edge $iz$ when present. We have
+Fix $z\ne y$ and let $B'=B\setminus\{z\}$. Conditional on starting in $B'$, count failure to visit $z$ by time $s$, with $T=s$. While avoiding $z$, the trace on $B'$ has the following representation. Direct proposals for labels of $B'$ are unchanged. Excursions that return to $B'$ while avoiding $z$ have symmetric rates by reversal. A killing path stops at its first hit of $z$. In addition the process is killed at rates $k_i$ corresponding to hits of $z$, including the direct edge $iz$ when present. We have
 $$
  \sum_{i\in B'} k_i\le d_G(z).
  \tag{10}
@@ -144,7 +146,7 @@ $$
  \qquad a_s=\Pr(C'(s)).
  \tag{11}
 $$
-We used conditional Jensen, nonnegativity and stationarity without killing to obtain $\mathbb E V_s\le s\,d_G(z)/|B'|$. For $z\in B$, subtract at most $e^{-s}$ to ensure the proposal for $z$ also occurred. For $z\in S$ there is nothing to subtract. Restoring the starting point probability costs a factor $|B'|/m$.
+Given the unkilled trajectory and its direct proposals indexed by $B'$, the independent clocks of the killing paths give the survival factor $e^{-V_s}$. We used conditional Jensen, nonnegativity and stationarity without killing to obtain $\mathbb E V_s\le s\,d_G(z)/|B'|$. For $z\in B$, subtract at most $e^{-s}$ to ensure the proposal for $z$ also occurred. For $z\in S$ there is nothing to subtract. Restoring the starting point probability costs a factor $|B'|/m$.
 
 If $d_G(z)\le(1-\eta)n$ for a fixed $\eta>0$ on a subsequence, take $s\in[\log n+A,\log n+A+1]$ with $A$ a sufficiently large fixed constant. We have $a_s\ge1-e^{-A}$, so the lower bound in (11) is at least a fixed positive multiple of $n^{-1+\eta/2}$. The subtraction is negligible. Integrating over this interval of $T$ gives probability at least a fixed multiple of $n^{-2+\eta/2}$ for $C(T)$ and failure to visit $z$ before $y$. This contradicts (9) and proves Lemma 3. $\square$
 
@@ -321,6 +323,138 @@ By Markov's inequality $X_k\le(\log n)^8$ with probability tending to one, bound
 
 This proves the assertion for $p\to1$, including the possibility that the empty complement has nonvanishing probability. For (1), every sequence of $p$ has a subsequence converging in $[0,1]$. At limit one we have just proved (1). At any smaller limit use [Theorem 1 for sparse random graphs](sparse-recovery.md), since $p$ stays bounded away from one on that subsequence. The subsequence argument proves the full assertion. The limits in Section 1 follow from the exact probability $p^{\binom n2}$ of completeness. $\square$
 
+## 9. Nonregular complements of subpolynomial degree
+
+**Theorem 4.** Let $F$ be any nonregular simple graph on $n$ vertices with $\Delta(F)\le n^{o(1)}$. Eventually its complement $H$ is connected and its last-discovery matrix determines $H$ among all connected simple graphs on the same labels.
+
+We continue to use $f_i,b_{iy},P,Z$ as in Sections 1 and 2. Write $\ell(i,y)$ for the graph distance in $F$, possibly infinite, $A_F$ for its adjacency matrix and
+$$
+ g_i=\sum_{w\in N_F(i)}(f_w-f_i).
+$$
+
+### An extra cancellation between distant starts
+
+For $f_i=f_j$ and $\ell(i,y),\ell(j,y)\ge3$, we have uniformly
+$$
+ Z_{iy}-Z_{jy}=O(n^{-4+o(1)}).
+ \tag{N1}
+$$
+The leading terms of (18) cancel. To gain another power we only have to compare the polynomial remainders of (15) on bounded supports that stay away from the two starts.
+
+First fix a bounded set $A$ containing $i,y$. Write $T=V\setminus A$, $m=n-|A|$, $b=L_F[T,T]\mathbf1$, $e=\mathbf1^{\mathsf T}b$, and
+$$
+ t_x=|N_F(x)\cap T|,\qquad u_x=\sum_{v\in N_F(x)\cap T} b_v\qquad (x=i,y).
+$$
+On the window (16), the endpoint expansion in Section 6 gives
+$$
+\begin{aligned}
+ e^{|A|s}M_A(s)
+ &=m-t_i-t_y+se+\frac{\mathcal E_{iy}}n+O(n^{-2+o(1)}),\\
+ \mathcal E_{iy}&=t_i t_y-u_i-u_y-se(t_i+t_y)
+     +s\|b\|_2^2+\tfrac12s^2e^2 .
+\end{aligned}
+\tag{N2}
+$$
+Indeed the normalized eigenvector $\mathbf1+w$ there satisfies
+$$
+ w=(b-e\mathbf1/m)/n+O_{\ell^2}(n^{-2+o(1)}).
+$$
+To see this project its equation onto the mean-zero subspace. The operator inverted there is $nI$ plus a perturbation of norm at most $2\Delta+|A|$. Thus
+$$
+ |A|-\nu=e/m+\|b\|_2^2/(mn)+O(n^{-3+o(1)}).
+$$
+The contribution from $e^2/(m^2n)$ is absorbed here. The two endpoint sums are $m-t_x-u_x/n+O(n^{-2+o(1)})$, and the denominator of the projection is $m+O(n^{-2+o(1)})$. Multiplication and the second-order Taylor expansion of $e^{(|A|-\nu)s}$ give (N2). All remaining eigenvalues still give a superpolynomially small contribution.
+
+Compare (15) for $i,y$ and $j,y$, identifying the two free label sets by the transposition of $i,j$ and taking the same fixed $B,N$ as in Section 7. Call a free label exceptional if it has distance at most two in $F$ from $i$ or $j$. The number of exceptional labels is at most $2(1+\Delta+\Delta^2)=n^{o(1)}$.
+
+On a bounded free support containing no exceptional label, write $A=\{i\}\cup A_0$, where $A_0$ contains $y$ and all chosen free labels. Every element of $A_0$ has distance at least three from both $i$ and $j$. All the terms in (N2) have the same values with $i$ replaced by $j$. In fact $t_i=u_i=f_i$ and the contributions of $i$ to $e$ and $\|b\|_2^2$ are both $f_i$, since its neighbors are disjoint from $A_0\cup N_F(A_0)$. The values of $t_y,u_y$ do not change. The same conclusions hold for $j$, with $f_j=f_i$.
+
+Hence the difference of the remainder polynomials $R_s$ in (15) has coefficients $O(n^{-2+o(1)})$ on all monomials without exceptional labels, by the bounded-support Boolean differences of Section 6. On other monomials the original bound $O(n^{-1+o(1)})$ suffices. At the substitution $-q/(1-q)$ of Section 7 their **total** evaluation is $O(n^{-2+o(1)})$. Indeed writing $u=q/(1-q)$, the monomials containing an exceptional label cost at most
+$$
+ n^{-1+o(1)}\cdot 2(1+\Delta+\Delta^2)\,u(1+nu)^{O(1)}
+ =n^{-2+o(1)}
+$$
+since $nu=O(\log n)$ on (16). The explicit terms of (15) have identical evaluations by (17). The two Bonferroni errors remain $O(n^{-30})q^2$. Integrating against $q^2(1-q)^{n-2}$ and restoring the early and late tails proves (N1).
+
+### A signed fourth-order difference
+
+For the same pair of starts the inverse formula (2) gives
+$$
+ P_{iy}-P_{jy}
+ =\frac{c_n(g_j-g_i)+(A_F^3)_{iy}-(A_F^3)_{jy}}{n^4}
+   +O(n^{-5+o(1)}).
+ \tag{N3}
+$$
+Here $c_n\sim\log n$ is precisely the coefficient in (18). In fact, if $\ell(i,y)\ge3$ all starts in $\{i\}\cup N_F(i)$ are $H$-neighbors of $y$. From (18),
+$$
+ (L_F Z)_{iy}=-c_n g_i/n^2+O(n^{-3+o(1)}).
+$$
+Also $(L_F^2)_{iy}=0$ and the second power has row sum zero, so
+$(L_F^2 Z)_{iy}=O(n^{-2+o(1)})$ by (18). Next $(L_F^3)_{iy}=-(A_F^3)_{iy}$, since any product containing a diagonal step has at most two adjacency factors. Multiplication against $Z_{yy}=-1+O(n^{-1+o(1)})$ gives
+$$
+ (L_F^3 Z)_{iy}=(A_F^3)_{iy}+O(n^{-1+o(1)}).
+$$
+The inverse series tail from the fourth power on has row norm $O(n^{-4+o(1)})$. Now use (N1) and divide once more by $n$ to get (N3).
+
+### One vertex of almost full degree
+
+Let $G$ be an arbitrary connected competitor with the same $P$. Write $U_0$ for the minimum-degree set in $F$, of degree $f_0$. Since $F$ is nonregular, connectivity of $G$ gives $x\in U_0$ with a $G$-neighbor outside $U_0$. Put
+$$
+ U=N_G(x),\quad D=|U|,\quad D_+=|U\setminus U_0|\ge1,\quad
+ M=N_H(x)\setminus U .
+$$
+
+We first have
+$$
+ N_F(y)\cap U=\varnothing\qquad (y\in M).
+ \tag{N4}
+$$
+Indeed keep the large contribution of each $F$-edge in (13). Equations (3) and (12) imply
+$$
+ \tfrac n2 |N_F(y)\cap U|+c_n\sum_{z\in U}(f_z-f_0)
+ \le\sum_{z\in U}b_{zy}+D\,n^{-1+o(1)} .
+$$
+The right side is bounded by $\Delta^2+n^{o(1)}=o(n)$. This proves (N4) with no restriction on $|U_0|$.
+
+Suppose $y\in M$ and $\ell(x,y)>3$. Every $z\in U$ has $\ell(z,y)\ge3$. Distance one is excluded by (N4). An intermediate vertex on a path of length two can belong neither to $U$ by (N4) at $y$, nor to $M$ by (N4) at the intermediate vertex. All other vertices belong to $\{x\}\cup N_F(x)$ and cannot neighbor $y$.
+
+For $z\in U\setminus U_0$, the vanishing codegrees and (12) give
+$$
+ P_{zy}-P_{xy}\ge c_n/(2n^3).
+$$
+For $z\in U\cap U_0$ use (N3). Since $g_x\ge0$, $(A_F^3)_{xy}=0$ and $(A_F^3)_{zy}\ge0$, this gives
+$$
+ P_{zy}-P_{xy}\ge -c_n g_z/n^4-O(n^{-5+o(1)}).
+$$
+Any neighbor in $F$ contributing positively to such a $g_z$ lies in $(U\setminus U_0)\cup N_F(x)$ by (N4). Each contributes to at most $\Delta$ such sums, with a summand at most $\Delta$. Thus
+$$
+ \sum_{z\in U\cap U_0}g_z\le (D_++\Delta)\Delta^2 .
+$$
+It follows that
+$$
+ \sum_{z\in U}(P_{zy}-P_{xy})
+ \ge \frac{D_+c_n}{2n^3}
+    -\frac{c_n(D_++\Delta)\Delta^2}{n^4}
+    -O(n^{-4+o(1)})>0
+$$
+eventually, contradicting (3). Every nonneighbor of $x$ in $G$ therefore belongs to the radius-three ball of $x$ in $F$. Its size is at most $1+\Delta+\Delta^2+\Delta^3=n^{o(1)}$. Equation (12) now verifies (7) at $x$. Lemma 3 and Section 2 give $G=H$, as claimed. $\square$
+
+The complement can have any number of components. For regular complements, the [separate regular-complement results](near_complete.md) apply under additional structural assumptions.
+
+### A numerical check of both signs
+
+The [exact-arithmetic check](check_nonregular.py) uses a complement consisting of the paths $0,1,2,3$ and $4,5,6$, the edge $78$ and $n-9$ isolated vertices. For target $0$, the starts $3,4,7$ all have degree one in $F$, with $g_3=g_4=1$ and $g_7=0$. Only $3$ has a length-three walk in $F$ to $0$. Thus (N3) predicts
+$$
+n^4(P_{30}-P_{40})=1+o(1),\qquad
+n^4(P_{70}-P_{40})=c_n+o(1).
+$$
+With $H_{n-1}$ the harmonic number, direct beta integration of (18) gives
+$$
+ c_n=\frac{n^2}{(n-2)(n-1)}
+ \left(H_{n-1}-2+\frac{4(H_{n-1}-3/2)}{n-3}\right).
+$$
+The [transcript](check_nonregular.txt) gives the scaled probabilities through order $1024$. Each value is rounded from a certified interval. The program sums the alternating first-hit probabilities over all subsets of the eight other special vertices. For the $n-9$ ordinary vertices the sum is evaluated by a beta integral. The program also checks ungrouped inclusion-exclusion at orders ten and eleven.
+
 ## Checks and limitations
 
 Run `python3 -ESB verify_dense_recovery.py` in this directory. The [rational checker](verify_dense_recovery.py) compares walks on the full graph and on the traced neighborhood with arbitrary sets of forbidden proposals. It includes the possibility of avoiding a second marked vertex, checks the reversal bounds and tests the three substitutions in (17). The test uses all labelled connected graphs of orders three through five with fixed labels for the marks.
@@ -333,4 +467,4 @@ $$
 $$
 For the last difference the two starts have equal complement degree but different codegrees with the target. The [results through order 512](dense-recovery.txt) display the three different scales. All finite checks are independent of the asymptotic proofs.
 
-Theorems 1 and 2 allow arbitrary connected simple competitors. They give no effective threshold on the order. For a very sparse regular complement the minimum-degree set can be the entire vertex set, and the proof in Section 5 then gives no vertex outside it. General complements of that kind and the lower connectivity window in the independent-edge model are separate questions.
+Theorems 1, 2 and 4 allow arbitrary connected simple competitors. They give no effective threshold on the order. For a very sparse regular complement the minimum-degree set can be the entire vertex set, and the proof in Section 5 then gives no vertex outside it. This argument leaves open general complements of that kind. A [separate paper](window-recovery.md) treats the connectivity window in the independent-edge model.

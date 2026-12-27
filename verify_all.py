@@ -219,6 +219,7 @@ def main():
             run(f"11-pendants/{check}.py", record=f"11-pendants/{record}.txt")
         run("06-finishing/verify_recovery.py", record="06-finishing/recovery.txt")
         run("06-finishing/verify_dense_recovery.py", record="06-finishing/dense-recovery.txt")
+        run("06-finishing/check_nonregular.py", record="06-finishing/check_nonregular.txt")
         run("06-finishing/verify_window_recovery.py", record="06-finishing/window-recovery.txt")
         run("06-finishing/verify_random_rule.py", record="06-finishing/random-rule.txt")
         run("06-finishing/verify_sparse_recovery.py", record="06-finishing/sparse-recovery.txt")
