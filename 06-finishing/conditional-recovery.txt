@@ -1,0 +1,20 @@
+transfer 3 p 1/5 configurations 27 moments 6 P(connected | no isolates) 1
+transfer 3 p 1/2 configurations 27 moments 6 P(connected | no isolates) 1
+transfer 4 p 1/5 configurations 729 moments 8 P(connected | no isolates) 1289/2057
+transfer 4 p 1/2 configurations 729 moments 8 P(connected | no isolates) 38/41
+transfer 5 p 1/5 configurations 59049 moments 10 P(connected | no isolates) 800249/1332729
+transfer 5 p 1/2 configurations 59049 moments 10 P(connected | no isolates) 91/96
+tree balls 3 vertices 729 boundary starts 486 lazy steps 15
+conditional rates 256
+endpoint reversals 1920 positive 1248 strict split upper bounds 498
+order 3 connected 4 recovered 4 first 1 second 3
+order 4 connected 38 recovered 5 first 1 second 4
+order 5 connected 728 recovered 136 first 11 second 125
+K3,3 recovered True branch first
+cube recovered True branch first
+cycle of length seven recovered False branch first
+K4 with a leaf recovered False branch second
+K5 plus a degree-two vertex recovered False branch second
+K4 with a leaf and a degree-two vertex recovered True branch second
+K4 with two disjoint cut neighborhoods recovered True branch second
+star on eight vertices recovered True branch second

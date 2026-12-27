@@ -1,0 +1,26 @@
+wiring 3 p 1/5 configurations 27 ordered path moments 2
+wiring 3 p 1/2 configurations 27 ordered path moments 2
+wiring 4 p 1/5 configurations 729 ordered path moments 2
+wiring 4 p 1/2 configurations 729 ordered path moments 2
+wiring 5 p 1/5 configurations 59049 ordered path moments 4
+wiring 5 p 1/2 configurations 59049 ordered path moments 4
+wiring 6 p 1/5 configurations 0 ordered path moments 4
+wiring 6 p 1/2 configurations 0 ordered path moments 4
+tree tests 2 {'trees': 1, 'forests': 2, 'path optima': 2, 'conductances': 2, 'changes': 2}
+tree tests 3 {'trees': 3, 'forests': 12, 'conductances': 21, 'changes': 15, 'pure pendant': 3, 'path optima': 6}
+tree tests 4 {'trees': 16, 'forests': 116, 'conductances': 292, 'changes': 216, 'pure pendant': 64, 'path optima': 24}
+tree tests 5 {'trees': 125, 'forests': 1580, 'conductances': 5155, 'changes': 5905, 'pure pendant': 1745, 'path optima': 120}
+tree tests 6 {'trees': 1296, 'forests': 27942, 'conductances': 111606, 'changes': 312120, 'pure pendant': 64008, 'path optima': 720}
+finite radial rates 315
+tree balls 3 vertices 729 boundary starts 486 lazy steps 15
+conditional rates 256
+endpoint reversals 1920 positive 1248 strict split upper bounds 498
+leaf inequalities 12247/152152 147912/2263261
+exact walk 3 total 4 correct 4 forest branch 0 forest correct 0
+exact walk 4 total 38 correct 17 forest branch 12 forest correct 12
+exact walk 5 total 728 correct 376 forest branch 240 forest correct 240
+path on seven vertices correct True branch forest
+K4 with three leaves correct False branch forest
+K5 with three leaves correct True branch forest
+K4 with two disjoint cut neighborhoods correct False branch forest
+K6 with two disjoint cut neighborhoods correct True branch forest

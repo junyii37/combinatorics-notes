@@ -78,7 +78,7 @@ In particular, if \(np=\log n+c+o(1)\) for fixed real \(c\), the probability on 
 
 Both rules return a complete graph on the uniform input for \(n\ge4\). This convention permits recovery in the random model even when the input could have come from a cycle. The complexity here is in the supplied exact matrix, with no claim that computing its entries is efficient.
 
-The exceptional complete graph has the same finishing matrix as the cycle. See \href{https://doi.org/10.1002/jgt.3190170505}{Lovász and Winkler}. The error in (2) is additive. The theorem leaves open the conditional behavior when connectivity itself has probability tending to zero.
+The exceptional complete graph has the same finishing matrix as the cycle. See \href{https://doi.org/10.1002/jgt.3190170505}{Lovász and Winkler}. The error in (2) is additive. When connectivity itself has probability tending to zero, conditional results require extra work. See the \href{https://github.com/junyii37/combinatorics-notes/blob/main/06-finishing/conditional-recovery.md}{one-inverse proof below the threshold} and its \href{https://github.com/junyii37/combinatorics-notes/blob/main/06-finishing/forest-recovery.md}{extension to any fixed positive fraction of the threshold}.
 
 The \href{https://github.com/junyii37/combinatorics-notes/blob/main/06-finishing/dense-recovery.md}{almost complete graph result} together with the \href{https://github.com/junyii37/combinatorics-notes/blob/main/06-finishing/sparse-recovery.md}{sparse graph result} proves (1) for \(np\ge(1+\epsilon)\log n\) for each fixed \(\epsilon>0\). Below the connectivity threshold an isolated vertex suffices. It remains to study
 \[

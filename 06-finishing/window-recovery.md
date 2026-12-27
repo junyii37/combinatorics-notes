@@ -23,7 +23,7 @@ In particular, if $np=\log n+c+o(1)$ for fixed real $c$, the probability on the 
 
 Both rules return a complete graph on the uniform input for $n\ge4$. This convention permits recovery in the random model even when the input could have come from a cycle. The complexity here is in the supplied exact matrix, with no claim that computing its entries is efficient.
 
-The exceptional complete graph has the same finishing matrix as the cycle. See [Lovász and Winkler](https://doi.org/10.1002/jgt.3190170505). The error in (2) is additive. The theorem leaves open the conditional behavior when connectivity itself has probability tending to zero.
+The exceptional complete graph has the same finishing matrix as the cycle. See [Lovász and Winkler](https://doi.org/10.1002/jgt.3190170505). The error in (2) is additive. When connectivity itself has probability tending to zero, conditional results require extra work. See the [one-inverse proof below the threshold](conditional-recovery.md) and its [extension to any fixed positive fraction of the threshold](forest-recovery.md).
 
 The [almost complete graph result](dense-recovery.md) together with the [sparse graph result](sparse-recovery.md) proves (1) for $np\ge(1+\epsilon)\log n$ for each fixed $\epsilon>0$. Below the connectivity threshold an isolated vertex suffices. It remains to study
 $$

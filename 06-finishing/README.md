@@ -49,7 +49,7 @@ $$
  \Pr(G(n,p)\text{ is connected and determined})
  =\Pr(G(n,p)\text{ is connected})-p^{\binom n2}+o(1).
 $$
-Here determination is among all connected simple graphs on the same labels. For $np=\log n+c+o(1)$ with $c$ fixed, the joint probability tends to $\exp(-e^{-c})$, and conditional on connectivity the probability of determination tends to one. The error term is additive. Conditional determination when connectivity is rare remains open here.
+Here determination is among all connected simple graphs on the same labels. For $np=\log n+c+o(1)$ with $c$ fixed, the joint probability tends to $\exp(-e^{-c})$, and conditional on connectivity the probability of determination tends to one. The error term is additive. See the next section for conditional results when connectivity is rare.
 
 [Section 10](window-recovery.md#10-an-algorithm-that-does-not-use-the-edge-probability) gives a single algorithm. On a connected input use the exact matrix alone. The algorithm first tries a row threshold on a matrix inverse. When needed it recovers edges incident to cut vertices and solves at most one linear program. The probability that the random graph is connected and the rule fails to recover it is $o(1)$. It returns the complete graph on the uniform matrix, including for a cycle.
 
@@ -67,6 +67,29 @@ SOURCE_DATE_EPOCH=1798297200 latexmk -pdf window-recovery.tex
 The demo uses a four-vertex clique with a leaf attached at vertex 0. Supply a square JSON array of exact probabilities of order at least three. Write fractions as strings such as `"1/3"`. The output gives zero-based edge pairs and the branch used. The `outside` label with `null` edges indicates failure. The [rational simplex implementation](reconstruct_random.py) verifies primal and dual certificates of optimality and is intended for small examples. The number of pivots can be exponential.
 
 This is an asymptotic guarantee. The [end-to-end test](verify_random_rule.py) recovers 331 of the 728 connected labelled graphs of order five with the default rule and 136 with the one-inverse option. A failed recovery does not establish ambiguity. The [other checker](verify_window_recovery.py) covers 1,602 conditional rates, Green identities and a local potential comparison. See [its output](window-recovery.txt). Neither check is used to prove the theorems.
+
+## Conditional reconstruction below the threshold
+
+In the next two papers, sample $G(n,p)$ **conditional on connectivity**. The probability that the finishing matrix determines the graph against arbitrary connected simple competitors is
+$$
+ 1-p^{\binom n2}+o(1)
+$$
+for every fixed $\rho_0>0$ and $np\ge\rho_0\log n$. The $p^{\binom n2}$ term accounts for the complete graph. Choosing it on uniform input allows recovery with conditional probability tending to one, even when uniqueness fails.
+
+* [One inverse (17 pages)](conditional-recovery.pdf) · [LaTeX](conditional-recovery.tex) · [Proof](conditional-recovery.md) · [Program](reconstruct_conditioned.py) · [Verifier](verify_conditional_recovery.py) · [Results](conditional-recovery.txt). If $np\ge(1/2+\sigma)\log n$ with fixed $\sigma>0$, low-degree vertices are sufficiently far apart for one inverse to suffice.
+* [Two inverses (22 pages)](forest-recovery.pdf) · [LaTeX](forest-recovery.tex) · [Proof](forest-recovery.md) · [Program](reconstruct_forest.py) · [Verifier](verify_forest_recovery.py) · [Results](forest-recovery.txt). This covers all fixed $\rho_0>0$. The low-degree vertices can be close. [Integer potentials on a forest](forest-recovery.md#10-integer-potentials-on-the-low-forest) fix the remaining edges in an arbitrary competitor.
+
+Both rules use only the exact labelled matrix and $O(n^3)$ additional arithmetic operations and comparisons. Use the JSON input format above. The guarantees are asymptotic. Both programs make errors at small orders.
+
+~~~sh
+python3 -ESB reconstruct_conditioned.py < matrix.json
+python3 -ESB reconstruct_forest.py < matrix.json
+python3 -ESB verify_conditional_recovery.py | diff -u conditional-recovery.txt -
+python3 -ESB verify_forest_recovery.py | diff -u forest-recovery.txt -
+SOURCE_DATE_EPOCH=1798297200 latexmk -pdf conditional-recovery.tex forest-recovery.tex
+~~~
+
+For $np=\rho\log n$ with $0<\rho<1$ fixed, the [cover-time result](forest-recovery.md#11-a-limit-law-for-the-last-discoveries) gives an explicit centering and Gumbel limit, uniformly in the start. The final vertex is typically the leaf of a pendant path whose length is the largest integer maximizing $k(1-k\rho)$ over $k\ge1$. The individual final probabilities retain a correction involving the actual degree at the attachment point. The leading optimization has a precedent for the **unconditioned giant component** in [Cooper and Frieze](https://doi.org/10.1002/rsa.20201).
 
 ## Deterministic recovery with few missing neighbors
 
