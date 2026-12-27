@@ -36,9 +36,9 @@ $$
 $$
 The complete graph shares its matrix with the cycle. At $np=\log n+c$ the expression tends to $\exp(-e^{-c})$. [Two reconstruction rules](06-finishing/window-recovery.md#10-an-algorithm-that-does-not-use-the-edge-probability) work across these regimes without knowing $p$. The [second](06-finishing/window-recovery.md#11-a-reconstruction-rule-with-one-inverse) needs only one matrix inversion and $O(n^3)$ further arithmetic operations and comparisons. The error estimate is additive, so it gives no conditional guarantee when connectivity is rare. The proof also uses the [almost complete case](06-finishing/dense-recovery.pdf) and the two papers below. A [deterministic result](06-finishing/dense-recovery.md#9-nonregular-complements-of-subpolynomial-degree) covers every nonregular complement of subpolynomial maximum degree.
 
-**[Last discoveries and sparse complements](06-finishing/small-complements.pdf)** · [Proof](06-finishing/small-complements.md) · [Finite checks](06-finishing/small-complements.md#8-exact-checks)
+**[Last discoveries and arbitrary sparse complements](06-finishing/missing-degrees.pdf)** · [Proof](06-finishing/missing-degrees.md) · [Finite checks](06-finishing/missing-degrees.md#7-exact-cross-checks)
 
-Deleting a nonempty graph of maximum degree at most $n^{1/2-\epsilon}$ from $K_n$ gives a graph determined by its finishing matrix, for each fixed $\epsilon>0$ and all sufficiently large $n$. The deleted edges may have arbitrary components and unequal degrees. For [regular deleted graphs](06-finishing/regular-full-range.pdf) with arbitrary components, the conclusion holds for every degree $1\le t=o(n/\log n)$.
+Delete at least one edge from $K_n$, with $o(n/\log n)$ deletions incident to each vertex uniformly. For all sufficiently large $n$ the finishing matrix determines the resulting graph among all connected simple graphs. The proof covers arbitrary components and unequal degrees, extending the [regular case](06-finishing/regular-full-range.pdf) and the [earlier square-root bound](06-finishing/small-complements.pdf).
 
 **[Last discoveries determine sparse random graphs](06-finishing/sparse-recovery.pdf)** · [LaTeX](06-finishing/sparse-recovery.tex) · [Proof](06-finishing/sparse-recovery.md) · [Examples](06-finishing/sparse-recovery.txt)
 

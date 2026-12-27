@@ -1,0 +1,9 @@
+All 1096 labelled deleted graphs of orders 3 to 5
+Single added marks 84064
+Endpoint changes 83504
+Signed expansion comparisons 96288
+Codegree comparisons 1882
+Separate-block checks 160
+n=3  one-sided closure pairs=6  low components=6  boundary degree checks=0
+n=4  one-sided closure pairs=272  low components=284  boundary degree checks=192
+n=5  one-sided closure pairs=47700  low components=48320  boundary degree checks=18060

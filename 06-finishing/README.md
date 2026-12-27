@@ -70,6 +70,19 @@ This is an asymptotic guarantee. The [end-to-end test](verify_random_rule.py) re
 
 ## Deterministic recovery with few missing neighbors
 
+[Research draft (11 pages)](missing-degrees.pdf) · [LaTeX](missing-degrees.tex) · [Proof](missing-degrees.md) · [Checker](check_missing.py) · [Results](check_missing.txt)
+
+For any deleted graph $F$ with $1\le \Delta(F)=o(n/\log n)$, the finishing matrix of $K_n\setminus E(F)$ determines the graph among all connected simple graphs for sufficiently large $n$. The components of $F$ can be arbitrary, and isolated vertices are allowed. When $F$ has no edges the conclusion fails because the complete graph and the cycle share their finishing matrix.
+
+For unequal degrees, [a marked walk estimate](missing-degrees.md#2-a-row-estimate-depending-on-the-local-degree) detects the change caused by one extra missing neighbor. A [harmonic identity](missing-degrees.md#3-a-minimum-missing-degree-and-an-arbitrary-competitor) controls the sum over common neighbors. The argument [groups starts of minimum missing degree](missing-degrees.md#4-the-vertices-with-minimum-missing-degree) to cancel internal edges. The test suite checks the signed sums and counts, including 47,978 pairs of small graphs satisfying the one-sided closure condition. The regular case and the criterion for one high-degree vertex are in the paper below.
+
+~~~sh
+python3 -ESB check_missing.py | diff -u check_missing.txt -
+SOURCE_DATE_EPOCH=1798297200 latexmk -pdf missing-degrees.tex
+~~~
+
+### Earlier square-root bound
+
 [Research draft (16 pages)](small-complements.pdf) · [LaTeX](small-complements.tex) · [Proof](small-complements.md) · [Expansion checks](check_power.txt) · [Passage and resistance checks](check_regular.txt)
 
 Delete the edges of any nonempty simple graph $F$ from $K_n$. For every fixed $\gamma<1/2$, if $\Delta(F)\le n^\gamma$ the resulting graph is determined by its finishing matrix among all connected simple graphs for sufficiently large $n$. The proof covers [unequal degrees](small-complements.md#4-the-nonregular-case) and [regular complements](small-complements.md#5-additivity-and-the-components-of-a-regular-complement) with arbitrary components. The excluded empty $F$ gives the complete graph, which shares its matrix with the cycle.
