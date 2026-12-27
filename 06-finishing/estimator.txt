@@ -1,0 +1,8 @@
+graph    recovered   fitted rate ratio    true degree ratio
+K(2,2)   False           1.000000            1.000000
+K(3,3)   True            1.000000            1.000000
+K(2,4)   True            3.130104            2.000000
+K(3,4)   True            1.554053            1.333333
+K(3,5)   True            2.098769            1.666667
+K(4,5)   True            1.367097            1.250000
+K(4,6)   True            1.732108            1.500000

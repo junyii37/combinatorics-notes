@@ -1,0 +1,8 @@
+PASS  exponential race and log-rate Jacobian (1, 1, 1)
+PASS  exponential race and log-rate Jacobian (3, 2, 2, 5)
+PASS  exponential race and log-rate Jacobian (8, 5, 8, 5, 3)
+PASS  exponential race and log-rate Jacobian (1, 2, 3, 4, 5, 6, 7, 8)
+PASS  resolvent, polynomial substitution and row identity cube
+PASS  resolvent, polynomial substitution and row identity Mobius ladder
+PASS  resolvent, polynomial substitution and row identity square of C7
+PASS  resolvent, polynomial substitution and row identity modified cube

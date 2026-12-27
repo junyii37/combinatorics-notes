@@ -20,6 +20,10 @@ The distribution of the last vertex discovered by a simple random walk from each
 
 For almost every labelled graph, the probabilities of discovering each vertex last from each starting point determine the graph among **all connected simple graphs**. This also holds for sufficiently large dense noncomplete arc-transitive graphs. For these targets an inverse matrix and a threshold recover every edge even with entrywise errors $o(n^{-2})$.
 
+**[Finishing matrices of well-connected graphs](06-finishing/extensions.pdf)** · [Neighborhoods and the finishing matrix](06-finishing/structure.pdf) · [Hypotheses and checks](06-finishing/README.md#expanding-graphs-with-unequal-degrees-and-graph-symmetries)
+
+For expanders of comparable degrees at scale $d/(\log n)^3\to\infty$, a [convex fit of independent exponential rates](06-finishing/estimator.md) and a matrix inverse reconstruct the graph. The uniqueness proof permits arbitrary connected simple competitors for noncomplete edge-transitive targets and for several classes of regular targets including those with few triangles per edge.
+
 **[Finishing matrices and tree reconstruction](06-finishing/finishing.pdf)** · [LaTeX](06-finishing/finishing.tex) · [Proof guide and checks](06-finishing/README.md) · [Alternative proof](06-finishing/no_enumeration.md)
 
 A labelled tree is determined among **all connected simple graphs** by the distribution of the last new vertex of a random walk from each starting point. The proof covers all tree sizes. It uses [a covariance estimate](06-finishing/covariance.md) and [a calculus lemma](06-finishing/geometry.md) for stars. The full classification of pairs of non-tree graphs remains open here. These are computer-assisted research drafts for independent review. The extended run includes the new Python checks for topics 05, 06 and 11.

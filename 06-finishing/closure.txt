@@ -1,0 +1,5 @@
+n=2  closure pairs=1  F connected=0  F connected with missing edges=0
+n=3  closure pairs=10  F connected=0  F connected with missing edges=0
+n=4  closure pairs=286  F connected=96  F connected with missing edges=0
+n=5  closure pairs=22817  F connected=16104  F connected with missing edges=360
+PASS  all labelled pairs through order five

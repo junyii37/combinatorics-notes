@@ -23,6 +23,36 @@ The matrix records the distribution of the last vertex discovered by a random wa
 * [Part II](recovery.md) recovers the edges by inverting the matrix and testing a threshold. This tolerates an entrywise error $o(n^{-2})$ on the indicated targets. The uniqueness proof separately shows why an arbitrary graph with the exact same matrix must coincide with the target.
 * [Exact checks](verify_recovery.py) compare the occupation identities with inclusion-exclusion. They illustrate why the recovery rule needs a size qualification. Run `python3 -ESB verify_recovery.py` and compare the [recorded output](recovery.txt). Rebuild with `SOURCE_DATE_EPOCH=1798297200 latexmk -pdf recovery.tex`.
 
+## Expanding graphs with unequal degrees and graph symmetries
+
+[Finishing matrices of well-connected graphs (15 pages)](extensions.pdf) · [LaTeX](extensions.tex) · [Neighborhoods and the finishing matrix (8 pages)](structure.pdf) · [LaTeX](structure.tex)
+
+These two supplements continue the numbering of [the first random graph paper](recovery.pdf). Here $d/(\log n)^3\to\infty$, the degrees are between fixed positive multiples of $d$ and the second smallest eigenvalue of the combinatorial Laplacian is at least a fixed positive multiple of $d$. The following distinctions matter.
+
+| Result | Restrictions on a graph with the same matrix |
+| --- | --- |
+| [Theorem 4](precise.md) allows unequal degrees and polynomial differences in the probabilities of finishing last. [Theorem 9](estimator.md) gives a convex fit of exponential rates followed by a matrix inverse. | Both graphs satisfy the degree and spectral hypotheses, with possibly different parameters. |
+| [Theorem 5](precise.md) covers noncomplete edge-transitive targets, including sufficiently large such targets of linear minimum degree. | Any connected simple graph. At every size an edge-transitive, 3-connected noncomplete target must be a spanning subgraph of its competitor. |
+| [Theorem 6](triangles.md) covers regular targets with $o(d/(\log n)^2)$ triangles per edge. This includes regular bipartite expanders of the stated degree scale. | Any connected simple graph. |
+| [Theorem 7](near_complete.md) covers complements of connected regular graphs of degree $o(n/\log n)$. The corollaries give two disconnected cases. | Any connected simple graph. |
+| [Theorem 8](bicliques.md) allows repeated neighborhoods, under bounds on adjacent codegrees and the density between large vertex sets. | Any connected simple graph. |
+
+The [precise probability estimate](precise.md#1-a-more-accurate-probability-estimate) also reduces the sufficient logarithmic exponent in the first random graph paper to three. The [sparse graph argument](sparse-recovery.md) uses different estimates to reach much lower degrees.
+
+The analytic proofs do not depend on the finite tests. The [resolvent and rate calculations](verify_precise.py) and [three-color check](verify_closure.py) use exact arithmetic. The [estimation example](verify_estimator.py) uses floating-point Newton iteration after computing the input matrices exactly. Its numerical integration by product expansion is intended only for small examples.
+
+~~~sh
+set -e
+for name in precise closure estimator
+do
+    python3 -ESB "verify_$name.py" | diff -u "$name.txt" -
+done
+for paper in extensions structure
+do
+    SOURCE_DATE_EPOCH=1798297200 latexmk -pdf "$paper.tex"
+done
+~~~
+
 ## A tree is determined by its finishing matrix
 
 [Complete paper, 16 pages (PDF)](finishing.pdf) · [LaTeX source](finishing.tex) · [Reproduction](#reproduction)
