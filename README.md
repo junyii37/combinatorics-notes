@@ -44,6 +44,10 @@ For expanders of comparable degrees at scale $d/(\log n)^3\to\infty$, a [convex 
 
 A labelled tree is determined among **all connected simple graphs** by the distribution of the last new vertex of a random walk from each starting point. The proof covers all tree sizes. It uses [a covariance estimate](06-finishing/covariance.md) and [a calculus lemma](06-finishing/geometry.md) for stars. The full classification of pairs of non-tree graphs remains open here. These are computer-assisted research drafts for independent review. The extended run includes the new Python checks for topics 05, 06 and 11.
 
+**[Entropy with few count relations](05-entropy/relations.pdf)** · [LaTeX](05-entropy/relations.tex) · [Three results](05-entropy/README.md#few-count-relations) · [Rational certificate](05-entropy/check_all_lines.py)
+
+Group the equal weights of a positive Bernoulli sum into $k$ counts. If all differences between count vectors giving the same sum span at most one dimension, then $-p(1-p)H''(p)\ge1/50$ for arbitrary multiplicities and common probability $p$. Two [analytic estimates](05-entropy/low-rank.md) also give strict concavity in higher ranks, including [rank $o(\sqrt k)$](05-entropy/leverage.md) for sufficiently large $k$.
+
 **[Entropy of weighted Bernoulli sums](05-entropy/multiplicities.pdf)** · [LaTeX](05-entropy/multiplicities.tex) · [Four results](05-entropy/README.md#repeated-weights) · [Rational certificate](05-entropy/verify_two_weights_exact.cpp)
 
 For independent counts $I\sim\mathrm{Bin}(n,p)$ and $J\sim\mathrm{Bin}(m,p)$ with $n,m\ge1$ and any $a,b>0$, the entropy in nats of $aI+bJ$ satisfies $-p(1-p)H''(p)>1/100$. With $k\ge3$ distinct positive weight values, [an analytic bound](05-entropy/many-repetitions.md) gives strict concavity if every multiplicity is at least $256k^2$. Other cases follow from [relations between count vectors](05-entropy/unit-relation.md).

@@ -1,0 +1,27 @@
+p interval 0 1/10
+diagonal 232 terminal boxes, maximum depth 11
+negative 172 terminal boxes, maximum depth 20
+p interval 1/10 3/20
+diagonal 67 terminal boxes, maximum depth 5
+negative 100 terminal boxes, maximum depth 20
+p interval 3/20 7/20
+diagonal 397 terminal boxes, maximum depth 7
+negative 94 terminal boxes, maximum depth 20
+p interval 7/20 2/5
+diagonal 607 terminal boxes, maximum depth 8
+negative 259 terminal boxes, maximum depth 20
+p interval 2/5 11/25
+diagonal 478 terminal boxes, maximum depth 8
+negative 397 terminal boxes, maximum depth 20
+p interval 11/25 47/100
+diagonal 577 terminal boxes, maximum depth 9
+negative 877 terminal boxes, maximum depth 20
+p interval 47/100 97/200
+diagonal 358 terminal boxes, maximum depth 8
+negative 1120 terminal boxes, maximum depth 20
+p interval 97/200 1/2
+diagonal 346 terminal boxes, maximum depth 8
+negative 1135 terminal boxes, maximum depth 20
+positive 17767 terminal boxes, maximum depth 11
+mixed_positive 15982 terminal boxes, maximum depth 9
+All single relation checks passed.

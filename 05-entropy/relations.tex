@@ -1,0 +1,781 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+% Preserve large delimiters in copied text and PDF indexing.
+\ifdefined\pdfglyphtounicode
+  \pdfglyphtounicode{parenleftbig}{0028}
+  \pdfglyphtounicode{parenrightbig}{0029}
+  \pdfglyphtounicode{parenleftbigg}{0028}
+  \pdfglyphtounicode{parenrightbigg}{0029}
+  \pdfglyphtounicode{braceleftbigg}{007B}
+  \pdfglyphtounicode{bracerightbigg}{007D}
+\fi
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[sc]{mathpazo}
+\IfFileExists{t1lmtt.fd}{\renewcommand{\ttdefault}{lmtt}}{}
+\usepackage[left=27mm,right=27mm,top=28mm,bottom=29mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage{microtype,booktabs,xcolor,enumitem}
+\definecolor{ink}{HTML}{18364A}
+\definecolor{link}{HTML}{006C66}
+\usepackage[colorlinks,linkcolor=link,citecolor=link,urlcolor=link,
+ pdftitle={Entropy of weighted Bernoulli sums},
+ pdfsubject={Concavity under few count relations},
+ pdfauthor={}]{hyperref}
+\urlstyle{same}
+\linespread{1.015}
+\raggedbottom
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=1pt,topsep=5pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\makeatletter
+\def\ps@paper{%
+  \def\@oddhead{\small\color{ink}\textsc{Entropy of weighted Bernoulli sums}\hfil\thepage}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{paper}
+
+\usepackage{array}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Bin}{Bin}
+\DeclareMathOperator{\arctanh}{arctanh}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+ {\LARGE\bfseries\color{ink} Entropy of weighted Bernoulli sums\par}
+ \vspace{7pt}
+ {\large Concavity with few relations between counts\par}
+ \vspace{7pt}
+ {\small\color{link} Computer-assisted research draft \enspace$\cdot$\enspace
+  27 December 2026 \enspace$\cdot$\enspace For independent review}
+\end{center}
+\begin{abstract}
+For independent Bernoulli variables with a common bias \(p\), group
+equal positive weights into \(k\) binomial counts. Let \(r\) be the
+dimension spanned by the differences of count vectors that give the
+same sum. We prove strict concavity of the entropy in \(p\) for
+\(r\le1\), with arbitrary multiplicities and step sizes. In this case
+a shared fourth moment reduces the proof to scalar inequalities
+checked by rational arithmetic. For unrestricted \(r\), an analytic
+bound gives strict concavity if \(r=o(\sqrt k)\) and \(k\) is sufficiently
+large. A separate explicit bound uses an exponential moment of the
+difference between two conditionally independent copies.
+\end{abstract}
+
+\section*{The question and the results}
+Neunh\"auserer~\cite{MO,Neu} asked about the entropy of recursively
+overlapping Bernoulli laws. We study the positive weighted sum
+formulated by Amir~\cite{Amir}. This is a common-parameter question.
+The Shepp--Olkin theorem of Hillion and Johnson~\cite{HJ} covers the
+ordinary sum of bits with separately varying probabilities.
+
+Let \(I_1,\ldots,I_k\) be independent, \(I_i\sim\operatorname{Bin}(n_i,p)\), \(n_i\ge1\). Set \(S=\sum_i w_i I_i\) for positive real weights, \(q=1-p\), \(\lambda=pq\), and
+\[
+J=-\lambda\frac{d^2}{dp^2} H(S)
+\]
+for Shannon entropy in nats. Write
+\[
+\mathcal D=\{v\in\mathbb Z^k\mid w\cdot v=0,\ |v_i|\le n_i\},
+\qquad r_*=\dim_{\mathbb R}\operatorname{span}\mathcal D .
+\]
+A feasible difference is exactly the difference of two count vectors in the same fibre of \(S\).
+
+\begin{theorem}If \(r_*=0\), then \(J\ge k\). If \(r_*=1\), then
+\[
+J\ge
+\begin{cases}
+21/1000,&2\le k\le4,\\
+(k-1)/4-39/40,& k\ge5.
+\end{cases}
+\tag{1}\label{eq:1}
+\]
+\end{theorem}
+
+In particular \(J\ge1/50\) throughout \(0<p<1\) and the entropy is strictly concave on \([0,1]\) by continuity. There is no restriction on the size of the integer steps, the number on either side of the relation, or the multiplicities. Zero steps are allowed. This includes all two-weight sums and all lists of \(k\) weights of rational rank at least \(k-1\). The condition can also hold for integer weights with many rational relations when the admissible differences are restricted by the multiplicities.
+
+For example, the weights \(1,\sqrt2,(2+3\sqrt2)/4\) have the single primitive relation \((2,3,-4)\). More generally, if the span of \(\mathcal D\) has a basis of feasible differences with disjoint supports, apply Theorem 1 on each support and on the unused coordinates separately. Indeed, every feasible difference has zero weighted sum on each block. Thus \(S\) determines the block sums, which conversely determine \(S\). Their independence gives additivity of entropy, and each block has rank at most one.
+
+\newpage
+The shape of the space of differences also gives an estimate at arbitrary rank. Let \(P\) be the orthogonal projection onto the span of \((v_i/\sqrt{n_i})_i\) for \(v\in\mathcal D\), and write \(\tau_i=P_{ii}\), \(r=r_*=\sum_i\tau_i\).
+
+\begin{theorem}There is an absolute finite constant \(C\) such that
+\[
+J\ge k-r-\min\left\{\Phi(r),\ Cr\sum_i\frac{\tau_i}{n_i}\right\},
+\]
+where \(\Phi(0)=0\) and
+\[
+\Phi(r)=\left[1+\log\left(1+\frac{2r}{5}\right)\right]
+\begin{cases}
+\displaystyle\frac{64\,2^{r/2}}{(e\log 2)^2},&1\le r\le5,\\
+4r^2,&r\ge6 .
+\end{cases}
+\]
+\end{theorem}
+
+The explicit estimate gives strict concavity for \(r=2\) and \(k\ge60\), for example. The other estimate implies \(J\ge k-r-Cr^2\) and hence gives the asymptotic assertion in the abstract. Its constant is implicit. The common-parameter problem remains unresolved here outside the sufficient conditions.
+
+Section 1 gives a conditional covariance identity for the curvature. Sections 2--8 prove Theorem 1 using one shared fourth moment and a rational certificate. Sections 9 and 10 use the identity to prove Theorem 2 analytically.
+
+\section{A posterior identity}\label{a-posterior-identity}
+
+Temporarily index the individual independent Bernoulli bits by \(\ell\). For a pair of distinct bits with conditional means \(r,s\) given \(S\) and conditional covariance \(\delta\), write
+\[
+A=r(1-s),\qquad B=(1-r)s,\qquad U=rs,\qquad V=(1-r)(1-s).
+\]
+Define \[
+\begin{aligned}
+D(x,y)&=x\log(x/y)-x+y,\\
+C(r,s,\delta)&=D(A-\delta,A)+D(B-\delta,B)\\
+&\quad-\frac qpD(U+\delta,U)-\frac pqD(V+\delta,V).
+\end{aligned}
+\]
+Use \(D(0,y)=y\), including \(D(0,0)=0\). If \(r_\ell=\mathbb E[B_\ell\mid S]\) denotes the mean of bit \(B_\ell\), then
+\[
+J=\mathbb E\sum_\ell\frac{(r_\ell-p)^2}{\lambda}
+-\mathbb E\sum_{\ell\ne j} C_{\ell j}.
+\tag{2}\label{eq:2}
+\]
+Here and throughout, pairs are ordered. For a proof let \(g\) be the mass function of \(S\). The support is finite and fixed on \(0<p<1\). Differentiating the product measure gives
+\[
+\lambda g'(S)/g(S)=\sum_\ell (r_\ell-p),\qquad
+\lambda^2g''(S)/g(S)=\sum_{\ell\ne j}\mathbb E[(B_\ell-p)(B_j-p)\mid S].
+\]
+Use \(-H''=\sum(g')^2/g+\sum g''\log g\). In the term with \(\log g(S)\) for a fixed pair, one may replace it by \(\log(P_{B_\ell B_j}/Q_{B_\ell B_j})\), where \(P\) is the conditional table and \(Q\) the product of its conditional marginals. The difference is a signed sum of log joint masses of \((B_\ell,S)\), \((B_j,S)\) and \((B_\ell,B_j,S)\) at their realized values. Each of those log masses splits by independence into terms missing at least one of the two bits, so its expectation after multiplication by \((B_\ell-p)(B_j-p)\) is zero. Only realized cells are used in the logarithms.
+
+For off-diagonal terms of the score square, \(\mathbb E[(r_\ell-p)(r_j-p)]=-\mathbb E\delta_{\ell j}\) by total covariance. Since \(\sum_{u,v}(u-p)(v-p)(P_{uv}-Q_{uv})=\delta_{\ell j}\), the linear corrections in \(D\) give this term. Division by \(\lambda\) proves \eqref{eq:2}.
+
+For nondegenerate marginals, as a function of \(\delta\), \(C(0)=C'(0)=0\), \(C'''(\delta)>0\) on the interior, and
+\[
+C''(0)=-\frac{(q-r)(q-s)}{\lambda r(1-r)s(1-s)} .
+\tag{3}\label{eq:3}
+\]
+Thus \(C(\delta)/\delta^2=\int_0^1(1-t)C''(t\delta)\,dt\) is increasing, using continuous limits. If \(\delta<0\), the cost is nonpositive unless \(r,s\) straddle \(q\).
+
+\section{One shared fourth moment}\label{one-shared-fourth-moment}
+
+Return to the group indices and put
+\[
+U_i=\frac{I_i-n_i p}{\sqrt{n_i\lambda}},\quad
+m_i=\mathbb E[U_i\mid S],\quad M_i=\mathbb E[U_i^2\mid S].
+\]
+By exchangeability \eqref{eq:2} becomes
+\[
+J=\mathbb E\sum_i m_i^2-\mathbb E\sum_{ij}n_i(n_j-\mathbf1_{i=j})C_{ij},
+\tag{4}\label{eq:4}
+\]
+where \(C_{ij}\) uses a specified pair of distinct bits in groups \(i,j\). Missing pairs are omitted. On a singleton fibre all cross covariances vanish, and within-group covariances are nonpositive at equal means. This proves the \(r_*=0\) case since \(\mathbf U\) has identity covariance.
+
+Suppose now \(r_*=1\). Let \(\omega\) be the unit vector along the standardized differences \((v_i/\sqrt{n_i})_i\) and set \(W=\omega\cdot\mathbf U\). The projection \(\mathbf U-\omega W\) is determined by \(S\), giving \(\mathbb E\sum_i m_i^2\ge k-1\). On each nonsingleton fibre put \(V_*=\operatorname{Var}(W\mid S)\) and \(T=(W-\mathbb E[W\mid S])/\sqrt{V_*}\). Conditional on that fibre, \(T\) has mean zero and variance one and
+\[
+I_i/n_i=r_i+\varepsilon_i u_i T,\qquad
+r_i=\mathbb E[I_i\mid S]/n_i,\quad
+u_i=|\omega_i|\sqrt{\lambda V_*/n_i},\quad
+\varepsilon_i=\operatorname{sign}\omega_i .
+\]
+Assign either sign to zero components. A constant count has zero cross covariance and nonpositive within-group cost. Write
+\[
+B_i=u_i^2+(r_i-p)^2,\qquad M_i=n_i B_i/\lambda.
+\]
+For \(i\ne j\) the bit covariance is \(\delta_*=\varepsilon_i\varepsilon_j u_i u_j\). For two distinct bits in group \(i\) it equals \((n_i u_i^2-r_i(1-r_i))/(n_i-1)\le u_i^2\). If positive we may increase it to \(\delta_*=u_i^2\) in the positive part of \(C\) by \eqref{eq:3}. This is feasible because \(u_i^2\le r_i(1-r_i)\).
+
+Let \(\tau>0\) solve \(\tau^{-1}-\tau=\mathbb E[T^3\mid S]\). A variable \(T_0\) supported on \(-\tau,\tau^{-1}\) with probabilities \(1/(1+\tau^2),\tau^2/(1+\tau^2)\) has the same first three moments as \(T\). Both support points lie in every closed interval containing \(T\). Indeed \(T\ge-z\) implies \(\mathbb E[(T+z)(T-1/z)^2\mid S]\ge0\), or \(\tau^{-1}-\tau\ge 1/z-z\), hence \(z\ge\tau\). Reflect to obtain the upper endpoint. Therefore both support points may be used in the constraints \(0\le r_i+\varepsilon_i u_i T\le1\).
+
+By Cauchy--Schwarz on \(T\) and \(T^2-1\) we have \(\mathbb E[T^4\mid S]\ge1+(\mathbb E[T^3\mid S])^2\), with equality for \(T_0\). Thus
+\[
+\mathbb E[W^4\mid S]\ge V_*^2 H,\qquad
+H=\min_z\mathbb E(T_0+z)^4=(\tau^{2/3}+\tau^{-2/3}-1)^3 .
+\tag{5}\label{eq:5}
+\]
+For this evaluation use \(\min_{x+y=d}(a x^4+b y^4)=d^4/(a^{-1/3}+b^{-1/3})^3\) for \(a,b>0\). We reserve \(H(S)\) for entropy and \(H\) alone for the factor in \eqref{eq:5}.
+
+Set \(K=\max(3,1/\lambda-3)\) and \(\gamma=\lambda K/3=\max(\lambda,1/3-\lambda)\). Every unit linear combination of \(\mathbf U\) has fourth moment at most \(K\). Indeed for a unit linear combination of standardized independent bits the fourth moment is \(3+(1/\lambda-6)\sum_\ell c_\ell^4\), where \(c_\ell\) are the coefficients. For \(i\ne j\),
+\[
+\mathbb E M_i M_j\le\tfrac14\mathbb E(M_i+M_j)^2
+\le\tfrac14\mathbb E(U_i^2+U_j^2)^2\le(K+1)/2.
+\tag{6}\label{eq:6}
+\]
+\section{Pair estimates and summation for two to four groups}\label{pair-estimates-and-summation-for-two-to-four-groups}
+
+By complementation take \(0<p\le1/2\). Choose \(a,b,d\) from this table. At a shared endpoint either row may be used.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Parameter interval & \(a\) & \(b\) & \(d\) \\
+\midrule
+\([0,0.35]\) & 0.257 & 0 & 0.050 \\
+\([0.35,0.40]\) & 0.283 & 0.016 & 0.016 \\
+\([0.40,0.44]\) & 0.300 & 0.019 & 0.0105 \\
+\([0.44,0.47]\) & 0.306 & 0.022 & 0.006 \\
+\([0.47,0.50]\) & 0.309 & 0.024 & 0.004 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The scalar estimates below concern nonconstant counts. Define \(g_{ij}=[-(r_i-p)(r_j-p)]_+\). The claims, proved in Sections 4--6, are
+\[
+\frac{K\lambda^2}3 C(r_i,r_j,\delta_*)\le
+\begin{cases}
+a H\delta_*^2,&i=j,\\
+a H\delta_*^2+d B_i B_j+b(|\delta_*|+g_{ij})^2,
+  &i\ne j,\ \delta_*<0,\\
+(3/8)H\delta_*^2+(11/100)B_i B_j,
+  &i\ne j,\ \delta_*>0 .
+\end{cases}
+\tag{7}\label{eq:7}
+\]
+After multiplying by \(3n_i n_j/(K\lambda^2)\), a term \(a H\delta_*^2\) is at most \((3a/K)\omega_i^2\omega_j^2\mathbb E[W^4\mid S]\) by \eqref{eq:5}, and hence contributes at most \(3a\omega_i^2\omega_j^2\) in expectation. The term \(d B_i B_j\) contributes at most \(2d\) by \eqref{eq:6}. The corresponding estimates apply with the coefficients from the positive case.
+
+For the remaining term on a negative pair, \(\sqrt{B_i B_j}\ge|\delta_*|+|(r_i-p)(r_j-p)|\) by Cauchy--Schwarz. Hence
+\[
+\begin{aligned}
+\lambda\mathbb E[(U_i-U_j)^2\mid S]
+&=n_i B_i+n_j B_j+2\sqrt{n_i n_j}(|\delta_*|-(r_i-p)(r_j-p))\\
+&\ge4\sqrt{n_i n_j}(|\delta_*|+g_{ij}).
+\end{aligned}
+\]
+By conditional Jensen and \(\mathbb E(U_i-U_j)^4\le4K\), this term contributes at most \(3b/4\). In particular the expected cost beyond the shared fourth moment is at most \(0.10\) per negative ordered pair and \(0.22\) per positive one.
+
+Both signs occur since all weights are positive. For \(k=2\) the total cost is at most \(3a+4d+3b/2\le0.979\). For \(k=3,4\) put
+\[
+P_*=\sum_{i\ne j:\,\varepsilon_i=\varepsilon_j}\omega_i^2\omega_j^2.
+\]
+Each sign class has size at most \(k-1\), so \(P_*\le1-1/(k-1)\) by applying Cauchy--Schwarz within each class. The first terms of \eqref{eq:7} therefore cost at most \(3[(3/8)P_*+0.309(1-P_*)]\). For \(k=3\) the two equal-sign and four opposite-sign pairs give total cost at most \(1.026+2\cdot0.22+4\cdot0.10=1.866\). For \(k=4\) at most six of the twelve ordered pairs have equal signs. The bound is \(1.059+6\cdot0.22+6\cdot0.10=2.979\). With \eqref{eq:4}, these estimates prove \eqref{eq:1} through four groups.
+
+\section{Fourth moment bounds and the diagonal estimate}\label{fourth-moment-bounds-and-the-diagonal-estimate}
+
+Write \(v=\tau^{2/3}+\tau^{-2/3}\ge2\). As a function of \(\tau^2+\tau^{-2}=v^3-3v\), \(H=(v-1)^3\) is convex since its derivative is \((v-1)/(v+1)\). For any coefficient \(a>0\) and tangent point \(v_0\ge2\) we may therefore use
+\[
+aH\ge c(\tau^2+\tau^{-2})+e,\qquad
+c=a\frac{v_0-1}{v_0+1},\qquad e=a(v_0-1)^3-c(v_0^3-3v_0).
+\tag{8}\label{eq:8}
+\]
+The verifier uses \(v_0=2,3,4,6,10,20\), also \(5/2\) in the negative case. At \(v_0=2\) we have \(c=e=a/3\).
+
+Write \(F(t)=\int_0^1(1-v)/(1+tv)\,dv\) for \(t\ge-1\), with continuous limits. Then \(D(y+h,y)=h^2 F(h/y)/y\). For \(t\ge0\) we have \[
+F(t)\ge f(t)=\frac{15+7t}{30+24t+3t^2}.
+\] Indeed the derivative of \(\log(1+t)-(t+t^2 f(t))/(1+t)\) equals \(t^5/[(1+t)^2(t^2+8t+10)^2]\). The difference starts at zero. Both \(f(t)\) and \(t f(t)\) are monotone, decreasing and increasing respectively. For \(0\le z\le1\) we also use \(F(-z)\le(1+z)/2\) by the series with nonnegative coefficients.
+
+By simultaneously complementing the two conditional bits and exchanging \(p,q\) if needed, take the common mean \(r\ge1/2\). For a fixed \(r\) the cost at this mean is largest for the smaller of \(p,q\) assigned to \(p\), since \(D(y+h,y)\) decreases with \(y\) for fixed positive \(h\). Thus it suffices to check \(p\le1/2\) in the original row. Put
+\[
+t=(1-r)/r,\qquad z=u_i^2/[r(1-r)],\qquad m=\max(t,z).
+\]
+Take \(T\) with sign such that \(r+u_i T\) is the count fraction. This replaces \(\tau\) by its reciprocal if needed and preserves \(H\). Since \(u_i/\tau\le1-r\) we have \(\tau^2\ge z/t\). Thus \(t aH\ge(a/3)(t+m+t^2/m)\) by \eqref{eq:8}. Dividing \eqref{eq:7} on the diagonal by \(u_i^4\) and multiplying by \(t\), the bounds on \(F\) reduce the claim to
+\[
+\gamma(1+t)^2
+\left[pq(1+z)-q^2 t f(zt)-p^2 f(z/t)/t\right]
+\le\frac a3 (t+m+t^2/m).
+\tag{9}\label{eq:9}
+\]
+When \(t,z\le1/256\), use \(f(v)\ge1/(2+2v/3)\) for \(v\ge0\) by direct multiplication. The bracket is at most \((1+z)^2(t+z/3)/2\) by maximizing \(p(1+z)-p^2/[2(t+z/3)]\). Now \(\gamma\le1/3\), \(2(t+z/3)\le t+m+t^2/m\) and \((257/256)^4<4a\) suffice.
+
+\section{Positive cross covariance}\label{positive-cross-covariance}
+
+Take \(r=r_i\le s=r_j\) and write
+\[
+\begin{gathered}
+w=1-s,\quad x=r/p,\quad y=w/q,\quad h=xy,\\
+M=|(1-x)(1-y)|,\quad L=y|1-x|,\quad N=x|1-y|.
+\end{gathered}
+\]
+Choose the sign of \(T\) so that both fractions increase. The support gives \(u_i\le r/\tau\) and \(u_j\le w\tau\). Scale \eqref{eq:7} by \(h/\delta_*^2\) and take \(a=3/8\), \(b=11/100\) in this section. By \eqref{eq:8} and the arithmetic-geometric mean inequality the right side is at least
+\[
+P_{c,e}=(e+b)h+b M^2/h+
+2\sqrt{(c x^2+b(1-x)^2)(c y^2+b(1-y)^2)}.
+\tag{10}\label{eq:10}
+\]
+Indeed the product of second moments after scaling is bounded below by \(h+M^2/h+(\tau^2 L^2+\tau^{-2} N^2)/h\).
+
+By \eqref{eq:3} we may bound \(C(\delta_*)/\delta_*^2\) at \(\delta_*=A=rw\). For \(T_*=rw/((1-r)(1-w))\le1\),
+\[
+\frac{C(r,s,A)}A=1+g(T_*)-\frac qp j(w)-\frac pq j(r),
+\]
+where \(j(t)=-\log(1-t)/t-1\ge t/(2-4t/3)\) by Jensen in \(t\int_0^1 v/(1-tv)\,dv\), and \(g(t)=1+(1-t)\log(1-t)/t\le(t+t^2)/2\) by the logarithm series. As \(A=\lambda h\) it suffices to check
+\[
+\gamma\left[1+\frac{T_*+T_*^2}{2}
+-\frac{q^2 y}{p(2-4w/3)}-\frac{p^2 x}{q(2-4r/3)}\right]
+\le\max_{c,e} P_{c,e}.
+\tag{11}\label{eq:11}
+\]
+Here \(y\le2\). For \(x\ge4\) the left side is at most \(2/3\) and \eqref{eq:10} with \(c=e=1/8\) is at least \(2c x\sqrt{b/(c+b)}>2/3\). This leaves a bounded interval check.
+
+\section{Negative cross covariance}\label{negative-cross-covariance}
+
+By \eqref{eq:3} assume \(r\le q\le s\). Keep \(w,x,y,h,M,L,N\) from Section 5, so \(y\le p/q\le1\). Put \(\Delta=-\delta_*\) and \(u=rw/\Delta>0\). Orient \(T\) so that the first fraction increases and the second decreases. Now \(u_i\le r/\tau\) and \(u_j\le w/\tau\). Scale \eqref{eq:7} again by \(h/\delta_*^2\). In the scaled product of second moments the term from the product of squared mean shifts is exactly \(M^2 u^2/h\). By \eqref{eq:8}, \(H\ge1\) and the arithmetic-geometric mean inequality, the right side is bounded below by
+\[
+\begin{gathered}
+R_*+d M^2u^2/h+2b M_+u+b M_+^2u^2/h,\qquad
+M_+=[(1-x)(1-y)]_+,\\
+R_*=\max\bigg((a+b+d)h,\;
+\max_{c,e}\left[(e+b+d)h+
+2\sqrt{c(ch^2+d(L^2+N^2))}\right]\bigg).
+\end{gathered}
+\tag{12}\label{eq:12}
+\]
+In fact the two single mean-shift terms in \(h B_i B_j/\delta_*^2\) are at least \(\tau^2(L^2+N^2)/h\), and \(g_{ij}/\Delta=M_+ u/h\).
+
+For the left side put
+\[
+\alpha=w/(1-w),\quad \beta=r/(1-r),\quad
+A_0=q\alpha/p,\quad B_0=p\beta/q .
+\]
+Both \(A_0,B_0\) are at most one. For \(t=1/u\) we have
+\[
+\frac{rw}{\Delta^2}C=F(t)+\alpha\beta F(t\alpha\beta)
+-A_0 F(-t\alpha)-B_0 F(-t\beta).
+\]
+By \(F(t\alpha\beta)\le1/2\) and \(F(-v)\ge1/2+v/6+v^2/12\) for \(0\le v\le1\), this is at most
+\[
+D_*(u)-\phi-\psi/u-\zeta/u^2,
+\]
+where \[
+\begin{aligned}
+D_*(u)&=F(1/u)=u[(1+u)\log(1+1/u)-1],\\
+\phi&=(A_0+B_0-A_0 B_0)/2,\quad
+\psi=(A_0\alpha+B_0\beta)/6,\quad
+\zeta=(A_0\alpha^2+B_0\beta^2)/12 .
+\end{aligned}
+\]
+The scaled left side of \eqref{eq:7} is therefore bounded by \(\gamma\) times this expression. It suffices to verify \eqref{eq:12} against this upper bound for \(0<x\le1\). Indeed for fixed \(p,y,u\) and \(x\ge1\) the upper bound decreases. Dropping the nonnegative term with \(L^2\) in each square root shows that \(R_*\) is at least \(x\) times its value at one. At \(x=1\) all the terms beyond \(R_*\) in \eqref{eq:12} vanish.
+
+On \(0<x,y\le1\) we have \(M_+=M\). The function \(D_*\) is concave, since it is the integral of \((1-v)u/(u+v)\). The other \(u\)-dependent terms in the upper bound are also concave. Take a tangent at \(s_0>0\) to bound \(D_*(u)-\psi/u-\zeta/u^2\) by \(I+B u\), where
+\[
+\begin{aligned}
+I&=s_0-s_0^2\log(1+1/s_0)-2\psi/s_0-3\zeta/s_0^2,\\
+B&=(1+2s_0)\log(1+1/s_0)-2+\psi/s_0^2+2\zeta/s_0^3 .
+\end{aligned}
+\]
+When \(M>0\), completing the square in \(u\ge0\) gives the sufficient test
+\[
+\gamma(I-\phi)+
+\frac{(\gamma B-2b M)_+^2 h}{4(b+d)M^2}\le R_* .
+\tag{13}\label{eq:13}
+\]
+The constant upper bound \(D_*\le1/2\) also gives the sufficient test \(\gamma(1/2-\phi)\le R_*\) for all \(M\).
+
+For \(x,y\le2^{-20}\) we may drop the three subtracted terms in the upper bound and use the tangent to \(D_*\) alone at \(s_0=h\). Then \(M\ge1/2\), \(I\le h\), \(B\le\log(2/h)\), \(b+d\ge0.028\). The left side of \eqref{eq:13} is at most
+\[
+h\left(\frac13+\frac{\log^2(2/h)}{9(b+d)}\right)<\frac{\sqrt h}{100}
+\quad(h\le 2^{-40}),
+\]
+since \(\sqrt h\log^2(2/h)\) increases there and \(\log(2^{41})<29\). The entry of \eqref{eq:12} with \(c=e=a/3\) gives \(R_*\ge2\sqrt{2cdMh}>\sqrt h/100\) by \(L^2+N^2\ge2hM\) and \(d\ge0.004\). This handles the small corner. The rational checks below complete the proof of \eqref{eq:7}.
+
+\section{A different estimate when there are many groups}\label{a-different-estimate-when-there-are-many-groups}
+
+The bound \eqref{eq:7} charges a fixed amount to each pair through the product of second moments. For large \(k\) we replace that product by a mixed term containing a factor of the shared standard deviation. Put
+\[
+a_0=\frac{13}{40},\qquad \beta_0=\frac14\sqrt{\frac{5K}{K+4}}.
+\]
+We claim for \(i\ne j\) that
+\[
+\frac{K\lambda^2}3 C(r_i,r_j,\delta_*)
+\le a_0 H\delta_*^2+
+\beta_0\sqrt H\,|\delta_*|\sqrt{B_i B_j}.
+\tag{14}\label{eq:14}
+\]
+On the diagonal the bound from Section 4 is stronger since \(a<a_0\). Summing the first terms and taking expectations therefore costs at most \(3a_0\). After multiplying by \(3n_i n_j/(K\lambda^2)\), the mixed terms sum to at most
+\[
+\frac{3\beta_0}K\sqrt{\mathbb E[W^4\mid S]}
+\sum_{i\ne j}|\omega_i\omega_j|\sqrt{M_i M_j}
+\le \frac{3\beta_0}K\sqrt{\mathbb E[W^4\mid S]}\,
+\frac{k-1}{k}\sum_i M_i.
+\]
+For the inequality first subtract the diagonal from \((\sum_i |\omega_i|\sqrt{M_i})^2\), bounding the removed part below by \(1/k\) times that square, then use \(\sum_i \omega_i^2=1\). Conditional Jensen gives
+\[
+\mathbb E\left(\sum_i M_i\right)^2\le
+\mathbb E\left(\sum_i U_i^2\right)^2\le k(K+k-1).
+\]
+Cauchy--Schwarz thus bounds the total expected mixed contribution by
+\[
+\frac{3(k-1)}4\sqrt{\frac{5(K+k-1)}{k(K+4)}}\le\frac{3(k-1)}4
+\quad (k\ge5).
+\]
+Indeed \(k(K+4)-5(K+k-1)=(k-5)(K-1)\). In \eqref{eq:4} this proves the large-\(k\) assertion once we verify \eqref{eq:14}.
+
+\subsection{Positive covariance}\label{positive-covariance}
+
+Recall from Section 5 the definitions
+\[
+M=|(1-x)(1-y)|,\qquad L=y|1-x|,\qquad N=x|1-y|.
+\]
+As before scale \eqref{eq:14} by \(h/\delta_*^2\). The same left side as in \eqref{eq:11} suffices. The scaled right side is bounded below by
+\[
+a_0h+\beta_0\sqrt{\mathcal P},\qquad
+\mathcal P=H(h^2+M^2+\tau^2 L^2+\tau^{-2}N^2).
+\tag{15}\label{eq:15}
+\]
+This uses \(H\ge1\) and the two bounds on \(u_i,u_j\) from the positive case. For \(x\ge4\), the lower estimate \(\sqrt{\mathcal P}\ge3x/5\) proved next gives \(\beta_0\sqrt{\mathcal P}>2/3\), as \(\beta_0\ge\sqrt{15/7}/4\).
+
+The first lower bound used on the remaining box is
+\[
+\mathcal P\ge\frac9{25}\max\{x^2,y^2,(1-x)^2,(1-y)^2\}.
+\tag{16}\label{eq:16}
+\]
+Indeed both \(H/(1+\tau^2)\) and \(H/(1+\tau^{-2})\) are at least \(9/25\). Substituting \(v=\tau^{2/3}\) in the first gives \((v^2-v+1)^2/[v^3(1+v)]\). Its derivative has the sign of \(v^2-v-1\) and its minimum equals \(10\sqrt5-22>9/25\). Use Cauchy--Schwarz on a pair of terms in \(\mathcal P\), for instance
+\[
+H(h^2+\tau^{-2} N^2)\ge \tfrac9{25}(h+N)^2\ge\tfrac9{25}x^2.
+\]
+Pairing \(h\) with \(L\), \(M\) with \(L\), and \(M\) with \(N\) gives the other three bounds.
+
+For a second estimate set \(D=L^2+N^2\), \(T'=h^2+M^2\) and \(z=\max(\tau^2,\tau^{-2})\). By \eqref{eq:8} we have \(H\ge(1+z+1/z)/3\). Also \(H/z\ge27/64\) by \(H\tau^2=(1-\tau^{2/3}+\tau^{4/3})^3\) and reflection. Bounding \(H T'+(H/z)D\) below on the intervals \([1,3/2]\), \([3/2,2]\), \([2,3]\), \([3,\infty)\) gives
+\[
+\mathcal P\ge\min\left\{
+T'+\frac{19}{27}D,\;
+\frac{19}{18}T'+\frac7{12}D,\;
+\frac76T'+\frac{13}{27}D,\;
+\frac{13}9T'+\frac{27}{64}D
+\right\}.
+\tag{17}\label{eq:17}
+\]
+The verifier uses the larger of \eqref{eq:16} and \eqref{eq:17} to compare \eqref{eq:15} with the left side of \eqref{eq:11}. It bounds \(\beta_0^2\) below at the upper endpoint in \(p\), since \(K\) decreases on \(0<p\le1/2\).
+
+\subsection{Negative covariance}\label{negative-covariance}
+
+This part has a direct analytic proof. Use the orientation and variables of Section 6. By the support bounds \(u_i\le r/\tau\) and \(u_j\le w/\tau\), we have \(u=rw/(u_i u_j)\ge\tau^2\). After the same scaling, the left side of \eqref{eq:14} is at most \(\gamma F(1/u)\) by Section 6. The right side is at least
+\[
+a_0 h+\beta_0\sqrt{H(h^2+\tau^2(L^2+N^2)+u^2M^2)}
+\ge a_0 h+\frac{\sqrt{27}}8\beta_0\sqrt{L^2+N^2+uM^2},
+\]
+using \(H\tau^2\ge27/64\). By Cauchy--Schwarz the square root on the right is at least \((L+N+M)/\sqrt{2+1/u}\). Since \(h+L+N+M=(x+|1-x|)(y+|1-y|)\ge1\), the entire right side is at least
+\[
+\min\left(a_0,\ \frac{\sqrt{27}\,\beta_0}{8\sqrt{2+1/u}}\right).
+\]
+To finish, for \(t\ge0\) we have
+\[
+F(t)\le \frac1{2\sqrt{1+2t/3}}\le \frac1{\sqrt{2(2+t)}}.
+\]
+For the first inequality set \(s=\sqrt{1+2t/3}\) and differentiate \([t+t^2/(2s)]/(1+t)-\log(1+t)\) in \(s\). The derivative is
+\[
+\frac{9(s-1)^4(s+1)(3s+1)}{4s^2(3s^2-1)^2}\ge0,
+\]
+and the difference starts at zero. Now \(\gamma/2\le1/6<a_0\), and \(\sqrt{27}\,\beta_0/8\ge \sqrt{27}\sqrt{15/7}/32>1/(3\sqrt2)\ge\gamma/\sqrt2\). This proves \eqref{eq:14}.
+
+\section{Rational verification}\label{rational-verification}
+
+Run \texttt{python3\ -ESB\ check\_all\_lines.py}. Only standard-library rational arithmetic is used. The verifier repeatedly bisects every side of each unresolved box. All comparisons involving a square root are made by squaring when the other side is nonnegative. The script verifies the two-group budget in every row. It subdivides the first parameter interval at \(0.10,0.15\), and the last at \(0.485\).
+
+For \eqref{eq:9} it covers \((t,z)\in[0,1]^2\). The right side increases in each variable. On a box \([t_0,t_1]\times[z_0,z_1]\), it bounds the bracket by
+\[
+pq(1+z_1)-q^2 t_0 f(z_1 t_0)-p^2 f(z_1/t_1)/t_1 .
+\]
+This follows from the monotonicity of \(f(v)\) and \(v f(v)\). The upper bound is a concave quadratic in \(p\) whose maximum on the row interval is attained at the vertex clipped to the interval.
+
+For the negative case it uses \((x,y)\in[0,1]^2\), omitting boxes where \(y>p/q\) throughout. If \([p_0,p_1]\) is the parameter interval, lower bounds on \(\alpha,A_0\) use the smallest \(y\) and \(p=p_1\), while those on \(\beta,B_0\) use the smallest \(x\) and \(p=p_0\). These give lower bounds on \(\phi,\psi,\zeta\). An upper bound for \(\gamma\) is \(\max(p_1(1-p_1),1/3-p_0(1-p_0))\). Use it on the entire bracket \(D_*(u)-\phi-\psi/u-\zeta/u^2\) before taking a tangent, since only a nonnegative bracket needs verification. The same convention applies to the brackets in \eqref{eq:9} and \eqref{eq:11}. The verifier takes the lower bounds on \(M\) and the upper bound on \(h\) in the quadratic correction in \eqref{eq:13}. It selects candidate tangents by bisection among \(s_0=2^j l/4\) for \(-25\le j\le7\) and \(l=4,5,6,7\). Any candidate proves the inequality if its upper bound passes the final rational comparison. Optimality of the selection is unnecessary.
+
+To enclose a logarithm, reduce the argument by powers of two to \(v\in[1,2]\) and set \(z=(v-1)/(v+1)\). The first 16 terms of the series for \(2\operatorname{arctanh} z\) give a lower bound and adding \(2z^{33}/(33(1-z^2))\) gives an upper bound. The same rule is used for \(\log 2\).
+
+The two positive covariance bounds use \((p,x,y)\in[0,1/2]\times[0,4]\times[0,2]\). The verifier omits boxes violating \(r+w\le1\) throughout and caps the upper bound for \(T_*\) at one. In \eqref{eq:10}, \eqref{eq:12}, \eqref{eq:16} and \eqref{eq:17} it uses lower bounds on each nonnegative square, accounting for the sign of the coefficient multiplying \(h\) outside the square root. Across the eight parameter intervals the diagonal and negative checks use 3,062 and 4,154 terminal boxes, respectively. The two positive checks use 17,767 and 15,982. The script prints the per-interval counts and maximum depth in each check.
+
+\section{An explicit bound at arbitrary rank}\label{an-explicit-bound-at-arbitrary-rank}
+
+In the rest of the paper the feasible differences may span any number \(r\) of dimensions. The proof compares the product probabilities of two count vectors with the mass at their midpoint. Keeping track of the parity of the sum of the two vectors gives an exponential moment whose bound depends only on \(r\).
+
+\subsection{Conditional copies and an exponential moment}\label{conditional-copies-and-an-exponential-moment}
+
+Let \(I,\tilde I\) be independent copies conditional on the same \(S\). Put
+\[
+d_i=I_i-\tilde I_i,\quad K_i=I_i+\tilde I_i,\quad L_i=2n_i-K_i,
+\quad R=\sum_i d_i^2\left(\frac1{K_i}+\frac1{L_i}\right),
+\]
+with zero-numerator terms defined as zero. We claim
+\[
+\mathbb E\,2^{R/4}\le 2^r.
+\tag{18}\label{eq:18}
+\]
+Let \(P(x)\) be the product binomial mass and \(\pi_s(x)=\Pr(I=x\mid S=s)\). For fixed \(K=x+y\), the shared \(s=w\cdot K/2\) is determined. The joint probability of \(x,y\) in that fibre equals
+\[
+\sqrt{P(x)P(y)}\sqrt{\pi_s(x)\pi_s(y)}.
+\]
+Summed over \(x+y=K\) in the fibre the second factor alone gives at most one by Cauchy--Schwarz. For a single group of size \(n\), with mass function \(P_j=\binom nj p^j q^{n-j}\), define
+\[
+A_n(B)=\max_{\substack{x+y=B\\0\le x,y\le n}}
+\sqrt{P_xP_y}\,2^{\frac{(x-y)^2}4(\frac1B+\frac1{2n-B})}.
+\]
+The variables \(x,y\) here are integers. In Section 9.2 we prove
+\[
+\sum_{\substack{0\le B\le2n\\ B\equiv b\ (2)}}A_n(B)\le1
+\qquad (b=0,1).
+\tag{19}\label{eq:19}
+\]
+For each \(K\) the contribution to \eqref{eq:18} is therefore at most \(\prod_i A_{n_i}(K_i)\). The parity of \(K\) equals that of \(d=x-y\). These parities occupy a subspace of \(\mathbb F_2^k\) of dimension at most \(r\). Indeed the matrix of all feasible differences has real rank \(r\) and reduction modulo two cannot increase its rank, by the minor criterion. Summing over each parity vector separately and dropping the remaining restrictions on \(K\) proves \eqref{eq:18}.
+
+\subsection{The binomial midpoint bound}\label{the-binomial-midpoint-bound}
+
+Put \(c=(\log 2)/4\). For fixed \(B\) and \(h=|x-y|\), the expression maximized in \(A_n(B)\) is a constant times a product of two terms, indexed by \(D=B,2n-B\), of the form
+\[
+\left[((D-h)/2)!\,((D+h)/2)!\right]^{-1/2}e^{c h^2/D}.
+\]
+For \(h\ge2\), compare with \(h=\epsilon\) where \(\epsilon\) is the parity of \(h\). The logarithm of the ratio of the factorial parts is bounded above by \(-(h^2-\epsilon^2)/(4(D+1))\), by summing
+\[
+\frac12\log\frac{D+2-j}{D+j}\le-\frac{j-1}{D+1}
+\]
+for \(j=\epsilon+2,\epsilon+4,\ldots,h\). Since \(D\ge h\), this absorbs the exponential whenever \(D\ge3\), as \(\log 2<3/4\). If \(D=2\) and \(h=2\) the two effects cancel exactly. Thus the maximum occurs at \(h=\epsilon\). The even sum in \eqref{eq:19} is consequently \(\sum_j P_j=1\). The odd sum is
+\[
+\sum_{i=0}^{n-1}\sqrt{P_iP_{i+1}}
+ \exp\left[c\left(\frac1{2i+1}+\frac1{2n-2i-1}\right)\right].
+\tag{20}\label{eq:20}
+\]
+For \(n=1\) this equals \(\sqrt{2pq}\le1\). Take \(n\ge2\) and let
+\[
+M(m)=\frac{\Gamma(n+1)p^m q^{n-m}}
+ {\Gamma(m+1)\Gamma(n-m+1)},\qquad
+a_i=\frac{\Gamma(i+3/2)^2 e^{c/(i+1/2)}}{i!(i+1)!}-1.
+\]
+A summand in \eqref{eq:20} is \(M(i+1/2)\sqrt{(1+a_i)(1+a_{n-i-1})}\). Differentiating in \(p\) and telescoping, then evaluating at \(p=0\) by the beta integral, gives
+\[
+\sum_{i=0}^{n-1}M(i+1/2)=1-b(p)-b(q),
+\quad b(p)=\frac{\Gamma(n+1)}{\sqrt\pi\,\Gamma(n+1/2)}
+\int_0^q t^{n-1/2}(1-t)^{-1/2}\,dt.
+\]
+By the arithmetic-geometric mean inequality and reflection, it suffices to prove \(\sum_i M(i+1/2)a_i\le2b(p)\). Put \(N=n+1/2\) and \(x=Np/q\). Substitution \(t=qv\) and Jensen's inequality for \((1-qv)^{-1/2}\) under density \(Nv^{N-1}\) yield
+\[
+\frac{2b(p)}{M(1/2)}
+\ge\frac{1}{\sqrt{x(x+N/(N+1))}}\ge\frac1{x+1/2}.
+\]
+Here \(a_0=\pi\sqrt2/4-1<0.111\) and \(a_1=9\pi\,2^{1/6}/32-1<-0.008\), using \(\pi<355/113\), \(\sqrt2<1.4143\), \(2^{1/6}<1.1225\). For \(i\ge2\), with \(m=i+1/2\),
+\[
+\log\frac{1+a_{i+1}}{1+a_i}
+=\log\left(1+\frac1{4(m+1/2)(m+3/2)}\right)-\frac c{m(m+1)}
+\ge\frac1{4(m+1)^2}-\frac c{m(m+1)}\ge0,
+\]
+since \(\log 2<7/10\) and \(m\ge5/2\). By Stirling's formula \(a_i\to0\), so the entire tail is nonpositive. Finally \(M(3/2)/M(1/2)=2(1-1/N)x/3\ge2x/5\). Thus
+\[
+(x+1/2)\sum_i\frac{M(i+1/2)}{M(1/2)}a_i
+\le(x+1/2)(0.111-0.0032x)<1.
+\]
+This proves \eqref{eq:19}.
+
+\subsection{From bit-pair costs to the copy discrepancy}\label{from-bit-pair-costs-to-the-copy-discrepancy}
+
+We return to the bit-pair identity, with \(u_i=\mathbb E[I_i\mid S]/n_i\) now denoting the posterior mean of a bit. For a pair of means \(u,v\) put \(A=u(1-v)\), \(B=(1-u)v\), \(U=uv\) and \(V=(1-u)(1-v)\) as in Section 1. The first term of the grouped identity is at least \(k-r\) since the standardized counts have identity covariance and the projection perpendicular to the standardized differences is observable.
+
+For the rest of this subsection all expectations are conditional on \(S\). Set
+\[
+W_{ij}=\frac{d_i^2d_j^2}{K_i L_j},\quad
+Z=\max_{i:\,\mathbb E|d_i|>0}\frac{|d_i|}{\mathbb E|d_i|},\qquad
+L(z)=1+\log(1+2z/5)
+\]
+and let \(Z=0\) for an empty maximum. Two useful facts are
+\[
+\sum_{i,j}W_{ij}\le R^2/4,\qquad \mathbb E Z\le r.
+\tag{21}\label{eq:21}
+\]
+The first follows by the arithmetic-geometric mean inequality. For the second, the signed functions \(g_i=d_i/\mathbb E|d_i|\) have linear span of dimension at most \(r\), since the difference vectors lie in a fixed \(r\)-dimensional space. Select a basis among these functions of maximum absolute determinant in fixed coordinates on their span. By replacing one column at a time, each \(g_i\) has coefficients of magnitude at most one in this basis. Thus \(Z\) is bounded by the sum of the absolute values of the basis functions, each of which has mean one.
+
+We prove, for each ordered pair,
+\[
+n_i(n_j-\mathbf1_{i=j})C_{ij}
+\le \tfrac12 \mathbb E[(W_{ij}+W_{ji})L(Z)].
+\tag{22}\label{eq:22}
+\]
+Put \(\delta_*=\operatorname{Cov}(I_i,I_j\mid S)/(n_i n_j)\). For \(i\ne j\) this is the actual bit covariance. For \(i=j\) the actual covariance for distinct bits is \(\delta=(n_i\delta_*-u_i(1-u_i))/(n_i-1)\le\delta_*\le u_i(1-u_i)\). A nonpositive diagonal covariance gives \(C\le0\), by \(C(0)=C'(0)=0\), \(C''(0)=-(q-u_i)^2/(\lambda u_i^2(1-u_i)^2)\le0\) and \(C'''(\delta)>0\) in the interior. If it is positive, discard the two subtracted divergences and increase \(\delta\) to \(\delta_*\) in the remaining terms. A deterministic marginal gives zero cost.
+
+Write \(f=|d_i d_j|\), \(g=K_i L_j\), \(t=\mathbb E f\). Then \[
+2n_i n_j|\delta_*|\le t,\qquad
+\mathbb E g=4n_i n_j(A-\delta_*/2).
+\]
+For \(-1\le z<\infty\) set
+\[
+G(z)=(1+z/2)\frac{(1+z)\log(1+z)-z}{z^2},
+\]
+with the continuous limits. The resulting estimate is
+\[
+n_i n_j D(A-\delta_*,A)
+\le\frac{t^2}{\mathbb E g}G(-\delta_*/A).
+\tag{23}\label{eq:23}
+\]
+If \(\delta_*\ge0\) we have \(G(-\delta_*/A)\le1/2\) by \(\log x\le2(x-1)/(x+1)\) for \(0<x\le1\). Apply Cauchy--Schwarz to get \(t^2/\mathbb E g\le\mathbb E W_{ij}\), and do the same with \(B\). This gives \eqref{eq:22} since \(L\ge1\).
+
+Suppose \(\delta_*=-\Delta<0\) and \(A\le B\), the reverse case following by exchange. We may keep only the first divergence in \(C\). Indeed \(D(B+\Delta,B)\le\Delta^2/(2B)\) and the two subtracted divergences with their coefficients sum to at least \(\Delta^2/\sqrt{UV}=\Delta^2/\sqrt{AB}\) by \(D(x-\Delta,x)\ge\Delta^2/(2x)\) and the arithmetic-geometric mean inequality.
+
+For \(z\ge0\) we use
+\[
+2G(z)\le 1+\log(1+z/5).
+\tag{24}\label{eq:24}
+\]
+For \(z>0\) the derivative of the right side minus the left side has the sign of
+\[
+\log(1+z)-\frac{z(9z+20)}{(z+5)(3z+4)}.
+\]
+This last difference starts from zero and has derivative \(z^2(9z^2+3z+10)/[(z+1)(z+5)^2(3z+4)^2]\ge0\). Both sides of \eqref{eq:24} equal one at zero.
+
+Let \(\alpha=\mathbb E|d_i|\), \(\beta=\mathbb E|d_j|\). Since \(\alpha\le2n_i u_i\) and \(\beta\le2n_j(1-u_j)\), we have \(\Delta/A\le2t/(\alpha\beta)\). Under the conditional law tilted by \(f/t\) we have \(Z>0\) and
+\[
+\mathbb E_f[1/Z]\le\alpha\beta/t,
+\]
+because \(f/Z\le\alpha |d_j|\). The function \(x\mapsto\sqrt{L(1/x)}\) is decreasing and convex on \(x>0\). Indeed, writing \(b=2/5\), \(h=1+\log(1+b/x)\) gives \(2h h''-(h')^2=b[2h(2x+b)-b]/(x^2(x+b)^2)>0\). Jensen and \eqref{eq:24} yield
+\[
+\sqrt{2G(\Delta/A)}
+\le\sqrt{L(t/(\alpha\beta))}
+\le\mathbb E_f\sqrt{L(Z)}.
+\]
+Using \eqref{eq:23} and Cauchy--Schwarz, we conclude
+\[
+n_i n_j C_{ij}
+\le\frac{(\mathbb E[f\sqrt{L(Z)}])^2}{2\,\mathbb E g}
+\le\tfrac12 \mathbb E[W_{ij}L(Z)].
+\]
+This proves \eqref{eq:22}. Summing and taking unconditional expectations in \eqref{eq:4} now gives
+\[
+J\ge k-r-\tfrac14\mathbb E[R^2 L(Z)].
+\tag{25}\label{eq:25}
+\]
+\subsection{The explicit curvature bound}\label{the-explicit-curvature-bound}
+
+The function \(L(z)^2\) is concave on \(z\ge0\), since its second derivative is \(-2\log(1+2z/5)/(z+5/2)^2\). Consequently \eqref{eq:21}, conditional Jensen and Cauchy--Schwarz give
+\[
+\mathbb E[R^2 L(Z)]\le(\mathbb E R^4)^{1/2} L(r).
+\]
+If \(r=0\) then \(R=0\). For \(r\ge1\) we may always use \eqref{eq:18} with \(x^4\le (4/(ce))^4 e^{cx}\) for \(x\ge0\) and \(c=(\log2)/4\). For \(r\ge6\) we have the sharper estimate \(\mathbb E R^4\le(4r)^4\). In fact set \(b=r\log2\ge4\). For all \(x\ge0\),
+\[
+x^4\le b^4+4b^3(e^{x-b}-1).
+\]
+To see this, \(x^3 e^{-x}\) first increases and then decreases, so the difference of the right and left sides takes its minimum at \(0\) or \(b\). At zero the value is nonnegative because \(b\ge4\), and at \(b\) it vanishes. Substitute \(x=cR\) and apply \eqref{eq:18}. These bounds in \eqref{eq:25} prove the explicit part of Theorem 2.
+
+\section{Dependence on the individual multiplicities}\label{dependence-on-the-individual-multiplicities}
+
+We now retain the projection weights \(\tau_i=P_{ii}\) defined before Theorem 2. The calculation estimates the cost of each pair, including pairs involving a group of small multiplicity. This gives the quadratic dependence on \(r\) with an absolute constant. The symbols \(\ll\) in this section hide only absolute constants unless a moment order is indicated.
+
+\subsection{A pointwise upper bound for exceptional events}\label{a-pointwise-upper-bound-for-exceptional-events}
+
+Write \(q=1-p\), \(\lambda=pq\), \(u_i=\mathbb E[I_i\mid S]/n_i\), and put \(N_{ij}=n_i(n_j-\mathbf1_{i=j})\). The bit-pair cost is denoted by \(C_{ij}\). We have
+\[
+J\ge k-r-\mathbb E\sum_{ij} N_{ij}(C_{ij})_+ .
+\tag{26}\label{eq:26}
+\]
+By complementation take \(p\le1/2\). For an independent copy \(\tilde I\) given \(S\), set
+\[
+d_i=I_i-\tilde I_i,\quad
+R_i=d_i^2\left(\frac1{I_i+\tilde I_i}+\frac1{2n_i-I_i-\tilde I_i}\right),
+\quad Z_i=\frac{|d_i|}{\mathbb E[|d_i|\mid S]}.
+\]
+Use zero whenever a numerator vanishes. Set \(L(z)=1+\log(1+2z/5)\). Section 9.3 gives
+\[
+N_{ij}(C_{ij})_+\le \frac12\mathbb E[R_i R_j L(Z_i)\mid S].
+\tag{27}\label{eq:27}
+\]
+Indeed, the proof of \eqref{eq:22} there needs only \(f/Z\le\alpha |d_j|\) on \(f=|d_i d_j|>0\), where \(\alpha=\mathbb E[|d_i|\mid S]\). Thus we may take \(Z=Z_i\) in that proof, and \(W_{ij}+W_{ji}\le R_i R_j\). Either coordinate may be chosen for the multiplier \(L\). Constant counts give zero or nonpositive costs and may be omitted.
+
+\subsection{Local moments with the projection weights}\label{local-moments-with-the-projection-weights}
+
+All implied constants below are absolute. Fix \(i\), put \(n=n_i\), \(\tau=\tau_i\), and write \(\mathbf U=((I_j-n_jp)/\sqrt{n_j})_j\). When \(\tau>0\) set
+\[
+Y=\langle\mathbf U,P e_i\rangle/\sqrt\tau,\qquad
+X=|Y-\tilde Y|=|d_i|/\sqrt{n\tau},
+\]
+where the equality holds because \(\mathbf U-\tilde{\mathbf U}\) belongs to the range of \(P\). If \(\tau=0\) then \(d_i=0\). The variable \(Y\) is a sum of independent centered bits with the coefficients having sum of squares one. For every fixed even \(m\ge2\),
+\[
+\mathbb E |Y|^m\ll_m p,\qquad \mathbb E X^m\ll_m p.
+\tag{28}\label{eq:28}
+\]
+On expanding the first moment, only partitions of the indices with no singleton block contribute. Each block contributes at most \(p\) times the sum of absolute coefficient powers of its size, bounded by \(p\). The second estimate follows by the triangle inequality.
+
+We claim
+\[
+\mathbb E R_i^2\ll \tau_i^2/p .
+\tag{29}\label{eq:29}
+\]
+Define \(b(t)=(t\vee1)^{-1}+((n-t)\vee1)^{-1}\). Whenever \(d_i\ne0\), the parenthesis in \(R_i\) is at most both \(b(I_i)\) and \(b(\tilde I_i)\). The inequality \(|Y-\tilde Y|^4\le8(|Y|^4+|\tilde Y|^4)\) gives
+\[
+\mathbb E R_i^2\le16 n^2\tau^2\mathbb E[Y^4 b(I_i)^2].
+\]
+Decompose \(Y=\sqrt\tau (I_i-np)/\sqrt n+V\) where \(V\) is independent of \(I_i\) and \(\mathbb E V^4\ll p\) by the same expansion. We need only
+\[
+n^2\mathbb E b(I_i)^2\ll p^{-2},\qquad
+\mathbb E[(I_i-np)^4 b(I_i)^2]\ll1.
+\]
+For the first estimate, \(1/(t\vee1)^2\le6/((t+1)(t+2))\) for integer \(t\ge0\) and the binomial recursion bounds the expectation of the latter by \(6/((n+1)(n+2)p^2)\). Reflect for the other denominator. For the second estimate write \(\mu=np\). If \(\mu\le1\), use the fourth central moment bound \(\mu+3\mu^2\). Otherwise use \((I_i\vee1)^{-2}\le4/\mu^2\) on \(I_i\ge\mu/2\) and the same moment bound. On the complement use \(\mu^4\Pr(I_i<\mu/2)\le\mu^4 e^{-\mu/8}\) by the binomial lower-tail estimate. The reflected argument uses \(\mu=nq\). This proves \eqref{eq:29}.
+
+The multiplier in \eqref{eq:27} is controlled as follows. For any nonnegative random variable \(U\) with sixth moment and mean \(a>0\),
+\[
+\mathbb E[U^4 L(U/a)^2]\ll(\mathbb E U^6)^{2/3}.
+\tag{30}\label{eq:30}
+\]
+Indeed \(L(z)^2\ll 1+z^{1/3}\). Hölder gives \(\mathbb E U^{13/3}\le a^{1/3}(\mathbb E U^6)^{2/3}\). Apply \eqref{eq:30} conditionally with \(U=X\), so \(U/a=Z_i\), and use \(R_i\le2n\tau X^2\). For any event \(A_i\) determined by \(S\) with \(\Pr(A_i)\ll p e^{-c n_i}\) for an absolute \(c>0\), Hölder and \eqref{eq:28} give
+\[
+\begin{aligned}
+\mathbb E[\mathbf1_{A_i} R_i^2 L(Z_i)^2]
+&\ll n^2\tau^2 \Pr(A_i)^{1/3}(\mathbb E X^6)^{2/3}\\
+&\ll n^2\tau^2 p\, e^{-c n/3}.
+\end{aligned}
+\]
+Together with \eqref{eq:27} and \eqref{eq:29} this proves
+\[
+\mathbb E[\mathbf1_{A_i} N_{ij}(C_{ij})_+]
+\ll \tau_i\tau_j n_i e^{-c n_i/6}
+\ll \tau_i\tau_j/n_i .
+\tag{31}\label{eq:31}
+\]
+The requirement that \(c\) be absolute is used in the last inequality.
+
+\subsection{The remaining events}\label{the-remaining-events}
+
+We give the elementary cost bounds used here. For \(p\le1/4\), \(C\le0\) whenever both posterior bit means are at most \(b=5/16\). For \(p\le1/8\) the same holds for \(b=1/2\). For negative covariance this follows from the second derivative at zero and the positive third derivative as in Section 9.3, since both means are below \(q\). For positive covariance the quotient \(C(\delta)/\delta^2\) increases, since it is the integral of \((1-t)C''(t\delta)\) over \(0<t<1\). If \(u\le v\), check only the largest covariance \(\delta=u(1-v)\). The two positive divergences sum to at most \(2\delta\) and the first subtracted divergence with its coefficient is
+\[
+\frac qp\delta\left(\frac{\log(1/v)}{1-v}-1\right)\ge2\delta
+\]
+for the two stated ranges. The bracket decreases in \(v\).
+
+For \(p\le1/8\) take \(A_i=\{u_i>1/2\}\). Conditional Jensen and the binomial exponential moment at \(\log(q/p)\) give \(\Pr(A_i)\le(4pq)^{n_i/2}\le8p\,2^{-n_i/2}\) for \(n_i\ge2\), and Markov gives \(\Pr(A_i)\le2p\) for \(n_i=1\). For \(p>1/8\) take \(A_i=\{|u_i-p|>1/16\}\). Conditional Jensen and Hoeffding's inequality give \(\Pr(A_i)\le 2e^{-n_i/128}\le16p e^{-n_i/128}\). Thus \eqref{eq:31} applies. On the complement of \(A_i\cup A_j\) we have dealt with \(p\le1/4\) by the preceding zero criterion.
+
+Finally suppose \(p\ge1/4\) and \(|u-p|,|v-p|\le1/16\). For a feasible bit covariance \(\delta\),
+\[
+(C(u,v,\delta))_+
+ \ll \delta^2[(u-p)^2+(v-p)^2]+(\delta_+)^3 .
+\tag{32}\label{eq:32}
+\]
+In fact \[
+C''(0)=-\frac{(q-u)(q-v)}{\lambda u(1-u)v(1-v)},
+\qquad -(q-u)(q-v)\le (u-v)^2/4.
+\]
+All denominators are bounded away from zero. For negative \(\delta\) this suffices by monotonicity of \(C''\). For positive \(\delta\) use
+\[
+D(y-\delta,y)\le\frac{\delta^2}{2y}+\frac{\delta^3}{2y^2},
+\qquad D(y+\delta,y)\ge\frac{\delta^2}{2y}-\frac{\delta^3}{6y^2},
+\]
+by the logarithm series in the first case and integrating \((1+t)^{-1}\ge1-t\) twice in the second.
+
+Let \(V_i=\operatorname{Var}(I_i\mid S)/n_i\) and \(T_i=n_i(u_i-p)^2\). Then \(\mathbb E V_i^3\ll\tau_i^3\) since \(V_i=\tau_i\operatorname{Var}(Y\mid S)\) by projection, and \(\mathbb E T_i^3\ll1\) by conditional Jensen and the same sixth moment expansion. For \(i\ne j\) the bit covariance satisfies \(\delta^2\le V_i V_j/(n_i n_j)\). Multiplying \eqref{eq:32} by \(n_i n_j\) and applying Hölder, the expected cost on this event is at most a constant times
+\[
+\tau_i\tau_j(1/n_i+1/n_j)+\frac{(\tau_i\tau_j)^{3/2}}{\sqrt{n_i n_j}}
+\ll \tau_i\tau_j(1/n_i+1/n_j).
+\]
+For \(i=j\) the quadratic term in \eqref{eq:32} is dispensable by \(C''(0)\le0\) at equal means. If \(n_i\ge2\), the positive part of the covariance is at most \(V_i/(n_i-1)\). Thus the expected cost is \(\ll\tau_i^3 n_i/(n_i-1)^2\ll\tau_i^2/n_i\). Together with \eqref{eq:31} for the exceptional events this proves
+\[
+\mathbb E[N_{ij}(C_{ij})_+]\ll \tau_i\tau_j(1/n_i+1/n_j).
+\]
+Summing in \eqref{eq:26} proves the second part of Theorem 2.
+
+\begin{thebibliography}{9}\small\raggedright\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\bibitem{Amir}
+Amir, answer to J.~Neunh\"auserer's question on recursive overlap
+laws, \href{https://mathoverflow.net/a/515134}{MathOverflow 515134}
+(2026).
+\bibitem{HJ}
+E.~Hillion and O.~Johnson, \emph{A proof of the Shepp--Olkin entropy
+concavity conjecture}, Bernoulli \textbf{23} (2017), 3638--3649.
+\href{https://doi.org/10.3150/16-BEJ860}{doi:10.3150/16-BEJ860}.
+\bibitem{MO}
+J.~Neunh\"auserer, \emph{A recursive overlap construction of finite
+Bernoulli-sum laws and an entropy-concavity conjecture},
+\href{https://mathoverflow.net/questions/514729}{MathOverflow 514729}
+(2026).
+\bibitem{Neu}
+J.~Neunh\"auserer, \emph{Recursive overlap Bernoulli distributions
+and an entropy concavity conjecture},
+\href{https://arxiv.org/abs/2609.05546}{arXiv:2609.05546},
+version 2 (2026), Conjecture 3.1.
+\end{thebibliography}
+\end{document}

@@ -18,6 +18,24 @@ A reduced relation is an equality between sums of two disjoint nonempty sublists
 
 [Neunhäuserer's original question](https://mathoverflow.net/questions/514729) concerns concavity along the diagonal. It remains open here in general. The five-weight counterexample above varies two probabilities in opposite directions.
 
+### Few count relations
+
+**[Entropy with few count relations (15 pages)](relations.pdf)** · [LaTeX](relations.tex) · [Exact certificate](check_all_lines.py) · [Certificate transcript](check_all_lines.txt)
+
+Group equal weights into $k$ independent binomial counts of sizes $n_i$. Let $r$ be the dimension of the span of the **feasible differences** $v\in\mathbb Z^k$ with $\sum_i w_i v_i=0$ and $|v_i|\le n_i$. This counts independent ways in which two count vectors can yield the same sum. All bits use one common probability $p$.
+
+* If [$r\le1$](single-relation.md), then $-p(1-p)H''(p)\ge1/50$ for all $0<p<1$. This includes two arbitrary positive weights and any multiplicities. Disjoint supports of independent relations give a further extension by additivity.
+* An [explicit analytic estimate](low-rank.md) gives strict concavity, for example, if $r=2$ and $k\ge60$.
+* A [projection estimate](leverage.md) gives strict concavity when $r=o(\sqrt k)$ for all sufficiently large $k$. Its constant is implicit.
+
+The rational certificate proves the scalar inequalities for the first result. The [separate examples](check_examples.py) compare two formulas for the curvature and scan 289,800 parameter choices using floating-point arithmetic. Their [output](check_examples.txt) provides a numerical check only. Both scripts use the Python standard library.
+
+~~~sh
+python3 -ESB check_all_lines.py | diff -u check_all_lines.txt -
+python3 -ESB check_examples.py | diff -u check_examples.txt -
+SOURCE_DATE_EPOCH=1798297200 latexmk -pdf relations.tex
+~~~
+
 ### Repeated weights
 
 **[Entropy of weighted Bernoulli sums (23 pages)](multiplicities.pdf)** · [LaTeX](multiplicities.tex) · [Verification](#verifying-the-multiplicity-results)

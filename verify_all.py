@@ -246,6 +246,8 @@ def main():
         run("05-entropy/verify_chain_initial_integer.py", record="05-entropy/chain-initial-integer.txt")
         check_chains()
         check_multiplicities(args.entropy_exact)
+        for name in ("check_all_lines", "check_examples"):
+            run(f"05-entropy/{name}.py", record=f"05-entropy/{name}.txt")
         run("05-entropy/verify_blocks.py", record="05-entropy/blocks.txt")
         run("05-entropy/verify_distinct.py", record="05-entropy/distinct.txt")
         run("05-entropy/verify_relations.py", record="05-entropy/relations.txt")
