@@ -1,0 +1,68 @@
+"""Compare all answers on orders 2 through 5 with a labelled census."""
+from collections import defaultdict
+from fractions import Fraction as F
+import json
+from pathlib import Path
+
+from reconstruct_exact import candidate_graphs, matches
+from reconstruct_fixed import passes_flux_test, reconstruct
+from verify_conditional_recovery import connected, finishing, graph
+from verify_forest_recovery import all_graphs, true_edges
+from verify_siblings import grow
+
+
+def key(p):
+    return tuple(map(tuple, p))
+
+
+def record(g):
+    return tuple(sorted(true_edges(g)))
+
+
+def census():
+    reps = [(frozenset(),)]
+    for n in range(2, 6):
+        truth = defaultdict(set)
+        for _, g in all_graphs(n):
+            if connected(g, range(n)):
+                p = finishing(g)
+                truth[key(p)].add(record(g))
+        reps = grow(reps)
+        answers = 0
+        for g in reps:
+            p = finishing(g)
+            found = [tuple(edges) for edges in matches(p)]
+            assert len(found) == len(set(found))
+            assert set(found) == truth[key(p)]
+            answers += len(found)
+        print("order", n, "labelled graphs", sum(map(len, truth.values())),
+              "representatives tested", len(reps), "total exact answers", answers)
+
+
+def cases():
+    for n, name in ((5, "fixed-example"), (6, "six-example")):
+        rows = json.loads(Path(__file__).with_name(name+".json").read_text())
+        p = [[F(x) for x in row] for row in rows]
+        expected = ([(0,1),(0,2),(0,3),(0,4),(1,2),(1,3),(2,3)] if n == 5 else
+                    [(0,1),(0,2),(0,3),(0,4),(1,5),(2,5)])
+        assert p == finishing(graph(n, expected))
+        assert list(matches(rows)) == [expected]
+        pool = list(candidate_graphs(p))
+        guess, _ = reconstruct(p)
+        if n == 6:
+            assert guess == set(expected) | {(1,2)}
+            assert passes_flux_test(p, guess)
+            assert tuple(sorted(guess)) in map(record, pool)
+            assert finishing(graph(n, sorted(guess)))[0][1] == F(322,6435)
+            assert p[0][1] == F(11,105)
+        print(name, "candidates", len(pool), "exact answers 1",
+              "default correct", set(expected) == guess)
+    impossible = [[0,1,0],[0,0,1],[1,0,0]]
+    assert list(matches(impossible)) == []
+    print("Directed cyclic input correctly rejected.")
+    print("PASS")
+
+
+if __name__ == "__main__":
+    census()
+    cases()

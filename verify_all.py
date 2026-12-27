@@ -295,9 +295,10 @@ def main():
         run("06-finishing/verify_mixtures.py", record="06-finishing/mixtures.txt")
         run("06-finishing/verify_diverging.py", record="06-finishing/all-diverging.txt")
         run("06-finishing/verify_fixed.py", record="06-finishing/fixed-recovery.txt")
+        run("06-finishing/verify_exact.py", record="06-finishing/exact.txt")
         run("06-finishing/check_many.py", record="06-finishing/check_many.txt")
         for name in ("check_shannon_core", "check_shannon_upper", "check_shannon_rare",
-                     "check_tilt", "check_critical"):
+                     "check_tilt", "check_critical", "check_set_window"):
             run(f"06-finishing/{name}.py", record=f"06-finishing/{name}.txt")
         run("06-finishing/check_polygons.py", record="06-finishing/polygons.txt")
         run("06-finishing/verify_bounded_recovery.py", record="06-finishing/bounded-recovery.txt")

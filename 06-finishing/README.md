@@ -92,6 +92,17 @@ The [original discussion](https://mathoverflow.net/questions/519774) already rep
 OMP_NUM_THREADS=2 python3 -B verify_all.py --finishing-ten
 ~~~
 
+### An exact search for small labelled inputs
+
+[Method and example](exact.md) · [Inverse search](reconstruct_exact.py) · [Cross-check](verify_exact.py) · [Output](exact.txt)
+
+The exact search enumerates compatible neighborhoods and recomputes each surviving matrix by inclusion-exclusion with rational arithmetic. It returns the first match or, with `--all`, every labelled solution. The algorithm can be exponential. For the [six-vertex example](six-example.json), four candidates pass the preliminary tests. Exactly one survives the full comparison.
+
+~~~sh
+python3 -ESB reconstruct_exact.py --all < six-example.json
+python3 -ESB verify_exact.py | diff -u exact.txt -
+~~~
+
 ## Reconstruction across the connectivity threshold
 
 [Research draft (18 pages)](window-recovery.pdf) · [LaTeX](window-recovery.tex) · [Proof](window-recovery.md) · [Algorithm](reconstruct_random.py) · [Example results](random-rule.txt)
@@ -222,6 +233,17 @@ where $\Phi$ is the standard normal distribution function. In particular $h=\lfl
 ~~~sh
 python3 -ESB check_critical.py | diff -u check_critical.txt -
 SOURCE_DATE_EPOCH=1798297200 latexmk -pdf critical-mixtures.tex
+~~~
+
+### At one dominant depth
+
+[Research draft (11 pages)](set-window.pdf) · [LaTeX](set-window.tex) · [Proof](set-window.md) · [Checks](check_set_window.py) · [Output](check_set_window.txt)
+
+For an unordered set and mutually independent scores within each component, suppose the parent depth concentrates at a single $j_*$ and $r\rho\to\lambda\in(0,\infty)$. With $h/(n\rho^{j_*+1})\to\alpha$ the limiting error is determined by a finite convex optimization. [Formula (S2)](set-window.md#1-result) is explicit for $1/2\le\alpha\le1$. At $\lambda=1$ the error reaches $1-2/e$ exactly when $\alpha\ge(5-\sqrt{4e-7})/4$. The argument requires full independence and does not extend this conclusion to arbitrary orders or recorded steps.
+
+~~~sh
+python3 -ESB check_set_window.py | diff -u check_set_window.txt -
+SOURCE_DATE_EPOCH=1798297200 latexmk -pdf set-window.tex
 ~~~
 
 ## Conditional reconstruction below the threshold

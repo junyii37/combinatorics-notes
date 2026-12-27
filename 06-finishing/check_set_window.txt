@@ -1,0 +1,12 @@
+Exact cost and supporting inequality checks 9072
+Exact report enumerations 144
+Exact random rounding checks 144
+Double and singleton budget checks 357
+lambda = 1, critical component ratio = 0.757993437935
+alpha          coverage       TV
+ 0.500000000   0.792229688    0.340675544
+ 0.625000000   0.893385932    0.303462242
+ 0.750000000   0.993623841    0.266586775
+ 0.757993438   1.000000000    0.264241118
+ 0.800000000   1.000000000    0.264241118
+ 1.000000000   1.000000000    0.264241118
