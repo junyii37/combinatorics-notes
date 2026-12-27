@@ -10,6 +10,8 @@ on:
       - '**.txt'
       - '**.tsv'
       - '03-chess/atlas.html'
+      - '09-chess-teams/note.md'
+      - '09-chess-teams/teams.svg'
       - '.github/workflows/verify.yml'
   workflow_dispatch:
 

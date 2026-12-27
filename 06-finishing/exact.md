@@ -30,6 +30,8 @@ $$
 
 Clear denominators with one common multiplier. Reject rows violating the zero and sign tests. Having chosen a row for $i$, restrict each remaining list at $j$ to neighborhoods with the same decision on the edge $ij$ and with $z_j(i)=z_i(j)$. The search branches on every row in a shortest remaining list. These restrictions cannot remove the true graph. At a complete assignment check connectivity and the exact cut set. Every simple graph has only one tuple of labelled neighborhood rows.
 
+**Why both directions of the cut test matter.** Consider the star with center 0 and leaves 1 through 4. In its matrix $P$, column 0 vanishes, $P_{0j}=1/4$ for every leaf $j$, and $P_{ij}=1/3$ for distinct leaves. Add the rim $12,23,34,41$ to form a wheel $W$. With the star's matrix, $L_WP$ is symmetric. The off-diagonal entries on the rim are $5/12$ for adjacent leaves and $1/12$ for opposite leaves. Both values pass the pair tests below if only the four nonzero columns are examined. However, deleting 0 leaves a connected cycle, and the wheel's actual probability of finishing at 0 from vertex 1 is $1/7$. Both the exact search and the fast rule's retry check therefore require the zero columns to coincide with the entire cut set. This example tests a proposed candidate independently of how the inverse rule generates guesses.
+
 ### Two additional tests before recomputing the matrix
 
 Write $Z=LP$ for a candidate graph $G$ of order $n\ge3$. For each pair $i,j$ of distinct noncut vertices, the [excursion identity](cuts.md#1-from-finishing-probabilities-to-hitting-probabilities) expresses $Z_{ij}$ as $d_i$ times the probability that the walk from $i$ visits all interior vertices $V\setminus\{i,j\}$ before its first hit of $j$ and reaches $j$ before returning to $i$.
@@ -64,10 +66,33 @@ The first obstruction persists if $34$ is present, and the second persists if $1
 
 **Why subtract two-step paths?** In the [sibling example](fixed-recovery.md#why-the-indirect-weights-still-matter) the tree has edges $01,02,03,34$. Adding edge $12$ preserves the support test. The proposed $Z_{12}=13/30$ is less than $1/2$, so the uncorrected bound allows it. But the common neighbor 0 has degree three. The corrected upper bound is $1/2-1/3=1/6$, which excludes the edge.
 
+### A false candidate at every order from six onward
+
+Let $P$ be the finishing matrix of the star with center 0 and $m\ge 5$ leaves. Add edge $12$ to obtain a candidate $G$. **The candidate passes every preliminary test above, but its actual finishing matrix differs from $P$.**
+
+The cut set is still $\{0\}$ and deleting any two leaves leaves a connected graph. Starting at 0, each leaf finishes last with probability $1/m$. Starting at a leaf, each other leaf has probability $1/(m-1)$. Hence $Z=L_GP$ has zero row and column at 0. For distinct leaves its entries are symmetric and positive, with
+
+$$
+Z_{12}=\frac{2}{m-1}-\frac1m,\qquad
+Z_{ij}=\frac{1}{m(m-1)}
+\quad\text{for all other unordered pairs.}
+$$
+
+For $12$ the corrected test is $Z_{12}+1/m=2/(m-1)\le 1/2$, with equality at $m=5$. For every other leaf pair the corrected left side is $1/(m-1)$ and the right side is at least $1/2$.
+
+To see why the answer is wrong, couple walks from 0 by using the same sequence of first steps out of 0 on successive excursions. The leaves outside $\{1,2\}$ are visited in exactly the same excursions. In $G$ an excursion starting with 1 or 2 may visit both before returning to 0. Thus if the last discovery is in the pair in $G$, it is also in the pair in the star. The converse fails with positive probability. For example, take successive exits to $1,3,4,\ldots,m,2$ and let the first excursion in $G$ visit 2 before returning. By symmetry between 1 and 2, $P_G(0,1)<1/m$. At $m=5$ the [exact regression](verify_exact.py) gives $43/420<1/5$.
+
 ### Exact comparison
 
 Finally compute the entire candidate matrix by [inclusion-exclusion on first hits](verify_cuts.py). For target $y$, sum the probability of hitting $y$ first among a set $A$ containing it, with sign $(-1)^{|A|-1}$. On each walk the sum over $A$ is one if there are no vertices first visited after $y$, and zero otherwise by the binomial formula. The first-hit probabilities solve Dirichlet systems over the rationals. This last comparison is an equality test and does not rely on a tolerance or uniqueness conjecture.
 
 ## Checks
 
-For each order from two through five we build a reference table from **all** connected labelled graphs using a separate [recursion on visited sets](verify_conditional_recovery.py). We run the complete inverse search on one representative of each isomorphism type and compare its full list of answers to the table. This covers 30 representative inputs against 771 labelled graphs. At order six, the same independent recursion supplies the input for each of the 112 connected isomorphism types. We check that the extra pair tests accept the true graph in every case. The tests include both small example files and a stochastic matrix with no graph realizing it. The total in the last column of the transcript counts answers separately for each input, so a uniform matrix can contribute several times.
+For each order from two through six, we run the complete inverse search on **one input per connected isomorphism type**. We compare the full list of labelled answers, with duplicates forbidden, against a reference table computed using a separate [recursion on visited sets](verify_conditional_recovery.py).
+
+* Through order five we solve the reference equations directly on all 771 connected labelled graphs.
+* At order six we first enumerate all $2^{15}$ possible edge sets and retain the 26,704 connected graphs. We solve the reference equations once for each of the 112 representatives. A permutation of the vertices acts on both indices of the matrix. Applying all 720 permutations to each representative and counting each distinct labelling once gives the reference table. The program checks that these orbits partition the independently enumerated graph set.
+* The 112 inverse searches return 232 answers in total. The cycle and the complete graph give the same uniform input. Each of those two searches returns all $5!/2=60$ labelled cycles and the complete graph. The other 110 inputs have a single answer each.
+* Separately, the default fast rule recovers the given labelling for all 56 six-vertex representatives with a cut. This check covers one labelling of each type and does not establish a general guarantee for the fast rule.
+
+The [regression tests](verify_exact.py) include the star and wheel, the two sibling-edge cases, both example matrices and a stochastic matrix with no graph realizing it. The [recorded output](exact.txt) counts answers separately for each input.

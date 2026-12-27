@@ -2,7 +2,8 @@ order 2 labelled graphs 1 representatives tested 1 total exact answers 1
 order 3 labelled graphs 4 representatives tested 2 total exact answers 2
 order 4 labelled graphs 38 representatives tested 6 total exact answers 12
 order 5 labelled graphs 728 representatives tested 21 total exact answers 45
-order 6 true graphs passing pair tests 112
+order 6 labelled graphs 26704 representatives tested 112 total exact answers 232
+order 6 fast recovery on representatives with a cut 56
 fixed-example candidates 1 after pair tests 1 exact answers 1 default correct True
 six-example candidates 4 after pair tests 1 exact answers 1 default correct True
 Directed cyclic input correctly rejected.

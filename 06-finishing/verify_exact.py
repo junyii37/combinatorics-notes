@@ -1,6 +1,7 @@
-"""Compare all answers on orders 2 through 5 with a labelled census."""
+"""Compare all answers on orders 2 through 6 with a labelled census."""
 from collections import defaultdict
 from fractions import Fraction as F
+from itertools import combinations, permutations
 import json
 from pathlib import Path
 
@@ -20,32 +21,71 @@ def record(g):
     return tuple(sorted(true_edges(g)))
 
 
+def reference_table(n, inputs):
+    """List labelled graphs independently of the inverse search."""
+    truth = defaultdict(set)
+    remaining = {record(g) for _, g in all_graphs(n) if connected(g, range(n))}
+    if n < 6:
+        for edges in remaining:
+            truth[key(finishing(graph(n, edges)))].add(edges)
+        return truth
+
+    # Use all permutations of each type at order six to avoid solving
+    # the same visited-set equations up to 720 times. Each permutation
+    # maps a new label to an old one, both for edges and for P.
+    assert len(remaining) == 26704
+    for g, p in inputs:
+        orbit = set()
+        for perm in permutations(range(n)):
+            edges = tuple((i, j) for i, j in combinations(range(n), 2)
+                          if perm[j] in g[perm[i]])
+            if edges in orbit:
+                continue
+            orbit.add(edges)
+            remaining.remove(edges)
+            matrix = tuple(tuple(p[i][j] for j in perm) for i in perm)
+            truth[matrix].add(edges)
+    assert not remaining
+    return truth
+
+
 def census():
     reps = [(frozenset(),)]
-    for n in range(2, 6):
-        truth = defaultdict(set)
-        for _, g in all_graphs(n):
-            if connected(g, range(n)):
-                p = finishing(g)
-                truth[key(p)].add(record(g))
+    for n in range(2, 7):
         reps = grow(reps)
+        inputs = [(g, finishing(g)) for g in reps]
+        truth = reference_table(n, inputs)
         answers = 0
-        for g in reps:
-            p = finishing(g)
+        checked_fast = 0
+        for g, p in inputs:
+            assert passes_pair_tests(p, g)
             found = [tuple(edges) for edges in matches(p)]
             assert len(found) == len(set(found))
             assert set(found) == truth[key(p)]
             answers += len(found)
+            if n == 6 and any(not any(column) for column in zip(*p)):
+                guess, branch = reconstruct(p)
+                assert guess == true_edges(g), (record(g), branch, guess)
+                checked_fast += 1
         print("order", n, "labelled graphs", sum(map(len, truth.values())),
               "representatives tested", len(reps), "total exact answers", answers)
+        if n == 6:
+            assert len(reps) == 112 and checked_fast == 56
+            print("order 6 fast recovery on representatives with a cut", checked_fast)
 
-    # At order six check the necessary conditions independently of
-    # candidate generation, with the visited-set recursion as oracle.
-    reps = grow(reps)
-    assert len(reps) == 112
-    for g in reps:
-        assert passes_pair_tests(finishing(g), g)
-    print("order 6 true graphs passing pair tests", len(reps))
+
+def star_and_wheel():
+    """A zero column forces a cut even when all the other columns fit."""
+    spokes = [(0, i) for i in range(1, 5)]
+    wheel = spokes + [(1, 2), (2, 3), (3, 4), (1, 4)]
+    p = finishing(graph(5, spokes))
+    g = graph(5, wheel)
+    assert certified(p, g)
+    assert all(row[0] == 0 for row in p)
+    assert connected(g, {1, 2, 3, 4})
+    assert finishing(g)[1][0] == F(1, 7)
+    assert not passes_pair_tests(p, g)
+    assert not passes_flux_test(p, wheel)
 
 
 def sibling_edge():
@@ -58,6 +98,19 @@ def sibling_edge():
     z = 2 * p[1][2] - p[0][2]
     assert z == F(13, 30) < F(1, 2) < z + F(1, 3)
     assert not passes_pair_tests(p, g)
+
+
+def false_survivor():
+    """At six vertices an extra leaf edge meets the corrected bound exactly."""
+    spokes = [(0, i) for i in range(1, 6)]
+    p = finishing(graph(6, spokes))
+    extra = spokes + [(1, 2)]
+    g = graph(6, extra)
+    assert passes_flux_test(p, extra)
+    assert 2 * p[1][2] - p[0][2] + F(1, 5) == F(1, 2)
+    assert any(record(h) == tuple(extra) for h in candidate_graphs(p))
+    assert finishing(g)[0][1] == F(43, 420) < p[0][1] == F(1, 5)
+    assert list(matches(p)) == [spokes]
 
 
 def cases():
@@ -93,5 +146,7 @@ def cases():
 
 if __name__ == "__main__":
     census()
+    star_and_wheel()
     sibling_edge()
+    false_survivor()
     cases()
