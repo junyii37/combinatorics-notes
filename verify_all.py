@@ -274,6 +274,7 @@ def main():
         run("06-finishing/verify_lengths.py", record="06-finishing/lengths.txt")
         run("06-finishing/verify_decorated.py", record="06-finishing/decorated.txt")
         run("06-finishing/verify_late.py", record="06-finishing/late-clocks.txt")
+        run("06-finishing/verify_mixtures.py", record="06-finishing/mixtures.txt")
         run("06-finishing/verify_diverging.py", record="06-finishing/all-diverging.txt")
         run("06-finishing/check_polygons.py", record="06-finishing/polygons.txt")
         run("06-finishing/verify_bounded_recovery.py", record="06-finishing/bounded-recovery.txt")

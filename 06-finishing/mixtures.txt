@@ -1,0 +1,5 @@
+pair laws 3 conditioned components 12
+pairwise independent coordinates 16 joint outcomes 289
+envelope comparisons 224 nonzero light records 95
+order-preserving binnings 216
+trimmed tails 1188

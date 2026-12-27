@@ -113,6 +113,24 @@ python3 -ESB verify_late.py | diff -u late-clocks.txt -
 SOURCE_DATE_EPOCH=1798297200 latexmk -pdf late-clocks.tex
 ~~~
 
+### Optimal mixtures of independent scores
+
+[Research draft (9 pages)](mixtures.pdf) · [LaTeX](mixtures.tex) · [Proof](mixtures.md) · [Checks](verify_mixtures.py) · [Output](mixtures.txt)
+
+Even allowing arbitrary independent scores, the minimum error is $1-\exp(-r\rho)+o(1)$ for the order, where $\rho=d/(e^d-1)$. This also holds for exact steps and, for $r=n^{o(1)}$, for the unordered set. A mixture can use an auxiliary random variable $Z$ shared by all scores. When $r\rho\to\lambda<\infty$, the sharp leading entropy $H(Z)$ required for vanishing error is as follows.
+
+| Observation | Minimum to first order, in nats |
+| --- | --- |
+| Set or ordered labels | $(\lambda/2+o(1))\log n$ |
+| Labels and exact integer steps | $(3\lambda/2+o(1))\log n$ |
+
+[Theorem 1](mixtures.md#1-results) describes the error when the number of components is prescribed. The matching lower bounds use only pairwise independence given $Z$. The model in [Lemma 3](mixtures.md#sampling-the-suffix) already gives vanishing error near the transition by allowing dependence only within disjoint parent and child pairs.
+
+~~~sh
+python3 -ESB verify_mixtures.py | diff -u mixtures.txt -
+SOURCE_DATE_EPOCH=1798297200 latexmk -pdf mixtures.tex
+~~~
+
 ## Conditional reconstruction below the threshold
 
 In the next two papers, sample $G(n,p)$ **conditional on connectivity**. The probability that the finishing matrix determines the graph against arbitrary connected simple competitors is

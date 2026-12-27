@@ -38,7 +38,7 @@ The complete graph shares its matrix with the cycle. At $np=\log n+c$ the expres
 
 **[Independent clocks for the final discoveries](06-finishing/late-clocks.pdf)** · [Proof](06-finishing/late-clocks.md) · [Clock parameters](06-finishing/late_parameters.py) · [Checks](06-finishing/verify_late.py)
 
-For a connected $G(n,p)$ with $1\ll d=np\ll\log n$, compare the last $r$ discoveries of a simple random walk to independent geometric clocks based on return probabilities. For the joint list of labels and **integer discovery steps**, the total variation distance is $1-\exp(-rd/(e^d-1))+o(1)$ in probability over the graph, uniformly in the start. [The proof](06-finishing/late-clocks.md#6-the-exceptional-labels-and-the-total-variation-cost) identifies the order of parents and leaves as the source of the transition.
+For a connected $G(n,p)$ with $1\ll d=np\ll\log n$, compare the last $r$ discoveries of a simple random walk to independent geometric clocks based on return probabilities. For the joint list of labels and **integer discovery steps**, the total variation distance is $1-\exp(-rd/(e^d-1))+o(1)$ in probability over the graph, uniformly in the start. [The proof](06-finishing/late-clocks.md#6-the-exceptional-labels-and-the-total-variation-cost) identifies the order of parents and leaves as the source of the transition. The [optimal approximation theorem](06-finishing/mixtures.pdf) gives the same limiting error even when every independent score law is free to vary. It also gives the sharp leading entropy cost of adding shared randomness.
 
 **[Last discoveries and arbitrary sparse complements](06-finishing/missing-degrees.pdf)** · [Proof](06-finishing/missing-degrees.md) · [Finite checks](06-finishing/missing-degrees.md#7-exact-cross-checks)
 
