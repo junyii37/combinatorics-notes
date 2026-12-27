@@ -19,8 +19,8 @@
 \definecolor{ink}{HTML}{18364A}
 \definecolor{link}{HTML}{006C66}
 \usepackage[colorlinks,linkcolor=link,citecolor=link,urlcolor=link,
- pdftitle={Short survivor distances on arbitrary spiders},
- pdfsubject={Sharp constants and stability under uniform leaf deletion},
+ pdftitle={Survivor distances under uniform leaf deletion},
+ pdfsubject={Sharp minima for spiders and trees with a bounded core},
  pdfauthor={}]{hyperref}
 \urlstyle{same}
 \linespread{1.0}
@@ -33,7 +33,7 @@
 \displaywidowpenalty=10000
 \makeatletter
 \def\ps@paper{%
-  \def\@oddhead{\small\color{ink}\textsc{Short survivor distances on arbitrary spiders}\hfil\thepage}%
+  \def\@oddhead{\small\color{ink}\textsc{Survivor distances under uniform leaf deletion}\hfil\thepage}%
   \let\@evenhead\@oddhead
   \def\@oddfoot{}\let\@evenfoot\@oddfoot}
 \makeatother
@@ -45,15 +45,15 @@
 \begin{document}
 \thispagestyle{plain}
 \begin{center}
- {\LARGE\bfseries\color{ink} Short survivor distances on arbitrary spiders\par}
+ {\LARGE\bfseries\color{ink} Survivor distances under uniform leaf deletion\par}
  \vspace{7pt}
- {\large Sharp constants and stability under uniform leaf deletion\par}
+ {\large Sharp minima for spiders and trees with a bounded core\par}
  \vspace{7pt}
  {\small\color{link} Research draft \enspace$\cdot$\enspace
   27 December 2026 \enspace$\cdot$\enspace For independent review}
 \end{center}
 \begin{abstract}
-For two independent survivors of uniform leaf deletion on an $N$-edge spider, the minimum probability of coincidence is asymptotic to $3^{1/3}(\log N/N)^{2/3}$. We find the sharp minimum for every short-distance threshold $k=o(\sqrt N)$ and the optimal simultaneous comparison to a path. Near equality forces almost all edges to lie on arms whose lengths agree up to an error of smaller order than the typical survivor depth. We also characterize which prescribed numbers of arms permit near equality.
+For two independent survivors of uniform leaf deletion on an $N$-edge spider, the minimum probability of coincidence is asymptotic to $3^{1/3}(\log N/N)^{2/3}$. We find the sharp minimum for every short-distance threshold $k=o(\sqrt N)$ and the optimal simultaneous comparison to a path. Near equality forces almost all edges to lie on arms whose lengths agree up to an error of smaller order than the typical survivor depth. A criterion in terms of Poisson tails characterizes every asymptotically optimal sequence. Replacing the central vertex by a tree of bounded size preserves the sharp minimum. A four-point calculation gives the extra cost of distributing the arms across that tree.
 \end{abstract}
 
 Let \(T\) be a spider with \(r\ge3\) arms of positive integer lengths \(l_i\) meeting at the hub. Let \(N=\sum_i l_i\) count edges. Repeatedly remove a uniformly random leaf until just one vertex survives. For independent survivors \(X,Y\) on the same tree write
@@ -65,7 +65,7 @@ Drake~\cite{drake} asked whether the path uniquely minimizes \(D_k\) among trees
 
 \section{Result and scales}
 
-\textbf{Theorem.} For any sequence of integers \(1\le k=o(\sqrt N)\) set
+\textbf{Theorem 1.} For any sequence of integers \(1\le k=o(\sqrt N)\) set
 \[
 A=2k-1,\qquad B=2k^2-2k+1,\qquad L=NA^2/B^2,\qquad
 R=\left(\frac{3L}{8\log L}\right)^{1/3}.
@@ -76,7 +76,7 @@ All logarithms are natural. Over all spiders with \(N\) edges,
                        \left(\frac{\log L}{N}\right)^{2/3}.
 \tag{1}
 \]
-In particular \(\min C(T)\sim 3^{1/3}(\log N/N)^{2/3}\). Balanced spiders with \(r\sim R\) attain (1). In every asymptotically minimizing sequence, some \((1+o(1))R\) arms of lengths \((1+o(1))N/R\) contain all but \(o(N)\) edges. Section 8 sharpens this concentration. Section 10 characterizes which total arm counts are possible.
+In particular \(\min C(T)\sim 3^{1/3}(\log N/N)^{2/3}\). Balanced spiders with \(r\sim R\) attain (1). In every asymptotically minimizing sequence, some \((1+o(1))R\) arms of lengths \((1+o(1))N/R\) contain all but \(o(N)\) edges. Section 8 sharpens this concentration. Section 10 characterizes which total arm counts are possible. \hyperref[sec:criterion]{Theorem 2} gives a necessary and sufficient condition on the lengths. \hyperref[sec:core]{Theorem 3} extends the result beyond spiders.
 
 Write \(t_*=N/R\) and \(\rho=\sqrt{2\log R/t_*}\). Here \(L\asymp N/k^2\to\infty\) and \(\log R\sim(\log L)/3\). Direct substitution gives
 \[
@@ -302,7 +302,332 @@ s\Pr(\operatorname{Pois}(c/2)\ge c)+ m e^{-c/2}
 \]
 Indeed it suffices for no core arm to finish by \(c/2\) and every added arm to have finished by then. Two independent copies of this coupling preserve \(D_k\) up to \(o(V)\) because the core distances are unchanged.
 
-\appendix
+\section{One threshold and a sum of squares}\label{sec:criterion}
+
+Write \(P_j(s)=e^{-s}s^j/j!\), with \(P_j=0\) for \(j<0\), and \(Q_l(s)=\sum_{j<l}P_j(s)\) for the survival probability of a length-\(l\) arm at time \(s\) in its independent Poisson process. Define \(z\) and \(a_i\) by
+\[
+\sum_i Q_{l_i}(z)=1,\qquad a_i=Q_{l_i}(z).
+\tag{20}
+\]
+The threshold exists and is unique by strict decrease. The letters \(a_i\) here refer only to (20).
+
+\textbf{Theorem 2.} For arbitrary arm lengths,
+\[
+\begin{aligned}
+D_k=O(V)&\iff z\asymp t_*\ \text{ and }\ R\sum_i a_i^2=O(1),\\
+D_k\sim V&\iff z\sim t_*\ \text{ and }\ R\sum_i a_i^2\longrightarrow1 .
+\end{aligned}
+\tag{21}
+\]
+In the first regime put
+\[
+x=z/t_*,\qquad b_z=\sqrt{2\log R/z},\qquad
+u_i=\frac{z-l_i}{z b_z},\qquad g(u)=u\Gamma(1+u)^2.
+\]
+Then all \(u_i\ge1/3\) eventually and
+\[
+\frac{D_k}{V}=
+\frac1{3x}+\frac{2R}{3\sqrt x}\sum_{i:\ u_i\le4} a_i^2g(u_i)+o(1).
+\tag{22}
+\]
+Thus even a small set of arms with atypically large \(a_i\) can change the leading constant. The truncation at four keeps \(g\) bounded.
+
+\subsection{Preliminaries for both directions}
+
+Assume \textbf{either} side of the first line of (21). We first obtain \(z\asymp t_*\) and \(\max_i a_i\le R^{-1/5+o(1)}\). The right side gives these immediately. From the left side use \(t\) of Section 3. Equations (3)--(4) give \(\max_i Q_{l_i}(t)\le L^{-1/15+o(1)}\), and Sections 3--5 give \(t\asymp t_*\) and \(\sum_i Q_{l_i}(t)\sim\sqrt{\log L}\). For \(s\ge t\), (7) and the downward ratios in the Poisson sum give
+\[
+-\frac{d}{ds}\log Q_{l_i}(s)=\frac{P_{l_i-1}(s)}{Q_{l_i}(s)}
+\ge 1-\frac{l_i-1}{s}\ge\beta_0.
+\]
+Hence \(0\le z-t=O(\log\log L/\beta_0)=o(t)\), as required.
+
+For the rest of the proof write \(\beta=b_z\). We have \(\beta\to0\), \(z\beta^2=2\log R\to\infty\), \(k\beta=O(1/R)\) and \(V R^2=3A^2/(4B)\asymp1\) by (2) and the definitions. The Poisson lower bound (6) at \(z\) with \(y=\beta/3\) would give \(a_i\ge R^{-1/9+o(1)}\) if \(u_i\le1/3\). This proves the stated lower bound on the \(u_i\).
+
+Call the set \(1/3\le u_i\le4\) the set \(H\) for this proof. It contains at most \((1+o(1))N/z=(1+o(1))R/x\) labels. Set
+\[
+s_-=z-\frac{\log R}{4\beta}=z(1-\beta/8).
+\]
+All arm lengths are less than \(s_-\). For \(s\ge s_-\) the preceding logarithmic derivative bound holds with \(\beta/6\) in place of \(\beta_0\). The expected number of unfinished arms at \(s_-\) is therefore at least \(R^{1/24}\). Independence gives \(\Pr(S<s_-)\le e\exp(-(1-e^{-1})R^{1/24})\) by applying Markov's inequality to the exponential of minus that count. Moreover
+\[
+\sum_{i\notin H} Q_{l_i}(s_-)=o(R^{-2}).
+\tag{23}
+\]
+Indeed lengths below \(z/2\) cost at most \(N e^{-c_0 z}\) for an absolute \(c_0>0\), as \(z\gtrsim N^{2/3}\). For the other \(O(R)\) lengths outside \(H\), the Poisson bound \(\exp(-(s_- - l_i)^2/(2s_-))\) is at most \(R^{-(4-1/8)^2}\). Thus restricting each survivor to \(S\ge s_-\) and \(I\in H\) changes \(D_k\) by \(o(V)\).
+
+\subsection{Poisson estimates}
+
+Uniformly in \(i\in H\), for bounded real \(y\) and \(1\le d\le C/\beta\) with \(C\) fixed,
+\[
+\begin{aligned}
+a_i&=R^{-u_i^2+o(1)},\\
+Q_{l_i}(z+y/\beta)&=(1+o(1))a_i e^{-u_i y},\\
+P_{l_i-d}(z+y/\beta)&=(1+o(1))\beta u_i a_i e^{-u_i(y+\beta d)} .
+\end{aligned}
+\tag{24}
+\]
+These local estimates use only \(z\asymp t_*\) and \(1/3\le u_i\le4\). For the first estimate use (6) and the matching exponential Markov bound. For the other two put \(s=z+y/\beta\). The ratios in the downward product \(P_{l_i-d}(s)/P_{l_i-1}(s)\) are \((l_i-h)/s\) for \(1\le h<d\). Its logarithm is \(-u_i\beta d+O(\beta+1/(z\beta^2))\) in the stated range. A Riemann sum and the geometric bound \((1-\beta/6)^{d-1}\) beyond it give \(Q_{l_i}(s)\sim P_{l_i-1}(s)/(\beta u_i)\) uniformly. Finally \((\log P_{l_i-1})'(s)=(l_i-1)/s-1=-(u_i+o(1))\beta\). Integrate this over the bounded range of rescaled times to obtain (24).
+
+If we started with \(D_k=O(V)\), we still need the square bound. For \(i\in H\) the probability of \(z\le M_i\le z+1/\beta\) is bounded below uniformly. Indeed the distribution function of the maximum of the other completion times tends to \(e^{-1}\) at \(z\), since \(\sum a_j=1\) and \(\max a_j=o(1)\). At \(z+1/\beta\) its lower limit is at least \(\exp(-e^{-1/3})\) by the derivative bound for \(s\ge z\). Independence and (24) now give
+\[
+\Pr(I=i,S\ge z)\gtrsim a_i .
+\]
+By the geometric domination in Section 4 with parameter \(\beta/3\), at least half this mass is at depths \(O(1/\beta)\). Partitioning into blocks of \(k\) depths as in (11) proves \(D_k\gtrsim k\beta\sum_{i\in H}a_i^2\). Since \(k\beta\asymp 1/R\), this and (23) prove \(R\sum_i a_i^2=O(1)\).
+
+\section{The local law for unequal arms}
+
+We can now assume the right side of the first line of (21). For every fixed \(\epsilon>0\),
+\[
+\sum_{i\in H:\ |u_i-1|>\epsilon}a_i=o(1).
+\tag{25}
+\]
+For \(u_i>1+\epsilon\) use (24) and \(|H|=O(R)\). For \(u_i<1-\epsilon\) use the square bound divided by the smallest \(a_i\) on that set, again by (24).
+
+Let \(Y_i=\beta(M_i-z)\). For bounded \(y\), (23)--(25) give
+\[
+\Pr(Y_i\le y)=\prod_{j\ne i}(1-Q_{l_j}(z+y/\beta))
+\longrightarrow \exp(-e^{-y})
+\]
+uniformly in the excluded label. Indeed the sum of the tails tends to \(e^{-y}\) while their maximum tends to zero. To average (24), we use the following bounds, uniform for \(i\in H\). For \(0\le v\le(\log R)/4\),
+\[
+\Pr(Y_i\le-v)\le\exp(-(1-a_i)e^{v/6}),
+\qquad
+P_{l_i-d}(z-v/\beta)\le C_1\beta a_i e^{5v}\quad(d\ge1).
+\tag{26}
+\]
+The first follows by integrating the lower bound \(\beta/6\) on the hazard rate. For the second, the largest retained Poisson mass is at \(l_i-1\) and its logarithmic derivative has absolute value at most \(5\beta\) between \(s_-\) and \(z\). At later times \(s\ge z\) the maximum is at most \(C_1\beta a_i\). At every \(s\ge s_-\) the individual bounds can also be multiplied by \((1-\beta/6)^{d-1}\) using the downward ratios.
+
+Let \(m_{id}=\Pr(I=i,S\ge s_-,D=d)\). On \(I=i\) we have \(M_i=S\). Since the Poisson process on arm \(i\) is independent of \(M_i\),
+\[
+m_{id}=\mathbb E\left[\mathbf1_{\{M_i\ge s_-\}}P_{l_i-d}(M_i)\right].
+\]
+By (24)--(26),
+\[
+\begin{aligned}
+m_{id}&=(1+o(1))\beta a_i u_i\Gamma(1+u_i)e^{-\beta u_i d}
+&& (1\le d\le C/\beta),\\
+m_{id}&\le C_2\beta a_i (1-\beta/6)^{d-1} &&(d\ge1).
+\end{aligned}
+\tag{27}
+\]
+Indeed the left tail after division by \(\beta a_i\) is uniformly summable by (26), and the right tail is bounded by a constant times \(\Pr(Y_i>v)\le e^{-v/3}\) for \(v\ge0\). In a fixed window use convergence to a variable \(Y\) with the displayed distribution. Then \(e^{-Y}\) has the exponential law of mean one, so \(\mathbb E e^{-u_iY}=\Gamma(1+u_i)\). Compactness of \([1/3,4]\) gives uniformity, for instance by passing to convergent subsequences of \(u_i\) and \(\beta d\).
+
+Let \(p_{ij}\) be the joint mass on label \(i\in H\), depth \(j\) and \(S\ge s_-\). Writing \(b_i=a_i u_i\Gamma(1+u_i)\) gives
+\[
+p_{i0}\sim\beta b_i,\qquad
+p_{ij}\sim 2\beta b_i e^{-2\beta u_i j}\quad(1\le j\le C/\beta),
+\qquad
+p_{ij}\le C_3\beta a_i e^{-\beta j/6}
+\tag{28}
+\]
+uniformly. For depth zero use weights \(2^{-d}\) on \(d\ge1\) in (27). For positive depth, the weights \(2^{-d-1}\binom dj\) form a probability law on \(d\ge j\) with mean \(2j+1\) and variance \(2(j+1)\) by the binomial series. Thus \(\beta d-2\beta j\) tends to zero in mean square uniformly on this range. Apply (27) up to \((2C+1)/\beta\) and its upper bound beyond. For the all-depth bound use \(d\ge j\).
+
+\subsection{Pair probabilities}
+
+Equation (25) gives \(\sum_{i\in H} b_i\to1\), and \(\sum_{i\in H}b_i^2=O(1/R)\). Counting pairs at the hub, pairs with just one at the hub, and pairs on distinct open arms at positive depths of sum less than \(k\), (28) gives a total
+\[
+(1+o(1))\beta^2\big[1+4(k-1)+2(k-1)(k-2)\big]\sim B\beta^2.
+\]
+For a fixed label and any shift \(|h|<k\), using \(k\beta=o(1)\) and (28) gives
+\[
+\sum_{j\ge1:\ j+h\ge1}p_{ij}p_{i,j+h}
+=(1+o(1))\,4\beta b_i^2\int_0^\infty e^{-4u_i v}\,dv
+=(1+o(1))\beta a_i^2g(u_i).
+\]
+The error is uniform by first cutting at \(C/\beta\) and then using the last bound in (28) for an \(O(e^{-C/3}\beta a_i^2)\) tail. Summing over the \(A\) shifts and all labels, and restoring the omitted events using (23), yields
+\[
+D_k=B\beta^2+A\beta\sum_{i\in H}a_i^2g(u_i)+o(V).
+\tag{29}
+\]
+This proves the first equivalence of (21) and (22) by (2).
+
+\section{Equality and the price of an exceptional arm}
+
+Put \(U=R\sum_i a_i^2\) and \(W=R\sum_{i\in H}a_i^2g(u_i)\). We show \(U\ge x-o(1)\) and
+\[
+c_1(U-x)-o(1)\ \le\ W-x\ \le\ c_2(U-x)+o(1)
+\tag{30}
+\]
+for fixed \(0<c_1<1<c_2\). In fact take \(c_1,c_2\) to bound \(g\) below and above on \([1/3,4]\). By (25) a set in \(H\) with \(u_i=1+o(1)\) uniformly carries total mass \(1-o(1)\), taking \(\epsilon\) to zero sufficiently slowly. Its sum of squares times \(R\) is at least \(x-o(1)\) by Cauchy--Schwarz and the bound on \(|H|\). On this set \(g(u_i)=1+o(1)\), and (23) bounds the contribution from outside \(H\). Apply the bounds on \(g\) on the rest to get (30).
+
+By (22) we thus have \(D_k/V\ge(1/x+2\sqrt{x})/3-o(1)\), with equality to within \(o(1)\) precisely if \(U-x\to0\). The unique minimum of the function occurs at \(x=1\), proving the second line of (21).
+
+\subsection{One exceptional arm}
+
+Take \(r\sim R\) arms, of which \(r-1\) have length \(c\) and one has length \(m\ge c\) with \(m=O(c)\). Let \(z_0\) solve \(r Q_c(z_0)=1\) and set \(h_r=\sqrt r\,Q_m(z_0)\). Then
+\[
+\frac{D_k}{V}\ \longrightarrow\
+1+\frac23\,g(1/\sqrt2)\,h^2
+\quad\text{if } h_r\to h\in[0,\infty).
+\tag{31}
+\]
+The coefficient of \(h^2\) is approximately \(0.39037\). If \(h_r\to\infty\) the ratio tends to infinity. In particular a single exceptional arm preserves asymptotic optimality exactly when \(h_r\to0\).
+
+To prove this, \(c\sim t_*\) and \(\log r=o(c)\). Write \(\eta=\sqrt{2\log r/c}\). The Poisson estimates of (24), or (6) and the exponential upper bound at \(c(1+a\eta)\) for fixed \(a>0\), give \(z_0=c+(1+o(1))c\eta\). For the common arms the hazard rate at \(z_0\) is asymptotic to \(\eta\) and is at least \((1-o(1))\eta\) for all later times by the downward ratios. We have \(z\ge z_0\). When \(h_r=O(1)\), \(Q_m(z)\le Q_m(z_0)=O(r^{-1/2})\), so \((r-1)Q_c(z)=1-O(r^{-1/2})\) and \(z-z_0=O(1/(\eta\sqrt r))\). The longer arm has hazard at most that of the common arm at every time, since
+\[
+Q_l(s)/P_{l-1}(s)=\sum_{d=1}^l\prod_{j=1}^{d-1}\frac{l-j}{s}
+\]
+which increases with \(l\). Consequently
+\[
+1\le\frac{Q_m(z_0)}{Q_m(z)}
+\le\frac{Q_c(z_0)}{Q_c(z)}
+=\frac{1-1/r}{1-Q_m(z)}.
+\]
+In particular \(Q_m(z)\sim Q_m(z_0)\). Now \(x\to1\), \(U=O(1)\), and the contribution of the common arms to \(W\) tends to one. When \(h>0\), (24) gives \(u_i\to1/\sqrt2\) for the exceptional arm because its mass is asymptotic to \(h/\sqrt r\). If \(h=0\) its contribution vanishes. This proves (31).
+
+Conversely, any subsequence with bounded \(D_k/V\) has \(Q_m(z)=O(1/\sqrt r)\) by (21), so the same hazard comparison gives \(Q_m(z_0)=O(1/\sqrt r)\). This proves the divergence assertion. For any fixed \(h>0\) the critical lengths with \(h_r\to h\) have
+\[
+m-c\sim (1-1/\sqrt2)\sqrt{2c\log r}.
+\]
+Such integer lengths exist. At fixed \(r,c\), take the least \(m\) with \(Q_m(z_0)\ge h/\sqrt r\). The Poisson bounds on both sides of the indicated length give the asymptotic location by bracketing. Consecutive tails there have ratio tending to one, since \(Q_{m+1}/Q_m=1+P_m/Q_m=1+O(\eta)\) at \(z_0\) by the same downward product. Starting with \(r\sim R\) for the equal-arm tree, the change in \(N\) is \(o(N)\), preserving \(r\sim R\) for the same \(k\).
+
+\subsection{A bounded range of perturbations}
+
+More generally let \(r\sim R\), \(c=\lfloor N/r\rfloor\), \(\eta=\sqrt{2\log r/c}\) and assume \(\max_i\eta|l_i-c|=O(1)\). Put \(v_i=\exp(\eta(l_i-c))\) and denote averages over labels by a bar. Then
+\[
+\frac{D_k}{V}
+=1+\frac23\,\frac{\overline{v^2}-\bar v^2}{\bar v^2}+o(1).
+\tag{32}
+\]
+Indeed, comparing with the shortest and longest arms in (20) gives \(z=c+(1+o(1))c\eta\), as \(1/\eta=o(c\eta)\). Thus \(x\to1\), \(\beta\sim\eta\) and every \(u_i\to1\) uniformly. The downward product of (24) gives \(Q_{l_i}(z)/Q_c(z)\sim P_{l_i-1}(z)/P_{c-1}(z)\). For each of the \(O(1/\eta)\) adjacent ratios the logarithm in the increasing direction is \(\log(z/j)=(1+o(1))\eta\), uniformly between the two lengths. Consequently \(a_i\sim v_i/(r\bar v)\) uniformly, so \(U=O(1)\) and (22) gives (32).
+
+\clearpage\section{Replacing the hub by a bounded tree}\label{sec:core}
+
+Take a tree \(K\) with at most \(b\) vertices for a fixed \(b\). Attach \(r\ge3\) disjoint paths of arbitrary positive lengths \(l_i\), each by one endpoint at a specified vertex \(v_i\) of \(K\). Denote the resulting tree by \(T\) and the spider obtained by contracting \(K\) by \(T^0\). Assume that every leaf of a nonsingleton \(K\) receives at least one arm. Throughout this extension \(N=\sum_i l_i\) counts edges of \(T^0\). The actual number of edges in \(T\) differs by at most \(b-1\), so this convention changes the asymptotic scales by factors \(1+o(1)\).
+
+Use \(A,B,L,R,t_*,V\) of Section 1 and \(z,a_i,\beta=b_z\) of Section 11 for the contracted spider. In particular \(1\le k=o(\sqrt N)\), and \(a_i\) are the individual Poisson tails at the unique threshold at which their sum is one. Let \(\mu\) be the probability measure on \(K\) putting mass \(a_i\) at \(v_i\), added over arms.
+
+For four independent samples \(x_1,\ldots,x_4\) from \(\mu\), write \(d_{ij}=d_K(x_i,x_j)\). Define \(J_4\) to be half the range of the three numbers
+\[
+d_{12}+d_{34},\qquad d_{13}+d_{24},\qquad d_{14}+d_{23}.
+\]
+This is the integer length of the middle segment in the connecting tree, zero when all three sums agree. Put \(B_j=2j^2-2j+1\) for \(j\ge1\) and \(B_0=0\), so \(B=B_k\).
+
+\textbf{Theorem 3.} We have \(D_k(T)=O(V)\) if and only if \(D_k(T^0)=O(V)\). In this regime
+\[
+D_k(T)=D_k(T^0)+\beta^2\mathbb E\,\Psi_k(J_4)+o(V),
+\quad
+\Psi_k(h)=\frac{2Ah-B+B_{(k-h)_+}}{3}.
+\tag{33}
+\]
+Here \(\Psi_k(0)=0\), \(\Psi_k(h)=2h^2/3\) for \(0<h<k\), and \(\Psi_k(h)=(2Ah-B)/3>0\) for \(h\ge k\).
+
+Consequently the sharp asymptotic minimum is still \(V\) for this class, including any prescribed fixed \(K\) with free placement of the arms. Near equality is equivalent to
+\[
+z\sim t_*,\qquad R\sum_i a_i^2\to1,\qquad
+(1-\max_{v\in K}\mu(v))/k\to0.
+\tag{34}
+\]
+In particular, at a fixed distance threshold an asymptotically optimal sequence must place almost all the Poisson tail mass at one vertex. If \(k\to\infty\) the third condition is automatic.
+
+\textbf{Example.} Split the hub into two adjacent vertices receiving masses \(p,1-p\). Then \(J_4=1\) exactly for a two-two split of the samples, with probability \(6p^2(1-p)^2\). For collisions the extra term is \(2\beta^2p^2(1-p)^2\). If the original spider is asymptotically optimal and \(p\to1/2\), the new collision probability divided by the old one tends to \(25/24\).
+
+\subsection{Clocks and contraction}
+
+Give each vertex an independent rate-one exponential waiting time which starts when it becomes a leaf. Stop when one vertex remains. Memorylessness gives exactly the uniform deletion rule. Viewed from a vertex \(v\) held in place, a neighboring branch disappears after the maximum of the disappearance times of its subbranches plus the waiting time of its root, with an empty maximum equal to zero. This follows by induction from the leaves. In particular the last two incoming branch times at \(v\) determine survival there. With at least two incoming branches, \(v\) survives exactly when their largest and second largest times differ by less than its own waiting time. Indeed the second largest time is when \(v\) would become a leaf.
+
+Write \(T_i\) for the time to remove arm \(i\) with its attachment held in place. These are the independent completion times of Section 2. With \(v\in K\) held, arm \(i\) sends the time
+\[
+T_i+\xi_i(v),\qquad
+\xi_i(v)=\sum_{w\in[v_i,v]\setminus\{v\}} E_w,
+\tag{35}
+\]
+where \(E_w\) are the core waiting times and \([v_i,v]\) is the path in \(K\). In each incoming direction take the maximum over all arms in that direction. An arm attached at \(v\) is a separate direction. This follows from the branch recursion and the assumption on the leaves of \(K\).
+
+For positive depths on arm \(i\), hold \(v_i\) and write
+\[
+M_i'=\max_{j\ne i}(T_j+\xi_j(v_i)),\qquad
+M_i=\max_{j\ne i}T_j.
+\]
+Survival on that open arm requires \(T_i>M_i'\). Otherwise the whole arm is already gone before its attachment can be a leaf on its side. On \(T_i>M_i'\) the remaining tree at \(M_i'\) is a path from \(v_i\) into arm \(i\), with residual length \(d\) given by \(l_i\) minus the count of its Poisson process at \(M_i'\). The final depth has law \(\operatorname{Bin}(d,1/2)\).
+
+We first transfer the rough bound from \(T\) to \(T^0\). On \(T_i>M_i\), condition on the other arm times and the count on arm \(i\) up to \(M_i\). Given the core clocks apart from \(E_{v_i}\), the chance of no ring on arm \(i\) until \(M_i'\) is \(e^{-(M_i'-M_i)}\). Averaging over those clocks gives at least \(2^{-b}\) since \(M_i'-M_i\le\sum_{w\ne v_i} E_w\) with the sum over \(K\). With no such ring the residual length is unchanged. The unused waiting time at \(v_i\) is independent. The events for distinct winning labels are disjoint. Thus the law of the survivor projected from \(T\) to \(T^0\) dominates \(2^{-b}\) times the spider law at every vertex, including the hub.
+
+Put \(k'=\max(1,k-b+1)\). For \(k>b\) the distance in \(T\) exceeds the projected distance by at most \(b-1\). For \(k\le b\), use coincidence and Cauchy--Schwarz in the fiber of the hub, which has at most \(b\) vertices. This proves
+\[
+D_k(T)\ge 2^{-2b} D_{k'}(T^0)/b.
+\tag{36}
+\]
+The quantities \(R,V,t_*\) for \(k'\) are comparable to those for \(k\) since \(1\le k/k'\le b\). The numbers \(z,a_i\) do not depend on the distance threshold. The first equivalence in (21) therefore implies \(D_k(T^0)=O(V)\) whenever \(D_k(T)=O(V)\).
+
+\section{The survivor distribution on the core}
+
+Now assume \(D_k(T^0)=O(V)\). Use \(H,s_-,u_i\) from Section 11 and put \(w=(\log R)^2\). We have \(\beta w=o(1)\). The following exceptional events have combined probability \(o(V)\).
+
+\begin{itemize}
+\tightlist
+\item
+  The sum of core waiting times exceeds \(w\).
+\item
+  The second largest unshifted time \(S\) is below \(s_-+2w\).
+\item
+  An arm outside \(H\) has \(T_i\ge s_-\).
+\end{itemize}
+
+For the first use \(2^b e^{-w/2}\) by the exponential moment at \(1/2\). The second follows from the estimate before (23) since the expected number still unfinished at \(s_-+2w\) is at least \(R^{1/24}e^{-\beta w/3}\) by integrating the hazard lower bound up to \(z\). The last is (23).
+
+For positive depths the joint masses (28) still hold on \(i\in H\) up to discarding total mass \(o(V)\). Indeed in (27) replace \(M_i\) inside the Poisson mass by \(M_i'\) while keeping \(M_i\ge s_-\) and restricting the core clocks other than \(E_{v_i}\) to have sum at most \(w\). The replacement is a nonnegative shift of at most \(w\). It has size \(o(1)\) in the rescaled time, so (24) is unchanged to relative error \(o(1)\) on bounded windows. The bounds (26) and the geometric bound in (27) still apply since all the relevant masses decrease for \(s\ge s_-\). The truncations remove only exceptional events, because on \(T_i>M_i'\) we have \(S=M_i\) and \(I=i\). This proves the assertion by the same binomial thinning. In particular the same-arm positive-depth contribution is exactly the second term in (29) up to \(o(V)\).
+
+For \(v\in K\) set
+\[
+c_v=1-\sum_{C\text{ component of }K-v}\mu(C)^2
+=\Pr(v\in[x_1,x_2]).
+\]
+We claim that, again up to discarding total mass \(o(V)\), the survivor mass at \(v\) is
+\[
+\beta(c_v+o(1)).
+\tag{37}
+\]
+This is an additive estimate within the parentheses even for \(c_v\) tending to zero.
+
+\subsection{Two incoming directions}
+
+Condition on the core clocks other than \(E_v\), restricting their sum to be at most \(w\). Write \(\xi_i=\xi_i(v)\) and \(f_i=P_{l_i-1}\). For the largest and second largest incoming directions take their maximizing labels \(i,j\) respectively, necessarily in distinct directions. Write their shifted times as \(s+d,s\) with \(d>0\). The conditional contribution to survival at \(v\) has density in \(s,d\)
+\[
+e^{-d} f_i(s+d-\xi_i) f_j(s-\xi_j)\,\mathcal P_{ij}(s,d).
+\tag{38}
+\]
+Here \(e^{-d}\) is the probability \(E_v>d\). Extend each completion-time density and distribution function by zero at negative times. The product \(\mathcal P_{ij}\) runs over \(h\ne i,j\). Its factor is \(1-Q_{l_h}(s+d-\xi_h)\) for arms in the direction of \(i\) and \(1-Q_{l_h}(s-\xi_h)\) for every other arm. This directly enforces both maximizing labels, even when the two largest individual shifted times come from the same direction.
+
+Restrict to \(i,j\in H\), \(s\ge s_-\) and \(0<d\le w\). This loses at most \(o(V)\) in total mass. Off the exceptional events the largest shifted time is at least \(s_-+2w\), survival requires \(d\le E_v\le w\), and both unshifted times are at least \(s_-\). Write \(y=\beta(s-z)\). For bounded \(y,d\), (23)--(25) and \(\beta w=o(1)\) give
+\[
+\mathcal P_{ij}(s,d)=\exp(-e^{-y})+o(1)
+\]
+uniformly. The densities divided by \(\beta a_i,\beta a_j\) tend uniformly to \(u_i e^{-u_i y},u_j e^{-u_j y}\) in the sense of differences tending to zero. By (25) we can replace both \(u\)'s by one after summing with weights \(a_i a_j\). The total weight of ordered pairs in distinct directions is \(c_v-\sum_{i:v_i=v}a_i^2=c_v+o(1)\), up to (23).
+
+For clarity, after dividing out \(\beta a_i a_j\) and changing variables to \(y,d\), there is an integrable bound independent of the clocks in the truncation. The logarithmic derivatives of the two densities are at most \(-\beta/6\) on \([s_--w,\infty)\) and have magnitude at most \(5\beta\) up to \(z\) there, by \(1/3\le u_i,u_j\le4\). For \(y\ge0\) use \(C e^{-d-y/3}\). For \(y<0\) the two density ratios cost at most \(C e^{10|y|}\). Each product factor is at most \(1-Q_{l_h}(s+w)\). For \(y\le-1\) integration of the hazard lower bound gives
+\[
+\mathcal P_{ij}\le \exp\left(-(1-a_i-a_j)\exp((|y|-\beta w)/6)\right).
+\]
+This supplies an integrable bound on the left as well, together with \(e^{-d}\). Thus the resulting mass divided by \(\beta\) is
+\[
+c_v\int_0^\infty e^{-d}\,dd
+\int_{\mathbb R}e^{-2y}\exp(-e^{-y})\,dy+o(1)=c_v+o(1).
+\]
+Averaging the core clocks proves (37). The truncations above use \(o(V)\) for errors in probabilities of events, so the argument also works when \(\beta\) is much smaller than \(V\).
+
+\section{A four-point calculation}
+
+It remains to count close pairs other than pairs on the same open arm. On positive depths \(1\le j<k\) the total mass of the arms attached at \(v\) is \(2\beta(\mu(v)+o(1))\), uniformly, by (25), (28) and \(k\beta=o(1)\). Here and below the discarded events cost \(o(V)\) in the final probability. Together with (37), this describes the relevant masses to additive error \(o(\beta)\) per vertex of \(K\) and per aggregated depth. At most \(O_b(k^2)\) depth and attachment pairs are relevant, so the net error is \(o(k^2\beta^2)=o(V)\). In the count using depth sums, accidentally including the same open arm costs only \(O(k^2\beta^2\sum a_i^2)=o(V)\).
+
+There is a convenient way to evaluate this count. Independently mark four points \(x_i\) as above. At each sample add a distinct infinite ray, even at repeated locations. Take the doubly infinite path between rays one and two and the one between rays three and four. The expected number of times the first path visits a core vertex \(v\) is \(c_v\). At each positive depth its expected number of vertices over \(v\) is \(2\mu(v)\). The locations for the two paths are independent. Thus the remaining contribution divided by \(\beta^2\) is the expected number of ordered pairs at distance less than \(k\), one vertex on each path, up to \(o(V)/\beta^2\).
+
+For a fixed placement the minimal tree connecting the four rays has either one four-way junction or two three-way junctions joined by a segment of length \(h\). Suppress degree-two vertices while retaining lengths. The three distance sums show \(h=J_4\), since pairing the rays on their own sides avoids the segment and each other pairing crosses it twice. Take \(h=0\) in the four-way case. By exchangeability average over the three pairings.
+
+\begin{itemize}
+\tightlist
+\item
+  For the pairing that stays on the two sides the distance between path points is \(h\) plus their distances from the respective junctions. Counting on the two lines gives \(B_{(k-h)_+}\).
+\item
+  For either crossing pairing the lines share a segment of \(h\) edges. Each of its \(h+1\) vertices contributes \(A\) partners. On the two outside rays of the first line a vertex \(j\) steps beyond the segment contributes \(2(k-j)-1\) partners when \(1\le j<k\). The count is \((h+1)A+2(k-1)^2=B+hA\).
+\end{itemize}
+
+The mean is \(B+\Psi_k(h)\). Adding back the same-arm contribution and comparing with (29) proves (33). Since \(h\le b-1\) the correction is \(O_b(\beta^2)=O_b(V)\), completing both directions of the order bound.
+
+By (21) and nonnegativity of \(\Psi_k\), near equality requires the first two conditions of (34). Then \(\beta^2/V\sim1/(3B)\) by (2). If \(k\to\infty\) the correction is negligible. For bounded \(k\), its vanishing in units of \(V\) is equivalent to \(\Pr(J_4>0)\to0\). This in turn is equivalent to \(\max_v\mu(v)\to1\). Indeed if two vertices carry masses bounded away from zero there is a positive probability of sampling each exactly twice, and the number of vertices is bounded. The converse follows by taking all four samples at the same vertex. Applying this argument to subsequences proves (34). To attain the bound, use \(r\sim R\) balanced arms, put one at each leaf of \(K\) and all remaining arms at a single vertex. The bounded number of exceptions has total mass \(o(1)\) by (21).
+
+The argument allows an arbitrary fixed bound on the number of core vertices. It does not provide a lower bound of this order for unrestricted trees.
+
+\clearpage\appendix
 \section{Attainment by balanced spiders}
 
 Here \(c=\lfloor N/r\rfloor\) and we use the clocks from Section 2. Arm \(i\) has length \(l_i\in\{c,c+1\}\) and completion time equal to the \(l_i\)-th arrival in its own rate-one process. Let \(S\) be the second largest completion time, \(I\) the label of the last arm, and \(D\) its remaining positive length at time \(S\). Conditional on \(I,D\), the final depth from the hub has law \(\operatorname{Bin}(D,1/2)\) on arm \(I\).
@@ -413,6 +738,17 @@ D_k(T)=(1+o(1))\left(A\frac{\beta}{r}+B\beta^2\right)
 \paragraph{The optimal choice.}
 
 Take \(r\sim R\). Then \(c\sim t_*\), \(\log r\sim\log R\) and \(\beta\sim\rho\). In particular \(\log r=o(c)\) and \(k\beta\to0\) by (2). Equation (A11) and (2) now give \(D_k\sim V\). Thus the lower bound of Section 7 has the asserted leading constant.
+
+\paragraph{Supplementary checks.}
+The proofs above are analytic. The accompanying
+\href{https://github.com/junyii37/combinatorics-notes/tree/main/12-leaf-deletion}{source directory}
+contains optional exact checks of the clocks and the counting identities.
+The first compares two computations of the unfinished-arm law, and the second compares
+branch clocks with uniform deletion and tests the contraction and four-point arguments.
+\begin{verbatim}
+python3 -ESB check_spider.py
+python3 -ESB check_core.py
+\end{verbatim}
 
 \begin{thebibliography}{9}\small\raggedright
 \bibitem{drake}

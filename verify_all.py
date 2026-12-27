@@ -164,6 +164,7 @@ def main():
         run("07-subtraction/verify_rigidity.py", "128", record="07-subtraction/rigidity-128.txt")
         run("07-subtraction/verify_prefix.py", "48", record="07-subtraction/prefix-48.txt")
         run("12-leaf-deletion/check_spider.py", record="12-leaf-deletion/check_spider.txt")
+        run("12-leaf-deletion/check_core.py", record="12-leaf-deletion/check_core.txt")
         run("05-entropy/verify_fib_integer.py", record="05-entropy/fib_integer.txt")
         run("05-entropy/verify_multinacci_integer.py", record="05-entropy/multinacci_integer.txt")
         run("05-entropy/fib_check_tables.py")

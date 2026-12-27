@@ -20,9 +20,9 @@ Each entropy increment is strictly concave when the new weight equals the sum of
 
 For three distinct weights $u,v,u+v$ the entropy of the weighted sum has a negative definite Hessian in the open cube. This answers Case 2 of [Amir’s update](https://mathoverflow.net/a/515134). The [five-weight example](05-entropy/distinct.md) fails joint concavity. With one common probability, strict concavity holds for [two blocks of arbitrary size](05-entropy/two-blocks.md). [Adding a block of large weights](05-entropy/large-block.md) also preserves concavity under an explicit size condition. The unrestricted common-parameter problem remains open here.
 
-**[Short survivor distances on arbitrary spiders](12-leaf-deletion/spiders.pdf)** · [LaTeX](12-leaf-deletion/spiders.tex) · [Proof guide](12-leaf-deletion/README.md)
+**[Survivor distances under uniform leaf deletion](12-leaf-deletion/spiders.pdf)** · [LaTeX](12-leaf-deletion/spiders.tex) · [Proof guide](12-leaf-deletion/README.md)
 
-With $N$ edges and arbitrary positive arm lengths, the minimum collision probability under uniform leaf deletion is asymptotic to $3^{1/3}(\log N/N)^{2/3}$. The [proof](12-leaf-deletion/arbitrary.md) also gives sharp short-distance constants, stability and a criterion for prescribed arm counts.
+With $N$ edges and arbitrary positive arm lengths, the minimum collision probability under uniform leaf deletion is asymptotic to $3^{1/3}(\log N/N)^{2/3}$. The [proof](12-leaf-deletion/arbitrary.md) also gives sharp short-distance constants and [a criterion for optimality](12-leaf-deletion/profile.md). [Splitting the hub](12-leaf-deletion/core.md) into a tree of bounded size preserves the minimum. A four-point formula gives the extra cost of spreading the arms across this tree.
 
 **[The smallest balanced spider to beat the path](12-leaf-deletion/balanced.md)** · [Exact bounds](12-leaf-deletion/note.md) · [Two-sided comparison across 32 sizes](12-leaf-deletion/window.md)
 
