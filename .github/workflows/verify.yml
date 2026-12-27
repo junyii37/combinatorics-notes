@@ -32,6 +32,37 @@ jobs:
           python3 -ESB verify_fixed.py > "$RUNNER_TEMP/fixed.txt"
           diff -u fixed-recovery.txt "$RUNNER_TEMP/fixed.txt"
       - name: Enumerate subtraction-game subsets
-        run: python3 -B -c 'from verify_all import check_subsets; check_subsets()'
+        run: python3 -B verify_all.py --cpp --topic 07
       - name: Run the standard checks across all thirteen topics
         run: python3 -B verify_all.py
+
+  extended:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[verify-all]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        flags:
+          - '--extended --topic 04 10'
+          - '--extended --topic 05 --entropy-exact'
+          - '--extended --topic 06'
+          - '--finishing-ten'
+          - '--extended --topic 07'
+          - '--extended --topic 11'
+          - '--extended --topic 12'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Install GMP for the rational entropy certificate
+        if: contains(matrix.flags, '--entropy-exact')
+        run: |
+          if ! dpkg-query -W libgmp-dev; then
+            sudo apt-get update
+            sudo apt-get install -y libgmp-dev
+          fi
+      - name: Compare with the checked-in certificates
+        env:
+          OMP_NUM_THREADS: 2
+        run: python3 -B verify_all.py ${{ matrix.flags }}
