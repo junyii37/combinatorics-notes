@@ -3,7 +3,7 @@ All comparisons use integers. See hubs.md for the proof.
 """
 from math import isqrt
 
-R, LIMIT = 30, 277807
+R, LIMIT = 30, 277808
 S = 10**10
 K, SCALE = 1250, 10**27
 STEP = 2

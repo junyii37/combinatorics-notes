@@ -1,9 +1,8 @@
 # Excluding balanced spiders with at least thirty arms
 
 **Proposition.** Every balanced spider with $r\ge 30$ arms and
-$N\le 277807$ edges has $`C(T)>C(P_{N+1})`$ under uniform leaf deletion.
-Thus a smaller counterexample within the balanced-spider family would
-need between 3 and 29 arms. The proof relies on the arm
+$N\le 277808$ edges has $`C(T)>C(P_{N+1})`$ under uniform leaf deletion.
+The [remaining arm counts](balanced.md) have a separate certificate. The proof relies on the arm
 lengths differing by at most one.
 
 This computational lower bound complements the [counterexample](note.md).
@@ -112,13 +111,13 @@ C(T)\ge A+B/r,\quad A=h_0^2,\quad B=\frac{8m_0^3}{9(d_0-m_0)}.
 ```
 
 It suffices that $ac r(A+B/r)^2>1$ throughout
-$R\le r\le277807/c$. The minimum over this real interval occurs
+$R\le r\le277808/c$. The minimum over this real interval occurs
 at $B/A$ clipped to the interval, by differentiation.
 
 ## 4. Reproduction
 
 Run `python3 verify_hubs.py`. The standard-library script checks
-$c=1,\ldots,9260$ and obtains a lower bound $1.00370696$ for the
+$c=1,\ldots,9260$ and obtains a lower bound $1.00370617$ for the
 minimum of the second-case test statistic. The [recorded output](checks_hubs.txt) gives the minimum. The check uses only integers.
 
 At each integer threshold $t$ start relative Poisson masses at

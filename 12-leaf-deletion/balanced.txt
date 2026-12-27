@@ -1,0 +1,29 @@
+r=3 count=277806 refined=2 min_scaled_bound=122728647157854 at_N=277808 failed=0
+r=4 count=277805 refined=0 min_scaled_bound=138275635838041 at_N=277806 failed=0
+r=5 count=277804 refined=0 min_scaled_bound=126103585055121 at_N=277808 failed=0
+r=6 count=277803 refined=0 min_scaled_bound=106519564309290 at_N=277808 failed=0
+r=7 count=277802 refined=0 min_scaled_bound=86121949181051 at_N=277806 failed=0
+r=8 count=277801 refined=0 min_scaled_bound=67261650941273 at_N=277804 failed=0
+r=9 count=277800 refined=0 min_scaled_bound=50753393116573 at_N=277808 failed=0
+r=10 count=277799 refined=0 min_scaled_bound=36804956352215 at_N=277805 failed=0
+r=11 count=277798 refined=0 min_scaled_bound=25353746723573 at_N=277808 failed=0
+r=12 count=277797 refined=0 min_scaled_bound=16268499800437 at_N=277806 failed=0
+r=13 count=277796 refined=0 min_scaled_bound=9363597515370 at_N=277804 failed=0
+r=14 count=277795 refined=0 min_scaled_bound=4457338029253 at_N=277808 failed=0
+r=15 count=277794 refined=0 min_scaled_bound=1372395794364 at_N=277808 failed=0
+r=16 count=277792 refined=65 min_scaled_bound=1164585894 at_N=277759 failed=0
+  separate N=277792 scaled_bound=678699333
+r=17 count=277792 refined=0 min_scaled_bound=108449968502 at_N=277806 failed=0
+r=18 count=277791 refined=0 min_scaled_bound=1635835543821 at_N=277804 failed=0
+r=19 count=277790 refined=0 min_scaled_bound=4441481079709 at_N=277808 failed=0
+r=20 count=277789 refined=0 min_scaled_bound=8456373489181 at_N=277808 failed=0
+r=21 count=277788 refined=0 min_scaled_bound=13539110469799 at_N=277800 failed=0
+r=22 count=277787 refined=0 min_scaled_bound=19649137756827 at_N=277807 failed=0
+r=23 count=277786 refined=0 min_scaled_bound=26693948485941 at_N=277808 failed=0
+r=24 count=277785 refined=0 min_scaled_bound=34608908597085 at_N=277808 failed=0
+r=25 count=277784 refined=0 min_scaled_bound=43334289736262 at_N=277808 failed=0
+r=26 count=277783 refined=0 min_scaled_bound=52821603258173 at_N=277800 failed=0
+r=27 count=277782 refined=0 min_scaled_bound=63015129235441 at_N=277808 failed=0
+r=28 count=277781 refined=0 min_scaled_bound=73866458617744 at_N=277806 failed=0
+r=29 count=277780 refined=0 min_scaled_bound=85341973595448 at_N=277808 failed=0
+PASS. 7500410 balanced spiders above path, scale 1152921504606846976.

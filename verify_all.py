@@ -82,12 +82,25 @@ def check_magic():
               flush=True)
 
 
+def check_balanced():
+    folder = ROOT / "12-leaf-deletion"
+    cxx = os.environ.get("CXX", "c++")
+    print("\n[12-leaf-deletion/verify_balanced.cpp]", flush=True)
+    with tempfile.TemporaryDirectory(prefix="balanced-") as tmp:
+        binary = Path(tmp) / "verify_balanced"
+        subprocess.run([cxx, "-std=c++17", "-O3", str(folder / "verify_balanced.cpp"),
+                        "-o", str(binary)], check=True)
+        result = subprocess.check_output([str(binary)], text=True)
+        check_output(result, "12-leaf-deletion/balanced.txt")
+        print(result.splitlines()[-1], flush=True)
+
+
 def main():
     if sys.version_info < (3, 10):
         raise SystemExit("Use Python 3.10 or later.")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cpp", action="store_true",
-                        help="Run the C++17 slab and magic-square checks.")
+                        help="Run the C++17 slab, magic-square and balanced-spider checks.")
     parser.add_argument("--extended", action="store_true",
                         help="Also run the C++17 enumerations and larger graph and game checks.")
     args = parser.parse_args()
@@ -96,6 +109,7 @@ def main():
     if args.cpp:
         check_cubes()
         check_magic()
+        check_balanced()
         return
     run("01-penney/verify_rotation.py")
     run("01-penney/audit_rotation.py")
@@ -131,6 +145,7 @@ def main():
     if args.extended:
         check_cubes()
         check_magic()
+        check_balanced()
         run("07-subtraction/verify.py", "60", record="07-subtraction/verification-60.txt")
         run("07-subtraction/verify_rigidity.py", "128", record="07-subtraction/rigidity-128.txt")
         run("07-subtraction/verify_prefix.py", "48", record="07-subtraction/prefix-48.txt")

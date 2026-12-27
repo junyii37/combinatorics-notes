@@ -9,11 +9,11 @@ At each step of [Evan Drake's question](https://mathoverflow.net/questions/51987
 | $T$ | 1070412339815481462 | 1070412339815481463 |
 | Path $`P_{N+1}`$ | 1070415758997161585 | 1070415758997161586 |
 
-In particular $`C(P_{N+1})-C(T)>3.419\times 10^{-9}`$. Shortening any nonempty set of arms by one edge each reverses this comparison with the corresponding path. The [integer certificate](verify.py) checks all 16 such cases up to symmetry, as well as $T$. This is a local comparison. It establishes neither monotonicity in arm length nor global minimality.
+In particular $`C(P_{N+1})-C(T)>3.419\times 10^{-9}`$. Shortening any nonempty set of arms by one edge each reverses this comparison with the corresponding path. The [integer certificate](verify.py) checks all 16 such cases up to symmetry, as well as $T$. A [separate certificate](balanced.md) proves minimality within the balanced-spider family. The minimum over arbitrary trees remains open here.
 
 The [independent polynomial quadrature check](window.md) covers 32 consecutive sizes. Extending just one arm by one edge **also** reverses the sign, so testing successive balanced spiders by binary search would be unsafe.
 
-A [lower bound using the hub and the mean depth](hubs.md) excludes every balanced spider with at least 30 arms and fewer than 277,808 edges. A spider is balanced when its arm lengths differ by at most one.
+A [lower bound using the hub and the mean depth](hubs.md) excludes every balanced spider with at least 30 arms and at most 277,808 edges. A spider is balanced when its arm lengths differ by at most one.
 
 ![Collision differences from the path at 32 consecutive edge counts. Only 277,808 and 277,823 have a negative difference.](window.svg)
 
