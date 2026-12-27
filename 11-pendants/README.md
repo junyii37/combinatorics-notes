@@ -1,6 +1,10 @@
 # Log-concavity of pendant extensions
 
-**New research drafts for independent review.** For a hypergraph with a log-concave strong independence sequence, the extended sequence is strictly log-concave at every interior index. Use the same list of pendant edge sizes at each vertex. The numerical theorem assumes positive coefficients through the degree, ordinary log-concavity, the deletion inequalities $(j+1)p_{j+1}\le(n-j)p_j$ and positive real weights with $\prod_i a_i\ge1$. The deletion inequalities hold automatically for a strong independence sequence.
+Start with a nonempty finite hypergraph whose strong independence sequence is log-concave. At every vertex attach the same nonempty list of pendant edges. Each new edge contains the old vertex and at least one new vertex private to that edge. The resulting sequence is strictly log-concave at every interior index.
+
+From the repository root, `python3 -B verify_all.py --extended --topic 11` runs the [certificate](verify_ordinary.py) and [independent audit](audit_ordinary.py) for the [main paper](mixed-ordinary.pdf) along with the other checks in this directory.
+
+**Numerical hypotheses.** The numerical theorem assumes positive coefficients through the degree, ordinary log-concavity, the deletion inequalities $(j+1)p_{j+1}\le(n-j)p_j$ and positive real weights with $\prod_i a_i\ge1$. The deletion inequalities hold automatically for a strong independence sequence.
 
 **What the weight condition permits.** [Corollary 3 and its examples](mixed-ordinary.pdf#page=2) give a stronger sufficient condition. With $B(t)=\prod_i(1+a_i t)$ put
 
@@ -91,4 +95,4 @@ python3 -B verify_lc.py
 python3 -B verify.py
 ```
 
-The repository's `python3 verify_all.py` compares each run with its recorded output. The finite certificate in Section 7.3 checks 6,820,620 positive prefix sums for 20,220 coefficient positions. The general results rely on the proofs in the paper. This manuscript awaits independent human review.
+The default Python suite compares these four runs with their recorded outputs. The finite certificate in Section 7.3 checks 6,820,620 positive prefix sums for 20,220 coefficient positions. The general results rely on the proofs in the paper. This manuscript awaits independent human review.
