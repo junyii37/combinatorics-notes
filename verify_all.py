@@ -82,6 +82,20 @@ def check_magic():
               flush=True)
 
 
+def check_subsets():
+    """Enumerate the candidate move sets in the subtraction-game certificate."""
+    source = ROOT / "07-subtraction" / "verify_subsets.cpp"
+    cxx = os.environ.get("CXX", "c++")
+    print("\n[07-subtraction/verify_subsets.cpp]", flush=True)
+    with tempfile.TemporaryDirectory(prefix="subtraction-") as tmp:
+        binary = Path(tmp) / "verify_subsets"
+        subprocess.run([cxx, "-std=c++17", "-O3", str(source), "-o", str(binary)],
+                       check=True)
+        result = subprocess.check_output([str(binary)], text=True)
+        check_output(result, "07-subtraction/subsets.txt")
+        print(result.strip(), flush=True)
+
+
 def check_balanced():
     folder = ROOT / "12-leaf-deletion"
     cxx = os.environ.get("CXX", "c++")
@@ -187,7 +201,7 @@ def main():
         raise SystemExit("Use Python 3.10 or later.")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cpp", action="store_true",
-                        help="Run the C++17 slab, magic-square and balanced-spider checks.")
+                        help="Run the C++17 slab, subtraction, magic-square and balanced-spider checks.")
     parser.add_argument("--extended", action="store_true",
                         help="Also run the C++17 enumerations and larger graph, entropy, leaf deletion and game checks.")
     parser.add_argument("--entropy-exact", action="store_true",
@@ -207,6 +221,7 @@ def main():
         return
     if args.cpp:
         check_cubes()
+        check_subsets()
         check_magic()
         check_balanced()
         return
@@ -243,6 +258,7 @@ def main():
     print("\nPASS. Python checks completed for all thirteen topics.", flush=True)
     if args.extended:
         check_cubes()
+        check_subsets()
         check_magic()
         check_balanced()
         run("07-subtraction/verify.py", "60", record="07-subtraction/verification-60.txt")
