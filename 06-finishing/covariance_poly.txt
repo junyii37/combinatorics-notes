@@ -1,0 +1,6 @@
+2101 polynomials, maximum degree 199
+depth 0  intervals 1639
+depth 1  intervals 899
+depth 2  intervals 40
+depth 3  intervals 20
+PASS. Bound 29/50 for every positive z.

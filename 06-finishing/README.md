@@ -56,6 +56,14 @@ diff -u covariance.txt covariance.run
 
 [Component log](check_siblings.txt) · [Two-segment log](nonstar.txt) · [Covariance log](covariance.txt)
 
+## Alternate proof and independent checks
+
+* [A proof without graph enumeration](no_enumeration.md) treats the four-cycle by hand, then uses stronger estimates on graphs of order at least five. Its two integer checks require [598 boxes](nonstar_tight.txt) and [1,081 polynomials](covariance_small.txt).
+* [A polynomial certificate](covariance_poly.md) independently proves the scalar bound $29/50$ above. Bernstein subdivision checks all positive times, including the unbounded tail.
+* [Fixed excursion counts](excursions.md) test the probabilistic comparisons directly on 36 base graphs. They give 34,040 tests of the endpoint comparison and 180 tests of the two-copy bound.
+
+The reproduction commands for each variant are in its linked note. All are included in the repository's extended run.
+
 ## Other checks and earlier results
 
 The [direct reconstruction algorithm](note.md) handles a tree promised as input. The [clock check](verify_clocks.py) compares the integral identities with 296 full finishing matrices. The [absolute bound](clocks.md), [cycle exclusion](cycles.md), [dense component bound](dense.md) and [order-ten enumeration](certificate.md) give additional routes to partial results. Their larger checks are optional for the theorem above.

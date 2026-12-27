@@ -1,0 +1,2 @@
+36 graphs, 39635 ordered discovery lists
+34040 endpoint tests, 180 two-copy tests

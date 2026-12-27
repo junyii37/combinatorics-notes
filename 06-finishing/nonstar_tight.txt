@@ -1,0 +1,4 @@
+d=2  130 boxes  207424 cells  finest 1/128
+d=3  211 boxes  904960 cells  finest 1/512
+d=4  100 boxes  140224 cells  finest 1/128
+d=5+  157 boxes  490112 cells  finest 1/512

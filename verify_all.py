@@ -157,6 +157,8 @@ def main():
             run(f"11-pendants/{check}.py", record=f"11-pendants/{record}.txt")
         run("06-finishing/verify_covariance.py", record="06-finishing/covariance.txt")
         run("06-finishing/verify_nonstar.py", record="06-finishing/nonstar.txt")
+        for name in ("covariance_poly", "covariance_small", "nonstar_tight", "excursions"):
+            run(f"06-finishing/verify_{name}.py", record=f"06-finishing/{name}.txt")
         run("06-finishing/verify_clocks.py", record="06-finishing/clocks.txt")
         run("06-finishing/verify_cuts.py", "--max-n", "6",
             record="06-finishing/verification_long.txt")
