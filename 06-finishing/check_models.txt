@@ -1,0 +1,5 @@
+Graph interpolation, killed mean and reversal 45 examples
+One-state gamma quotas versus independent expansion 124 examples
+Two-state one-proposal mean versus resolvent 18 starts
+Mark removal with transition retained 162 comparisons
+PASS

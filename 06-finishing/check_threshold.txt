@@ -1,0 +1,3 @@
+Critical exponent bracket 1.28837950 < s* < 1.28837951.
+Scalar test 4525 terminal boxes, maximum depth 10
+PASS

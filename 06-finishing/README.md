@@ -26,6 +26,32 @@ python3 -ESB verify_fine.py | diff -u fine-collision.txt -
 SOURCE_DATE_EPOCH=1798297200 latexmk -pdf collision.tex fine-collision.tex
 ~~~
 
+### All real powers above one
+
+[Research draft (43 pages)](real-powers.pdf) · [LaTeX](real-powers.tex) · [Proof](real-powers.md) · [Threshold](real-powers.md#15-the-exact-transition) · [Integer correction](real-powers.md#18-integer-lengths-and-random-time-requirements)
+
+Let $D_s=n-\sum_{x,z}P_{xz}^s$. For every fixed $s>1$,
+$$
+ \min_G D_s(G)\sim 2\sqrt{\frac{sI_s}{s+1}}\sqrt{\log n}.
+$$
+The [finite minimum](real-powers.md#1-a-finite-optimization) defining $I_s$ uses independent exponential arrivals competing with a deadline of one. Its value equals $s$ precisely for $s\ge s_*$, where
+$$
+ \sup_{t>0}(t+e^{-t})e^{-(s_*-1)t}=s_*,
+ \qquad 1.28837950<s_*<1.28837951.
+$$
+Below this threshold a clique with a single pendant path misses the leading constant. At $s=1.1$ even one extra vertex is insufficient. At $s=s_*$ the first correction selects one extra vertex, and [Theorem 5](real-powers.md#24-integer-rounding-at-the-transition) gives a shift between $0.29286$ and $0.29287$ in the length used for rounding. For every fixed $s>1$, [Theorem 3](real-powers.md#18-integer-lengths-and-random-time-requirements) estimates the minimum to error $O_s(n^{-\min(1,s-1)/100})$ by using a random deadline. [Theorem 6](real-powers.md#26-the-limiting-entropy-problem) describes the limit as $s$ decreases to one after the limit in graph order.
+
+The six scripts below need only the Python standard library. The first four certify scalar inequalities used in the proofs. The other two compare identities against exact small examples, including 45 graphs, 248 checks of the random deadline and 2,325 checks of integer interpolation.
+
+~~~sh
+set -e -o pipefail
+for name in check_powers check_one_state check_threshold expand_threshold check_models check_rounding
+do
+    python3 -ESB "$name.py" | diff -u "$name.txt" -
+done
+SOURCE_DATE_EPOCH=1798297200 latexmk -pdf real-powers.tex
+~~~
+
 ## One probability from two walks
 
 [Research draft (6 pages)](finite.pdf) · [LaTeX](finite.tex) · [Proof and algorithm](finite.md) · [All connected graphs through order ten](finite.txt) · [Rational cross-check](finite-rational.txt) · [Three noncut vertices](three.txt)

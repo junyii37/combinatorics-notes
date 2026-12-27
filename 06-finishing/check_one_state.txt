@@ -1,0 +1,12 @@
+First four groups, mean below 2.1248.
+Winning mass upper bounds for groups 1 to 3 3259/100000 93/50000 241/1000000
+Infinite example, mean below 17/8 and entropy below 391/100.
+gamma through 1/200 intervals 83 depth 11
+gamma through 1/100 intervals 57 depth 10
+gamma through 1/50 intervals 57 depth 10
+gamma through 1/25 intervals 54 depth 9
+gamma through 3/40 intervals 55 depth 9
+gamma through 1/8 intervals 47 depth 8
+gamma through 9/50 intervals 30 depth 7
+gamma through 27/125 intervals 16 depth 6
+PASS

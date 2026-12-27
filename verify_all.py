@@ -258,6 +258,9 @@ def main():
         check_finishing_finite(full=args.finishing_ten)
         run("06-finishing/verify_collision.py", record="06-finishing/collision.txt")
         run("06-finishing/verify_fine.py", record="06-finishing/fine-collision.txt")
+        for name in ("check_powers", "check_one_state", "check_threshold",
+                     "expand_threshold", "check_models", "check_rounding"):
+            run(f"06-finishing/{name}.py", record=f"06-finishing/{name}.txt")
         run("06-finishing/verify_recovery.py", record="06-finishing/recovery.txt")
         run("06-finishing/verify_dense_recovery.py", record="06-finishing/dense-recovery.txt")
         run("06-finishing/check_nonregular.py", record="06-finishing/check_nonregular.txt")

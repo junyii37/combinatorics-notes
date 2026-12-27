@@ -1,0 +1,6 @@
+Product formula versus first-step recursion 248 examples
+Quadratic integer interpolation 2325 examples
+At transition 1.529570 < b* < 1.529572 and 0.036756 < r* < 0.036757.
+Center shift between 0.29286 and 0.29287.
+Rounding coefficient between 0.24077 and 0.24078.
+PASS
