@@ -18,15 +18,15 @@ Thirteen problems in combinatorics and probability. Each entry links to a proof 
 | --- | --- |
 | [01 · Permutation Penney games](01-penney/rotation.md) | Conditional on the game ending at draw $n>k\ge3$, the right rotation wins with probability at least $1/2+1174/(11127(k+1))$. This bound is sharp. |
 | [02 · Pairwise unions](02-set-unions/mo487716-en.md) | Under Wiesner's hypotheses the minimum number of distinct unions is $3^{2/3}h^2/2+O(h^{5/3})$. |
-| [03 · Chessboard visibility](03-chess/README.md) | Seven illustrated boards, including a proof that the $(3,5)$ queen configuration needs 16 pieces. |
+| [03 · Chessboard visibility](03-chess/README.md) | Seven constructions and three impossibility proofs. The $(3,5)$ queen configuration needs exactly 16 pieces. |
 | [04 · Slab tilings](04-cubes/cycles.md) | Through ten slabs the only possible pairs of slab count and cube side are $(1,1)$ and $(3,6)$. |
 | [05 · Bernoulli entropy](05-entropy/README.md) | Concavity for a common probability and Hessian tests for separate probabilities. |
-| [06 · Finishing matrices](06-finishing/README.md) | Graph reconstruction, collision probabilities, entropy and the laws of late discoveries. |
+| [06 · Finishing matrices](06-finishing/README.md) | Graph reconstruction, collision probabilities, entropy and the laws of late discoveries. Includes an [exact inverse for small inputs](06-finishing/exact.md). |
 | [07 · Subtraction games](07-subtraction/README.md) | Five is the sharp upper bound on the size of an inclusion-minimal move set for a three-move game. |
 | [08 · Harmonic gradients](08-gradients/README.md) | A disk map on $2m+6$ vertices has $m$ disjoint interior edges with equal oriented gradients for every boundary assignment. |
-| [09 · Nonattacking teams](09-chess-teams/note.md) | Four bishop teams can place at most $\lfloor n^2/6\rfloor$ pieces each, and this bound is attained. |
+| [09 · Nonattacking teams](09-chess-teams/note.md) | The maximum common team size is $\lfloor n^2/6\rfloor$ for four bishop teams on an $n\times n$ board and three for five knight teams on a $5\times5$ board. |
 | [10 · Magic squares and Sidon sets](10-magic/note.md) | The order-ten search finds 208,606 admissible lines and excludes ten restricted cases. The unrestricted case remains open here. |
-| [11 · Pendant hyperedges](11-pendants/README.md) | Attaching the same list of pendant edge sizes at each vertex makes a log-concave strong independence sequence strictly log-concave. |
+| [11 · Pendant hyperedges](11-pendants/README.md) | A log-concave strong independence sequence becomes strictly log-concave when every vertex gets the same nonempty list of pendant edges, each with at least one new private vertex. |
 | [12 · Uniform leaf deletion](12-leaf-deletion/README.md) | Sharp asymptotics for survivor distances, degree constraints and the [smallest balanced spider beating the path](12-leaf-deletion/balanced.md). |
 | [13 · Cones and coronas](13-corona/README.md) | An eight-vertex counterexample to a real-rootedness conjecture, with a [Lean proof](13-corona/Corona.lean). |
 
@@ -40,19 +40,28 @@ Run these commands from the repository root. The default suite needs only Python
 python3 -B verify_all.py
 ~~~
 
-The runner compares program output with the expected values stored alongside each proof. These checks cover the stated finite computations. The general arguments are in the papers.
+Use `--topic` with one or more numbers from the table to reproduce a specific result. For example, the first command checks the chessboards against the interactive atlas. The second runs the certificate and independent audit for the main pendant theorem.
+
+~~~sh
+python3 -B verify_all.py --topic 03
+python3 -B verify_all.py --extended --topic 11
+~~~
+
+The default suite samples all thirteen topics. The extended suite includes longer certificates. The runner checks assertions and compares recorded outputs line by line. The general arguments are in the papers.
 
 | Option | Coverage and requirements |
 | --- | --- |
-| `--cpp` | Slab tilings, magic squares and balanced spiders. Requires a C++17 compiler with unsigned 128-bit integers. |
-| `--extended` | Both standard suites and the larger enumerations and numerical certificates. |
-| `--entropy-exact` | The [multiplicity certificates](05-entropy/README.md#verifying-the-multiplicity-results). Requires GMP development files. |
+| `--cpp` | Slab tilings, subtraction-game subsets, magic squares and balanced spiders (04, 07, 10, 12). Requires C++17 with unsigned 128-bit integers. |
+| `--extended` | The Python and C++ suites plus larger enumerations and numerical certificates. The interval calculations require IEEE 754 binary64 with gradual underflow. |
+| `--entropy-exact` | The [multiplicity certificates](05-entropy/README.md#verifying-the-multiplicity-results). Requires C++17 and GMP C++ development files. |
 | `--finishing-ten` | Graph scores and symmetries through order ten, plus graphs with three noncut vertices through order 1,000. |
 
-For the full run with OpenMP, use the command below. Omit the environment variable for a serial build.
+Run either specialist option alone for just that check. With `--extended`, include the corresponding topic if using `--topic`. The command below runs the complete aggregate suite. Omit `OMP_NUM_THREADS=2` for a serial build of the order-ten enumerator.
 
 ~~~sh
 OMP_NUM_THREADS=2 python3 -B verify_all.py --extended --entropy-exact --finishing-ten
 ~~~
+
+The [verification workflow](.github/workflows/verify.yml) checks the standard suite, small-graph recovery and subtraction-game subsets on pushes that change code or data. A manual run or a matching push with `[verify-all]` in the head commit message also runs the extended and specialist checks in parallel. The [Lean proof](13-corona/README.md#lean), [optional Z3 tests](07-subtraction/README.md) and alternative Fibonacci checks using python-flint are separate.
 
 OpenAI Codex helped develop the arguments, write the notes and implement the checks.

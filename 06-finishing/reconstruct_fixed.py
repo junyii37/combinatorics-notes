@@ -3,7 +3,7 @@
 Read a JSON square array of exact rational probabilities, with fractions
 in strings, from standard input. Vertex numbers start at zero.
 With a cut and a small cut set, retry by linear programming if the
-one-inverse answer fails a necessary connectivity or flux test.
+one-inverse answer fails connectivity, flux or pair tests (exact.md).
 Pass --no-retry for the unfiltered rule, or --lp-only for the LP branch.
 This demonstration reuses exact simplex for small examples. The polynomial
 bit-cost theorem uses a polynomial-time rational linear programming solver.
@@ -15,6 +15,7 @@ import json
 import sys
 
 from reconstruct_conditioned import certified
+from reconstruct_exact import passes_pair_tests
 from reconstruct_diverging import add, cut_data, one_inverse, pair, system, update
 
 
@@ -154,7 +155,7 @@ def passes_flux_test(p, edges):
     for i, j in edges:
         adjacency[i].add(j)
         adjacency[j].add(i)
-    return certified(p, adjacency)
+    return certified(p, adjacency) and passes_pair_tests(p, adjacency)
 
 
 def reconstruct(p, lp_only=False, *, retry=True):
