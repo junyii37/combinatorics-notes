@@ -4,13 +4,13 @@
 
 ## Research manuscripts · 26–27 December 2026
 
-**[Pendant extensions with unequal sizes](11-pendants/mixed-ordinary.pdf)** · [Proof guide and checks](11-pendants/README.md) · [All-order determinant theorem](11-pendants/laurent-minors.pdf)
+**[Weighted pendant extensions](11-pendants/mixed-ordinary.pdf)** · [Proof guide and checks](11-pendants/README.md) · [All-order determinant theorem](11-pendants/laurent-minors.pdf)
 
-A log-concave strong independence sequence becomes strictly log-concave after attaching a common list of pendant edges of arbitrary sizes at every vertex. The numerical version includes a deletion bound. A rational certificate covers the continuous parameters. A [separate argument](11-pendants/mixed-lc.pdf) handles equal sizes without enumeration.
+A log-concave strong independence sequence becomes strictly log-concave after attaching a common list of pendant edges of arbitrary sizes at every vertex. The numerical theorem assumes a deletion bound and allows positive weights with geometric mean at least one. [Corollary 3](11-pendants/mixed-ordinary.pdf#page=2) covers additional lists with arbitrarily small product. A rational certificate covers the continuous parameters. A [separate argument](11-pendants/mixed-lc.pdf) handles equal sizes without enumeration.
 
 **[Finishing matrices and tree reconstruction](06-finishing/README.md)** · [Component certificate](06-finishing/certificate.md)
 
-A labelled tree with at most 21 leaves is determined among all connected simple graphs on the same labels. For larger trees a [new bound on added components](06-finishing/clocks.md) restricts each potential component to a finite range of orders, independent of the size of the tree. The unrestricted case remains open here. These manuscripts are research drafts for independent review. The new checks for topics 06 and 11 are documented in their respective directories.
+A labelled tree with at most 21 leaves is determined among all connected simple graphs on the same labels. For larger trees a [new bound on added components](06-finishing/clocks.md) restricts each potential component to a finite range of orders, independent of the size of the tree. The unrestricted case remains open here. These manuscripts are research drafts for independent review. The new checks for topics 06 and 11 are documented in their respective directories and included in the extended run.
 
 
 **[Minimal rules for three-move subtraction games](07-subtraction/subtraction.pdf)** · [LaTeX](07-subtraction/subtraction.tex) · [Proof guide and checks](07-subtraction/README.md)

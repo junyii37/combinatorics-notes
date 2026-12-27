@@ -1,11 +1,8 @@
-s=1: all eight boundary estimates verified.
-    b   empty    mean     var   omega    tail   total
-    3      17     379      40     353      71     860
-    4       3     101      22      80      12     218
-    5       2      65      21      39      10     137
-    6       2      59      16      21       7     105
-    7       0      56      10      19       8      93
-    8       0      63      17       8       9      97
-    9       0      66      19       4       9      98
- >=10       0      74      43       7      12     136
-PASS. All 1744 terminal boxes certified.
+    b   empty    mean  second   empty    tail   total
+    3      82    1020     762       1      75    1940
+    4      33     238     184       0      19     474
+    5      27     175     102       0      11     315
+    6      20     123      67       0      11     221
+    7      10      84      55       0      10     159
+  >=8       3     141      88       0      51     283
+PASS. All 3392 terminal boxes certified.

@@ -134,6 +134,9 @@ def main():
         run("07-subtraction/verify.py", "60", record="07-subtraction/verification-60.txt")
         run("07-subtraction/verify_rigidity.py", "128", record="07-subtraction/rigidity-128.txt")
         run("07-subtraction/verify_prefix.py", "48", record="07-subtraction/prefix-48.txt")
+        for check in ("verify_ordinary", "audit_ordinary", "verify_scale", "verify_laurent", "verify_minors"):
+            record = check.removeprefix("verify_")
+            run(f"11-pendants/{check}.py", record=f"11-pendants/{record}.txt")
         run("06-finishing/verify_clocks.py", record="06-finishing/clocks.txt")
         run("06-finishing/verify_cuts.py", "--max-n", "6",
             record="06-finishing/verification_long.txt")

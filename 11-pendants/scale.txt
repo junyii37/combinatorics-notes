@@ -1,0 +1,3 @@
+13 positive differences certify scale >= 109/100 for (1/25,1,16).
+24 equal-product pairs have opposite signs at index two.
+PASS  936 sampled log-concave inputs.

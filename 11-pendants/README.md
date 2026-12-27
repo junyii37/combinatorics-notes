@@ -1,10 +1,23 @@
 # Log-concavity of pendant extensions
 
-**New research drafts for independent review.** For a hypergraph with a log-concave strong independence sequence, the extended sequence is strictly log-concave at every interior index. Use the same list of pendant edge sizes at each vertex. The numerical theorem assumes positive coefficients through the degree, ordinary log-concavity, the deletion inequalities $(j+1)p_{j+1}\le(n-j)p_j$ and real weights $a_i\ge1$. The deletion inequalities hold automatically for a strong independence sequence.
+**New research drafts for independent review.** For a hypergraph with a log-concave strong independence sequence, the extended sequence is strictly log-concave at every interior index. Use the same list of pendant edge sizes at each vertex. The numerical theorem assumes positive coefficients through the degree, ordinary log-concavity, the deletion inequalities $(j+1)p_{j+1}\le(n-j)p_j$ and positive real weights with $\prod_i a_i\ge1$. The deletion inequalities hold automatically for a strong independence sequence.
+
+**What the weight condition permits.** [Corollary 3 and its examples](mixed-ordinary.pdf#page=2) give a stronger sufficient condition. With $B(t)=\prod_i(1+a_i t)$ put
+
+$$
+A_* = \inf_{t\ge0}\frac{B(t)^{2/b}}{b}
+\sum_{i=1}^b\frac{a_i}{(1+a_i t)^2}.
+$$
+
+The deletion inequalities can use $A_*(n-j)p_j$ on the right. This scale is at least the geometric mean, strictly larger when the list has three or more distinct weights. For example $(1/25,1,16)$ has product $16/25$ but scale at least $109/100$. For any fixed $b\ge3$ there are even lists with product tending to zero that preserve strictness under the original deletion inequalities. Equal weights with the same product can fail at index two, already for input $1+x$.
+
+[Exact example checks](verify_scale.py) · [Log](scale.txt). For the first example the code checks all coefficients of
+$[\sum_i a_i\prod_{j\ne i}(1+a_jt)^2]^b-(109b/100)^b B(t)^{2b-2}$
+are positive. The remaining checks compare inputs and outputs by direct integer arithmetic.
 
 | Manuscript | Proof and checks |
 |---|---|
-| [Unequal sizes](mixed-ordinary.pdf) · [Source](mixed-ordinary.tex) | The main computer-assisted proof includes both prerequisite arguments in its appendices. [Rational certificate](verify_ordinary.py) · [Log](ordinary.txt) · [Arithmetic and coverage audit](audit_ordinary.py) · [Log](audit_ordinary.txt) |
+| [Weighted pendant extensions](mixed-ordinary.pdf) · [Source](mixed-ordinary.tex) | The main computer-assisted proof includes both prerequisite arguments in its appendices. [Rational certificate](verify_ordinary.py) · [Log](ordinary.txt) · [Arithmetic and coverage audit](audit_ordinary.py) · [Log](audit_ordinary.txt) |
 | [Equal sizes and normalized inputs](mixed-lc.pdf) · [Source](mixed-lc.tex) | The proof for equal sizes works without enumeration. The binomially normalized hypothesis also gives a short proof for arbitrary weights at least one. [Examples](verify_laurent.py) · [Log](laurent.txt) |
 | [Minors of powers of a Laurent polynomial](laurent-minors.pdf) · [Source](laurent-minors.tex) | All minors are nonnegative, with strict positivity precisely when each selected diagonal entry is positive. [Checks](verify_minors.py) · [Log](minors.txt) |
 
@@ -17,6 +30,7 @@ for paper in mixed-ordinary mixed-lc laurent-minors; do
 done
 python3 -B verify_ordinary.py
 python3 -B audit_ordinary.py
+python3 -B verify_scale.py
 python3 -B verify_laurent.py
 python3 -B verify_minors.py
 ```
