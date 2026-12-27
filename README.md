@@ -12,9 +12,13 @@ For two independent runs of uniform leaf deletion, the minimum probability of co
 
 A log-concave strong independence sequence becomes strictly log-concave after attaching a common list of pendant edges of arbitrary sizes at every vertex. The numerical theorem assumes a deletion bound and allows positive weights with geometric mean at least one. [Corollary 3](11-pendants/mixed-ordinary.pdf#page=2) covers additional lists with arbitrarily small product. A rational certificate covers the continuous parameters. A [separate argument](11-pendants/mixed-lc.pdf) handles equal sizes without enumeration.
 
+**[Recognizing almost all graphs by last-visited probabilities](06-finishing/recovery.pdf)** · [LaTeX](06-finishing/recovery.tex) · [Probability estimates](06-finishing/mixing.md) · [Reconstruction](06-finishing/recovery.md)
+
+For almost every labelled graph, the probabilities of discovering each vertex last from each starting point determine the graph among **all connected simple graphs**. This also holds for sufficiently large dense noncomplete arc-transitive graphs. For these targets an inverse matrix and a threshold recover every edge even with entrywise errors $o(n^{-2})$.
+
 **[Finishing matrices and tree reconstruction](06-finishing/finishing.pdf)** · [LaTeX](06-finishing/finishing.tex) · [Proof guide and checks](06-finishing/README.md) · [Alternative proof](06-finishing/no_enumeration.md)
 
-A labelled tree is determined among **all connected simple graphs** by the distribution of the last new vertex of a random walk from each starting point. The proof covers all tree sizes. It uses [a covariance estimate](06-finishing/covariance.md) and [a calculus lemma](06-finishing/geometry.md) for stars. The case of two arbitrary non-tree graphs remains open here. These are computer-assisted research drafts for independent review. The extended run includes the new Python checks for topics 05, 06 and 11.
+A labelled tree is determined among **all connected simple graphs** by the distribution of the last new vertex of a random walk from each starting point. The proof covers all tree sizes. It uses [a covariance estimate](06-finishing/covariance.md) and [a calculus lemma](06-finishing/geometry.md) for stars. The full classification of pairs of non-tree graphs remains open here. These are computer-assisted research drafts for independent review. The extended run includes the new Python checks for topics 05, 06 and 11.
 
 **[Entropy increments for Fibonacci recurrences](05-entropy/entropy.pdf)** · [LaTeX](05-entropy/entropy.tex) · [Variable orders](05-entropy/chains.md) · [Initial values](05-entropy/chains-initial.md)
 

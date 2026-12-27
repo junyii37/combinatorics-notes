@@ -1,0 +1,12 @@
+graph           n     min edge      max nonedge   recovered
+C4              4     1.000000      1.000000      False
+K(3 x 2)        6     1.272727      0.625578      False
+K(2 x 3)        6     1.166667      0.405797      True
+K(4 x 2)        8     1.444444      0.457995      True
+K(2 x 4)        8     1.121827      0.333263      True
+K(3 x 3)        9     1.241900      0.333293      True
+K(5 x 2)       10     1.542143      0.373668      True
+C7 squared      7     1.311609      0.390477      True
+C8 squared      8     1.542551      0.362872      True
+C9 squared      9     1.777811      0.346859      True
+PASS. Exact occupation identities and all stated finite outcomes.

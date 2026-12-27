@@ -1,4 +1,16 @@
-# A tree is determined by its finishing matrix
+# Which graphs are determined by the finishing matrix?
+
+## Almost all graphs and dense symmetric graphs
+
+[Research draft (12 pages)](recovery.pdf) · [LaTeX](recovery.tex) · [Probability estimates](mixing.md) · [Proof of recovery](recovery.md)
+
+The matrix records the distribution of the last vertex discovered by a random walk for each starting vertex. Almost every labelled graph is determined by this matrix among all connected simple graphs. More generally this holds with probability tending to one in $G(n,p)$ when $np/(\log n)^{12}\to\infty$ and $p$ is bounded away from one. The same conclusion holds for all sufficiently large dense, connected, noncomplete arc-transitive graphs. These results concern [Philip Weiss's question](https://mathoverflow.net/questions/519774) and are drafts for independent review.
+
+* [Part I](mixing.md) estimates probabilities for one and two specified last discoveries. It bounds early coverage by tracking the conditional discovery rates on a sparse set of vertices.
+* [Part II](recovery.md) recovers the edges by inverting the matrix and testing a threshold. This tolerates an entrywise error $o(n^{-2})$ on the indicated targets. The uniqueness proof separately shows why an arbitrary graph with the exact same matrix must coincide with the target.
+* [Exact checks](verify_recovery.py) compare the occupation identities with inclusion-exclusion. They illustrate why the recovery rule needs a size qualification. Run `python3 -ESB verify_recovery.py` and compare the [recorded output](recovery.txt). Rebuild with `SOURCE_DATE_EPOCH=1798297200 latexmk -pdf recovery.tex`.
+
+## A tree is determined by its finishing matrix
 
 [Complete paper, 16 pages (PDF)](finishing.pdf) · [LaTeX source](finishing.tex) · [Reproduction](#reproduction)
 
