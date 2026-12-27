@@ -6,7 +6,7 @@ In [Drake's problem](https://mathoverflow.net/questions/519876), each deletion c
 
 ## Asymptotic results
 
-[Xiao Yichen](https://aixiv.online/abs/2612.10207) disproved path optimality and established matching order bounds in the balanced family. The [new argument](arbitrary.md) gives sharp leading constants for **all spiders**, with no restriction on the arm lengths. In particular
+[Xiao Yichen](https://aixiv.online/abs/2612.10207) disproved path optimality and proved that one tree can beat the path by a vanishing factor simultaneously over a range of short distances. That paper gives matching order bounds in the balanced family for both collisions and the simultaneous comparison. The [new argument](arbitrary.md) gives sharp leading constants for **all spiders**, with no restriction on the arm lengths. In particular
 $$
 \min_{T\ \mathrm{spider}}\Pr(X=Y)\sim 3^{1/3}\left(\frac{\log N}{N}\right)^{2/3}.
 $$

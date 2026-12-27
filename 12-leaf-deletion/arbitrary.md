@@ -216,7 +216,7 @@ where $P_d(s)=e^{-s}s^d/d!$ and $F_l(s)=\Pr(\operatorname{Pois}(s)\ge l)$. Indee
 
 ## 9. One spider for a whole range of distance thresholds
 
-The same constant gives a simultaneous version. For an integer $1\le K=o(\sqrt N)$ evaluate $A,B,L,R$ at $k=K$. Then
+[Xiao Yichen](https://aixiv.online/abs/2612.10207) proved a vanishing simultaneous ratio and determined its order in the balanced family. Here we give the leading constant over all spiders. For an integer $1\le K=o(\sqrt N)$ evaluate $A,B,L,R$ at $k=K$. Then
 $$
 \min_{T\ \mathrm{spider}}\ \max_{1\le k\le K}
 \frac{D_k(T)}{D_k(P_{N+1})}
