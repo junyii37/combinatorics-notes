@@ -1,0 +1,49 @@
+d=3
+k=0  tables=1  intervals=249  bound=560/1000
+k=1  tables=2  intervals=386  bound=120/1000
+k=2  tables=4  intervals=163  bound=40/1000
+k=3  tables=8  intervals=70  bound=20/1000
+k=4  tables=16  intervals=44  bound=10/1000
+k=5  tables=32  intervals=32  bound=5/1000
+d=4
+k=0  tables=1  intervals=135  bound=560/1000
+k=1  tables=2  intervals=97  bound=120/1000
+k=2  tables=4  intervals=43  bound=40/1000
+k=3  tables=8  intervals=27  bound=20/1000
+k=4  tables=16  intervals=22  bound=10/1000
+k=5  tables=32  intervals=21  bound=5/1000
+d=5
+k=0  tables=1  intervals=83  bound=560/1000
+k=1  tables=2  intervals=41  bound=120/1000
+k=2  tables=4  intervals=24  bound=40/1000
+k=3  tables=8  intervals=21  bound=20/1000
+k=4  tables=16  intervals=18  bound=10/1000
+k=5  tables=32  intervals=18  bound=5/1000
+d=6
+k=0  tables=1  intervals=52  bound=560/1000
+k=1  tables=2  intervals=26  bound=120/1000
+k=2  tables=4  intervals=21  bound=40/1000
+k=3  tables=8  intervals=18  bound=20/1000
+k=4  tables=16  intervals=18  bound=10/1000
+k=5  tables=32  intervals=17  bound=5/1000
+d=7
+k=0  tables=1  intervals=41  bound=560/1000
+k=1  tables=2  intervals=22  bound=120/1000
+k=2  tables=4  intervals=18  bound=40/1000
+k=3  tables=8  intervals=17  bound=20/1000
+k=4  tables=16  intervals=17  bound=10/1000
+k=5  tables=32  intervals=16  bound=5/1000
+d=8
+k=0  tables=1  intervals=31  bound=560/1000
+k=1  tables=2  intervals=20  bound=120/1000
+k=2  tables=4  intervals=18  bound=40/1000
+k=3  tables=8  intervals=17  bound=20/1000
+k=4  tables=16  intervals=16  bound=10/1000
+k=5  tables=32  intervals=16  bound=5/1000
+d=9
+k=0  tables=1  intervals=26  bound=560/1000
+k=1  tables=2  intervals=18  bound=120/1000
+k=2  tables=4  intervals=17  bound=40/1000
+k=3  tables=8  intervals=16  bound=20/1000
+k=4  tables=16  intervals=16  bound=10/1000
+k=5  tables=32  intervals=16  bound=5/1000

@@ -18,6 +18,8 @@ A reduced relation is an equality between sums of two disjoint nonempty sublists
 
 [Neunhäuserer's original question](https://mathoverflow.net/questions/514729) concerns concavity along the diagonal. It remains open here in general. The five-weight counterexample above varies two probabilities in opposite directions.
 
+* [The Fibonacci-like recursion](fibonacci-initial.md) in [Neunhäuserer's question](https://mathoverflow.net/questions/514729) has strictly concave entropy for every length and every second term. This includes [the Fibonacci graph](https://arxiv.org/pdf/2609.05546#page=2). The [base argument](fibonacci.md) gives strict concavity of the golden-ratio entropy rate. [A common bound](fib_sharp.md) has sharp constant term.
+* [Higher orders](multinacci.md) include all multinacci entropy rates. For orders ten and above the argument there is analytic.
 * [Two blocks of arbitrary size](two-blocks.md) give strictly negative curvature for $n$ unit weights and $m$ copies of $n$, for every $n\ge2$ and $m\ge1$.
 * [Adding repeated large weights](large-block.md) preserves concavity and makes it strict. After normalizing the initial $n$ weights to have maximum one, any number of copies of $W\ge 2+\sqrt{6n\log n}$ suffices. For a binomial base the threshold can be lowered to $2+\sqrt{4n\log(2n)}$.
 * [All positive real weights through dimension six](note.md) satisfy the stronger curvature inequality $-p(1-p)H''(p)>1$ for $n\ge2$ in this range.
@@ -36,9 +38,15 @@ python3 -B verify_relations.py > relations.run
 diff -u relations.txt relations.run
 python3 -B verify_blocks.py > blocks.run
 diff -u blocks.txt blocks.run
+python3 -B verify_fib_integer.py > fib_integer.run
+diff -u fib_integer.txt fib_integer.run
+python3 -B verify_multinacci_integer.py > multinacci_integer.run
+diff -u multinacci_integer.txt multinacci_integer.run
+python3 -B fib_check_tables.py
+python3 -B fib_derivative_check.py
 python3 -B verify.py > verification.run
 diff -u verification.txt verification.run
 python3 -B check_sparse.py
 ~~~
 
-[Counterexample computation](verify_distinct.py) · [Example checks](verify_relations.py) · [Common-parameter verifier](verify.py)
+[Integer certificate](fib-integer.md) · [Counterexample computation](verify_distinct.py) · [Example checks](verify_relations.py) · [Common-parameter verifier](verify.py)

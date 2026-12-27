@@ -1,0 +1,54 @@
+s=3  j=2
+k=1  tables=2  intervals=711  bound=192/1000
+k=2  tables=4  intervals=668  bound=58/1000
+k=3  tables=8  intervals=294  bound=35/1000
+k=4  tables=16  intervals=329  bound=12/1000
+k=5  tables=32  intervals=265  bound=5/1000
+k=6  tables=64  intervals=192  bound=3/1000
+k=7  tables=128  intervals=116  bound=2/1000
+k=8  tables=256  intervals=106  bound=1/1000
+s=2  j=1
+k=1  tables=2  intervals=334  bound=250/1000
+k=2  tables=4  intervals=262  bound=130/1000
+k=3  tables=8  intervals=175  bound=80/1000
+k=4  tables=16  intervals=141  bound=50/1000
+k=5  tables=32  intervals=96  bound=35/1000
+k=6  tables=64  intervals=86  bound=25/1000
+k=7  tables=128  intervals=81  bound=15/1000
+k=8  tables=256  intervals=74  bound=10/1000
+s=3  j=1
+k=1  tables=2  intervals=80  bound=250/1000
+k=2  tables=4  intervals=126  bound=130/1000
+k=3  tables=8  intervals=115  bound=80/1000
+k=4  tables=16  intervals=101  bound=50/1000
+k=5  tables=32  intervals=86  bound=35/1000
+k=6  tables=64  intervals=71  bound=25/1000
+k=7  tables=128  intervals=67  bound=15/1000
+k=8  tables=256  intervals=65  bound=10/1000
+s=4  j=2
+k=1  tables=2  intervals=80  bound=250/1000
+k=2  tables=4  intervals=104  bound=130/1000
+k=3  tables=8  intervals=93  bound=80/1000
+k=4  tables=16  intervals=83  bound=50/1000
+k=5  tables=32  intervals=70  bound=35/1000
+k=6  tables=64  intervals=65  bound=25/1000
+k=7  tables=128  intervals=63  bound=15/1000
+k=8  tables=256  intervals=61  bound=10/1000
+s=5  j=2
+k=1  tables=2  intervals=54  bound=250/1000
+k=2  tables=4  intervals=80  bound=130/1000
+k=3  tables=8  intervals=74  bound=80/1000
+k=4  tables=16  intervals=70  bound=50/1000
+k=5  tables=32  intervals=66  bound=35/1000
+k=6  tables=64  intervals=63  bound=25/1000
+k=7  tables=128  intervals=61  bound=15/1000
+k=8  tables=256  intervals=58  bound=10/1000
+s=5  j=3
+k=1  tables=2  intervals=82  bound=250/1000
+k=2  tables=4  intervals=83  bound=130/1000
+k=3  tables=8  intervals=77  bound=80/1000
+k=4  tables=16  intervals=67  bound=50/1000
+k=5  tables=32  intervals=64  bound=35/1000
+k=6  tables=64  intervals=61  bound=25/1000
+k=7  tables=128  intervals=59  bound=15/1000
+k=8  tables=256  intervals=56  bound=10/1000

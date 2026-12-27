@@ -12,6 +12,10 @@ A log-concave strong independence sequence becomes strictly log-concave after at
 
 A labelled tree is determined among **all connected simple graphs** by the distribution of the last new vertex of a random walk from each starting point. The proof covers all tree sizes. It uses [a covariance estimate](06-finishing/covariance.md) and [a calculus lemma](06-finishing/geometry.md) for stars. The case of two arbitrary non-tree graphs remains open here. These are computer-assisted research drafts for independent review. The extended run includes the new Python checks for topics 05, 06 and 11.
 
+**[Fibonacci recurrences and entropy](05-entropy/fibonacci-initial.md)** · [Base proof](05-entropy/fibonacci.md) · [Integer checks](05-entropy/fib-integer.md)
+
+For $a_1=2$, $a_2>2$ and $a_{j+1}=a_j+a_{j-1}+1$, the entropy in [Neunhäuserer's question](https://mathoverflow.net/questions/514729) is strictly concave for every length. The entropy rate is strictly concave at the golden ratio and [all higher multinacci bases](05-entropy/multinacci.md). Two independent interval calculations certify the Fibonacci inequalities.
+
 **[Entropy with separate success probabilities](05-entropy/README.md)** · [One relation](05-entropy/heterogeneous.md) · [Overlapping relations](05-entropy/separated.md)
 
 For three distinct weights $u,v,u+v$ the entropy of the weighted sum has a negative definite Hessian in the open cube. This answers Case 2 of [Amir’s update](https://mathoverflow.net/a/515134). The [five-weight example](05-entropy/distinct.md) fails joint concavity. With one common probability, strict concavity holds for [two blocks of arbitrary size](05-entropy/two-blocks.md). [Adding a block of large weights](05-entropy/large-block.md) also preserves concavity under an explicit size condition. The unrestricted common-parameter problem remains open here.
