@@ -1,0 +1,11 @@
+Passage inequalities checked: 6576
+Grounded resistance identities checked: 105
+Two squares and r triangles
+n     r     n^8 mixed difference    divided by (log n)^2
+ 14    2          24.9507247450      3.582494
+ 20    4          19.9707319263      2.225297
+ 32    8          21.7787865274      1.813188
+ 56   16          28.3527568445      1.749797
+104   32          39.9794442358      1.853443
+200   64          57.0133576166      2.030957
+At n = 14 the grouped and direct first-hit answers agree exactly.

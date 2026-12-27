@@ -68,6 +68,20 @@ The demo uses a four-vertex clique with a leaf attached at vertex 0. Supply a sq
 
 This is an asymptotic guarantee. The [end-to-end test](verify_random_rule.py) recovers 331 of the 728 connected labelled graphs of order five with the default rule and 136 with the one-inverse option. A failed recovery does not establish ambiguity. The [other checker](verify_window_recovery.py) covers 1,602 conditional rates, Green identities and a local potential comparison. See [its output](window-recovery.txt). Neither check is used to prove the theorems.
 
+## Deterministic recovery with few missing neighbors
+
+[Research draft (16 pages)](small-complements.pdf) · [LaTeX](small-complements.tex) · [Proof](small-complements.md) · [Expansion checks](check_power.txt) · [Passage and resistance checks](check_regular.txt)
+
+Delete the edges of any nonempty simple graph $F$ from $K_n$. For every fixed $\gamma<1/2$, if $\Delta(F)\le n^\gamma$ the resulting graph is determined by its finishing matrix among all connected simple graphs for sufficiently large $n$. The proof covers [unequal degrees](small-complements.md#4-the-nonregular-case) and [regular complements](small-complements.md#5-additivity-and-the-components-of-a-regular-complement) with arbitrary components. The excluded empty $F$ gives the complete graph, which shares its matrix with the cycle.
+
+The [first test](check_power.py) checks the expansion and the neighborhood argument, and the [second](check_regular.py) checks the passage estimates, electrical identities and a mixed difference on graphs through order 200. The limiting proof is analytic.
+
+~~~sh
+python3 -ESB check_power.py | diff -u check_power.txt -
+python3 -ESB check_regular.py | diff -u check_regular.txt -
+SOURCE_DATE_EPOCH=1798297200 latexmk -pdf small-complements.tex
+~~~
+
 ## Random graphs up to the complete graph
 
 [Research draft (12 pages)](dense-recovery.pdf) · [LaTeX](dense-recovery.tex) · [Proof](dense-recovery.md) · [Exact checks](verify_dense_recovery.py) · [Results](dense-recovery.txt)

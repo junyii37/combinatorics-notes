@@ -36,6 +36,10 @@ $$
 $$
 The complete graph shares its matrix with the cycle. At $np=\log n+c$ the expression tends to $\exp(-e^{-c})$. [Two reconstruction rules](06-finishing/window-recovery.md#10-an-algorithm-that-does-not-use-the-edge-probability) work across these regimes without knowing $p$. The [second](06-finishing/window-recovery.md#11-a-reconstruction-rule-with-one-inverse) needs only one matrix inversion and $O(n^3)$ further arithmetic operations and comparisons. The error estimate is additive, so it gives no conditional guarantee when connectivity is rare. The proof also uses the [almost complete case](06-finishing/dense-recovery.pdf) and the two papers below. A [deterministic result](06-finishing/dense-recovery.md#9-nonregular-complements-of-subpolynomial-degree) covers every nonregular complement of subpolynomial maximum degree.
 
+**[Last discoveries and sparse complements](06-finishing/small-complements.pdf)** · [Proof](06-finishing/small-complements.md) · [Finite checks](06-finishing/small-complements.md#8-exact-checks)
+
+Deleting a nonempty graph of maximum degree at most $n^{1/2-\epsilon}$ from $K_n$ gives a graph determined by its finishing matrix, for each fixed $\epsilon>0$ and all sufficiently large $n$. The deleted edges may have arbitrary components and unequal degrees.
+
 **[Last discoveries determine sparse random graphs](06-finishing/sparse-recovery.pdf)** · [LaTeX](06-finishing/sparse-recovery.tex) · [Proof](06-finishing/sparse-recovery.md) · [Examples](06-finishing/sparse-recovery.txt)
 
 The distribution of the last vertex discovered by a simple random walk from each start determines a uniform random $d$-regular graph for every fixed $d\ge3$ with probability tending to one. The [same conclusion](06-finishing/sparse-recovery.md#10-random-graphs) holds in $G(n,p)$ when $np\ge(1+\epsilon)\log n$ and $p\le1-\epsilon$. Competing graphs can be arbitrary connected simple graphs.

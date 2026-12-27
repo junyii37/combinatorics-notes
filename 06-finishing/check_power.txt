@@ -1,0 +1,8 @@
+All labelled graphs on three through five vertices
+labelled graphs 1096
+residue coefficient tests 83504
+neighborhoods 1450
+separated 160
+Two cycles, a cycle and a path, or two cycles joined by a bridge
+neighborhoods 1736
+separated 406
