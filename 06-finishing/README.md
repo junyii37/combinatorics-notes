@@ -46,7 +46,9 @@ The proof uses [random walk bridges](all-diverging.md) and [decorated paths](dec
 
 ### Small inputs and limitations
 
-Run the following examples from this directory using the [matrix of a four-vertex clique with a leaf at 0](fixed-example.json). The first command disables the safeguard and returns the star centered at 0. The second command returns the input graph. The third uses only the linear programming branch. The [six-vertex example](six-example.json) shows a limitation of the safeguard itself. The default adds a spurious edge between vertices 1 and 2. The output passes the connectivity and flux tests, but its finishing probability from 0 to 1 is $322/6435$ instead of $11/105$. The LP branch recovers this particular graph. A wrong guess at a finite order does not show that two graphs have the same matrix.
+Run the examples below from this directory using the [matrix of a four-vertex clique with a leaf at 0](fixed-example.json). With retries disabled the inverse returns the star centered at 0. The default rule and the linear programming branch both return the input graph.
+
+The implementation supplements the checks in Section 10 of the paper with [two necessary conditions on pairs of vertices](exact.md#two-additional-tests-before-recomputing-the-matrix). In the [six-vertex example](six-example.json) the unfiltered guess adds edge $12$. Removing vertices 1 and 2 isolates vertex 5, in conflict with the positive flux of the guess. The default now retries and recovers the correct graph. For a guaranteed comparison on small inputs use the exhaustive search below.
 
 ~~~sh
 python3 -ESB reconstruct_fixed.py --no-retry < fixed-example.json
@@ -74,7 +76,7 @@ OMP_NUM_THREADS=2 python3 -B verify_all.py --finishing-ten
 
 [Method and example](exact.md) · [Inverse search](reconstruct_exact.py) · [Cross-check](verify_exact.py) · [Output](exact.txt)
 
-The exact search enumerates compatible neighborhoods and recomputes each surviving matrix by inclusion-exclusion with rational arithmetic. It returns the first match or, with `--all`, every labelled solution. The algorithm can be exponential. For the [six-vertex example](six-example.json), four candidates pass the preliminary tests. Exactly one survives the full comparison.
+The exact search enumerates compatible neighborhoods and recomputes each surviving matrix by inclusion-exclusion with rational arithmetic. It returns the first match or, with `--all`, every labelled solution. The algorithm can be exponential. For the [six-vertex example](six-example.json), the pair tests reduce four preliminary candidates to one. Exact recomputation confirms it.
 
 ~~~sh
 python3 -ESB reconstruct_exact.py --all < six-example.json
