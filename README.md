@@ -14,7 +14,7 @@ A log-concave strong independence sequence becomes strictly log-concave after at
 
 **[How often can two walks finish together?](06-finishing/collision.pdf)** · [Proof](06-finishing/collision.md) · [Exact checks](06-finishing/verify_collision.py) · [More walks and prediction](06-finishing/collision.md#9-more-walks-and-two-prediction-problems)
 
-For walks from the same uniform start, the smallest possible probability of different last vertices on a connected $n$-vertex graph is asymptotic to $(4/\sqrt3)\sqrt{\log n}/n$. Attaching a path to a clique attains the leading term. Every sequence attaining it must contain a [pendant path](06-finishing/collision.md#8-a-pendant-path-is-necessary) of length asymptotic to $\sqrt{3\log n}$.
+For walks from the same uniform start, the smallest possible probability of different last vertices on a connected $n$-vertex graph is asymptotic to $(4/\sqrt3)\sqrt{\log n}/n$. Attaching a path to a clique attains the leading term. Every sequence attaining it must contain a [pendant path](06-finishing/collision.md#8-a-pendant-path-is-necessary) of length asymptotic to $\sqrt{3\log n}$. The [refinement](06-finishing/fine-collision.pdf) gives the next term $1/(2n)$, an explicit integer correction and a [two-integer restriction](06-finishing/fine-collision.md#1-integer-lengths-and-the-first-correction) on the path length in every exact maximizer for sufficiently large $n$.
 
 **[A single probability for small connected graphs](06-finishing/finite.pdf)** · [Proof](06-finishing/finite.md) · [Full enumeration](06-finishing/finite.txt) · [Three noncut vertices](06-finishing/three.txt)
 

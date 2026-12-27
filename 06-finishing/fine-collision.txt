@@ -1,0 +1,19 @@
+loss compared with all matrix entries 330
+quadratic chord identities 9900
+integer minimizers checked against exhaustive length search 1000
+adjacent tie in the formula for lengths 2 and 3 at order 4
+first order preferring 3 over 2 in the formula 5
+first order preferring 4 over 3 in the formula 33
+first order preferring 5 over 4 in the formula 480
+first order preferring 6 over 5 in the formula 13442
+first order preferring 7 over 6 in the formula 733892
+log2(n) length integer_minimum clique_path_loss
+64 12 15.97588365 15.97588365
+128 16 22.31875685 22.31875685
+256 23 31.30633860 31.30633860
+512 33 44.03849932 44.03849932
+1024 46 62.04825776 62.04825776
+2048 65 87.52746589 87.52746589
+4096 92 123.56430581 123.56430581
+8192 131 174.53189189 174.53189189
+PASS

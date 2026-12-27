@@ -254,6 +254,7 @@ def main():
             run(f"11-pendants/{check}.py", record=f"11-pendants/{record}.txt")
         check_finishing_finite(full=args.finishing_ten)
         run("06-finishing/verify_collision.py", record="06-finishing/collision.txt")
+        run("06-finishing/verify_fine.py", record="06-finishing/fine-collision.txt")
         run("06-finishing/verify_recovery.py", record="06-finishing/recovery.txt")
         run("06-finishing/verify_dense_recovery.py", record="06-finishing/dense-recovery.txt")
         run("06-finishing/check_nonregular.py", record="06-finishing/check_nonregular.txt")

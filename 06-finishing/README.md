@@ -8,13 +8,22 @@ Start two walks independently at the same uniform vertex. Let $h$ be the probabi
 $$
  \min_G (1-h(G))=\left(\frac4{\sqrt3}+o(1)\right)\frac{\sqrt{\log n}}n.
 $$
-A complete graph with a path of about $\sqrt{3\log n}$ edges attached to one vertex attains this leading term. [Theorem 2](collision.md#8-a-pendant-path-is-necessary) shows that every sequence attaining the same leading term contains a pendant path of asymptotically this length. The proof leaves open the exact maximizing graph at large finite orders.
+A complete graph with a path of about $\sqrt{3\log n}$ edges attached to one vertex attains this leading term. [Theorem 2](collision.md#8-a-pendant-path-is-necessary) shows that every sequence attaining the same leading term contains a pendant path of asymptotically this length.
+
+[The refinement (8 pages)](fine-collision.pdf) · [LaTeX](fine-collision.tex) · [Proof](fine-collision.md) · [Rational checks](verify_fine.py) · [Results](fine-collision.txt)
+
+Writing $H_n=\sum_{j=1}^n1/j$, we obtain the integer comparison
+$$
+ \min_G n(1-h(G))=\min_{k\in\mathbb Z_{\ge1}}\left(\frac{2k}3+\frac12+\frac{2H_n-1/6}k\right)+O(n^{-1/100}).
+$$
+For sufficiently large $n$, each maximizer has a pendant path from its most likely last discovery to the first branch point. Its length is a floor or ceiling of $\sqrt{3H_n-1/4}$. This leaves open which graph is exactly extremal at each large finite order.
 
 For $s\ge2$ independent walks from a common uniform start, [Theorem 3](collision.md#9-more-walks-and-two-prediction-problems) gives the constant $2s/\sqrt{s+1}$ and the necessary length $\sqrt{(s+1)\log n}$ to first order. It also gives the sharp prediction error for guessing the last vertex, both with and without the starting label. [Section 10](collision.md#10-an-exact-formula-on-the-construction) gives a product formula on the construction.
 
 ~~~sh
 python3 -ESB verify_collision.py | diff -u collision.txt -
-SOURCE_DATE_EPOCH=1798297200 latexmk -pdf collision.tex
+python3 -ESB verify_fine.py | diff -u fine-collision.txt -
+SOURCE_DATE_EPOCH=1798297200 latexmk -pdf collision.tex fine-collision.tex
 ~~~
 
 ## One probability from two walks
