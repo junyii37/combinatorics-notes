@@ -108,7 +108,7 @@ $$
 $$
 where $p_e$ is the mass on either side. The depth estimates just proved give $\mathbb E J_4=O(1)$ using descendant masses for $p_e$. Hence $\mathbb E\Psi_k(J_4)\le(2A/3)\mathbb E J_4=O(k)$, so (40) gives both assertions. By (2) and Section 9 the resulting probability is $o(D_k(P_{n+1}))$. Here the tree can depend on the threshold.
 
-The lower bound (46) assumes (39). We have not proved a matching lower bound for all bounded-degree trees.
+The lower bound (46) assumes (39). The [subsequent all-tree argument](degree-distance.md) gives the matching lower bound for every tree with the stated degree bound and treats each short-distance threshold.
 
 ## 21. One subcubic tree for a growing range of thresholds
 

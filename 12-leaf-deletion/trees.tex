@@ -1,0 +1,1038 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+% Preserve large delimiters in copied text and PDF indexing.
+\ifdefined\pdfglyphtounicode
+  \pdfglyphtounicode{parenleftbig}{0028}
+  \pdfglyphtounicode{parenrightbig}{0029}
+  \pdfglyphtounicode{parenleftbigg}{0028}
+  \pdfglyphtounicode{parenrightbigg}{0029}
+  \pdfglyphtounicode{braceleftbigg}{007B}
+  \pdfglyphtounicode{bracerightbigg}{007D}
+\fi
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[sc]{mathpazo}
+\IfFileExists{t1lmtt.fd}{\renewcommand{\ttdefault}{lmtt}}{}
+\usepackage[left=27mm,right=27mm,top=27mm,bottom=26mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage{microtype,booktabs,xcolor,enumitem}
+\definecolor{ink}{HTML}{18364A}
+\definecolor{link}{HTML}{006C66}
+\usepackage[colorlinks,linkcolor=link,citecolor=link,urlcolor=link,
+ pdftitle={Sharp survivor distances under uniform leaf deletion},
+ pdfsubject={All finite trees and bounds on the maximum degree},
+ pdfauthor={}]{hyperref}
+\urlstyle{same}
+\linespread{1.0}
+\raggedbottom
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=1pt,topsep=5pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\makeatletter
+\def\ps@paper{%
+  \def\@oddhead{\small\color{ink}\textsc{Sharp survivor distances under uniform leaf deletion}\hfil\thepage}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{paper}
+
+\usepackage{array,calc,longtable}
+\newcommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+ {\LARGE\bfseries\color{ink} Sharp survivor distances under\\[3pt] uniform leaf deletion\par}
+ \vspace{7pt}
+ {\large All finite trees and bounds on the maximum degree\par}
+ \vspace{7pt}
+ {\small\color{link} Research draft \enspace$\cdot$\enspace
+  27 December 2026 \enspace$\cdot$\enspace For independent review}
+\end{center}
+\begin{abstract}
+Delete a uniformly chosen leaf of a tree until just one vertex remains. We give an asymptotically sharp lower bound for the probability that two independent runs finish within distance less than $k$, over all trees with $n$ edges and for every $1\le k=o(\sqrt n)$. For coincidence the minimum is asymptotic to $3^{1/3}(\log n/n)^{2/3}$. Restricting the maximum degree to three changes the factor $3^{1/3}$ to $(146/21)^{1/3}$. We obtain explicit constants for all degree bounds and the sharp simultaneous comparison with a path over a range of thresholds. The proof combines Gaussian isoperimetry for maxima of exponential path sums, an overlap inequality for competing branches and a count of the edges that separate four independent samples into two pairs.
+\end{abstract}
+
+\section{Results}\label{main}
+
+A tree has \(n\) edges and \(n+1\) vertices. At each step remove a uniformly chosen leaf, stopping at a single vertex. Let \(X,Y\) be the survivors of two independent runs on the same tree \(T\), and set
+\[
+D_k(T)=\Pr(d_T(X,Y)<k),\qquad D_1(T)=\Pr(X=Y).
+\]
+Drake's question~\cite{drake} asks about extremality of the path. Xiao Yichen~\cite{xiao} disproved path minimality, gave a uniform short-distance comparison and established matching orders in the class of balanced spiders. Our earlier analysis~\cite{spider} found the sharp constants for arbitrary spiders and for some trees obtained by replacing the hub with a small tree. Here we allow every finite tree.
+
+For an integer sequence \(1\le k=o(\sqrt n)\) put
+\[
+\begin{gathered}
+A=2k-1,\qquad B=2k^2-2k+1,\qquad L=nA^2/B^2,\\
+R=\left(\frac{3L}{8\log L}\right)^{1/3},\quad
+V=(3A^2 B)^{1/3}\left(\frac{\log L}{n}\right)^{2/3}.
+\end{gathered}
+\tag{1}
+\]
+All logarithms are natural.
+
+\textbf{Theorem 1.} Among all trees with \(n\) edges,
+\[
+\min_T D_k(T)\sim V.
+\tag{2}
+\]
+Balanced spiders with \(r\sim R\) arms attain this minimum asymptotically. In particular
+\[
+\min_T\Pr(X=Y)\sim 3^{1/3}(\log n/n)^{2/3}.
+\]
+For each fixed \(d\ge3\) we also give the sharp constants for all these thresholds under the restriction \(\Delta(T)\le d\). See \hyperref[deg]{Theorems 2 and 3}, which also treat simultaneous optimization over a range of thresholds.
+
+Write \(h_*=n/R\) and \(\rho=\sqrt{2\log R/h_*}\). We will repeatedly use
+\[
+n\asymp k^2R^3\log R,\qquad V R^2=\frac{3A^2}{4B}\asymp1,
+\qquad B\rho^2\sim V/3,\qquad A\rho/R\sim 2V/3.
+\tag{3}
+\]
+These follow from (1), \(L\asymp n/k^2\to\infty\) and \(\log R\sim(\log L)/3\).
+
+A balanced spider consists of paths attached to one common vertex, with lengths differing by at most one. The upper bound follows by taking a one-vertex core in \hyperref[upper]{the local limit estimate}, with \(m=k\) and \(r\sim R\). For the lower bound, take any sequence of trees with \(D_k=O(V)\). The constants in intermediate estimates can depend on this bound. All limits and order estimates below refer to such a sequence.
+
+The proof uses the \hyperref[hazard]{path maximum estimates} and an \hyperref[overlap]{overlap inequality}. We divide the cost into two disjoint parts. Close to a median of the survivor law, independent competitions among the branches force a contribution corresponding to the hub of a spider. Farther away, a tail bound on the survivor's depth and a local comparison along unbranched segments force the second contribution. We do not assume a prescribed decomposition of the tree.
+
+\section{The clocks and a lower bound on height}
+
+Give each vertex \(v\) an independent exponential waiting time \(E_v\) of mean one. Its clock starts when it is first a leaf. Memorylessness gives uniform leaf deletion. Holding \(v\) in place, the disappearance time of a branch at \(v\) is the largest sum along a path from a leaf of the branch toward \(v\), excluding \(v\). Indeed the vertex next to \(v\) must wait for all its other branches to disappear, and then wait for its own clock. The times in distinct directions are independent. At a vertex of degree at least two, survival is equivalent to the two largest incoming times differing by less than \(E_v\). The second largest time is when the vertex becomes a leaf. For degree one use zero as the second time.
+
+Root the tree at a median \(o\) of the survivor law. Each component of \(T-o\) has mass at most \(1/2\), as can be achieved by repeatedly moving into a component of mass greater than \(1/2\). Such a walk never reverses an edge. Let \(h\) be the height, \(p_v=\Pr(X=v)\), and \(s_v\) the mass of the entire descendant subtree at \(v\), including \(v\). Thus \(s_v\le1/2\) off the root.
+
+Call the leaf maximizing the path sum to the root, excluding \(E_o\), the winning leaf. Ties have probability zero. The survivor lies on its path to the root. More precisely, if \(X\ne o\), take the longest path in clock time from \(X\) down to a descendant leaf \(i\) (possibly \(X\) itself). For a leaf \(j\) outside that subtree let \(a\) be the last common ancestor of \(i,j\). If \(Z_i,Z_j\) are their times to \(o\), then
+\[
+Z_i-Z_j\ \ge\ E_a+2\sum_{u\in(a,X)}E_u .
+\tag{4}
+\]
+Here the open path excludes both endpoints. Indeed survival at \(X\) requires the incoming time from \(j\) to be at most \(E_X\) plus the largest downward time. Cancel the common prefix in the two sums to obtain (4). This proves the claim.
+
+\subsection{A vertex estimate}
+
+Uniformly in \(v\) we have
+\[
+p_v\ \gtrsim\ s_v/\sqrt{h+\log n}
+\quad\text{up to an additive }O(n^{-20})\text{ error}.
+\tag{5}
+\]
+Off the root the estimate is immediate for \(p_v\ge s_v/2\). Otherwise compare the maximum downward time \(U\) with the rootward incoming time \(W\). The probability of \(U>W\) lies between \(s_v-p_v\) and \(s_v\), by applying the winning path property with \(v\) as temporary root. At \(o\) divide the directions into two groups each with mass at least \(1/5\), possible by accumulating until first passing \(1/4\), since \(p_o\le\sqrt{D_k}=o(1)\). Use their two maxima for \(U,W\). Both signs of \(U-W\) then have probability at least \(1/5\).
+
+Represent every exponential as half the squared norm of a pair of independent standard normals. The variable \(Z=\sqrt{2U}-\sqrt{2W}\) is \(\sqrt2\)-Lipschitz. Each term is a maximum of Euclidean norms of coordinate projections, and the two sets of coordinates are disjoint. Gaussian isoperimetry gives
+\[
+\Pr(0<Z\le r)\ge
+\Phi(\Phi^{-1}(\Pr(Z\le0))+r/\sqrt2)-\Pr(Z\le0)
+\gtrsim r\Pr(Z>0),\quad 0<r\le1.
+\]
+The last bound follows by integrating the positive lower bound on the normal upper-tail hazard for arguments at least \(\Phi^{-1}(1/5)\). With probability \(1-O(n^{-20})\) both times are at most \(C(h+\log n)\) by the exponential moment at \(1/2\), since every path has length at most \(2h\) and there are at most \(n+1\) candidates. Choose \(r=c/\sqrt{h+\log n}\) with \(c\) small so \(0<Z\le r\) then gives \(0<U-W\le1\). The gap of the top two incoming times is no larger than \(|U-W|\). The independent event \(E_v>1\) now suffices for survival, proving (5).
+
+\subsection{Blocks of levels}
+
+Put \(b=\lceil k/2\rceil\) and let \(C_v\) consist of \(v\) and its descendants at distance less than \(b\). Its diameter is less than \(k\). Write \(w_v=\Pr(X\in C_v)\). At each of these \(b\) levels the sum of the descendant masses is at least \(s_v-w_v\). Summing (5) gives
+\[
+w_v\ge c\min(1,k/\sqrt{h+\log n})s_v-O(n^{-19}).
+\]
+Since \(s_o=1\) and \(w_o\le\sqrt{D_k}\), this proves
+\[
+h\gtrsim k^2R^2\gtrsim (n/\log n)^{2/3}.
+\tag{6}
+\]
+Here we used (3) to absorb \(\log n\). In particular \(k=o(\sqrt h)\) and \(n/h=O(R\log R)\). The blocks at depths \(0,b,2b,\ldots\) are pairwise disjoint, so \(\sum w_v^2\le D_k\) over these vertices. Squaring the last lower bound and summing yields
+\[
+\sum_{j\ge0}\sum_{|v|=jb} s_v^2\lesssim h D_k/k^2,
+\qquad
+\sum_{|v|=m} s_v^2\lesssim \frac{hD_k}{km}\quad(m\ge k),
+\tag{7}
+\]
+where \(|v|\) denotes depth. The second estimate follows because the level sums of squares cannot increase with depth.
+
+\section{Removing short branches and choosing a cut}
+
+Put
+\[
+\beta=\sqrt{2\log R/h},\qquad H=C\sqrt{h\log R},
+\qquad D=\left\lfloor\frac{1}{\beta(\log R)^2}\right\rfloor .
+\tag{8}
+\]
+Here \(D\) is a depth, whereas \(D_k\) denotes a pair probability. By (6), \(D/k\to\infty\), \(D/\log n\to\infty\) and \(\beta D\to0\). Let \(G\) be the event that every root path sum, excluding the root, deviates from its length by at most \(H\), that \(E_o\le H\), and that every path of at most \(k\) vertices has sum at most \(w=C'(k+\log n)\). By the \hyperref[hazard]{tree covering bound} and the exponential moment at \(1/2\) with a union bound over endpoint pairs, constants can be chosen so that \(\Pr(G^c)=O(R^{-20})\). On \(G\) any vertex path sum differs from its vertex count by at most \(5H\) for large \(n\), by subtraction of root paths at its highest vertex.
+
+Retain the root and the paths to all leaves of depth at least \(h-100H\), obtaining a deterministic tree \(T'\) with the same height. At least two root directions have height at least \(h-5H\). Otherwise a single direction wins on \(G\), contradicting the median property and \(p_o=o(1)\). The winning leaf is retained on \(G\). Its time beats that of a leaf in a different direction by at most \(7H\) if that leaf has depth at least \(h-5H\). By (4) and the path bounds we get \(|X|\le 10H\) on \(G\).
+
+The survivor \(X'\) on \(T'\) with the same clocks agrees with \(X\) on \(G\). Indeed \(X\) lies on the path to the winning leaf. At \(X\), a retained leaf of depth \(h\) supplies an incoming time at least \(h-15H\). Every discarded leaf supplies a time at most \(h-85H\). Since \(E_X\le1+5H\), both largest incoming times at \(X\) must be supplied by retained leaves. Thus \(X\) still survives in \(T'\). The survivor laws differ in total variation by \(O(R^{-20})\), and \(D_k(T')=D_k(T)+o(V)\) by coupling and preservation of distances.
+
+From now on use \(p_v,s_v\) for \(T'\) and write \(J=|X'|\). The first sum in (7) includes \(s_o=1\), so \(D_k(T)\gtrsim k^2/h\ge k^2/n\asymp1/(R^3\log R)\). Thus \(D_k(T')\sim D_k(T)\). The coupling changes the sum of squares at any one level by \(O(R^{-20})\). The right side of the second bound in (7) for \(k\le m\le D\) is at least a constant times \(k/D\), and \(D/k\le R^{3/2+o(1)}\) by \(h\le n\). Therefore that bound persists on these levels. At each depth \(m\le 10H\) there are at most
+\[
+M_*=\frac{n}{h-110H}=(1+o(1))n/h
+\tag{9}
+\]
+vertices by disjointness of their descending paths. Every vertex at smaller depth lies on one of these paths from the root to level \(m\). Covering the first \(m\) levels by at most \(M_*(1+m/k)\) path intervals of diameter less than \(k\), assigning each covered vertex to one interval, gives
+\[
+\Pr(J<m)\le\sqrt{M_*(1+m/k)D_k(T')}.
+\tag{10}
+\]
+For any fixed multiple of \(D\) the right side tends to zero. Indeed (3), (6) and (8) give
+\[
+\frac{nD}{hkR^2}\lesssim \frac{kR}{\sqrt h(\log R)^{3/2}}=o(1).
+\]
+
+\section{Independent branches below the cut}
+
+Index the vertices at depth \(D\) by \(i\). Let \(T_i\) be the largest sum along a descending path from \(i\) to a leaf, including both endpoints. These variables are independent. Write \(F_i,Q_i,f_i\) for their distribution functions, upper tails and densities. The number of labels is at most \(M_*=O(R\log R)\). The root race in \(T'\) maximizes \(T_i+\xi_i\), where \(\xi_i\) is the sum over the strict ancestors of \(i\) other than \(o\). Denote its winning probabilities by \(\alpha_i\). The winning path property gives
+\[
+\alpha_i\ge s_i,\qquad \sum_i(\alpha_i-s_i)=\Pr(J<D)=o(1).
+\tag{11}
+\]
+For an individual label the difference can only be contributed by survivors at its strict ancestors. Covering that path by intervals of \(k\) vertices and using (7) gives
+\[
+\max_i\alpha_i\lesssim
+\sqrt{hD_k/(kD)}+\sqrt{(1+D/k)D_k}
+\le R^{-1/4+o(1)} .
+\tag{12}
+\]
+Here \(D_k\) on the right may be taken for \(T'\), or replaced throughout the estimates by a constant times \(R^{-2}\). We used \(\sqrt h/k\le\sqrt n/k=O(R^{3/2}\sqrt{\log R})\). Both (11) and (12) hold also at depth \(\lfloor D/4\rfloor\), with winning probabilities obtained by aggregating the corresponding labels.
+
+For \(y>0\) define \(t(y)\) by \(\prod_i F_i(t(y))=e^{-y}\) and set \(t_0=t(\sqrt{\log R})\). These thresholds exist by strict increase. The longest remaining path and a gamma lower-tail bound give \(t_0>3h/4\) eventually, since its length in vertices is \(h-D+1\). The \hyperref[hazard]{density upper bound} says that for fixed \(a>0\),
+\[
+f_i(s)\le C_a\beta Q_i(s)\qquad(s\ge h/2,\ Q_i(s)\ge R^{-a}).
+\tag{13}
+\]
+Thus for \(s\ge 3h/4\), any fixed \(C\), and \(Q_i(s)\ge R^{-a}\),
+\[
+Q_i(s+u)=(1+o(1))Q_i(s)\qquad(|u|\le CD)
+\tag{14}
+\]
+uniformly. Indeed integrate (13) using exponent \(a+1\) up to the first possible crossing of \(R^{-a-1}\). Such a crossing to the right is impossible since \(\beta D\to0\). For smaller starting tails, the same argument gives \(Q_i(s+u)\le(1+o(1))R^{-a}\) by starting from a crossing to the left if necessary.
+
+With probability \(1-O(n^{-30})\) every path of at most \(2D\) vertices has sum at most \(10D\), by the exponential moment at \(1/2\) and \(D\gg\log n\). In particular for \(s\ge t_0\),
+\[
+Q_i(s+10D)\prod_{j\ne i}F_j(s)\le\alpha_i+O(n^{-30}).
+\]
+Together with (12)--(14) this gives
+\[
+\max_i Q_i(t_0)\le R^{-1/4+o(1)},\qquad
+\sum_i Q_i(t_0)\sim\sqrt{\log R}.
+\tag{15}
+\]
+The probability of at most one \(T_i\) exceeding \(t_0\) is \(e^{-\sqrt{\log R}}(1+\sum_i Q_i(t_0)/F_i(t_0))=o(1)\).
+
+\subsection{The depth bound}
+
+Let \(\mathcal I\) be any subset of labels of total \(\alpha\)-mass \(1-o(1)\) with
+\[
+\max_{i\in\mathcal I} Q_i(t_0)\le R^{-a+o(1)}
+\quad\text{for a fixed }0<a\le1.
+\tag{16}
+\]
+Initially take all labels and \(a=1/4\). The \hyperref[hazard]{sharp hazard bound}, with height bound \(h\), gives for \(i\in\mathcal I\) and \(s\ge t_0\),
+\[
+Q_i(s+u)\le Q_i(s)\exp\{-(\sqrt a-o(1))\beta u\}+R^{-12},
+\qquad u\ge0 .
+\tag{17}
+\]
+Indeed integrate until the upper tail first drops below \(R^{-12}\), using \(\log(1/Q_i)\ge (a-o(1))\log R\). This threshold is above \(n^{-12}\) as \(R\le n\).
+
+For fixed \(x>0\) put \(j=\lceil x/\beta\rceil\). With probability \(1-o(1)\) every path from \(o\) of length \(j-1\) or \(j\) has sum \(j+o(1/\beta)\), and all prefixes through depth \(D\) have sum \(O(D)\). This follows by gamma concentration and a union bound since \(j\gg\log n\). When \(J\ge j\) and the root winner is in label \(i\), every other label diverges from its path before depth \(D\). The open interval in (4) includes the vertices at depths \(|a|+1,\ldots,j-1\), with \(a\) the last common ancestor. Their clocks sum to at least \(j-1-o(1/\beta)-O(D)\). Removing the initial prefixes in (4) now gives
+\[
+T_i\ge M_i+2j-o(1/\beta),\qquad M_i=\max_{l\ne i}T_l .
+\]
+The error here can be taken deterministic on the common high-probability event. Up to probability \(o(1)\) we have \(i\in\mathcal I\) and \(M_i\ge t_0\), by (15). Since \(T_i\) is independent of \(M_i\), summing (17) at \(s=M_i\) and using \(\sum_i\mathbb E Q_i(M_i)=1\) yields
+\[
+\Pr(\beta J\ge x)\le e^{-2\sqrt a\,x}+o(1).
+\tag{18}
+\]
+
+In particular a fixed positive mass occurs through depth \(O(1/\beta)\). Equation (10) now gives \(D_k(T')\gtrsim k\beta h/n\) and therefore \(h\lesssim h_*\). Applying (7) with this sharper bound gives
+\[
+\sum_{|i|=D}s_i^2\lesssim(\log R)^3/R .
+\]
+Discard labels with \(s_i>e^{\sqrt{\log R}}/R\) or \(\alpha_i>2s_i\). The first group has \(s\)-mass \(o(1)\) by the square bound, and the second has \(\alpha\)-mass \(o(1)\) by (11). The remaining labels have total \(\alpha\)-mass \(1-o(1)\) and \(\alpha_i\le R^{-1+o(1)}\). The same argument as for (15) gives (16) with \(a=1\) on this set. Thus
+\[
+\Pr(\beta J\ge x)\le e^{-2x}+o(1)\quad\text{for every fixed }x>0 .
+\tag{19}
+\]
+
+\section{A common measure on the cut}
+
+Fix \(0<l<1<r<\infty\). We work first at fixed \(l,r\), and let this interval expand at the end. With \(r_i(s)=-\log F_i(s)\) set \(Z=\int_l^r y e^{-y}\,dy\). Write \(\mathcal H\) for the labels retained in the last paragraph of Section 4 with the additional restriction \(Q_i(t(2r))\ge R^{-8}\).
+
+We record three uniform facts on the enlarged time interval
+\[
+I=[t(2r)-50D,\ t(l/2)+50D].
+\]
+For large \(n\) this interval lies above \(h/2\), since \(t(2r)\ge t_0\).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The sum of \(r_i(s)\) over all omitted labels is \(o(1)\) uniformly for \(s\in I\).
+\item
+  For the labels originally retained in Section 4, \(\max_i Q_i(s)\le R^{-1+o(1)}\) throughout \(I\), by (14)--(16).
+\item
+  For all labels changing an argument in \([t(2r),t(l/2)]\) by \(O(D)\) changes \(r_i\) by \(o(1)\) times its value plus \(O(R^{-12})\), by (14) and \(\max Q_i=o(1)\). The errors summed over labels are \(o(1)\) since \(\sum r_i\le2r\) before the change.
+\end{enumerate}
+
+For the first fact, it suffices by monotonicity and the third fact to bound tails at \(t(2r)\). In the root competition use the disjoint events \(T_i>t(2r)+10D\) and all other times below \(t(2r)\) for the labels omitted at the end of Section 4. Equation (14) and the prefix bound show that their total tail mass is at most \((1+o(1))e^{2r}\) times their total \(\alpha\)-mass plus \(o(1)\). This tends to zero. The additional restriction costs at most \(M_* R^{-8}=o(1)\) at this time.
+
+At \(s=t(2r)\) the sum of the upper tails is at most \(2r\). Applying (17) with \(a=1/4\) there shows that \(t(l/2)-t(2r)=O_{l,r}(1/\beta)\), since \(\max_i Q_i=o(1)\) and \(\sum_i R^{-12}=o(1)\) with the sum here over labels. By integrating (13) with exponent ten, every \(i\in\mathcal H\) has \(Q_i(s)\ge R^{-9}\) on \(I\). Otherwise reaching \(R^{-9}\) from \(R^{-8}\) would cost \(\log R\) in logarithmic tail decrease on an interval allowing only \(O_{l,r}(1)\). Hence, with \(\lambda_i=f_i/F_i\),
+\[
+(1-o(1))\beta r_i(s)\le\lambda_i(s)\le C\beta r_i(s)
+\qquad (s\in I,\ i\in\mathcal H).
+\tag{20}
+\]
+The lower bound uses (H2), \(Q_i\le R^{-1+o(1)}\) and \(Q_i\sim r_i\). We use (13) for the upper bound.
+
+Define nonnegative weights supported on \(\mathcal H\) by
+\[
+\nu_i=\int_l^r r_i(t(y)) e^{-y}\,dy,\qquad
+\mu_i=\nu_i/\sum_{j\in\mathcal H}\nu_j\quad(i\in\mathcal H).
+\tag{21}
+\]
+Their normalizing sum is \(Z+o(1)\) by the first fact. Importantly, the same measure \(\mu\) works for all the following comparisons. For any real numbers \(|\delta_i|\le 20D\) put
+\[
+y_\delta(s)=\sum_{i\in\mathcal H}r_i(s-\delta_i),\qquad
+t_\delta=y_\delta^{-1}.
+\]
+By the three facts above \(y_\delta(t(y))=y+o(1)\) uniformly for \(l/2\le y\le2r\). In particular \(t_\delta(y)\) lies between \(t(2r)\) and \(t(l/2)\) for \(l\le y\le r\). The negative derivative of \(y_\delta\) is at least \((1-o(1))\beta y_\delta\) there by (20), so \(|t_\delta(y)-t(y)|=o(1/\beta)\) on \([l,r]\). The other side of (20) now gives, uniformly over all these choices,
+\[
+\int_l^r r_i(t_\delta(y)-\delta_i)e^{-y}\,dy=(1+o(1))\nu_i
+\qquad(i\in\mathcal H).
+\tag{22}
+\]
+In particular the error is relative even at a very small group of labels.
+
+For any vertex \(v\) at depth \(\lfloor D/4\rfloor\), the \(\mu\)-mass of its descendant labels tends to zero uniformly. Indeed their sum of \(r_i(t(2r))\) is at most \((1+o(1)) e^{2r}\) times the chance the winning leaf is below \(v\), plus \(o(1)\), by the same disjoint events as before. Use (12) at this level and (21).
+
+\section{The inner contribution}
+
+For \(|v|\le D/2\) put
+\[
+c_v=\Pr\{v\in[i_1,i_2]\}
+=1-\sum_{C\text{ component of }T'-v}\mu(C)^2 ,
+\]
+using two independent labels drawn from \(\mu\), viewed as vertices at depth \(D\). The bracket denotes the entire connecting path. We claim
+\[
+p_v\ge(1-o(1))\beta Z c_v
+\tag{23}
+\]
+uniformly. This includes vertices of arbitrarily large degree.
+
+Condition on the waiting times above the cut except \(E_v\). With probability \(1-o(1)\) all path sums in this region are at most \(10D\), by the exponential moment estimate after (14), applied with the missing clock set to zero. For each incoming direction at \(v\) its time is the maximum of \(T_i+\xi_i(v)\) over its labels, where \(\xi_i(v)\) is the sum of clocks strictly between the cut label and \(v\). These shifts lie in \([0,10D]\). The directions are conditionally independent.
+
+Fix one direction with label set \(S\) and let \(U,V_1\) be the conditional distribution functions of its maximum and the maximum over all other directions. Use \(u,v_1\) for their densities. Conditioning on the two maxima, its contribution to survival at \(v\) as largest direction equals
+\[
+\int_0^\infty e^{-a}\int_{\mathbb R}u(s+a)v_1(s)\,ds\,da.
+\]
+If \(\mu(S)\mu(S^c)=0\) we need no bound for this direction. Otherwise restrict to \(0\le a\le D\) and take shifts \(\delta_i=\xi_i(v)-a\mathbf1_{\{i\in S\}}\). Restrict \(s\) to \([t_\delta(r),t_\delta(l)]\). On this interval all omitted labels have joint probability \(1-o(1)\) of meeting their respective upper cutoffs by the first fact in Section 5. Dropping their nonnegative density contributions and keeping their distribution factors therefore bounds the integrand below by \(1-o(1)\) times the product of the two densities for the maxima of the retained shifted labels.
+
+For these two groups (20) adds over labels to give (C2) with \(\gamma=(1-o(1))\beta\). Their masses in (C3) are \((1+o(1))Z\mu(S)\) and \((1+o(1))Z\mu(S^c)\) by (22). Thus the restricted density integral is at least
+\[
+(1-o(1))\beta Z\,\mu(S)(1-\mu(S)).
+\]
+Integrate against \(e^{-a}\), sum over directions and average the conditioned clocks. All errors are uniform relative errors, so the sum gives (23).
+
+\subsection{Four cut labels}
+
+Use four independent samples of \(\mu\). Except with probability \(o(1)\) their ancestors at depth \(\lfloor D/4\rfloor\) are all distinct, by the last conclusion of Section 5. This event is invariant under all permutations of the samples. On this event take the two paths \([i_1,i_2]\) and \([i_3,i_4]\) and count ordered pairs of vertices, one on each path, having depths at most \(D/2\) and distance less than \(k\).
+
+The minimal connecting tree has two three-way junctions joined by a segment of length \(a\) or a single four-way junction, in which case put \(a=0\). All junctions lie above level \(\lfloor D/4\rfloor\). Each of the four outer paths has more than \(k\) edges still within the depth cutoff. Write \(B_j=2j^2-2j+1\) for \(j\ge1\) and \(B_0=0\).
+
+\begin{itemize}
+\tightlist
+\item
+  One pairing stays on the two sides of the central segment. The distance is \(a\) plus the two distances from the respective junctions. The count is \(B_{(k-a)_+}\) by using one point at each junction and two at each positive distance.
+\item
+  Each other pairing shares the central segment. Its \(a+1\) vertices each have \(A\) partners. Each of the two ends of the first path supplies \(2(k-j)-1\) partners from distance \(j\), \(1\le j<k\). The total is \((a+1)A+2(k-1)^2=B+aA\).
+\end{itemize}
+
+The average of the three counts is at least \(B\), since \(2aA-B+B_{(k-a)_+}\) is \(2a^2\) if \(a<k\) and nonnegative otherwise. By independence the unrestricted expected count is the sum of \(c_v c_w\) over eligible vertex pairs. Therefore (23) gives
+\[
+\Pr(d(X',Y')<k,\ \max(|X'|,|Y'|)\le D/2)
+\ge(1-o(1))\beta^2 Z^2 B.
+\tag{24}
+\]
+The left side does not depend on \(l,r\). Taking lower limits first and then sending \(l\downarrow0,r\uparrow\infty\) removes \(Z^2\). In particular \(D_k(T')\gtrsim B\beta^2\) and hence \(h\gtrsim h_*\). Together with Section 4 this proves \(h\asymp h_*\).
+
+\section{The outer contribution}
+
+We now have \(h\asymp h_*\), \(\beta\asymp 1/(kR)\) and \(M_*\asymp R\). Define \(\widetilde p_v=\Pr(X'=v,G)\) with the common event \(G\) of Section 3.
+
+\subsection{Comparing shifted locations}
+
+Take a descending segment \(v_0,\ldots,v_u\) of \(T'\), where \(1\le u<k\). Assume that all its vertices have degree two in \(T'\) and none is the root. Let \(U\) be the incoming time from below at \(v_u\) and \(W\) that from above at \(v_0\). These are independent of each other and the clocks of the segment. For an independent \(S\sim\Gamma(u,1)\),
+\[
+p_{v_0}=\mathbb E e^{-|U+S-W|},\qquad
+p_{v_u}=\mathbb E e^{-|U-W-S|}.
+\tag{25}
+\]
+For the first formula the \(u\) contributing clocks are at \(v_1,\ldots,v_u\) and for the second at \(v_0,\ldots,v_{u-1}\). In each case the remaining endpoint clock gives the exponential.
+
+Let \(d_j\) count the vertices of a path from a leaf \(j\) in the upper branch toward \(v_0\), excluding \(v_0\). The contribution of this leaf to the density of \(W\) at \(t\) is \(g_j(t)\psi_j(t)\), where \(g_j\) is the \(\Gamma(d_j,1)\) density and \(\psi_j\) is nondecreasing by the path comparison in the \hyperref[hazard]{hazard proof}. On \(G\) any maximizing leaf has \(t\ge h/2\), since an opposing root direction reaches at least \(h-5H\), and \(|t-d_j|\le5H\). Also \(S\le w\) in the second formula of (25). Keeping these necessary conditions and dropping all other restrictions of \(G\) gives
+\[
+\widetilde p_{v_u}\le\mathbb E_{U,S}\left[\mathbf1_{\{S\le w\}}
+\sum_j\int_{\substack{t\ge h/2\\|t-d_j|\le5H}}
+ e^{-|U-t-S|}g_j(t)\psi_j(t)\,dt\right].
+\]
+The endpoint clock integrated out for this upper bound is independent of the retained conditions. Uniformly in this range,
+\[
+\log\frac{g_j(t+2S)}{g_j(t)}
+=-2S+(d_j-1)\log(1+2S/t)
+\ge-O\big(w(H+w)/h\big)=-o(1)
+\]
+by \(\log(1+x)\ge x-x^2/2\) for \(x\ge0\), (6) and \(k\beta=O(1/R)\). In the first formula of (25), evaluate the density of \(W\) at \(t+2S\) on the same restricted domain. Then \(U+S-(t+2S)=U-t-S\). As \(\psi_j(t+2S)\ge\psi_j(t)\), comparison gives
+\[
+p_{v_0}\ge(1-o(1))\widetilde p_{v_u}.
+\tag{26}
+\]
+There is no additive error per vertex, which matters when individual masses are smaller than the probability excluded by \(G\).
+
+\subsection{Summing all shifts}
+
+Fix \(M>1\) and let \(j_0=\lfloor M/\beta\rfloor<10H\) eventually. Split the tree through this depth into descending chains, marking the root, the branching vertices and the vertices at depth \(j_0\). There are \(O(M_*)\) marks and chains by (9) and the degree sum. Discard the marks and the first and last \(k\) vertices of each open chain, discarding the whole chain if shorter. These exclusions are covered by \(O(M_*)\) sets of diameter less than \(k\), so their total \(p\)-mass is \(O(\sqrt{M_*D_k(T')})=o(1)\). Also discard depths through \(2D\), with mass \(o(1)\) by (10).
+
+Let \(\mathcal W\) be the remaining vertices through depth \(j_0\). For each \(v\in\mathcal W\) take the pair \((v,v)\) and both orders of the pairs of \(v\) with each ancestor at distance \(1,\ldots,k-1\). All pairs are distinct and both depths exceed \(D/2\). By (26) their total probability is at least
+\[
+(1-o(1))A\sum_{v\in\mathcal W}\widetilde p_v^2.
+\]
+For the square sum use the test function \(e^{-2\beta|v|}\). Integrate \(2e^{-2t}\Pr(\beta J\le t)\) over positive \(t\) and use (19) and Fatou's lemma to get \(\liminf\mathbb E e^{-2\beta J}\ge1/2\). Dropping depths beyond \(j_0\) loses at most \(e^{-2M}\), and all other omissions lose \(o(1)\). Thus
+\[
+\sum_{v\in\mathcal W}\widetilde p_v e^{-2\beta|v|}
+\ge\tfrac12-e^{-2M}-o(1),\qquad
+\sum_{v\in\mathcal W}e^{-4\beta|v|}
+\le\frac{M_*}{1-e^{-4\beta}}\sim\frac{n}{4h\beta}.
+\]
+Cauchy--Schwarz and then \(M\to\infty\) yield
+\[
+\Pr(d(X',Y')<k,\ \min(|X'|,|Y'|)>D/2)
+\ge(1-o(1))A\beta h/n .
+\tag{27}
+\]
+
+\section{Optimization}
+
+The events in (24) and (27) are disjoint. Set \(x=h/h_*\), which is bounded above and away from zero. Using (3) and \(\beta=\rho/\sqrt x\), we have
+\[
+\frac{D_k(T)}{V}\ge\frac{1}{3x}+\frac{2\sqrt{x}}{3}-o(1)\ge1-o(1).
+\tag{28}
+\]
+The last minimum is unique at \(x=1\). This proves Theorem 1. Every asymptotically optimal sequence must have height \(h\sim n/R\) from any survivor median. The inner event in (24) then contributes one third of the leading probability, and the outer event in (27) two thirds.
+
+\textbf{Simultaneous comparison.} For \(1\le m=o(\sqrt n)\) evaluate \(A,B,L,R,V\) at \(k=m\). By the bound at \(m\) alone and the \hyperref[upper]{upper bound (U1)} with one central vertex, choosing \(r\sim R\),
+\[
+\min_{T}\max_{1\le k\le m}\frac{D_k(T)}{D_k(P_{n+1})}
+\sim 3^{1/3}\sqrt\pi\,\frac{(\log L)^{2/3}}{L^{1/6}} .
+\tag{29}
+\]
+Indeed at threshold \(j\le m\) the path probability is asymptotic to \((2j-1)/\sqrt{\pi n}\) uniformly. At each step on the path either endpoint is equally likely to be removed, so the difference of the two final positions has the law \(\operatorname{Bin}(2n,1/2)-n\), whose probabilities at shifts of magnitude less than \(m\) are uniformly asymptotic to \(1/\sqrt{\pi n}\). In (U1) with a one-vertex core the middle length \(J_4\) vanishes, and \(B_j/(2j-1)\) is nondecreasing. Thus the largest leading upper bound for the ratio occurs at \(m\). The \hyperref[construction]{subcubic construction} also attains (29) when \(m\to\infty\).
+
+\section{Sharp constants with a degree bound}\label{deg}
+
+Use \(n,k,A,B,L,R,V\) from (1) and write \(q=d-1\ge2\). Define
+\[
+ S=\frac{q(q^4+q^3+3q^2+q+1)}
+ {(q-1)(q+1)^3(q^2+q+1)},\qquad
+ T_0=\frac{q^2+1}{2(q+1)^2(q^2+q+1)} .
+\tag{30}
+\]
+Take the finite sequence of coefficients
+\[
+(w_0,\ldots,w_k)=
+\begin{cases}
+(1,1),& k=1,\\
+(2,\underbrace{4,\ldots,4}_{k-2},3,1),& k\ge2 .
+\end{cases}
+\]
+Set
+\[
+a_k=\sum_{j=0}^k w_j q^{-j},\qquad
+b_k=\sum_{j=1}^k j w_j q^{1-j},\qquad
+C_{d,k}=B+2(a_k S+b_k T_0).
+\tag{31}
+\]
+For example \(C_{3,1}=146/63\), \(C_{3,2}=530/63\) and \(C_{3,3}=635/36\).
+
+\textbf{Theorem 2.} For \(1\le k=o(\sqrt n)\),
+\[
+\min_{\Delta(T)\le d}D_k(T)
+\ \sim\ V(C_{d,k}/B)^{1/3}
+=(3 A^2 C_{d,k})^{1/3}(\log L/n)^{2/3}.
+\tag{32}
+\]
+The minimum is over all trees with \(n\) edges and maximum degree at most \(d\). In particular the minimum collision probability for maximum degree three is asymptotic to \((146/21)^{1/3}(\log n/n)^{2/3}\). Since \(C_{d,k}=B+O_d(1)\), the degree restriction does not change the leading term when \(k\to\infty\).
+
+\textbf{Theorem 3.} At an integer \(1\le m=o(\sqrt n)\) evaluate \(A,B,L,R,V\) at \(k=m\). Then
+\[
+\min_{\Delta(T)\le d}\max_{1\le k\le m}\frac{D_k(T)}{D_k(P_{n+1})}
+\ \sim\ \frac{\sqrt{\pi n}}{A}\,V(C_{d,m}/B)^{1/3}.
+\tag{33}
+\]
+Thus optimizing at the largest threshold alone gives the sharp simultaneous leading ratio. In both theorems the construction works for every sufficiently large \(n\).
+
+\section{The four-point cost in edge coordinates}
+
+On a finite tree sample four independent vertices according to a probability measure \(\mu\). Let \(J_4\) be the number of edges whose removal puts two samples on each side, counted with multiplicity among samples. These edges form a segment. Indeed after attaching a separate new ray to each of the four samples even at coincidences, they form exactly the middle segment between the two junctions, of length zero when there is only one junction. The calculation in Section 6 gives the additional cost beyond \(B\) for middle length \(h\) as
+\[
+\Psi_k(h)=\frac{2Ah-B+B_{(k-h)_+}}3
+=\frac{w_0 h+\sum_{j=1}^k w_j(h-j)_+}{3}.
+\tag{34}
+\]
+The second equality follows by taking first and second forward differences, or by using \(3\Psi_k(h)=2h^2\) for \(0\le h<k\) and \(3\Psi_k(h)=2Ah-B\) thereafter.
+
+Write \(p_e\) for the mass on either side of an edge \(e\). For two edges \(e,f\), let \(p_{e|f}\) be the mass on the side of \(e\) away from \(f\). Use distance between edges in the line graph, so adjacent edges have distance one. Define
+\[
+S_0=\sum_e p_e^2(1-p_e)^2,\qquad
+S_j=\sum_{\{e,f\}:\,\operatorname{dist}(e,f)=j}
+              p_{e|f}^2p_{f|e}^2\quad(j\ge1),
+\]
+with unordered pairs. We have
+\[
+\mathbb E\Psi_k(J_4)=2\sum_{j=0}^k w_j S_j .
+\tag{35}
+\]
+A given edge separates the samples two and two with probability \(6p_e^2(1-p_e)^2\). For two edges to do so, there must be two samples on each of the two outer sides, an event of probability \(6p_{e|f}^2p_{f|e}^2\). On a segment of length \(h\) there are \((h-j)_+\) such edge pairs at distance \(j\). This proves (35). It holds also when counting only separating edges in a connected subtree and restricting all sums to those edges, since the intersection of the segment and the subtree is connected or empty.
+
+\subsection{A regular reference tree}
+
+Consider a root with \(d=q+1\) children and \(q\) children per later vertex. Send unit mass down the tree by equal splitting at each vertex. A vertex at depth \(j\ge1\) receives \(m_j=1/((q+1)q^{j-1})\). In this reference tree \(S\) in (30) is the sum of \(p_e^2(1-p_e)^2\) with \(p_e\) the mass entering the lower endpoint. Also \(T_0\) is the sum over all vertices of \(\sum_{i<j}x_i^2 x_j^2\), with \(x_i\) the child masses. Indeed
+\[
+S=\sum_{j\ge1}m_j(1-m_j)^2,\qquad
+T_0=\frac{q}{2(q+1)^3}+
+       \frac{q-1}{2q^3}\sum_{j\ge1}m_j^3 ,
+\]
+which give (30) by geometric summation.
+
+\subsection{Ancestors and distinct child branches}
+
+Root a tree of maximum degree at most \(d\) at a median of \(\mu\). In an initial region without atoms, the entering mass \(p\) at a vertex equals the sum of the child masses \(x_i\). Every nonroot vertex receives mass at most \(1/2\). Supply zero child masses as needed to have \(d\) children at the root and \(q\) elsewhere. Write
+\[
+U=\sum_e p_e^2(1-p_e)^2,\qquad
+W=\sum_v\sum_{i<j}x_i^2 x_j^2 .
+\]
+For a calculation restricted to levels, take edges in \(U\) whose lower endpoint has depth \(<s\), and vertices in \(W\) of depth \(<s\). Suppose the levels through \(s+k\) are free of atoms, and count \(S_j\) on the larger ball through \(s+k\). Then
+\[
+S_0\ge U,\qquad S_j\ge q^{-j}U+jq^{1-j}W\quad(1\le j\le k).
+\tag{36}
+\]
+
+For an edge entering a subtree of mass \(p\), its descendant edges \(j\) steps farther down carry masses summing to \(p\) in at most \(q^j\) slots. Their squared sum is at least \(p^2/q^j\). Multiplying by \((1-p)^2\) and summing proves the first term for nested pairs. Any other edge pair descends from two different child branches of a common vertex. For fixed branches of masses \(x_i,x_l\), take one edge \(a\) steps down the first branch and one \(j+1-a\) steps down the second, \(1\le a\le j\). The two squared sums are at least \(x_i^2/q^{a-1}\) and \(x_l^2/q^{j-a}\). Their product, summed over \(a\), gives the second term. The classes of pairs used are disjoint. In the infinite regular reference tree every Cauchy--Schwarz inequality here is an equality, and summation over all levels gives \(S_j=q^{-j} S+jq^{1-j}T_0\).
+
+\section{Optimizing the split at every vertex}
+
+Let \(\theta=b_k/a_k\). Then
+\[
+0\le\theta\le \frac{2q^2}{q^2-1}=b_* .
+\tag{37}
+\]
+Indeed \(\theta/q\) is the mean of \(j\) under weights \(w_j q^{-j}\). Compared with weights \(2,4/q,4/q^2,\ldots\), the ratios are nonincreasing, extending \(w_j\) by zero. Thus the mean cannot increase, by the nonpositive covariance of an increasing and a decreasing function. The geometric sums for the comparison give the upper bound in (37).
+
+Set
+\[
+a_*=\frac{q}{q-1},\qquad
+c_*=\frac{q^3+\theta(q-1)/2}{q^3-1},\qquad
+P(p)=a_*p^2-b_*p^3+c_*p^4 .
+\]
+The choice gives the recursion
+\[
+P(p)=p^2(1-p)^2+qP(p/q)+\theta\binom q2(p/q)^4 .
+\tag{38}
+\]
+For a split into nonnegative entries \(x_1,\ldots,x_m\) of sum \(p\) put
+\[
+G(x)=\sum_i P(x_i)+\theta\sum_{i<j}x_i^2 x_j^2.
+\]
+
+\textbf{Splitting lemma.} Among splits into \(m=q\) entries when \(p\le1/2\), and among splits into \(m=q+1\) entries when \(p=1\), \(G\) is minimized by the equal split. In the second case the equal split is the unique minimizer subject to \(x_i\le1/2\).
+
+\textbf{Proof.} Write \(u=p/m\), \(z_i=x_i-u\), and \(M_j=\sum_i z_i^j\). If \(M_2=0\) the split is equal. Otherwise put \(\tau=M_3/M_2\). We use
+\[
+|\tau|\le\kappa_m\sqrt{M_2},\quad
+\kappa_m=\frac{m-2}{\sqrt{m(m-1)}},\qquad
+M_4\ge M_2^2/m+\tau^2 M_2.
+\tag{39}
+\]
+For the first inequality normalize \(M_2=1\). At an extremum of \(M_3\) under \(\sum z_i=0\) and \(\sum z_i^2=1\), the coordinates solve a common quadratic by Lagrange multipliers. If \(a\) coordinates are positive and the others negative, solving the two constraints gives \(M_3=(m-2a)/\sqrt{m a(m-a)}\). The largest absolute value occurs at \(a=1,m-1\). The second inequality follows from \(\sum_i(z_i^2-M_2/m-\tau z_i)^2\ge0\).
+
+Set \(c'=c_*-\theta/2\), so \(0\le c'\le q^3/(q^3-1)<b_*/2\) by (37). Expanding in the \(z_i\) gives
+\[
+\begin{aligned}
+\frac{G(x)-G(u,\ldots,u)}{M_2}
+={}& a_*-3b_*u+(6c'+m\theta)u^2\\
+ &+(4c'u-b_*)\tau+c'M_4/M_2+\theta M_2/2.
+\end{aligned}
+\tag{40}
+\]
+
+For \(m=q\) and \(p\le1/2\), the coefficient of \(\tau\) is negative. Also \(M_2\le p^2(1-1/q)\), so (39) gives \(\tau\le p(q-2)/q\). Keeping the nonnegative quadratic term in \(u\) and dropping the last two terms, (40) is at least
+\[
+a_*-\frac{b_*(q+1)}q p+(6c'+q\theta)u^2
+=a_*(1-2p)+(6c'+q\theta)u^2>0 .
+\]
+This covers every nonequal split in the first case.
+
+For \(m=q+1\), \(p=1\), use both bounds in (39). The expression in (40) is at least
+\[
+\begin{aligned}
+&a_*-3b_*u+(6c'+m\theta)u^2+
+(4c'u-b_*)\tau+
+\left(c'+\frac{c'/m+\theta/2}{\kappa_m^2}\right)\tau^2\\
+&\qquad=\left(c'+\frac{c'/m+\theta/2}{\kappa_m^2}\right)
+(\tau-\kappa_m^2)^2 .
+\end{aligned}
+\tag{41}
+\]
+The identity follows on substituting \(u=1/(q+1)\) and the displayed coefficients. Equality for a nonequal split would require equality in the first part of (39) with \(\tau=\kappa_m^2>0\), hence one large entry and \(q\) equal smaller ones with \(M_2=\kappa_m^2\). The large entry would be \(q/(q+1)>1/2\). This proves the lemma.
+
+By (38), at every nonroot vertex in the atom-free levels, \(p^2(1-p)^2+G(x)\ge P(p)\). At the root \(G(x)\ge S+\theta T_0\). To see the latter value, expand the equal split recursively by (38) in the reference tree. The sum of \(P\) at depth \(j\) tends to zero since \(P(p)=O_d(p^2)\) and \(m_j\to0\). Adding the inequalities through depths \(<s\) now yields
+\[
+U+\theta W\ \ge\ S+\theta T_0-\sum_{\operatorname{depth}(v)=s}P(p_v^{\rm in}),
+\tag{42}
+\]
+where \(p_v^{\rm in}\) denotes mass entering a subtree.
+
+\section{Sharp lower bounds with a degree restriction}
+
+First fix \(k\). Apply Sections 2--7 to any sequence with \(D_k(T)=O(V)\) and \(\Delta(T)\le d\). Fix the window \([l,r]\) used to construct \(\mu\). From (23), by counting diagonal pairs,
+\[
+\sum_{|v|\le D/2}c_v^2=O_{k,l,r}(1).
+\tag{43}
+\]
+Root \(T'\) temporarily at a median of \(\mu\). This has original depth less than \(\lfloor D/4\rfloor\), since the descendant masses there are uniformly \(o(1)\). Thus the first \(\lfloor D/8\rfloor\) levels from the new root lie within the region of (43) and contain no atoms of \(\mu\). At a nonroot vertex in these levels \(c_v\ge2p(1-p)\ge p\) for its entering mass \(p\le1/2\).
+
+Let \(\epsilon_n=o(1)\) be the probability that four independent cut labels fail the distinct-ancestor condition in Section 6. Choose integers \(t\to\infty\) with \(t\le D/8\) and \(t\epsilon_n\to0\). Count separating edges only in the ball of radius \(t\) about the new root, and denote their number by \(J^{(t)}\). It is at most \(2t\). By monotonicity in (34), on the distinct-ancestor event the conditional pairing average of Section 6 is at least \(B+\Psi_k(J^{(t)})\). On its complement the cost of discarding this lower comparison in expectation is \(O_k((1+t)\epsilon_n)=o(1)\). Consequently the inner count satisfies
+\[
+\sum_{\substack{|v|,|w|\le D/2\\ d(v,w)<k}} c_v c_w
+\ \ge\ B+2\sum_{j=0}^k w_j S_j-o(1),
+\]
+where now \(S_j\) is counted in that ball. The depths \(|v|,|w|\) on the left are still from the original root.
+
+By averaging (43), a level \(1\le s\le t-k\) from the new root has sum of squared entering masses \(o(1)\), hence boundary term \(o(1)\) in (42). Combining (36), (37) and (42) gives
+\[
+\sum_{j=0}^k w_j S_j\ge a_k U+b_k W
+\ge a_k S+b_k T_0-o(1).
+\]
+Using (23) and then expanding the window as in (24), the inner contribution is at least \((C_{d,k}-o(1))\beta^2\). Together with the outer contribution (27) this proves
+\[
+D_k(T)/V\ge C_{d,k}/(3Bx)+2\sqrt x/3-o(1)
+\ge (C_{d,k}/B)^{1/3}-o(1).
+\tag{44}
+\]
+The minimum in the first bound occurs at \(x=(C_{d,k}/B)^{2/3}\).
+
+For \(k\to\infty\), (31) gives \(C_{d,k}/B\to1\) since both coefficient sums are bounded for fixed \(q\ge2\). Theorem 1 then gives (44) up to \(o(1)\). These two cases suffice for arbitrary sequences by extraction of subsequences. Evaluating the lower bound at \(m\) alone gives the lower bound in (33).
+
+\section{Attainment}\label{construction}
+
+It suffices to give the upper bound in (33), since we can use \(m=k\) in that bound. Put \(A_j=2j-1\), \(B_j=2j^2-2j+1\) for \(j\ge1\). Evaluate the scales (1) at \(m\) and choose an integer
+\[
+r\sim R(B_m/C_{d,m})^{2/3}.
+\]
+Use the balanced recursive construction. Divide \(r\) arm labels as evenly as possible among \(d\) child groups at the root. A singleton group represents an arm attached here. Each larger group creates a new core child where the labels in that group are divided as evenly as possible among \(q\) slots, ignoring empty slots. Continue until all labels have become arms. Each core vertex produces at least two groups, so the core has at most \(r-1\) vertices. Its diameter is \(O_d(\log r)\), since after \(j\) splits each group size is at most \(\lceil r/(d q^{j-1})\rceil\). Give the \(r\) arms positive lengths differing by at most one and totaling \(n\) minus the number of core edges.
+
+Let \(c\) denote the shortest arm length and put \(\eta=\sqrt{2\log r/c}\). We use the following \hyperref[upper]{local limit for this construction}, with \(\mu_*\) the probability measure on the core given by the attachment of a uniformly chosen arm and \(J_4\) computed using this measure. Uniformly for \(1\le j\le m\),
+\[
+D_j(T)\le (1+o(1))\left(
+ A_j\eta/r+\eta^2(B_j+\mathbb E\Psi_j(J_4))\right).
+\tag{45}
+\]
+
+For this construction, \(\mathbb E J_4=O_d(1)\) uniformly. Indeed for the entering masses at level \(i\) we have \(\sum p\le1\) and \(\max p\lesssim_d q^{-i}+1/r\). The expected number of separating edges entering vertices of depth \(>H\) is therefore \(O_d(q^{-H}+(\log r)/r)\) by summing \(6p^2(1-p)^2\) over those edges. At each fixed depth the masses converge to the equal splits of the regular reference tree. Since \(\Psi_j\) is Lipschitz on nonnegative integers with constant \(2A_j/3\), we may pass to that tree for fixed \(j\) by truncating at depth \(H\) and then sending \(H\) to infinity. Equation (35) and equality in the infinite version of (36) give
+\[
+B_j+\mathbb E\Psi_j(J_4)\longrightarrow C_{d,j}
+\quad\text{for each fixed }j.
+\]
+For \(j\to\infty\) both sides are asymptotic to \(B_j\) by the bound on \(\mathbb E J_4\) and (34). Thus we may replace the parenthesis \(B_j+\mathbb E\Psi_j(J_4)\) in (45) by \(C_{d,j}\) with uniform relative error \(o(1)\).
+
+For each integer \(h\ge0\) the quantity
+\[
+\frac{B_j+\Psi_j(h)}{A_j}
+=\frac13\left(\frac{2B_j}{A_j}+2h+\frac{B_{(j-h)_+}}{A_j}\right)
+\]
+is nondecreasing in \(j\). Indeed \(B_j/A_j=(A_j+1/A_j)/2\) increases, and for \(j>h\) we can multiply \(B_{j-h}/A_{j-h}\) by the increasing ratio \(A_{j-h}/A_j\). Taking expectations and then limits gives monotonicity of \(C_{d,j}/A_j\). Divide (45) by the path probability \(\sim A_j/\sqrt{\pi n}\) uniformly over the range. The largest resulting upper bound is at \(j=m\). Finally \(\eta\sim\rho\sqrt{r/R}\), so
+\[
+\frac{A_m\eta/r+C_{d,m}\eta^2}{V}
+=\frac{2}{3}\sqrt{R/r}+\frac{C_{d,m}}{3B_m}\frac{r}{R}+o(1)
+=(C_{d,m}/B_m)^{1/3}+o(1).
+\]
+This proves both theorems. The same conclusions apply if the degree bound varies with \(n\). On a subsequence where it tends to infinity use the unrestricted lower bound and then allow a fixed degree bound in the construction to tend to infinity. Formula (31) gives \(C_{d,j}/B_j\to1\) uniformly in \(j\) as \(d\to\infty\).
+
+\appendix
+
+\section{A sharp hazard bound for arbitrary exponential path maxima}\label{hazard}
+
+Let a nonempty rooted forest have at most \(n\) vertices. Attach independent mean-one exponential variables to the vertices. For each root-to-leaf path take the sum over its vertices, and let \(T\) be the largest of these sums. Write \(F(t)=\Pr(T\le t)\), \(Q=1-F\) and \(f=F'\). We count path lengths by their numbers of variables. Throughout this note \(\Phi,\phi\) denote the standard normal distribution function and density.
+
+\textbf{Lemma.} Fix \(A>0\). Suppose each path has length at most \(D\), with \((\log n)^9\le D\le n\). Uniformly for all these forests and all \(t\ge1\) with \(\min(F(t),Q(t))\ge n^{-A}\),
+\[
+ f(t)\ge\frac{1-o(1)}{\sqrt D}\ \phi(\Phi^{-1}(Q(t))).
+\tag{H1}
+\]
+In particular, when \(n^{-A}\le Q(t)\le o(1)\),
+\[
+ -(\log Q)'(t)\ge(1-o(1))\sqrt{\frac{2\log(1/Q(t))}{D}}.
+\tag{H2}
+\]
+Here and below the \(o(1)\) is uniform subject to the displayed bounds. For any fixed \(C>0\) there is also the estimate
+\[
+ f(t)\le C_A'\sqrt{\frac{\log n}{D}}\,Q(t)+n^{-A}
+ \qquad\left(|t-D|\le C\sqrt{D\log n}\right),
+\tag{H3}
+\]
+where \(C_A'\) may depend on \(C\). No restrictions on the number or depths of the branching points are required. The estimate (H3) is strengthened in (H8) below for trees with a prescribed ratio of size to height.
+
+\subsection{A Gaussian representation}
+
+We use the Gaussian isoperimetric inequality~\cite{gauss} of Sudakov--Tsirelson and Borell. For the standard Gaussian measure \(\gamma\) and the Euclidean \(r\)-neighborhood \(E_r\) of a measurable set \(E\),
+\[
+ \gamma(E_r)\ge \Phi(\Phi^{-1}(\gamma(E))+r).
+\]
+The key point is to represent the exponential forest by independent standard normals with nearly optimal Lipschitz constants for its long path sums. Fix an arbitrarily large constant \(B\). We will construct a set \(\mathcal G\) of Gaussian measure at least \(1-n^{-B}\) on which every path sum has Lipschitz constant \((1+o(1))\sqrt D\). The Lipschitz inequality is between any two points of \(\mathcal G\), with no convexity assumption on this set. Taking a maximum preserves the bound.
+
+Start by designating, at each nonleaf, a child of largest subtree size. Chain the vertex to this designated child. The resulting disjoint chains partition the vertices. A root-to-leaf path visits a prefix of each chain it enters, with at most \(1+\log_2 n\) such chains. Indeed moving to a nondesignated child at least halves the subtree size. Split each chain from its beginning into blocks of \(h=\lceil(\log n)^6\rceil\) consecutive vertices and one possible remainder of fewer than \(h\) vertices.
+
+In every full block use a standard normal \(Z\) to generate \(W=G_h^{-1}(\Phi(Z))\), where \(G_h\) is the distribution function of \(\Gamma(h,1)\) in rate notation. Independently generate \(h\) exponentials \(Y_i=-\log(1-\Phi(Z_i))\) from fresh independent standard normals \(Z_i\). The block variables are
+\[
+ X_i=W\frac{Y_i}{\sum_{j=1}^h Y_j}.
+\]
+These are independent mean-one exponentials, since the normalized exponential vector is uniform on the simplex and independent of the sum, whose law is \(\Gamma(h,1)\). This factorization follows by the sum and proportions change of variables, with Jacobian equal to the sum raised to \(h-1\). In the remainder of each chain generate independent exponentials directly by \(-\log(1-\Phi(Z_i))\). Use separate coordinates for different blocks and chains. There are at most \(2n\) normals in total.
+
+For \(M=\sqrt{(2B+10)\log n}\) let \(\mathcal G\) require that every normal has absolute value at most \(M\) and every normalizing sum \(\sum Y_i\) in a full block is at least \(h/2\). Gaussian tails, a union bound, and \(\Pr(\sum Y_i<h/2)\le(e^{1/2}/2)^h\) give \(\gamma(\mathcal G^c)\le n^{-B}\) eventually.
+
+\subsection{Quantile derivative in a full block}
+
+Uniformly on \(|Z|\le M\),
+\[
+ W=(1+o(1))h,\qquad
+ \frac{dW}{dZ}=(1+o(1))\sqrt h .
+\tag{H4}
+\]
+Here are details to keep the derivative estimate valid even at the ends of the Gaussian window. Write \(G,g\) for the distribution function and density of \((W-h)/\sqrt h\) under a standard normal input. Stirling's formula and the Taylor expansion of \(\log(1+x/\sqrt h)\) give
+\[
+ \log\frac{g(x)}{\phi(x)}=O\!\left(\frac{1+|x|^3}{\sqrt h}\right)
+ \qquad(|x|\le 2M).
+\]
+The gamma exponential bounds at \(\pm 2M\) are at most \(\exp(-(2-o(1))M^2)\), by expanding \(h(u-\log(1+u))\) with \(u=\pm 2M/\sqrt h\). For \(\epsilon=(1+M)^3/\sqrt h\) this gives both
+\[
+ G(x)=(1+O(\epsilon))\Phi(x),\qquad
+ 1-G(x)=(1+O(\epsilon))(1-\Phi(x))
+ \quad (|x|\le M+1).
+\]
+Indeed the omitted tails are negligible relative to \(\epsilon\Phi(-M-1)\) by the normal tail estimate. The quantile \(y=G^{-1}(\Phi(Z))\) is then in \([Z-O(\epsilon),Z+O(\epsilon)]\). For \(Z\ge0\) compare the upper tails at the two endpoints using the positive lower bound for \(\phi(x)/(1-\Phi(x))\) on \(x\ge-1\). For \(Z<0\) use the lower tails and symmetry of the normal. Since \(M\epsilon=o(1)\), we have \(g(y)=(1+o(1))\phi(Z)\), proving (H4) by differentiation.
+
+\subsection{Lipschitz constants along a path}
+
+A complete block contributes just \(W\). A partially traversed block contributes \(W P/S\), where \(S=\sum Y_i\) and \(P\) is a prefix sum of the \(Y_i\). On the Gaussian box the derivative of \(-\log(1-\Phi(z))\) is \(O(1+M)\) by the normal tail bound. Hence both \(P\) and \(S\) have Lipschitz constant \(O(\sqrt h(1+M))\). At any two points of \(\mathcal G\),
+\[
+ \left|\frac{P}{S}-\frac{P'}{S'}\right|
+ \le\frac{|P-P'|+|S-S'|}{S}
+ \le\frac2h\left(|P-P'|+|S-S'|\right).
+\]
+Using (H4) gives a squared Lipschitz bound \(O(h\log n)\) for the partial contribution, also valid for a chain remainder. There are at most \(1+\log_2 n\) partial contributions on a path. All contributions from different blocks have disjoint inputs, so the squares of their Lipschitz constants add by Cauchy--Schwarz. The resulting squared bound for one path is
+\[
+ (1+o(1))D+O(h(\log n)^2)=(1+o(1))D.
+\]
+All estimates are uniform in the forest.
+
+\subsection{Passing to the density}
+
+Write \(L_D=(1+o(1))\sqrt D\) for this bound on the Lipschitz constant of \(T\). For \(\delta>0\), enlarge the event \(\{T\le t\}\cap\mathcal G\) by \(\delta/L_D\), then intersect again with \(\mathcal G\). Gaussian isoperimetry gives
+\[
+ F(t+\delta)\ge
+ \Phi\left(\Phi^{-1}(F(t)-n^{-B})+\frac{\delta}{L_D}\right)-n^{-B}
+\tag{H5}
+\]
+when \(F(t)>n^{-B}\). To pass from (H5) to the original density we use a uniform second-derivative estimate. If the forest has \(m\) vertices, set
+\[
+ P_*=\{y\in[0,\infty)^m:\ \sum_{v\in P}y_v\le1
+          \text{ for each root-to-leaf path }P\}.
+\]
+Then \(P_*\subset[0,1]^m\) and \(F(t)=t^m\int_{P_*}e^{-t\sum y_i}\,dy\). Differentiation gives \(|F''(t)|\le5n^2\) for \(t\ge1\) since the integrand including its prefactor has second derivative equal to itself times \((m/t-\sum y_i)^2-m/t^2\).
+
+Set \(B=4A+40\) and \(\delta=n^{-2A-10}\). Write \(p=F(t)\) and \(I(p)=\phi(\Phi^{-1}(p))\). For \(n^{-A}\le p\le1-n^{-A}\) we have \(I(p)\gtrsim n^{-A}\) and \(I(p-n^{-B})=I(p)+O(n^{-B}\sqrt{\log n})\) by \(I'(u)=-\Phi^{-1}(u)\). Expanding the two sides of (H5), using bounded \(\Phi''\), gives
+\[
+ f(t)\ge\frac{I(p-n^{-B})}{L_D}
+       -O(n^2\delta+n^{-B}/\delta).
+\]
+The error is \(o(n^{-A-1/2})\), which proves (H1) by symmetry of \(I\). The normal Mills ratio yields (H2).
+
+\subsection{Upper estimate and anti-concentration}
+
+For a leaf \(\ell\) at path length \(d_\ell\), let \(g_\ell\) and \(Q_\ell\) denote the density and upper tail of \(\Gamma(d_\ell,1)\). Conditional on its own path having sum \(s\), the chance \(\psi_\ell(s)\) that this leaf is the maximizer is nondecreasing in \(s\). Indeed keep the proportions along the path fixed and all other variables fixed. For each competing leaf, subtract their common prefix. The remainder for \(\ell\) increases with \(s\), and the competing remainder is unchanged. The conditional winning probability is continuous on \(s>0\) by dominated convergence, since each competing remainder has a continuous law. Ties have probability zero. Therefore
+\[
+ f(s)=\sum_\ell g_\ell(s)\psi_\ell(s),\qquad
+ Q(s)\ge\sum_\ell Q_\ell(s)\psi_\ell(s).
+\]
+If \(s=D+O(\sqrt{D\log n})\), first omit leaves whose lengths are below \(D-C_1\sqrt{D\log n}\) with \(C_1\) sufficiently large depending on \(A,C\). Their total contribution to \(f(s)\) is at most \(n^{-A}\), by \(g_\ell(s)=\Pr(\operatorname{Pois}(s)=d_\ell-1)\) and the Poisson lower-tail estimate. For all remaining leaves,
+\[
+ \frac{Q_\ell(s)}{g_\ell(s)}
+ = \sum_{j=0}^{d_\ell-1}\prod_{i=1}^{j}\frac{d_\ell-i}{s}
+ \gtrsim\sqrt{D/\log n}.
+\]
+Indeed the first \(\lfloor\sqrt{D/\log n}\rfloor\) terms are bounded below by a positive constant, since each factor there is at least \(1-O(\sqrt{\log n/D})\). This proves (H3).
+
+\subsection{A tree covering estimate}
+
+We return to the notation of the main proof, using \(h\) for the height bound and \(R\) for the number scale in (1). We need deviations depending on \(\log R\), which may be much smaller than \(\log n\).
+
+For a rooted tree with at most \(n\) edges and height at most \(h\le n\), put \(U(v)=\sum_{w\in(o,v]}(E_w-1)\) and \(\mathcal Z=\max_v|U(v)|\). Uniformly for \(u\ge0\),
+\[
+ \Pr\!\left\{\mathcal Z>
+ C\left(\sqrt{h(\log(en/h)+u)}
+       +(\log(en))^2+u\log(en)\right)\right\}\le e^{-u}.
+\tag{H6}
+\]
+The estimate also applies to a forest of at most \(n\) vertices by attaching all roots to a dummy root.
+
+For \(r_j=h 2^{-j}\) choose maximal \(r_j\)-separated sets \(P_j\) in the vertex metric, requiring distances strictly larger than \(r_j\). Take \(P_0=\{o\}\) and stop at the first \(J\) with \(r_J<1\), so \(P_J\) contains all vertices. At each level \(|P_j|\le Cn/r_j\). Indeed balls of radius \(\lfloor r_j/2\rfloor\) are disjoint and each has at least \(\lfloor r_j/2\rfloor+1\) vertices unless it already covers the whole tree. Give each point of \(P_j\) a parent in \(P_{j-1}\) at distance at most \(r_{j-1}\) by maximality. The increment in \(U\) along each parent link is a signed sum of at most \(r_{j-1}\) independent centered exponentials. The bound \(\log\mathbb E e^{\lambda(E-1)}=-\lambda-\log(1-\lambda)\le\lambda^2\) for \(|\lambda|\le1/2\) gives the tail estimate \(2e^{-s}\) at threshold \(C(\sqrt{r_j s}+s)\) by exponential Markov bounds in both signs. Use \(s=C_1(\log(en/h)+j)+u\) and sum over links. With \(C_1\) large enough the failure probability is at most \(e^{-u}\). Summation down a chain gives (H6), since \(\sum_j2^{-j/2}\sqrt{1+j}\) converges and \(J=O(\log(en))\).
+
+Suppose now that \(R\to\infty\), \(h\ge(\log n)^9\), \(R\le n\) and \(\log(en/h)=O(\log R)\). We conclude, for each fixed \(A>0\),
+\[
+ \Pr(\mathcal Z>C_A\sqrt{h\log R})\le R^{-A},
+ \qquad
+ \mathbb E[\mathcal Z\mid\mathcal E]\le C_A'\sqrt{h\log R}
+ \quad\text{whenever }\Pr(\mathcal E)\ge R^{-A}.
+\tag{H7}
+\]
+The constants in (H7) and (H8) can depend on the implied constant in \(\log(en/h)=O(\log R)\). For the first bound use \(u=A\log R\). For the second take \(u=A\log R+j\) and \(j=0,1,\ldots\), and sum the resulting thresholds against the conditional tail bounds \(e^{-j}\). The error terms involving \(\log n\) are absorbed because \(h\ge(\log n)^9\).
+
+\subsection{The density upper bound at the effective scale}
+
+For any of the forests of height at most \(h\) under these assumptions, its maximum path sum satisfies
+\[
+ f(t)\le C_A\sqrt{\frac{\log R}{h}}\,Q(t)
+ \qquad (t\ge h/2,\ Q(t)\ge R^{-A}).
+\tag{H8}
+\]
+Use the notation of the upper estimate in the hazard lemma, writing \(W\) for the maximizing leaf. The monotonicity of \(\psi_\ell\) gives
+\[
+ f(t)\le \sum_\ell\frac{g_\ell(t)}{Q_\ell(t)}\,\Pr(W=\ell,T>t).
+\]
+For \(t\ge h/2\) the ratio in the summand is at most
+\[
+ C\left(\frac1{\sqrt h}+\frac{(t-d_\ell)_+}{h}\right).
+\]
+Indeed if \(d_\ell<t/2\) the claim follows from the trivial upper bound one. Otherwise put \(b=h^{-1/2}+(t-d_\ell)_+/h\). In the downward product formula after (H3), the first \(\lfloor c/b\rfloor+1\) terms are bounded below by a fixed positive constant for small absolute \(c\), since each factor is at least \(1-O(b)\) and the number of factors is at most \(c\sqrt h\). When \(b\) is bounded below the trivial upper bound again suffices. Finally, \((t-d_W)_+\le\mathcal Z\) on \(T>t\), so (H7) proves (H8). This avoids a union over all \(n\) leaves in the moderate-deviation regime.
+
+\section{A sharp comparison for two competing maxima}\label{overlap}
+
+This elementary lemma is used for incoming branches at vertices of a tree. It is also a statement about two independent real random variables. The interval version matters because only a central range of distribution levels will be under control.
+
+\subsection{A weighted variance inequality}
+
+Let \(0<l<1<r<\infty\) and give \([l,r]\) probability measure proportional to \(y e^{-y}\,dy\). For \(a\in C^1([l,r])\) we have
+\[
+\operatorname{Var}(a)\le\mathbb E[y^2a'(y)^2].
+\tag{C1}
+\]
+To see this put \(p=y e^{-y}\), \(b=a-a(1)\) and \(g=1/y-1\). Then \(-(p y^2g')'=p g\). On either side of one, completing the square gives
+\[
+p y^2 b'^2-p b^2=p y^2(b'-bg'/g)^2+(p y^2 b^2g'/g)' .
+\]
+The boundary expression tends to zero at one because \(b(1)=0\). At \(l\) it is nonpositive and at \(r\) nonnegative. Integrating proves (C1) since the variance is at most the mean square deviation from \(a(1)\).
+
+\subsection{Two groups}
+
+Let \(U,V\) be continuously differentiable distribution functions with positive densities \(u,v\) on a time interval. Write
+\[
+s=-\log U,\quad t=-\log V,\quad
+\lambda=-s'=u/U,\quad \eta=-t'=v/V,\quad y=s+t.
+\]
+Primes here denote derivatives with respect to clock time \(z\). Suppose \(y\) traverses \([l,r]\) in decreasing order. Denote its inverse by \(z(y)\). On this window assume
+\[
+\lambda\ge\gamma s,\qquad \eta\ge\gamma t
+\quad\text{for some }\gamma>0 .
+\tag{C2}
+\]
+Define \(Z=\int_l^r y e^{-y}\,dy\) and
+\[
+m_U=\int_l^r s(z(y)) e^{-y}\,dy,\qquad
+m_V=\int_l^r t(z(y)) e^{-y}\,dy .
+\]
+
+\textbf{Lemma.} The overlap of the two densities on the window satisfies
+\[
+\int_{z(r)}^{z(l)} u(z)v(z)\,dz
+\ \ge\ \frac{\gamma}{Z}m_Um_V.
+\tag{C3}
+\]
+Equality holds for \(U(z)=\exp(-c_1 e^{-\gamma z})\) and \(V(z)=\exp(-c_2 e^{-\gamma z})\), with arbitrary positive \(c_1,c_2\).
+
+\textbf{Proof.} Set \(a(y)=s(z(y))/y\), \(b(y)=\lambda/(\lambda+\eta)\) evaluated at \(z(y)\). Differentiating \(ya(y)\) gives \(b=a+ya'\). Since \(0\le b\le1\),
+\[
+\begin{aligned}
+\frac{\lambda\eta}{\lambda+\eta}
+&\ge \gamma y\max\{a(1-b),(1-a)b\}\\
+&=\gamma y\left(a(1-a)+
+\max\{-a(b-a),(1-a)(b-a)\}\right)\\
+&\ge\gamma y\left(a(1-a)+(b-a)^2\right).
+\end{aligned}
+\]
+Indeed for \(b\ge a\) use \(1-a\ge b-a\) and for \(b<a\) use \(a\ge a-b\). Change variables in the integral in (C3) to obtain
+\[
+\begin{aligned}
+\int_l^r e^{-y}\frac{\lambda\eta}{\lambda+\eta}\,dy
+&\ge\gamma Z\mathbb E[a(1-a)+y^2a'^2]\\
+&\ge\gamma Z \mathbb E[a](1-\mathbb E[a])
+ =\frac{\gamma}{Z}m_Um_V
+\end{aligned}
+\]
+by (C1). For the stated equality examples \(a\) is constant and both bounds in (C2) are equalities.
+
+\subsection{Interpretation}
+
+For the full interval \(0<y<\infty\), \(Z=1\) and, provided both laws are absolutely continuous and \(UV\) traverses \((0,1)\), \(m_U\) is the probability that the variable with distribution function \(U\) is larger. Indeed \(m_U=\int s\,d(UV)=\int V\,dU\) by parts. The endpoint terms vanish since \(0\le s\le-\log(UV)\). Thus under (C2) everywhere, writing \(p=\int V\,dU\), the density at zero of the difference of two independent observations is at least \(\gamma p(1-p)\). This follows from (C3) by exhaustion, with the density understood through its convolution integral.
+
+\section{Balanced long arms on a shallow tree}\label{upper}
+
+Here we prove the upper bound (45) used for \hyperref[deg]{the construction under a degree bound}. The same lemma with a one-vertex core gives attainment for \hyperref[main]{unrestricted trees}. This proof uses the exponential clocks of Section 2 and is independent of the lower bound.
+
+\subsection{Setup}
+
+Let \(m=o(\sqrt n)\) be a positive integer, with scales \(A,B,L,R,V\) evaluated at \(k=m\) in (1). Take a tree of \(n\) edges consisting of a core \(K\) of \(O(r)\) vertices, of diameter \(O(\log r)\), and \(r\asymp R\) arms of lengths \(l_i\in\{c,c+1\}\) attached at \(v_i\in K\). Each leaf of a nonsingleton core receives an arm. Let \(\mu_*\) be the law of \(v_i\) for a uniformly chosen label and \(J_4\) the number of core edges separating four independent such samples two and two. Put
+\[
+\eta=\sqrt{2\log r/c},\qquad
+A_j=2j-1,\quad B_j=2j^2-2j+1\quad(j\ge1),\qquad B_0=0.
+\]
+Thus \(c\sim n/r\), \(c\gtrsim n^{2/3}\) and \(m\eta\asymp1/R\). We prove uniformly for \(1\le j\le m\) that
+\[
+D_j(T)\le (1+o(1))\left(
+A_j\eta/r+\eta^2(B_j+\mathbb E\Psi_j(J_4))\right),
+\qquad
+\Psi_j(h)=(2h A_j-B_j+B_{(j-h)_+})/3 .
+\tag{U1}
+\]
+In particular on a balanced spider \(J_4=0\). With \(r\sim R\) the right side at \(j=m\) is asymptotic to \(V\) by (3).
+
+\subsection{The last arm times}
+
+Represent removal along each arm, with its attachment held in place, by an independent rate-one Poisson process. Its completion time \(T_i\) is the time of arrival \(l_i\). Use the notation
+\[
+P_d(s)=e^{-s}s^d/d!\quad(d\ge0),\quad
+Q_i(s)=\Pr(T_i>s)=\sum_{d=0}^{l_i-1}P_d(s),
+\quad f_i(s)=P_{l_i-1}(s).
+\]
+Set \(P_d=0\) for \(d<0\) and extend the completion densities and distribution functions by zero at negative times. Define \(z\) by \(r\sum_{d=0}^{c-1}P_d(z)=1\). Then
+\[
+z=c+(1+o(1))c\eta.
+\tag{U2}
+\]
+To verify this take \(s=c(1+a\eta)\) for a fixed \(a>0\). For any fixed \(M\) and \(1\le d\le M/\eta\),
+\[
+P_{l_i-d}(s)/f_i(s)=
+\prod_{j=1}^{d-1}\frac{l_i-j}{s}
+=\exp(-a\eta d+o(1)).
+\]
+The logarithmic error is \(O(\eta+d\eta^2+d^2/c)\). The ratio is at most \((1+a\eta)^{1-d}\) for all \(d\). A Riemann sum and this geometric tail therefore give \(Q_i(s)\sim f_i(s)/(a\eta)\). Stirling's formula gives
+\[
+\log Q_i(s)=-c(a\eta-\log(1+a\eta))-\log(\sqrt c\,\eta)+O_a(1)
+=-(a^2+o(1))\log r .
+\]
+Bracketing at \(a\) on either side of one proves (U2).
+
+The same estimates hold when \(a\to1\). At \(z\) the two possible values of \(f_i\) have ratio tending to one by the adjacent Poisson ratio. For \(s=z+y/\eta\) with bounded \(y\), \((\log f_i)'(s)=(l_i-1)/s-1=-(1+o(1))\eta\). Thus uniformly in the label, bounded \(y\) and \(1\le d\le M/\eta\),
+\[
+rQ_i(s)\sim e^{-y},\qquad
+rP_{l_i-d}(s)/\eta=(1+o(1))e^{-y-\eta d}.
+\tag{U3}
+\]
+
+Write \(w=C\log n\). By a union bound over core paths and the exponential moment at \(1/2\) the chance any path in the core has total waiting time exceeding \(w\) is \(O(n^{-8})\) for \(C\) large enough. We will often apply this bound with one specified clock omitted. Note \(\eta w=o(1)\) and \(n^{-8}=o(\eta/r^2)\).
+
+Put \(s_-=z-(\log r)/(4\eta)\). For all \(s\ge s_--2w\),
+\[
+-\frac{d}{ds}\log Q_i(s)\ge 1-(l_i-1)/s\ge\eta/2 .
+\tag{U4}
+\]
+The first inequality follows from the geometric upper bound in the downward sum and the second from (U2), since \((\log r)/(4\eta)=c\eta/8\). On \([s_--2w,z]\) the absolute logarithmic derivative of \(f_i\) is at most \(2\eta\). Consequently for \(s\ge s_-\) and shifts \(|a|\le w\) we have
+\[
+P_{l_i-d}(s+a)
+\le C_1(\eta/r)(1-\eta/2)^{d-1}
+ \begin{cases}
+ e^{-y/2}, & y=\eta(s-z)\ge0,\\
+ e^{2|y|}, & y<0 .
+ \end{cases}
+\tag{U5}
+\]
+Indeed beyond \(z\) the logarithmic derivative of \(f_i\) is at most \(-\eta/2\), and the downward ratios are at most \(1-\eta/2\). For \(s\in[s_-,z-1/\eta]\), (U4) gives
+\[
+\prod_{j\notin E}(1-Q_j(s+w))\le \exp(-c_1 e^{|y|/2})
+\quad (|E|\le2)
+\tag{U6}
+\]
+with an absolute \(c_1>0\), by summing the upper tails at \(s+w\). At \(s_-\) the right side is \(\exp(-c_1 r^{1/8})\). These bounds control even the case \(R\) tends to infinity arbitrarily slowly.
+
+\subsection{Positive depths}
+
+Write \(M_i=\max_{j\ne i}T_j\) and \(M_i'\) for the disappearance time of every branch other than arm \(i\) at its attachment \(v_i\), with \(v_i\) held in place. The branch recursion gives
+\[
+M_i'=\max_{j\ne i}\left(T_j+\sum_{v\in[v_j,v_i]\setminus\{v_i\}}E_v\right).
+\]
+In particular \(M_i\le M_i'\le M_i+w\) on the core path event. Survival on arm \(i\) at positive depth requires \(T_i>M_i'\), as otherwise that arm is already gone before its attachment could be a leaf facing it. If \(T_i>M_i'\), a path remains at time \(M_i'\) and the final depth has distribution \(\operatorname{Bin}(d,1/2)\) for its residual length \(d\). This follows by memorylessness, since \(v_i\) has not previously become a leaf and at each of the \(d\) steps the two endpoints are equiprobable. The joint mass of the event and that length is
+\[
+b_{id}=\mathbb E P_{l_i-d}(M_i')\quad(d\ge1)
+\]
+by independence from arm \(i\).
+
+Uniformly in \(i\), \(Y_i=\eta(M_i-z)\) has distribution functions tending to \(\exp(-e^{-y})\) on bounded \(y\) by (U3). In (U3) the shift \(M_i'-M_i\) changes the scaled time by \(o(1)\) on the core path event. Equations (U5)--(U6) allow averaging over \(M_i\ge s_-\). The upper bound in units of \(\eta/r\) is bounded on \(Y_i\ge0\), and on \(Y_i<0\) its growth \(O(e^{2|Y_i|})\) is integrable uniformly by (U6), summing over unit intervals. For \(c/2\le M_i<s_-\) the probability is at most \(\exp(-c_1r^{1/8})\), while every Poisson mass at \(M_i'\) is \(O(1/\sqrt c)=O(\eta)\) by Stirling. The probability \(M_i<c/2\) is exponentially small in \(c\) by one other arm. The omitted terms are therefore \(o(\eta/r)\) uniformly for every \(d\). Since \(e^{-Y}\) has the mean-one exponential law when \(Y\) has the limiting distribution, we obtain
+\[
+b_{id}=(\eta/r)(e^{-\eta d}+o(1))\quad(1\le d\le M/\eta),
+\qquad
+\sup_{i,d} b_{id}=O(\eta/r).
+\tag{U7}
+\]
+The supremum bound uses (U5) without its geometric factor.
+
+For \(j\ge1\) let \(p_{ij}\) be the probability of surviving on arm \(i\) at depth \(j\). The weights \(2^{-d-1}\binom dj\) form a probability distribution on \(d\ge j\) with mean \(2j+1\) and variance \(2(j+1)\) by the binomial series. Thus \(\eta d-2\eta j\to0\) in mean square uniformly for \(j\le M/\eta\). Summing (U7) with twice these weights, using the uniform bound beyond \((2M+1)/\eta\), gives
+\[
+p_{ij}=(2\eta/r)(e^{-2\eta j}+o(1))\quad(1\le j\le M/\eta),
+\qquad
+\sup_{i,j}p_{ij}=O(\eta/r).
+\tag{U8}
+\]
+For each shift \(|a|<m\) the sum of \(p_{ij}p_{i,j+a}\) over \(i\) and \(j,j+a\ge1\) is \((1+o(1))\eta/r\), uniformly. Indeed restricting to \(j\le M/\eta\) gives \(4\int_0^M e^{-4x}\,dx+o(1)\) in units of \(\eta/r\), since \(m\eta=o(1)\). The total mass retained through these depths tends to \(1-e^{-2M}\) by (U8), so the uniform bound controls the omitted contribution as \(M\to\infty\). Thus the probability of two survivors at positive depths on the same arm and within the threshold in \(D_j\) is \((1+o(1))A_j\eta/r\), uniformly for \(1\le j\le m\).
+
+\subsection{Core vertices and pairs}
+
+For \(v\in K\) condition on core clocks except \(E_v\), restricting sums along paths with the omitted clock set to zero to be at most \(w\). Write \(\xi_i\) for the sum on \([v_i,v]\setminus\{v\}\). Each incoming direction at \(v\) supplies the largest \(T_i+\xi_i\) among its labels. Each arm at \(v\) is a separate direction. Choose the two largest directions and the maximizing labels \(i,j\) in them, in decreasing order, with shifted times \(s+a,s\) where \(a>0\). The density of this event together with survival at \(v\) is
+\[
+e^{-a} f_i(s+a-\xi_i) f_j(s-\xi_j)\,\mathcal P_{ij}(s,a).
+\tag{U9}
+\]
+The product over labels \(h\ne i,j\) has factors \(1-Q_h(s+a-\xi_h)\) in the first direction and \(1-Q_h(s-\xi_h)\) in all other directions. In particular this accounts for the possibility that the two largest individual times belong to the same direction.
+
+We may restrict to \(a\le w\) at a total loss \(O(n^{-8})\), since survival requires \(E_v>a\). All discarded core outcomes, including failures of the conditioned path restriction, are contained in the single exceptional event concerning the core path sums. For \(s<s_-\) the product in (U9) is bounded by \(\exp(-c_1 r^{1/8})\) by (U6) at \(s_-\). One density is globally \(O(1/\sqrt c)\), the other integrates to at most one in \(s\), and the exponential integrates to one. This costs \(o(\eta/r^2)\) per ordered pair.
+
+In the remaining integral set \(y=\eta(s-z)\). After division by \(\eta/r^2\), (U3) gives the limiting integrand \(e^{-a-2y}\exp(-e^{-y})\) uniformly on bounded windows. Indeed the shifts are negligible there and the unfinished probabilities in the product have sum tending to \(e^{-y}\) and maximum tending to zero. The bounds (U5)--(U6) dominate the integrand by an integrable function, using \(O(e^{-a-y})\) on \(y\ge0\) and \(O(e^{-a+4|y|}\exp(-c_1 e^{|y|/2}))\) on \(y\le-1\). Since
+\[
+\int_0^\infty e^{-a}\,da
+\int_{\mathbb R}e^{-2y}\exp(-e^{-y})\,dy=1,
+\]
+we have a uniform upper bound \((1+o(1))\eta/r^2\) per ordered pair. Summing those with distinct directions gives a retained mass at most \((1+o(1))\eta c_v\) at \(v\), where \(c_v=\Pr(v\in[v_i,v_j])\) for independent uniform arm labels. Indeed labels in distinct directions have their connecting path through \(v\).
+
+Finally draw four independent uniform arm labels, placing a distinct virtual ray at each attachment even for repeated labels. Join the first two rays by a doubly infinite path and do the same with the last two. Each path visits \(v\in K\) with probability \(c_v\). At each positive depth the expected number of its vertices carrying arm label \(i\) is \(2/r\). The paths use independent samples. By (U8) through depth \(m\), the close-pair probability apart from pairs on the same open arm is bounded above by \((1+o(1))\eta^2\) times the expected number of pairs at distance less than the threshold between these paths, up to the discarded \(O(n^{-8})\). The virtual distances are correct for distinct arms and for core points, and the count can include extra pairs from repeated labels. By the three pairings in Section 6 this expected count at threshold \(j\) is \(B_j+\mathbb E\Psi_j(J_4)\). Restoring the same-arm contribution proves (U1).
+
+\paragraph{Reproducibility.}
+The estimates in this paper are analytic. The accompanying
+\href{https://github.com/junyii37/combinatorics-notes/tree/main/12-leaf-deletion}{source directory}
+includes \texttt{check\_trees.py} for finite checks of the clock identities, four-point costs, branching inequalities and constants. For the construction of Section 13 with maximum degree $d$ and thresholds through $m$, run
+\begin{verbatim}
+python3 -ESB degree_tree.py n --degree d --threshold m
+\end{verbatim}
+with the three integers substituted. The output lists the edges in the core and the attachment and length of every arm. The optional flag \texttt{--edges} expands all arms. The asymptotic results give no certified finite cutoff for this family.
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{drake}
+E.~Drake, \emph{Does the path minimize the collision probability of the survivor under random leaf removal?}
+\href{https://mathoverflow.net/questions/519876}{MathOverflow 519876}, 2026.
+\bibitem{xiao}
+Xiao Yichen, \emph{Survivor collisions and short distances under uniform leaf deletion},
+\href{https://aixiv.online/abs/2612.10207}{aiXiv:2612.10207}, version 2, 2026.
+\bibitem{gauss}
+M.~Ledoux, \emph{Proofs of the Gaussian isoperimetric inequality},
+\href{https://perso.math.univ-toulouse.fr/ledoux/files/2024/01/Gaussian-isoperimetry.pdf}{survey note}, 2017.
+\bibitem{spider}
+\emph{Survivor distances under uniform leaf deletion},
+\href{https://github.com/junyii37/combinatorics-notes/blob/main/12-leaf-deletion/spiders.pdf}{companion draft}, 2026.
+\end{thebibliography}
+\end{document}

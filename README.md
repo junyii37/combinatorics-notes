@@ -4,6 +4,10 @@
 
 ## Research manuscripts · 26–27 December 2026
 
+**[Sharp survivor distances on all trees](12-leaf-deletion/trees.pdf)** · [LaTeX](12-leaf-deletion/trees.tex) · [Proof guide](12-leaf-deletion/README.md) · [Checks](12-leaf-deletion/check_trees.txt)
+
+For two independent runs of uniform leaf deletion, the minimum probability of coincidence over **all trees** with $n$ edges is asymptotic to $3^{1/3}(\log n/n)^{2/3}$. With maximum degree three the constant becomes $(146/21)^{1/3}$. The [all-tree argument](12-leaf-deletion/all-trees.md) gives the sharp leading term at every distance threshold $k=o(\sqrt n)$. The [degree bounds](12-leaf-deletion/degree-distance.md) also give the sharp simultaneous comparison with the path. This is a research draft for independent review.
+
 **[Weighted pendant extensions](11-pendants/mixed-ordinary.pdf)** · [Proof guide and checks](11-pendants/README.md) · [All-order determinant theorem](11-pendants/laurent-minors.pdf)
 
 A log-concave strong independence sequence becomes strictly log-concave after attaching a common list of pendant edges of arbitrary sizes at every vertex. The numerical theorem assumes a deletion bound and allows positive weights with geometric mean at least one. [Corollary 3](11-pendants/mixed-ordinary.pdf#page=2) covers additional lists with arbitrarily small product. A rational certificate covers the continuous parameters. A [separate argument](11-pendants/mixed-lc.pdf) handles equal sizes without enumeration.
@@ -26,7 +30,7 @@ With $N$ edges and arbitrary positive arm lengths, the minimum collision probabi
 
 **[Maximum degree three suffices to beat the path](12-leaf-deletion/degree.md)** · [Construction](12-leaf-deletion/degree_tree.py) · [Proof from page 19](12-leaf-deletion/spiders.pdf#page=19)
 
-For every sufficiently large number $n$ of edges there are trees of maximum degree three with collision probability asymptotic to $(146/21)^{1/3}(\log n/n)^{2/3}$, of smaller order than on a path. [One subcubic tree](12-leaf-deletion/degree.md#21-one-subcubic-tree-for-a-growing-range-of-thresholds) also beats the path simultaneously at every threshold up to a growing $m=o(\sqrt n)$. The matching collision lower bound assumes the size and diameter conditions (39) on the central subtree. The unrestricted lower bound remains open here.
+For every sufficiently large number $n$ of edges there are trees of maximum degree three with collision probability asymptotic to $(146/21)^{1/3}(\log n/n)^{2/3}$, of smaller order than on a path. [One subcubic tree](12-leaf-deletion/degree.md#21-one-subcubic-tree-for-a-growing-range-of-thresholds) also beats the path simultaneously at every threshold up to a growing $m=o(\sqrt n)$. The matching collision lower bound assumes the size and diameter conditions (39) on the central subtree. The [all-tree draft](12-leaf-deletion/degree-distance.md) removes those conditions.
 
 **[The smallest balanced spider to beat the path](12-leaf-deletion/balanced.md)** · [Exact bounds](12-leaf-deletion/note.md) · [Two-sided comparison across 32 sizes](12-leaf-deletion/window.md)
 

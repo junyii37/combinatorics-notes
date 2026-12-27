@@ -118,4 +118,4 @@ The first bound uses (23) and the square bound. The last follows from $\Delta=o(
 
 Now (43) and (44) prove both equivalences in (40), since $D_k(T^0)\ge(1-o(1))V$. For $k=1$ we have $h/3\le\Psi_1(h)\le2h/3$ for integer $h\ge0$. To attain the bound on a prescribed core, give each core leaf one unit arm and put $r_0\sim R$ balanced long arms at one fixed vertex, using all remaining edges. Only $O(b)=o(N)$ edges go to the short arms. The contracted spider is optimal to relative error $o(1)$ by the coupling in Section 10. Its short arms have total tail mass at most $b e^{-z}$ with $z\sim t_*$. Thus $\mathbb E\Psi_k(J_4)\le (2A\Delta/3)4b e^{-z}=o(B)$, as required. This proves Theorem 4.
 
-The restriction (39) is sufficient. The minimum over all trees without a restriction on the central subtree remains open here.
+The restriction (39) is sufficient. The [subsequent all-tree argument](all-trees.md) gives the sharp leading minimum without this restriction.

@@ -1,12 +1,32 @@
 # Uniform leaf deletion on trees
 
-[Sharp asymptotics (25-page PDF)](spiders.pdf) · [LaTeX source](spiders.tex) · [First balanced counterexample](balanced.md)
+[All finite trees (PDF)](trees.pdf) · [Source](trees.tex) · [Spiders and stability (PDF)](spiders.pdf) · [Source](spiders.tex) · [First balanced counterexample](balanced.md)
 
-In [Drake's problem](https://mathoverflow.net/questions/519876), each deletion chooses uniformly among current leaves. Write $X,Y$ for independent survivors on the same tree. We count **edges** by $N$ and vertices by $N+1$. A spider has at least three arms. It is balanced when their lengths differ by at most one.
+In [Drake's problem](https://mathoverflow.net/questions/519876), each deletion chooses uniformly among current leaves. Write $X,Y$ for independent survivors on the same tree. We use $n$ for the number of **edges**, written $N$ in the earlier paper. There are $n+1$ vertices. A spider has at least three arms. It is balanced when their lengths differ by at most one.
 
-## Asymptotic results
+## Sharp minimum over all trees
 
-[Xiao Yichen](https://aixiv.online/abs/2612.10207) disproved path optimality and proved that one tree can beat the path by a vanishing factor simultaneously over a range of short distances. That paper gives matching order bounds in the balanced family for both collisions and the simultaneous comparison. The [new argument](arbitrary.md) gives sharp leading constants for **all spiders**, with no restriction on the arm lengths. In particular
+[Xiao Yichen](https://aixiv.online/abs/2612.10207) disproved path optimality and proved that one tree can beat the path by a vanishing factor simultaneously over a range of short distances. That paper gives matching order bounds in the balanced family for both collisions and the simultaneous comparison. The [all-tree draft](trees.pdf) treats arbitrary trees and any constraint on the maximum degree. It is a research manuscript for independent review.
+
+For two independent runs on the same tree put $D_k(T)=\Pr(d_T(X,Y)<k)$. For $1\le k=o(\sqrt n)$ let $A=2k-1$, $B=k^2+(k-1)^2$ and $L=nA^2/B^2$. [Theorem 1](all-trees.md) gives
+$$
+\min_{|E(T)|=n}D_k(T)\sim (3A^2B)^{1/3}(\log L/n)^{2/3}.
+$$
+A balanced spider with about $(3L/(8\log L))^{1/3}$ arms attains the bound. For $k=1$ this is the collision probability $3^{1/3}(\log n/n)^{2/3}$ to leading order.
+
+[Theorems 2 and 3](degree-distance.md) give the corresponding result under $\Delta(T)\le d$ for $d\ge3$. Replace the factor $B$ in $3A^2B$ by the explicit constant $C_{d,k}$ in (31), retaining the original $L$. For $d=3$ this gives $C_{3,1}=146/63$ and $C_{3,2}=530/63$. The construction optimized for $k=m$ also attains the sharp leading value of the maximum ratio to the path over all thresholds $1\le k\le m$.
+
+### Proof guide
+
+* [Sections 1–4](all-trees.md) place a root at a median of the survivor law. Independent branch times beyond a cut give a sharp tail bound for the survivor depth. [Appendix A](branch-hazard.md) gives the needed density estimates for maxima of overlapping path sums.
+* [Sections 5–8](all-trees.md#5-a-common-measure-on-the-cut) combine a [two-density inequality](overlap.md), the three pairings of four cut labels and a comparison of nearby survivors on paths. At optimal height the inner and outer events contribute one third and two thirds.
+* [Sections 9–13](degree-distance.md) express the inner cost in terms of edge pairs. A recursive splitting inequality gives its sharp minimum with bounded degree. [Appendix C](balanced-core.md) proves attainment at every sufficiently large size.
+
+These are asymptotic statements. They do not identify the first finite counterexample among all trees.
+
+## Companion paper on spiders and central subtrees
+
+The [earlier argument](arbitrary.md) gives sharp leading constants for **all spiders**, with no restriction on the arm lengths. In particular
 $$
 \min_{T\ \mathrm{spider}}\Pr(X=Y)\sim 3^{1/3}\left(\frac{\log N}{N}\right)^{2/3}.
 $$
@@ -28,11 +48,11 @@ For every sufficiently large number $n$ of edges, the [construction in Section 2
 $$
 \Pr(X=Y)\sim (146/21)^{1/3}(\log n/n)^{2/3}=o(n^{-1/2}).
 $$
-This beats the path, whose collision probability is asymptotic to $1/\sqrt{\pi n}$. [Theorem 5](degree.md) gives the matching lower bound for the class satisfying (39), and the corresponding constant at every fixed degree bound $d\ge3$. The unrestricted minimum for subcubic trees is open here.
+This beats the path, whose collision probability is asymptotic to $1/\sqrt{\pi n}$. [Theorem 5](degree.md) gives the matching lower bound for the class satisfying (39), and the corresponding constant at every fixed degree bound $d\ge3$. The [new lower bound](degree-distance.md#12-sharp-lower-bounds-with-a-degree-restriction) removes the assumption (39).
 
 [Section 21](degree.md#21-one-subcubic-tree-for-a-growing-range-of-thresholds) gives one maximum-degree-three tree that beats the path simultaneously for all distances $1\le k\le m$ when $m\to\infty$ and $m=o(\sqrt n)$. It attains the sharp asymptotic maximum-ratio bound in the class satisfying (39) at $m$.
 
-[Generate a tree](degree_tree.py) with `python3 -ESB degree_tree.py 1000000000` for a compact list of core edges and arm lengths. Use `--threshold 50` for the Section 21 choice with $m=50$, `--degree 4` for degree four or `--edges` to stream every edge. The argument is asymptotic and gives no certified finite cutoff for this family.
+[Generate a tree](degree_tree.py) with `python3 -ESB degree_tree.py 1000000000` for a compact list of core edges and arm lengths. Use `--threshold 50` to optimize the leading simultaneous ratio through $m=50$ using Section 13 of the all-tree paper, `--degree 4` for degree four or `--edges` to stream every edge. The argument is asymptotic and gives no certified finite cutoff for this family.
 
 ## Finite results
 
@@ -44,6 +64,8 @@ The [integer scan](balanced.md) proves that the only balanced spider with $N\le2
 
 ## Checks
 
-Run the commands in [the finite proof](balanced.md#reproduction) for its certificates. Rebuild the paper with `SOURCE_DATE_EPOCH=1798297200 latexmk -pdf spiders.tex`. The [optional regression test](check_spider.py) independently computes the unfinished-arm distribution by leaf deletion and by integrated clock probabilities for 834 spiders with at most 16 edges. It also tests the depth estimates on explicit mixtures of conditional distributions. Run `python3 -ESB check_spider.py` and compare the [counts](check_spider.txt).
+Rebuild the all-tree paper with `SOURCE_DATE_EPOCH=1798297200 latexmk -pdf trees.tex`. The [all-tree regression test](check_trees.py) checks the clock criterion and winning-path gap on 200 unlabelled trees, the edge decomposition on 220,022 weighted quartets, the constants, the splitting inequalities, boundary terms and a polynomial case of the variance inequality. Run `python3 -ESB check_trees.py` and compare the [transcript](check_trees.txt). The proofs of the limiting estimates are analytic.
 
-The [core check](check_core.py) compares exact probabilities from exponential clocks and direct deletion at 4,393 vertices of all 435 unlabelled trees of orders 2–11. It also tests 2,394 contractions and 65,736 combinations of a quartet and a threshold. Run `python3 -ESB check_core.py` and compare the [counts](check_core.txt). The [degree check](check_degree.py) recomputes 8,924 rational splits, 380 factorizations, 1,910 constructions, 40 regular cores and 30 choices of the distance range. Run `python3 -ESB check_degree.py` and compare the [output](check_degree.txt). All three regression tests run under `python3 verify_all.py --extended` in the repository root.
+Run the commands in [the finite proof](balanced.md#reproduction) for its certificates. Rebuild the companion paper with `SOURCE_DATE_EPOCH=1798297200 latexmk -pdf spiders.tex`. The [optional regression test](check_spider.py) independently computes the unfinished-arm distribution by leaf deletion and by integrated clock probabilities for 834 spiders with at most 16 edges. It also tests the depth estimates on explicit mixtures of conditional distributions. Run `python3 -ESB check_spider.py` and compare the [counts](check_spider.txt).
+
+The [core check](check_core.py) compares exact probabilities from exponential clocks and direct deletion at 4,393 vertices of all 435 unlabelled trees of orders 2–11. It also tests 2,394 contractions and 65,736 combinations of a quartet and a threshold. Run `python3 -ESB check_core.py` and compare the [counts](check_core.txt). The [degree check](check_degree.py) recomputes 8,924 rational splits, 380 factorizations, 1,910 constructions, 40 regular cores and 30 choices of the distance range. Run `python3 -ESB check_degree.py` and compare the [output](check_degree.txt). All four regression tests run under `python3 verify_all.py --extended` in the repository root.

@@ -1,7 +1,7 @@
-"""Construct Section 20 trees. The theorem is asymptotic, with no finite cutoff.
+"""Construct the trees of Section 13 in trees.pdf. The theorem is asymptotic, with no finite cutoff.
 
 python3 degree_tree.py 1000000000             # compressed representation
-python3 degree_tree.py 1000000000 --threshold 50  # Section 21 choice
+python3 degree_tree.py 1000000000 --threshold 50  # optimize thresholds 1..50
 python3 degree_tree.py 10000 --degree 4 --edges  # every edge, vertices 0..n
 """
 
@@ -19,14 +19,37 @@ def constant(d):
                     (q-1)*(q+1)**2*(q*q+q+1))
 
 
+def distance_constant(d, k):
+    """Exact core constant C_{d,k} from (30)-(31), using geometric series."""
+    if d < 3 or k < 1:
+        raise ValueError("require degree >= 3 and positive threshold")
+    if k == 1:
+        return constant(d)
+    q = d-1
+    S = Fraction(q*(q**4 + q**3 + 3*q*q + q + 1),
+                 (q-1)*(q+1)**3*(q*q+q+1))
+    T = Fraction(q*q+1, 2*(q+1)**2*(q*q+q+1))
+    # Start with weights 2,4,4,... and subtract the deficits at k-1,k and later.
+    power = q**k
+    a = 2 + Fraction(4, q-1) - Fraction(q+3, power) - Fraction(4, (q-1)*power)
+    b = (Fraction(4*q*q, (q-1)**2) - Fraction((k-1)*q*q+3*k*q, power)
+         - Fraction(4*q*(k*(q-1)+q), (q-1)**2*power))
+    return k*k + (k-1)**2 + 2*(a*S + b*T)
+
+
 def range_arms(n, m, d=3):
-    """Choose r for a whole range 1..m as in (52), for m growing and o(sqrt(n))."""
+    """Choose r for the simultaneous optimum through m in Section 13."""
     if m < 1 or n < d or d < 3:
         raise ValueError("require positive threshold and 3 <= degree <= number of edges")
-    scale = n*(2*m-1)**2 / (2*m*m-2*m+1)**2
+    B = m*m + (m-1)**2
+    scale = n*(2*m-1)**2 / B**2
     if scale <= 1:
-        raise ValueError("the Section 21 scale L must be greater than one")
-    target = (3*scale / (8*log(scale)))**(1/3)
+        raise ValueError("the asymptotic scale L must be greater than one")
+    # Only the bounded correction C-B is truncated. Its discarded tail
+    # is O(t * 2**(-t)) for t >= 80. Keep B and the scale at the true m.
+    t = min(m, 80)
+    correction = distance_constant(d, t) - (t*t + (t-1)**2)
+    target = (3*scale / (8*log(scale)) * float(B/(B+correction))**2)**(1/3)
     return max(d, min(round(target), (n+2)//2))
 
 
@@ -35,8 +58,7 @@ def construct(n, d=3, arms=None):
     if not 3 <= d <= n:
         raise ValueError("require 3 <= degree <= number of edges")
     if arms is None:
-        target = (3*n / (8*log(n)*float(constant(d))**2))**(1/3)
-        arms = max(d, min(round(target), (n+2)//2))
+        arms = range_arms(n, 1, d)
     if not d <= arms <= n:
         raise ValueError("require degree <= arms <= number of edges")
     parent = [-1]
@@ -77,7 +99,7 @@ def main():
     parser.add_argument("--degree", type=int, default=3)
     choice = parser.add_mutually_exclusive_group()
     choice.add_argument("--arms", type=int, help="override the asymptotic choice")
-    choice.add_argument("--threshold", type=int, help="use the Section 21 range choice")
+    choice.add_argument("--threshold", type=int, help="optimize the leading ratio over thresholds 1 through this value")
     parser.add_argument("--edges", action="store_true", help="print all n edges")
     args = parser.parse_args()
     try:
