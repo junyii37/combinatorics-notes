@@ -192,6 +192,12 @@ Section~\ref{sec:overlap} also gives an overlap criterion for arbitrary
 \(\nu\) and \(n_i\). The arguments address special cases of the
 common-parameter question. They leave the general case unresolved.
 
+\subsection*{Related public results}
+
+\href{https://github.com/IntelligentRebel/open-math-agents/blob/cf893a8d2f379024c8f762e0165789b62b975727/publications/roland-codex/entropy-overlapping-bernoulli-sums/entropy.pdf}{Roland and Codex} prove strict concavity for a binomial plus one weighted bit in a range of large weights, and for a single unordered pair of colliding count vectors. The \href{https://github.com/FlareZ123/sniper/blob/main/problems/weighted-bernoulli-entropy/im-results/dense-lattice-repetitions-agent36.md}{fixed-alphabet result} gives eventual strict concavity when weights generating the lattice occur in proportions bounded below. Here the two-group bound has no restrictions on proportions or total length, and the sufficient multiplicity threshold for many groups depends only on their number. For related estimates near the endpoints see the \href{https://github.com/FlareZ123/sniper/blob/main/problems/weighted-bernoulli-entropy/im-results/posterior-types-endpoint-agent22.md}{posterior type bounds}.
+
+The signed four-term formula for a mixed second derivative also appears in the \href{https://github.com/FlareZ123/sniper/blob/main/problems/weighted-bernoulli-entropy/im-results/posterior-pair-curvature-agent22.md}{public note on conditional Bregman divergences}, Section 1. To translate it, at an output of mass \(g\) let \(P\) be the conditional two-bit table and \(Q\) the product of its marginals. In cell \((a,b)\) the two arguments of that divergence are \(gP_{ab}/\pi_{ab}\) and \(gQ_{ab}/\pi_{ab}\), where \(\pi_{ab}\) is the prior cell mass. Homogeneity and multiplication by \(p(1-p)\) give the pair term below. We include the derivation to specify the signs and normalization.
+
 \subsection{Method}
 
 Conditionally on \(S\), the standardized counts can fluctuate in at most

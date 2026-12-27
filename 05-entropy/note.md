@@ -2,6 +2,8 @@
 
 [Neunhäuserer's question](https://mathoverflow.net/questions/514729) and [preprint](https://arxiv.org/abs/2609.05546) concern the entropy of a sequence of overlapping probability vectors. [Amir's answer](https://mathoverflow.net/a/515134) formulates a weighted-sum version and reports numerical tests of 23 patterns for four variables. The following computer-assisted argument covers every positive real weight vector and the full parameter interval for each dimension through six.
 
+**Earlier work.** Strict concavity through six also appears in [Shmalo's paper](https://doi.org/10.5281/zenodo.24517500). A [seven-variable draft](https://github.com/FlareZ123/sniper/blob/main/problems/weighted-bernoulli-entropy/im-results/seven-variable-complete-agent50.md) bounds the normalized curvature below by the number of bits minus the bit collision rank. Our check below targets a strict inequality with the constant one and is retained as a separate certificate. See the [scope comparison](README.md#scope-and-earlier-results).
+
 **Claim.** Let $`X_1,\dots,X_n`$ be independent Bernoulli variables with common success probability $p$. Fix $`w_i>0`$ and put $`S=\sum_i w_iX_i`$. With natural logarithms, the Shannon entropy $H(p)$ of $S$ satisfies
 
 ```math

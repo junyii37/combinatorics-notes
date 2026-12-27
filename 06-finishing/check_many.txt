@@ -1,0 +1,10 @@
+Squared distances and Poisson affinities 5
+      r          labels           joint
+     16       0.3746701       0.4425078
+     64       0.3808047       0.4333362
+    256       0.3823877       0.4286129
+   1024       0.3827897       0.4262337
+   4096       0.3828910       0.4250421
+  limit       0.3829249       0.4238499
+Zero-tilt and fixed-shift checks 12
+Integer saddle and log mass checks 1569

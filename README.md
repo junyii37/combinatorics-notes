@@ -2,6 +2,8 @@
 
 [Original three notes (PDF)](combinatorics-notes.pdf) · [Download all notes and interactive boards (ZIP)](https://github.com/junyii37/combinatorics-notes/archive/refs/heads/main.zip) · [Verification log](verification.txt)
 
+[12 月 27 日研究导读（中文）](RESEARCH-2026-12-27.zh.md) · [已有工作与结论范围](PRIOR-WORK-2026-12-27.zh.md)
+
 ## Research manuscripts · 26–27 December 2026
 
 **[Sharp survivor distances on all trees](12-leaf-deletion/trees.pdf)** · [LaTeX](12-leaf-deletion/trees.tex) · [Proof guide](12-leaf-deletion/README.md) · [Checks](12-leaf-deletion/check_trees.txt)
@@ -12,7 +14,7 @@ For two independent runs of uniform leaf deletion, the minimum probability of co
 
 Asymptotic optimality at one short distance determines all the other thresholds. The height from a median and the expected common path length give a [converse criterion](12-leaf-deletion/all-tree-profile.md#24-a-converse-from-height-and-common-path-length).
 
-**[Several survivors under uniform leaf deletion](12-leaf-deletion/powers.pdf)** · [Proof](12-leaf-deletion/powers.md) · [Rational checks](12-leaf-deletion/check_powers.py)
+**[Several survivors under uniform leaf deletion](12-leaf-deletion/powers.pdf)** · [Proof](12-leaf-deletion/powers.md) · [Rational checks](12-leaf-deletion/check_powers.py) · [Independent full scan](12-leaf-deletion/check_powers_direct.md)
 
 The sharp asymptotic for $\sum_v\Pr(X=v)^s$ changes at $s=2$. Balanced spiders attain the unrestricted leading constant for $1<s\le2$. For $s>2$ even [the best spider](12-leaf-deletion/powers.md#8-further-consequences-for-degrees-and-spiders) falls short. The minimum probability that three independent survivors agree is asymptotic to $\lambda(\log n/n)^{6/5}$ with $0.687911027<\lambda<0.687911039$.
 
@@ -28,6 +30,10 @@ For walks from the same uniform start, the smallest possible probability of diff
 
 For every real $s>1$ the minimum of $n-\sum_{x,z}P_{xz}^s$ over connected simple graphs is given to a polynomially small error by an integer length and a finite list of exponential rates. A clique with a pendant path achieves the leading constant exactly for $s\ge s_*$, where $1.28837950<s_*<1.28837951$. At equality the next term favors one extra vertex of degree proportional to $n/\log n$.
 
+**[The minimum entropy of the last discovery](06-finishing/shannon.pdf)** · [Proof](06-finishing/shannon.md) · [Checks](06-finishing/README.md#the-shannon-minimum-and-exponents-tending-to-one)
+
+Let $U$ be the uniform start and $Z$ the last vertex discovered. The smallest $H(Z\mid U)$ over connected simple graphs is asymptotic to $\sqrt{2J}(\log n)/n$ nats. The [variational constant](06-finishing/real-powers.md#26-the-limiting-entropy-problem) satisfies $5.5<J<10.43375$. The result covers arbitrary exponents tending to one from above. Near equality forces a pendant path and a remaining graph of density tending to one.
+
 **[A single probability for small connected graphs](06-finishing/finite.pdf)** · [Proof](06-finishing/finite.md) · [Full enumeration](06-finishing/finite.txt) · [Three noncut vertices](06-finishing/three.txt)
 
 Start two simple random walks independently from the same uniformly chosen vertex. At each order through ten, the probability that their last new vertices agree distinguishes connected graphs up to isomorphism, with the sole exception of the cycle and complete graph. This covers 11,716,571 types at order ten. Within the class with exactly three noncut vertices the [calculation](06-finishing/finite.md#4-three-noncut-vertices) goes through order 1,000. Run `python3 -B verify_all.py --finishing-ten` for these checks.
@@ -40,13 +46,19 @@ $$
 $$
 The complete graph shares its matrix with the cycle. At $np=\log n+c$ the expression tends to $\exp(-e^{-c})$. [Two reconstruction rules](06-finishing/window-recovery.md#10-an-algorithm-that-does-not-use-the-edge-probability) work across these regimes without knowing $p$. The [second](06-finishing/window-recovery.md#11-a-reconstruction-rule-with-one-inverse) needs only one matrix inversion and $O(n^3)$ further arithmetic operations and comparisons. This estimate is additive. [Conditional on connectivity](06-finishing/all-diverging.pdf), the probability of determination is $1-p^{\binom n2}+o(1)$ for **every** $np\to\infty$, even when connectivity is rare. A [reconstruction algorithm](06-finishing/README.md#all-diverging-mean-degrees) takes polynomial time in the length of the exact rational input. For $np\ge M\log\log n$ with a sufficiently large constant $M$, [at most four inverses](06-finishing/README.md#recovery-down-to-an-iterated-logarithm) suffice. See also [the law of the last few discoveries](06-finishing/decorated.pdf). The proof also uses the [almost complete case](06-finishing/dense-recovery.pdf) and the two papers below. A [deterministic result](06-finishing/dense-recovery.md#9-nonregular-complements-of-subpolynomial-degree) covers every nonregular complement of subpolynomial maximum degree.
 
+**[Conditional reconstruction at large fixed mean degree](06-finishing/fixed-recovery.pdf)** · [Proof](06-finishing/fixed-recovery.md) · [Recovery program](06-finishing/reconstruct_fixed.py) · [Checks](06-finishing/fixed-recovery.txt)
+
+[Corollary 3](06-finishing/fixed-recovery.md#one-rule-across-the-two-degree-ranges) extends the conditional probability $1-p^{\binom n2}+o(1)$ to all sequences with $np\ge D_0$ for some absolute constant $D_0$. A single polynomial-time rule given the exact rational matrix recovers the sampled graph with probability $1-o(1)$, choosing the complete graph in the uniform case. The proof gives no numerical value of $D_0$. The example code uses a simplex solver, whose running time can be exponential.
+
 **[Independent clocks for the final discoveries](06-finishing/late-clocks.pdf)** · [Proof](06-finishing/late-clocks.md) · [Clock parameters](06-finishing/late_parameters.py) · [Checks](06-finishing/verify_late.py)
 
 For a connected $G(n,p)$ with $1\ll d=np\ll\log n$, compare the last $r$ discoveries of a simple random walk to independent geometric clocks based on return probabilities. For the joint list of labels and **integer discovery steps**, the total variation distance is $1-\exp(-rd/(e^d-1))+o(1)$ in probability over the graph, uniformly in the start. [The proof](06-finishing/late-clocks.md#6-the-exceptional-labels-and-the-total-variation-cost) identifies the order of parents and leaves as the source of the transition. The [optimal approximation theorem](06-finishing/mixtures.pdf) gives the same limiting error even when every independent score law is free to vary. It also gives the sharp leading entropy cost of adding shared randomness.
 
-**[Last discoveries and arbitrary sparse complements](06-finishing/missing-degrees.pdf)** · [Proof](06-finishing/missing-degrees.md) · [Finite checks](06-finishing/missing-degrees.md#7-exact-cross-checks)
+[At the critical mixture sizes](06-finishing/critical-mixtures.pdf) the error shows a Gaussian transition when $d=o(\sqrt{\log n})$. For larger $d$ the integer path lengths matter. The [bounds](06-finishing/critical-mixtures.md) can leave an interval of bounded width in the logarithm of the component count unresolved at a lattice mass. A [separate comparison](06-finishing/many-lengths.pdf) treats sampling all the labels from one common distribution.
 
-Delete at least one edge from $K_n$, with $o(n/\log n)$ deletions incident to each vertex uniformly. For all sufficiently large $n$ the finishing matrix determines the resulting graph among all connected simple graphs. The proof covers arbitrary components and unequal degrees, extending the [regular case](06-finishing/regular-full-range.pdf) and the [earlier square-root bound](06-finishing/small-complements.pdf).
+**[Last discoveries and arbitrary sparse complements](06-finishing/constant-complements.pdf)** · [Proof](06-finishing/constant-complements.md) · [Finite checks](06-finishing/check_tilt.txt)
+
+For some absolute $c>0$ and all sufficiently large $n$, delete at least one edge from $K_n$ and at most $c\,n\log\log n/\log n$ edges at each vertex. The finishing matrix determines the graph among all connected simple graphs. The proof covers arbitrary components and unequal degrees, extending the [earlier bound](06-finishing/missing-degrees.pdf) of $o(n/\log n)$ and using the [regular case](06-finishing/regular-full-range.pdf).
 
 **[Last discoveries on bounded-degree expanders](06-finishing/bounded-recovery.pdf)** · [Proof](06-finishing/bounded-recovery.md) · [Recovery rule](06-finishing/reconstruct_bounded.py) · [Checks](06-finishing/bounded-recovery.txt)
 
@@ -82,7 +94,7 @@ Each entropy increment is strictly concave when the new weight equals the sum of
 
 **[Entropy with separate success probabilities](05-entropy/README.md)** · [One relation](05-entropy/heterogeneous.md) · [Overlapping relations](05-entropy/separated.md)
 
-For three distinct weights $u,v,u+v$ the entropy of the weighted sum has a negative definite Hessian in the open cube. This answers Case 2 of [Amir’s update](https://mathoverflow.net/a/515134). The [five-weight example](05-entropy/distinct.md) fails joint concavity. With one common probability, strict concavity holds for [two blocks of arbitrary size](05-entropy/two-blocks.md). [Adding a block of large weights](05-entropy/large-block.md) also preserves concavity under an explicit size condition. The unrestricted common-parameter problem remains open here.
+For three distinct weights $u,v,u+v$ the entropy of the weighted sum has a negative definite Hessian in the open cube. For the existing solutions of Case 2 see [the earlier public proofs](05-entropy/README.md#separate-success-probabilities). The [five-weight example](05-entropy/distinct.md) fails joint concavity. With one common probability, strict concavity holds for [two blocks of arbitrary size](05-entropy/two-blocks.md). [Adding a block of large weights](05-entropy/large-block.md) also preserves concavity under an explicit size condition. The unrestricted common-parameter problem remains open here.
 
 **[Survivor distances under uniform leaf deletion](12-leaf-deletion/spiders.pdf)** · [LaTeX](12-leaf-deletion/spiders.tex) · [Proof guide](12-leaf-deletion/README.md)
 
@@ -119,7 +131,7 @@ These working proofs and computational certificates await independent mathematic
 | Problem | Result | Further reading |
 |---|---|---|
 | [04 · Cubes built from slabs](04-cubes/cycles.md) | For $n\le 10$ the only feasible pairs of slab count and cube side are $(1,1)$ and $(3,6)$. | [An independent section argument through nine](04-cubes/note.md). Whether infinitely many sizes work remains open here. |
-| [05 · Entropy of weighted Bernoulli sums](05-entropy/README.md) | For arbitrary positive real weights and independent Bernoulli variables with common parameter $0<p<1$, exact rational bounds give $-p(1-p)H''(p)>1$ in nats for $2\le n\le6$. | [Joint concavity for one relation](05-entropy/heterogeneous.md) answers the heterogeneous Case 2. [Five distinct weights](05-entropy/distinct.md) can fail joint concavity. |
+| [05 · Entropy of weighted Bernoulli sums](05-entropy/README.md) | For arbitrary positive real weights and independent Bernoulli variables with common parameter $0<p<1$, exact rational bounds give $-p(1-p)H''(p)>1$ in nats for $2\le n\le6$. | [Joint concavity for one relation](05-entropy/heterogeneous.md) includes the [previously settled Case 2](05-entropy/README.md#separate-success-probabilities). [Five distinct weights](05-entropy/distinct.md) can fail joint concavity. |
 | [06 · Last vertex of a random walk](06-finishing/note.md) | The finishing matrix reconstructs a labelled tree within the class of trees. In any connected simple graph it determines [every edge incident to a cut vertex](06-finishing/cuts.md). | [The tree theorem](06-finishing/README.md) covers every tree among arbitrary connected simple graphs, including stars. |
 | [07 · Subtraction games](07-subtraction/README.md) | All three-move tables, including positive preperiods, have the same minimal realizations for outcomes and for nim values. The sharp maximum size is five. | [Original pure-period proof](07-subtraction/note.md) and [exact counts](07-subtraction/counts.md). |
 | [08 · Equal harmonic gradients](08-gradients/note.md) | The recursively constructed 3-connected disk map has $`2\cdot4^{k-1}`$ marked edges with identical oriented gradients for every boundary assignment. | [Nie, Conjecture 2](https://arxiv.org/pdf/2612.40591v1#page=19) and the [four insertion faces](08-gradients/patch.svg). |

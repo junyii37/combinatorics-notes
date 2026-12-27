@@ -1,0 +1,6 @@
+order 3 coefficient comparisons 144
+order 4 coefficient comparisons 1920
+order 5 coefficient comparisons 46080
+total 48144
+disconnected graphs 326
+exponential sum factorizations 1605

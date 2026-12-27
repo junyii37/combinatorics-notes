@@ -141,6 +141,8 @@ Independent scores include familiar ranking models such as the \href{https://doi
 
 The comparison for one specific family of geometric clocks is proved in \href{https://github.com/junyii37/combinatorics-notes/blob/main/06-finishing/late-clocks.md}{Independent clocks for the final discoveries}, abbreviated \textbf{L}. It gives the upper bound in (3). We use its graph estimates and the proof of its surviving-set approximation. The new lower bounds apply to every mixture in the indicated classes. The matching constructions account for all the rare parent and child pairs in a single observation. On average the cost per such pair is about \(\frac12\log n\) nats to locate. Synchronizing its two integer discovery steps requires a further \(\log n\) nats.
 
+For restrictions imposed by independent random utilities, see \href{https://doi.org/10.1023/A:1010058117460}{Joe} and \href{https://arxiv.org/abs/2610.11895}{Turvey}. \href{https://arxiv.org/abs/2611.01028}{Huang} studies shared randomness when processors must generate the individual coordinates of a permutation. Here an observer first sorts the scores. Independent continuous identically distributed scores already produce the uniform permutation in this model.
+
 \section{A model with dependence only inside disjoint pairs}
 
 Here are the inputs from L. Write \(V=\sum_i d_i\) for the sum of the vertex degrees and \(L=\lceil\Lambda^{10}\rceil\) for the local horizon, distinguishing it from the paper \textbf{L}. Let \(s_i\) be \(d_i\) times the chance of no positive return to \(i\) in the first \(L\) steps starting there. Write \[
@@ -317,6 +319,16 @@ For fixed positive \(\epsilon<1\), choose a deterministic \(e_n\downarrow0\) suc
 \] The number of possibilities given \(J'\) still satisfies (11), and \(H(J')=O(1)\). The second moment bound gives a uniform upper bound \(O(1/J_0)\) on the sum of the tails beyond \(J_0\). Thus \[
  \mathbb E J'=\sum_{j\ge1}\big(T_j(\lambda)-\epsilon\big)_++o(1).
 \] The resulting error is at most \(\epsilon\), proving (4). On any exceptional graphs one may always implement the actual observation by a countable mixture of point masses, which suffices for the in-probability statement. For \(\lambda=0\) the single law in (3) gives both upper bounds on typical graphs, and the lower bounds are zero. All constructions used full conditional independence and the lower bounds used only pairwise independence. This proves the stated extension and finishes the proof. \(\square\)
+
+\section{Attainment for finite graphs}
+
+The infima defining \(\delta_h\) and \(C_\epsilon\) are attained for each fixed graph. We include the argument to clarify the role of arbitrary score distributions.
+
+For sets and orders, within one component use lexicographic scores \(Y_i=(T_i,-i)\) and let \(\nu\) be the average of their marginal laws. Replace each \(Y_i\) by \(\nu((-\infty,Y_i))+U_i\nu(\{Y_i\})\), with independent uniform \(U_i\) on \([0,1]\) independent of the scores. The average marginal is now uniform, by splitting each atom across its interval of cumulative mass. Equivalently test any initial segment at its quantile under \(\nu\). Every individual marginal is atomless and there are almost surely no ties by pairwise independence. The transform preserves the order. The joint laws on the compact cube having this average marginal and the specified independence are closed under weak convergence. Ranking is continuous away from ties, giving compactness of the possible observation laws.
+
+For steps add one point \(\infty\) to compactify the nonnegative integers. The independence conditions persist under weak limits. Each specified finite timed output is a closed and open event, since every score is then bounded by its largest reported time. Hence the overlap with the target law, the sum over finite outputs of the smaller of the two masses, is continuous by domination by the target. Replacing every infinite score by zero after optimization preserves independence and cannot reduce overlap. These arguments and compactness of the simplex of mixture weights establish attainment for at most \(h\) components.
+
+Finally a finite-entropy exact mixture exists by mixing over deterministic observations. The cover time has a geometric block tail on a fixed connected graph, since a spanning tree tour can be followed from any state with positive probability. Given cover time \(s\) there are at most \(n^r(s+1)^r\) reports. In a minimizing sequence for \(C_\epsilon\) sort the weights in decreasing order. For entropy bounded by \(B\), the mass after slot \(h\) is at most \(B/\log(h+1)\). A diagonal subsequence therefore gives convergence of weights in sum of absolute differences and simultaneous weak limits of all component laws as above. Overlap passes to the limit by the tail bound. Entropy is lower semicontinuous by Fatou's lemma, and replacing infinite scores as before gives an admissible minimizer.
 
 \section{Finite checks}
 

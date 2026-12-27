@@ -15,6 +15,8 @@ In particular, if $k\ge3$ and every multiplicity is at least $(16k)^2$, then $-p
 
 The proof uses the posterior identity in [Section 1 of the two-weight argument](two-weights.md), which holds for any number of weights. Everything beyond that identity in this note is analytic. In particular the two-weight interval certificate is not an input.
 
+[Roland and Codex](https://github.com/IntelligentRebel/open-math-agents/blob/cf893a8d2f379024c8f762e0165789b62b975727/publications/roland-codex/entropy-overlapping-bernoulli-sums/entropy.pdf) prove strict concavity for a binomial plus one weighted bit in a range of large weights, and for a single unordered pair of colliding count vectors. The [fixed-alphabet result](https://github.com/FlareZ123/sniper/blob/main/problems/weighted-bernoulli-entropy/im-results/dense-lattice-repetitions-agent36.md) gives eventual strict concavity when weights generating the lattice occur in proportions bounded below. Here the two-group bound has no restrictions on proportions or total length, and the sufficient multiplicity threshold for many groups depends only on their number. For related estimates near the endpoints see the [posterior type bounds](https://github.com/FlareZ123/sniper/blob/main/problems/weighted-bernoulli-entropy/im-results/posterior-types-endpoint-agent22.md).
+
 ## 1. Grouping the posterior identity
 
 By complementation take $0<p\le1/2$. Set $q=1-p$ and $\lambda=pq$. Within group $i$ define

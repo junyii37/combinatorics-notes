@@ -8,6 +8,8 @@ families give the uniform off-diagonal case characterized by
 The following result concerns the class of trees. All walks below are
 simple random walks. A starting vertex counts as visited at time zero.
 
+The [DA36 discussion](https://github.com/lean4human/L4H-20261225-212907-DA36-WeissFinishingMatrixCollision/issues/2#issuecomment-8087306350) and [Ranbaixin](https://github.com/Ranbaixin/lean-m519774-14660680) also give tree-against-tree reconstruction. The [later argument here](README.md) considers general connected competitors as well.
+
 **Theorem.** Given the labelled matrix $P$ of a tree $T$ on $n\ge 2$
 vertices, where $`P_{xy}`$ is the probability that $y$ is the last vertex
 discovered by a walk from $x$, one can recover the labelled edge set of

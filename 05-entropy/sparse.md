@@ -2,6 +2,8 @@
 
 Consider the positive-weight formulation of [MathOverflow 514729, answer by Amir](https://mathoverflow.net/a/515134), motivated by [Jörg Neunhäuserer's recursive overlap conjecture](https://arxiv.org/abs/2609.05546). The following sufficient condition applies to an arbitrary number of weights. It does not settle the unrestricted conjecture.
 
+For the special case of at most two preimages see [mxym](https://github.com/mxym/math/issues/136) and [an extension to arbitrary two-point fibres](https://github.com/FlareZ123/sniper/blob/main/problems/weighted-bernoulli-entropy/im-results/arbitrary-double-partition-agent21.md). See also [a collision-pair criterion](https://github.com/FlareZ123/sniper/blob/main/problems/weighted-bernoulli-entropy/im-results/sparse-collision-concavity-agent19.md) involving support size and cardinality differences.
+
 ## Statement
 
 Let $`w_1,\ldots,w_n>0`$, $n\ge1$, and let $`X_i`$ be independent Bernoulli variables with common parameter $p$. Write $`S=\sum_iw_iX_i`$ and $H(p)=H(S)$ in nats. For a subset $A$ of $[n]$ put $`s(A)=\sum_{i\in A}w_i`$ and $`F_y=\{A:s(A)=y\}`$.

@@ -1,5 +1,9 @@
 # Which graphs are determined by the finishing matrix?
 
+[Guide to the 27 December results (Chinese)](../RESEARCH-2026-12-27.zh.md) · [Comparison with earlier work (Chinese)](../PRIOR-WORK-2026-12-27.zh.md)
+
+For the inverse problem see [Weiss](https://mathoverflow.net/questions/519774) and [McKay's comments on the matrix identity due to Astra and on finite computations](https://mathoverflow.net/questions/519774#comment1357447_519774). The public discussion includes the [entrance law](https://github.com/lean4human/L4H-20261225-212907-DA36-WeissFinishingMatrixCollision/issues/2#issuecomment-8086910027), [tree-against-tree recovery](https://github.com/lean4human/L4H-20261225-212907-DA36-WeissFinishingMatrixCollision/issues/2#issuecomment-8087306350), and [cut incidences](https://github.com/lean4human/L4H-20261225-212907-DA36-WeissFinishingMatrixCollision/issues/2#issuecomment-8099449801). We retain these inputs here with proofs. The graph classes, competitors and data given in each result below are part of its statement.
+
 ## How often can walks finish together?
 
 [Research draft (11 pages)](collision.pdf) · [LaTeX](collision.tex) · [Proof](collision.md) · [Exact checks](verify_collision.py) · [Results](collision.txt)
@@ -50,6 +54,28 @@ do
     python3 -ESB "$name.py" | diff -u "$name.txt" -
 done
 SOURCE_DATE_EPOCH=1798297200 latexmk -pdf real-powers.tex
+~~~
+
+### The Shannon minimum and exponents tending to one
+
+[Research draft (18 pages)](shannon.pdf) · [LaTeX](shannon.tex) · [Proof](shannon.md) · [Stability](shannon.md#8-what-must-an-asymptotically-optimal-core-look-like) · [Rare outcomes](shannon.md#9-rare-outcomes-and-the-small-degrees)
+
+Choose the starting vertex $U$ uniformly and write $Z$ for the last discovery. The smallest conditional entropy over all connected simple graphs is
+$$
+ \min_G H(Z\mid U)\sim\sqrt{2J}\frac{\log n}n,
+ \qquad 5.5<J<10.43375,
+$$
+in nats. The [constant](real-powers.md#26-the-limiting-entropy-problem) is the minimum of $\mathbb E[X]\,(1+H(I))$ over admissible countable lists of independent exponential clocks, with maximum $X$ and winning index $I$.
+
+For every sequence $g>0$ tending to zero, the minimum of $(n-\sum_{x,y}P_{xy}^{1+g})/g$ is asymptotic to $\sqrt{2J(\log n)(1-n^{-g})/g}$. This joint limit requires a separate argument from the fixed-power comparison. Near equality forces the density of the remaining graph after removing a pendant path to tend to one.
+
+~~~sh
+set -e -o pipefail
+for name in check_shannon_core check_shannon_upper check_shannon_rare
+do
+    python3 -ESB "$name.py" | diff -u "$name.txt" -
+done
+SOURCE_DATE_EPOCH=1798297200 latexmk -pdf shannon.tex
 ~~~
 
 ## One probability from two walks
@@ -108,9 +134,23 @@ This conditional result includes regimes in which the event of connectivity has 
 
 [Large fixed mean degree (3 pages)](fixed-large.pdf) · [LaTeX](fixed-large.tex) · [Proof](fixed-large.md)
 
-For sufficiently large **fixed** $d$ this argument gives a lower limit of at least $1-Ce^{-cd}$ for simultaneous determination and recovery, with absolute positive $C,c$. It leaves open convergence to one at fixed $d$.
+For sufficiently large **fixed** $d$ this argument gives a lower limit of at least $1-Ce^{-cd}$ for simultaneous determination and recovery, with absolute positive $C,c$. The short argument leaves a possible fixed error. A separate proof draft below addresses this error.
 
-[Decorated paths (13 pages)](decorated.pdf) · [LaTeX](decorated.tex) · [Proof](decorated.md) · [Checks](verify_decorated.py) · [Output](decorated.txt)
+[Large fixed mean degree with cycles (22 pages)](fixed-recovery.pdf) · [LaTeX](fixed-recovery.tex) · [Proof](fixed-recovery.md) · [Program](reconstruct_fixed.py) · [Checks](verify_fixed.py) · [Output](fixed-recovery.txt)
+
+For sufficiently large fixed $d$, the probability of determination under the connected law of $G(n,d/n)$ tends to one. [Corollary 3](fixed-recovery.md#one-rule-across-the-two-degree-ranges) combines the fixed and diverging regimes. For any sequence with $np\ge D_0$, the determination probability is $1-p^{\binom n2}+o(1)$, and one rule recovers the sampled graph with probability $1-o(1)$. The proof requires a sufficiently large absolute $D_0$ and does not treat all positive constants. The linear programming branch with Boolean selection recovered all 521 connected labelled graphs of orders three through five with a cut. The unfiltered rule recovered 384 of these graphs. It used one inverse on 269 of them and succeeded on 132 of those. By default, when the cut set is nonempty, the program retries with linear programming if the one-inverse guess fails a necessary connectivity or flux test. The check rejected all 137 incorrect guesses, and the default recovered all 521. Both modes recovered seven specified examples through order nine. It uses exact simplex for small examples. The polynomial bit bound assumes a polynomial-time linear programming solver. The cyclic pieces and two directions of the matrix sign constraint have been rechecked internally. External review is still needed.
+
+For a reproducible small failure try the [matrix of a four-vertex clique with a leaf at 0](fixed-example.json). The first command disables the safeguard and returns the star centered at 0. The second command returns the input graph. The third uses only the linear programming branch. The [six-vertex example](six-example.json) shows a limitation of the safeguard itself. The default adds a spurious edge between vertices 1 and 2. The output passes the connectivity and flux tests, but its finishing probability from 0 to 1 is $322/6435$ instead of $11/105$. The LP branch recovers this particular graph. A wrong guess at a finite order does not show that two graphs have the same matrix.
+
+~~~sh
+python3 -ESB reconstruct_fixed.py --no-retry < fixed-example.json
+python3 -ESB reconstruct_fixed.py < fixed-example.json
+python3 -ESB reconstruct_fixed.py --lp-only < fixed-example.json
+python3 -ESB verify_fixed.py | diff -u fixed-recovery.txt -
+SOURCE_DATE_EPOCH=1798297200 latexmk -pdf fixed-recovery.tex
+~~~
+
+[Decorated paths (14 pages)](decorated.pdf) · [LaTeX](decorated.tex) · [Proof](decorated.md) · [Checks](verify_decorated.py) · [Output](decorated.txt)
 
 For $1\ll d\ll\log n$ the final fixed number of discoveries have a joint limit. The label comparison holds in total variation, and the times in jump counts couple on the scale of the fluctuations. At $d=\log\log n+c$ with fixed $c$ the number of side branches along the final path tends to a Poisson variable of mean $e^{-c}/2$. Using $nd$ for the time normalization in place of the corrected volume shifts the limiting Gumbel variable by $e^{-c}$. The [connectivity estimate](decorated.md#2-connectivity-on-a-slightly-smaller-vertex-set) and the high-degree subgraph estimates also enter the recognition proof.
 
@@ -139,9 +179,20 @@ python3 -ESB verify_late.py | diff -u late-clocks.txt -
 SOURCE_DATE_EPOCH=1798297200 latexmk -pdf late-clocks.tex
 ~~~
 
+### Sampling from one common distribution
+
+[Research draft (14 pages)](many-lengths.pdf) · [LaTeX](many-lengths.tex) · [Proof](many-lengths.md) · [Checks](check_many.py) · [Output](check_many.txt)
+
+Instead of giving each vertex a separate clock, sample each of the final labels from one common law and sample all times independently of the labels using a Poisson process. [Equation (6)](many-lengths.md#1-the-laws-and-the-comparison) gives six total variation comparisons for this approximation, including the effects of keeping just the lengths or keeping discovery steps as well. They apply up to $r=O(\min\{d,m^2/(\log m)^2\})$, where $m=\log n/(2\log((e^d-1)/d))$. The joint comparison includes a centering error which is absent in the labels alone.
+
+~~~sh
+python3 -ESB check_many.py | diff -u check_many.txt -
+SOURCE_DATE_EPOCH=1798297200 latexmk -pdf many-lengths.tex
+~~~
+
 ### Optimal mixtures of independent scores
 
-[Research draft (9 pages)](mixtures.pdf) · [LaTeX](mixtures.tex) · [Proof](mixtures.md) · [Checks](verify_mixtures.py) · [Output](mixtures.txt)
+[Research draft (10 pages)](mixtures.pdf) · [LaTeX](mixtures.tex) · [Proof](mixtures.md) · [Checks](verify_mixtures.py) · [Output](mixtures.txt)
 
 Even allowing arbitrary independent scores, the minimum error is $1-\exp(-r\rho)+o(1)$ for the order, where $\rho=d/(e^d-1)$. This also holds for exact steps and, for $r=n^{o(1)}$, for the unordered set. A mixture can use an auxiliary random variable $Z$ shared by all scores. When $r\rho\to\lambda<\infty$, the sharp leading entropy $H(Z)$ required for vanishing error is as follows.
 
@@ -155,6 +206,22 @@ Even allowing arbitrary independent scores, the minimum error is $1-\exp(-r\rho)
 ~~~sh
 python3 -ESB verify_mixtures.py | diff -u mixtures.txt -
 SOURCE_DATE_EPOCH=1798297200 latexmk -pdf mixtures.tex
+~~~
+
+### The critical number of mixture components
+
+[Research draft (13 pages)](critical-mixtures.pdf) · [LaTeX](critical-mixtures.tex) · [Proof](critical-mixtures.md) · [Numerical check](check_critical.py) · [Output](check_critical.txt)
+
+Suppose $r\rho\to\lambda\in(0,\infty)$ and $h=n^{ck+o(1)}$ mixture components are available for fixed integer $k\ge1$. Here $c=1/2$ for sets and orders and $c=3/2$ for steps. Write $Z\sim\operatorname{Pois}(\lambda)$. If $d=o(\sqrt{\log n})$ the least total variation error is
+$$
+ \Pr(Z\ge k+1)+\Pr(Z=k)
+ \Phi\left(\frac{2(ck\log n-\log h)}{\sqrt{k\log n}}\right)+o(1),
+$$
+where $\Phi$ is the standard normal distribution function. In particular $h=\lfloor n^{ck}\rfloor$ loses half the mass at $k$. At larger $d$ the integer depths can separate sets and orders even at identical $h$. [Theorem 1](critical-mixtures.md#1-results) gives bounds for every $1\ll d\ll\log n$, with a possible gap when the logarithmic budget stays within a bounded distance of an atom.
+
+~~~sh
+python3 -ESB check_critical.py | diff -u check_critical.txt -
+SOURCE_DATE_EPOCH=1798297200 latexmk -pdf critical-mixtures.tex
 ~~~
 
 ## Conditional reconstruction below the threshold
@@ -214,6 +281,19 @@ SOURCE_DATE_EPOCH=1798297200 latexmk -pdf sublog-recovery.tex pruned-recovery.te
 ~~~
 
 ## Deterministic recovery with few missing neighbors
+
+### A uniform bound of order $n\log\log n/\log n$
+
+[Research draft (17 pages)](constant-complements.pdf) · [LaTeX](constant-complements.tex) · [Proof](constant-complements.md) · [Exact checks](check_tilt.py) · [Output](check_tilt.txt)
+
+For some absolute $c>0$, delete the edges of any nonempty graph $F$ of maximum degree at most $c n\log\log n/\log n$ from $K_n$. For all sufficiently large $n$ the remaining graph is determined against arbitrary connected simple competitors. The proof gives no numerical value of $c$. The earlier papers below provide the small-deletion case and the comparison of passages for regular deletion graphs.
+
+~~~sh
+python3 -ESB check_tilt.py | diff -u check_tilt.txt -
+SOURCE_DATE_EPOCH=1798297200 latexmk -pdf constant-complements.tex
+~~~
+
+### Earlier bound for arbitrary missing degrees
 
 [Research draft (11 pages)](missing-degrees.pdf) · [LaTeX](missing-degrees.tex) · [Proof](missing-degrees.md) · [Checker](check_missing.py) · [Results](check_missing.txt)
 

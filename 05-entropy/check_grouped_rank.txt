@@ -1,0 +1,5 @@
+Grouped ranks and number of boxes [(0, 130), (1, 163), (2, 79), (3, 15), (4, 243)]
+Boxes 630 bit strings 686392 output fibres 21617
+Exact rank and mass comparisons passed.
+Positive curvature enclosures of width below 1e-8 4410
+Of these, rank at most one and lower endpoint at least 1/50 2051

@@ -1,0 +1,4 @@
+cores with pendant length 1, 2 or 3 129
+two-walk integral entries 498
+first-step comparisons 2442
+PASS

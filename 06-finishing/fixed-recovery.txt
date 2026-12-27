@@ -1,0 +1,26 @@
+Boolean systems, all feasible literals against brute force 4200
+weighted covering LP row minima, exact 2520
+LP+2SAT on cut graphs of order 3 {'correct': 3, 'with indirect true edge': 0, 'requiring degree candidate': 0}
+  unfiltered one inverse 3 correct of 3
+  unfiltered LP+2SAT 0 correct of 0
+LP+2SAT on cut graphs of order 4 {'correct': 28, 'with indirect true edge': 12, 'requiring degree candidate': 0}
+  unfiltered one inverse 4 correct of 16
+  unfiltered LP+2SAT 12 correct of 12
+LP+2SAT on cut graphs of order 5 {'correct': 490, 'with indirect true edge': 245, 'requiring degree candidate': 0}
+  unfiltered one inverse 125 correct of 250
+  unfiltered LP+2SAT 240 correct of 240
+Unfiltered on cut graphs, one inverse 132 correct of 269
+Unfiltered on cut graphs, LP+2SAT 252 correct of 252
+Unfiltered total correct 384 of 521
+Default on cut graphs, retried 137 correct 521 of 521
+K4 plus one leaf, unfiltered returns the star, default and LP+2SAT return the input
+Two sibling leaves, second-stage LP range [0,1], both candidates exclude the pair
+Green identities on connected labelled graphs 770
+three-row sign bounds 20682 nonzero cases with no positive off-diagonals 1768
+cycle with two leaves 6 correct degree-only rows 2
+cycle with two leaves 7 correct degree-only rows 2
+cycle with two leaves 8 correct degree-only rows 6
+cycle with two leaves 9 correct degree-only rows 0
+clique with pendant triangle and length-two tail 7 correct indirect true edges 1 degree-only rows 0
+clique with pendant triangle and length-two tail 8 correct indirect true edges 2 degree-only rows 0
+clique with pendant triangle and length-two tail 9 correct indirect true edges 4 degree-only rows 0

@@ -8,6 +8,8 @@ vertices. [Brendan McKay’s comment](https://mathoverflow.net/questions/519774#
 $LP=P^T L$ for the graph Laplacian $L$. The proof below also identifies
 the off-diagonal support of this product.
 
+**Earlier public results.** McKay credits the symmetry to Astra. The DA36 discussion records the [off-diagonal support](https://github.com/lean4human/L4H-20261225-212907-DA36-WeissFinishingMatrixCollision/issues/2#issuecomment-8085889961), [rank](https://github.com/lean4human/L4H-20261225-212907-DA36-WeissFinishingMatrixCollision/issues/2#issuecomment-8086454346), [first entrance law](https://github.com/lean4human/L4H-20261225-212907-DA36-WeissFinishingMatrixCollision/issues/2#issuecomment-8086910027) and [cut-edge formula](https://github.com/lean4human/L4H-20261225-212907-DA36-WeissFinishingMatrixCollision/issues/2#issuecomment-8099449801). See also [Ranbaixin's harmonic-extension argument](https://github.com/Ranbaixin/lean-m519774-14660680). We retain the derivations for the results that depend on them.
+
 **Reconstruction theorem.** From the labelled matrix $P$ alone one can recover
 
 1. the set $C$ of cut vertices and its complement $B$,

@@ -288,7 +288,7 @@ Start at the random entrance into \(F\) and measure the \(H\)-time until hitting
  \tag{\hypertarget{eq:28}{28}}
 \]
 
-On \(E\) the conditional mean remaining \(H\)-time until \(\sigma\), given the history at \(\theta\), is at least \(\max_{z\in B_\theta}m_z\). The excursion must hit \(y\) or discover each particular remaining vertex before it can stop. Thus \(\mathbb E S\ge a_z m_z\) for any fixed \(z\).
+On \(E\) the conditional mean remaining \(H\)-time until \(\sigma\), given the history at \(\theta\), is at least \(\max_{z\in B_\theta}m_z\). The excursion must hit \(y\) or discover each particular remaining vertex before it can stop. Thus \(\mathbb E S\ge a_z m_z\) for any fixed \(z\). Uniformly in \(z\), (27) and (28) imply \(m_z\ge u(z)T-o(T)\). On \(E\) the maximum over the unseen set dominates \(m_Z\). Thus \(\mathbb E S\ge t_0\Pr(E)+\mathbb E[\mathbf1_E m_Z]\ge(1+U-o(1))T\), since \(\mathbb E u(Z)=U\). This gives the first bound of (24) by (25).
 
 If \(U\to1\) along a subsequence, some \(z=z_n\) has \(u(z)\ge U\to1\), so \(a_z\to1\). From \paperref{28}, \((1-a_z)m_z\ge(1-o(1))T\), forcing \(m_z/T\to\infty\) or an immediate contradiction if \(a_z=1\). This contradicts \paperref{25} and proves \paperref{24}.
 

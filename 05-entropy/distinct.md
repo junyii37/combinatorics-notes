@@ -2,6 +2,8 @@
 
 [Amir's September 15 update](https://mathoverflow.net/a/515134) reports a counterexample by ssssnnnn to joint entropy concavity for the weights $(1,1,2)$. Here is an example where **every weight is different**. The [common-parameter question](https://mathoverflow.net/questions/514729) remains separate.
 
+Other five-distinct-weight obstructions include [a family starting with $(1,2,3,4,8)$](https://github.com/FlareZ123/sniper/blob/main/problems/weighted-bernoulli-entropy/im-results/review-a-distinct-monotone-agent13.md). The example below keeps the total of the biases fixed.
+
 Take independent Bernoulli variables with weights and success probabilities
 $$
 w=(1,2,3,4,7),\qquad

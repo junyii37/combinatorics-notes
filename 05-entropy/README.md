@@ -4,11 +4,11 @@ For independent Bernoulli variables $X_i$ and positive weights $w_i$, write $H$ 
 
 ## Separate success probabilities
 
-[Amir's September 15 update](https://mathoverflow.net/a/515134) leaves Case 2 of the three-variable problem open. This is the list $(u,v,u+v)$ with distinct positive $u,v$. The following research drafts treat that case and several extensions.
+[Amir's September 15 update](https://mathoverflow.net/a/515134) asked about $(u,v,u+v)$ with distinct positive $u,v$. This case and the single-collision Hessian result have several public proofs, including [rochefall](https://github.com/rochefall/open-math-research/blob/038d65972d729dc16c17e1cc89f80cadf5b6ada2/results/bernoulli-complementary-collision.md), [the FlareZ123 discussion](https://github.com/FlareZ123/sniper/blob/main/problems/weighted-bernoulli-entropy/im-results/single-collision-joint-concavity-agent51.md) and [salogelTorres](https://github.com/salogelTorres/bernoulli-single-collision-entropy). We retain the proof here for comparison and use in the extensions.
 
 | Weight pattern | Conclusion |
 |---|---|
-| [One reduced relation](heterogeneous.md) involving at least three indices | The Hessian is negative definite throughout the open cube. In particular this resolves Case 2 in the affirmative. |
+| [One reduced relation](heterogeneous.md) involving at least three indices | The Hessian is negative definite throughout the open cube. This includes the previously treated Case 2. |
 | [Several separated relations](separated.md) | The same conclusion holds. There are lists with arbitrarily many overlapping relations satisfying the condition. |
 | [Five distinct weights](distinct.md) given by $(1,2,3,4,7)$ | Joint concavity fails even when the sum of the five probabilities is held fixed. |
 
@@ -18,9 +18,19 @@ A reduced relation is an equality between sums of two disjoint nonempty sublists
 
 [Neunhäuserer's original question](https://mathoverflow.net/questions/514729) concerns concavity along the diagonal. It remains open here in general. The five-weight counterexample above varies two probabilities in opposite directions.
 
+### Scope and earlier results
+
+[Hillion and Johnson](https://doi.org/10.3150/16-BEJ860) give joint concavity for unit weights. For positive arbitrary weights, [Tang and Ding](https://github.com/Tang1206cc/bernoulli4-entropy-concavity) treat four variables analytically and [Shmalo](https://github.com/yspennstate/bernoulli-sum-entropy-concavity) gives certificates through six. See also the [seven-variable certificate](https://github.com/FlareZ123/sniper/blob/main/problems/weighted-bernoulli-entropy/im-results/seven-variable-complete-agent50.md), [collision rank at most four](https://github.com/FlareZ123/sniper/blob/main/problems/weighted-bernoulli-entropy/im-results/rank-four-complete-agent50.md) and [two-representation theorem](https://github.com/mxym/math/issues/136). Results through six below are retained as checks with a particular curvature bound.
+
+[Roland and Codex, Theorem 2](https://github.com/IntelligentRebel/open-math-agents/blob/cf893a8d2f379024c8f762e0165789b62b975727/publications/roland-codex/entropy-overlapping-bernoulli-sums/entropy.pdf) treat exactly one unordered colliding pair of count vectors. Write $r_*$ for the dimension of the span of the feasible differences among $k$ grouped counts. A one-dimensional span can contain many colliding pairs and long fibres. It is also important to distinguish the [collision rank on individual bits](https://github.com/FlareZ123/sniper/blob/main/problems/weighted-bernoulli-entropy/im-results/seven-variable-complete-agent50.md) from $r_*$. With $N=\sum_i n_i$ the former is $N-k+r_*$. Indeed summation within groups maps bit differences onto all feasible count differences, and its kernel is spanned by within-group swaps, each itself a bit collision. Thus the two ranks can differ by an arbitrarily large amount.
+
+[Roland and Codex](https://github.com/IntelligentRebel/open-math-agents/blob/cf893a8d2f379024c8f762e0165789b62b975727/publications/roland-codex/entropy-overlapping-bernoulli-sums/entropy.pdf) prove strict concavity for a binomial plus one weighted bit in a range of large weights, and for a single unordered pair of colliding count vectors. The [fixed-alphabet result](https://github.com/FlareZ123/sniper/blob/main/problems/weighted-bernoulli-entropy/im-results/dense-lattice-repetitions-agent36.md) gives eventual strict concavity when weights generating the lattice occur in proportions bounded below. Here the two-group bound has no restrictions on proportions or total length, and the sufficient multiplicity threshold for many groups depends only on their number. For related estimates near the endpoints see the [posterior type bounds](https://github.com/FlareZ123/sniper/blob/main/problems/weighted-bernoulli-entropy/im-results/posterior-types-endpoint-agent22.md).
+
+We also use an identity equivalent to the [four-term divergence formula](https://github.com/FlareZ123/sniper/blob/main/problems/weighted-bernoulli-entropy/im-results/posterior-pair-curvature-agent22.md). The proofs below give the translation and the moment estimates used here. The [comparison by result](../PRIOR-WORK-2026-12-27.zh.md) distinguishes overlap from the questions addressed in this round.
+
 ### Few count relations
 
-**[Entropy with few count relations (15 pages)](relations.pdf)** · [LaTeX](relations.tex) · [Exact certificate](check_all_lines.py) · [Certificate transcript](check_all_lines.txt)
+**[Entropy with few count relations (16 pages)](relations.pdf)** · [LaTeX](relations.tex) · [Exact certificate](check_all_lines.py) · [Certificate transcript](check_all_lines.txt)
 
 Group equal weights into $k$ independent binomial counts of sizes $n_i$. Let $r$ be the dimension of the span of the **feasible differences** $v\in\mathbb Z^k$ with $\sum_i w_i v_i=0$ and $|v_i|\le n_i$. This counts independent ways in which two count vectors can yield the same sum. All bits use one common probability $p$.
 
@@ -28,17 +38,18 @@ Group equal weights into $k$ independent binomial counts of sizes $n_i$. Let $r$
 * An [explicit analytic estimate](low-rank.md) gives strict concavity, for example, if $r=2$ and $k\ge60$.
 * A [projection estimate](leverage.md) gives strict concavity when $r=o(\sqrt k)$ for all sufficiently large $k$. Its constant is implicit.
 
-The rational certificate proves the scalar inequalities for the first result. The [separate examples](check_examples.py) compare two formulas for the curvature and scan 289,800 parameter choices using floating-point arithmetic. Their [output](check_examples.txt) provides a numerical check only. Both scripts use the Python standard library.
+The rational certificate proves the scalar inequalities for the first result. The [separate examples](check_examples.py) compare two formulas for the curvature and scan 289,800 parameter choices using floating-point arithmetic. Their [output](check_examples.txt) provides a numerical check only. The [direct rank and curvature test](check_grouped_rank.py) compares the grouped and bitwise ranks on 630 boxes. It enumerates 686,392 bit strings, checks all output masses and then bounds the logarithms by an integer series. For each box it differentiates the mass polynomials directly at seven rational probabilities, independently of the posterior formula. The [4,410 enclosures](check_grouped_rank.txt) each have width below $10^{-8}$. This is a finite grid comparison. All three scripts use the Python standard library.
 
 ~~~sh
 python3 -ESB check_all_lines.py | diff -u check_all_lines.txt -
 python3 -ESB check_examples.py | diff -u check_examples.txt -
+python3 -ESB check_grouped_rank.py | diff -u check_grouped_rank.txt -
 SOURCE_DATE_EPOCH=1798297200 latexmk -pdf relations.tex
 ~~~
 
 ### Repeated weights
 
-**[Entropy of weighted Bernoulli sums (23 pages)](multiplicities.pdf)** · [LaTeX](multiplicities.tex) · [Verification](#verifying-the-multiplicity-results)
+**[Entropy of weighted Bernoulli sums (24 pages)](multiplicities.pdf)** · [LaTeX](multiplicities.tex) · [Verification](#verifying-the-multiplicity-results)
 
 For independent $I_i\sim\mathrm{Bin}(n_i,p)$ and positive $w_i$, consider the entropy in nats of $\sum_i w_i I_i$. All groups use the same success probability. This research draft proves strict concavity in the following cases.
 
@@ -90,7 +101,7 @@ python3 -B verify_chain_initial_integer.py > chain-initial-integer.run
 diff -u chain-initial-integer.txt chain-initial-integer.run
 ~~~
 
-The remaining checks use only Python's standard library. The one-relation, separated-relation and two block arguments are analytic. The second script checks examples, the diagonal allocation on all configurations of a 16-variable example and the numerical constants of the scalar estimate.
+The remaining checks use only Python's standard library. The separate-probability arguments for one reduced relation and for separated relations are analytic, as is the common-probability two-block argument. The second script checks examples, the diagonal allocation on all configurations of a 16-variable example and the numerical constants of the scalar estimate.
 
 ~~~sh
 set -e

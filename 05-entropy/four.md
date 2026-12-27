@@ -1,5 +1,7 @@
 # Four weights by hand
 
+An analytic proof for all positive weights in four variables also appears in [Tang and Ding](https://github.com/Tang1206cc/bernoulli4-entropy-concavity). This is an alternative proof of strict concavity.
+
 This note proves strict concavity for **all four positive real weights** in [the common-parameter problem](https://mathoverflow.net/a/515134). It uses the entropy-loss identity (1) from [the collision criterion](sparse.md) without imposing that criterion's hypothesis. No classification of subset-sum patterns or numerical verification is needed.
 
 Retain the notation of that identity, with $n=4$. By taking complements it suffices to consider $`0<p\le1/2`$. Let $z=1-2p$, $q=1-p$, $\lambda=pq$, and

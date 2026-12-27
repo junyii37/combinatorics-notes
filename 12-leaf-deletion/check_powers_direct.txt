@@ -1,0 +1,14 @@
+N = 100000
+(P23) pass 1, -sum(N^3 M_i) mod 1000003 = 128934
+(P23) pass 2, -sum(N^3 M_i) mod 1000003 = 714369
+(P23) pass 3, -sum(N^3 M_i) mod 1000003 = 777952
+(P23) pass 4, -sum(N^3 M_i) mod 1000003 = 700439
+(P24) pass 5, -sum(N^3 M_i) mod 1000003 = 633996
+Prefix entries inspected = 6250375000
+(P25) r <= 4, N^3 u = 3106732813866, v < 0
+(P25) r >= 5, N^3 u = 29884232813866, v > 0
+Three root bounds in units of N^(-4)
+74088017128726500000
+74185614480002522560
+74050751018125700000
+Certified lower bound on J_{3,infinity} = 74050751018125700000/100000000000000000000

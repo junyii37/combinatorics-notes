@@ -1,8 +1,10 @@
 # Joint entropy concavity when there is one collision
 
-**Research draft.** The September 15 update to [Amir's answer](https://mathoverflow.net/a/515134) on [Neunhäuserer's question](https://mathoverflow.net/questions/514729) leaves open Case 2 of the heterogeneous three-variable problem. This case has weights $(u,v,u+v)$ for distinct positive $u,v$. We show that the entropy has **negative definite Hessian throughout the open cube** in that case, and prove the same result for a single subset-sum relation of any size at least three.
+**Research draft.** The September 15 update to [Amir's answer](https://mathoverflow.net/a/515134) on [Neunhäuserer's question](https://mathoverflow.net/questions/514729) asked about Case 2 of the heterogeneous three-variable problem. This case has weights $(u,v,u+v)$ for distinct positive $u,v$. We show that the entropy has **negative definite Hessian throughout the open cube** in that case, and prove the same result for a single subset-sum relation of any size at least three.
 
 Here the Bernoulli variables are independent with possibly different success probabilities. The equal-parameter conjecture on arbitrary positive weights remains separate. The example by ssssnnnn in the same MathOverflow thread disproves unrestricted joint concavity for the weights $(1,1,2)$.
+
+[Amir's September 15 update](https://mathoverflow.net/a/515134) asked about $(u,v,u+v)$ with distinct positive $u,v$. This case and the single-collision Hessian result have several public proofs, including [rochefall](https://github.com/rochefall/open-math-research/blob/038d65972d729dc16c17e1cc89f80cadf5b6ada2/results/bernoulli-complementary-collision.md), [the FlareZ123 discussion](https://github.com/FlareZ123/sniper/blob/main/problems/weighted-bernoulli-entropy/im-results/single-collision-joint-concavity-agent51.md) and [salogelTorres](https://github.com/salogelTorres/bernoulli-single-collision-entropy). We retain the proof here for comparison and use in the extensions.
 
 ## The single relation
 

@@ -6,7 +6,7 @@ In [Drake's problem](https://mathoverflow.net/questions/519876), each deletion c
 
 ## Sharp minimum over all trees
 
-[Xiao Yichen](https://aixiv.online/abs/2612.10207) disproved path optimality and proved that one tree can beat the path by a vanishing factor simultaneously over a range of short distances. That paper gives matching order bounds in the balanced family for both collisions and the simultaneous comparison. The [all-tree draft](trees.pdf) treats arbitrary trees and any constraint on the maximum degree. It is a research manuscript for independent review.
+[Ranbaixin](https://github.com/Ranbaixin/lean-m519876-383c1d94) gives an explicit counterexample to path optimality. [Xiao Yichen](https://aixiv.online/abs/2612.10207) also disproved path optimality and proved that one tree can beat the path by a vanishing factor simultaneously over a range of short distances. That paper gives matching order bounds in the balanced family for both collisions and the simultaneous comparison. The [all-tree draft](trees.pdf) treats arbitrary trees and any constraint on the maximum degree. It is a research manuscript for independent review. See the [comparison with earlier work (Chinese)](../PRIOR-WORK-2026-12-27.zh.md).
 
 For two independent runs on the same tree put $D_k(T)=\Pr(d_T(X,Y)<k)$. For $1\le k=o(\sqrt n)$ let $A=2k-1$, $B=k^2+(k-1)^2$ and $L=nA^2/B^2$. [Theorem 1](all-trees.md) gives
 $$
@@ -47,6 +47,8 @@ For example, the smallest probability of three independent survivors all agreein
 $$
  0.687911027<\lambda<0.687911039.
 $$
+An [independent full scan](check_powers_direct.md) of the lower bound checks 6,250,375,000 candidates using only C++17. It reproduces the same rational lower endpoint without the convex hull or binary search. See the [source](check_powers_direct.cpp) and [output](check_powers_direct.txt).
+
 The [rational certificate](powers.md#9-numerical-bounds-for-three-runs-without-a-degree-restriction) uses a one-dimensional mesh. For maximum degree three [an exact formula](powers.md#7-three-runs-with-maximum-degree-three) gives $\lambda\approx0.73808814$. For spiders it is about $0.77574768$.
 
 The leading constant strictly decreases with every increase in a finite degree bound. At fixed $d$, [Section 10](powers.md#10-an-exact-finite-minimization-at-bounded-degree) gives an exact finite optimization and proves algebraicity of the energy for integer $s>1$. Its depth bound can be very large. The three-run calculation above uses a separate argument.

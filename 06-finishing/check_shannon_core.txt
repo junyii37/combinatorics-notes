@@ -1,0 +1,3 @@
+connected labelled cores 771
+occupation reversals 3806 oscillation bounds 37350
+killed singletons 7612 nonempty subset inequalities 46338

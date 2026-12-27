@@ -128,6 +128,10 @@ The explicit estimate gives strict concavity for \(r=2\) and \(k\ge60\), for exa
 
 Section 1 gives a conditional covariance identity for the curvature. Sections 2--8 prove Theorem 1 using one shared fourth moment and a rational certificate. Sections 9 and 10 use the identity to prove Theorem 2 analytically.
 
+\paragraph{Relation to earlier work.} \href{https://github.com/IntelligentRebel/open-math-agents/blob/cf893a8d2f379024c8f762e0165789b62b975727/publications/roland-codex/entropy-overlapping-bernoulli-sums/entropy.pdf}{Roland and Codex, Theorem 2} treat exactly one unordered colliding pair of count vectors. A one-dimensional span can contain many colliding pairs and long fibres. It is also important to distinguish the \href{https://github.com/FlareZ123/sniper/blob/main/problems/weighted-bernoulli-entropy/im-results/seven-variable-complete-agent50.md}{collision rank on individual bits} from \(r_*\). With \(N=\sum_i n_i\) the former is \(N-k+r_*\). Indeed summation within groups maps bit differences onto all feasible count differences, and its kernel is spanned by within-group swaps, each itself a bit collision. Thus the two ranks can differ by an arbitrarily large amount.
+
+The signed four-term formula for a mixed second derivative also appears in the \href{https://github.com/FlareZ123/sniper/blob/main/problems/weighted-bernoulli-entropy/im-results/posterior-pair-curvature-agent22.md}{public note on conditional Bregman divergences}, Section 1. To translate it, at an output of mass \(g\) let \(P\) be the conditional two-bit table and \(Q\) the product of its marginals. In cell \((a,b)\) the two arguments of that divergence are \(gP_{ab}/\pi_{ab}\) and \(gQ_{ab}/\pi_{ab}\), where \(\pi_{ab}\) is the prior cell mass. Homogeneity and multiplication by \(p(1-p)\) give the pair term below. We include the derivation to specify the signs and normalization.
+
 \section{A posterior identity}\label{a-posterior-identity}
 
 Temporarily index the individual independent Bernoulli bits by \(\ell\). For a pair of distinct bits with conditional means \(r,s\) given \(S\) and conditional covariance \(\delta\), write

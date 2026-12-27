@@ -32,6 +32,10 @@ For example, the weights $1,\sqrt2,(2+3\sqrt2)/4$ have the single primitive rela
 
 This is a partial result for the [weighted formulation](https://mathoverflow.net/a/515134) of [Neunhäuserer’s question](https://mathoverflow.net/questions/514729). The parameter is common to every bit. The proof uses a posterior identity, the fourth moment of a single projection, and scalar inequalities verified with rationals in `check_all_lines.py`.
 
+[Roland and Codex, Theorem 2](https://github.com/IntelligentRebel/open-math-agents/blob/cf893a8d2f379024c8f762e0165789b62b975727/publications/roland-codex/entropy-overlapping-bernoulli-sums/entropy.pdf) treat exactly one unordered colliding pair of count vectors. A one-dimensional span can contain many colliding pairs and long fibres. It is also important to distinguish the [collision rank on individual bits](https://github.com/FlareZ123/sniper/blob/main/problems/weighted-bernoulli-entropy/im-results/seven-variable-complete-agent50.md) from $r_*$. With $N=\sum_i n_i$ the former is $N-k+r_*$. Indeed summation within groups maps bit differences onto all feasible count differences, and its kernel is spanned by within-group swaps, each itself a bit collision. Thus the two ranks can differ by an arbitrarily large amount.
+
+The signed four-term formula for a mixed second derivative also appears in the [public note on conditional Bregman divergences](https://github.com/FlareZ123/sniper/blob/main/problems/weighted-bernoulli-entropy/im-results/posterior-pair-curvature-agent22.md), Section 1. To translate it, at an output of mass $g$ let $P$ be the conditional two-bit table and $Q$ the product of its marginals. In cell $(a,b)$ the two arguments of that divergence are $gP_{ab}/\pi_{ab}$ and $gQ_{ab}/\pi_{ab}$, where $\pi_{ab}$ is the prior cell mass. Homogeneity and multiplication by $p(1-p)$ give the pair term below. We include the derivation to specify the signs and normalization.
+
 ## 1. A posterior identity
 
 Temporarily index the individual independent Bernoulli bits by $\ell$. For a pair of distinct bits with conditional means $r,s$ given $S$ and conditional covariance $\delta$, write

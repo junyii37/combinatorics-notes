@@ -95,6 +95,20 @@ def check_balanced():
         print(result.splitlines()[-1], flush=True)
 
 
+def check_powers_direct():
+    """Recompute the three-run lower bound without a convex hull."""
+    folder = ROOT / "12-leaf-deletion"
+    cxx = os.environ.get("CXX", "c++")
+    print("\n[12-leaf-deletion/check_powers_direct.cpp]", flush=True)
+    with tempfile.TemporaryDirectory(prefix="leaf-powers-") as tmp:
+        binary = Path(tmp) / "check_powers_direct"
+        subprocess.run([cxx, "-std=c++17", "-O3", str(folder / "check_powers_direct.cpp"),
+                        "-o", str(binary)], check=True)
+        result = subprocess.check_output([str(binary)], text=True)
+        check_output(result, "12-leaf-deletion/check_powers_direct.txt")
+        print(result.strip(), flush=True)
+
+
 def check_chains():
     """Certify the entropy bounds using outward-rounded binary64 intervals."""
     folder = ROOT / "05-entropy"
@@ -239,6 +253,7 @@ def main():
         run("12-leaf-deletion/check_degree.py", record="12-leaf-deletion/check_degree.txt")
         run("12-leaf-deletion/check_trees.py", record="12-leaf-deletion/check_trees.txt")
         run("12-leaf-deletion/check_powers.py", record="12-leaf-deletion/check_powers.txt")
+        check_powers_direct()
         run("05-entropy/verify_fib_integer.py", record="05-entropy/fib_integer.txt")
         run("05-entropy/verify_multinacci_integer.py", record="05-entropy/multinacci_integer.txt")
         run("05-entropy/fib_check_tables.py")
@@ -247,7 +262,7 @@ def main():
         run("05-entropy/verify_chain_initial_integer.py", record="05-entropy/chain-initial-integer.txt")
         check_chains()
         check_multiplicities(args.entropy_exact)
-        for name in ("check_all_lines", "check_examples"):
+        for name in ("check_all_lines", "check_examples", "check_grouped_rank"):
             run(f"05-entropy/{name}.py", record=f"05-entropy/{name}.txt")
         run("05-entropy/verify_blocks.py", record="05-entropy/blocks.txt")
         run("05-entropy/verify_distinct.py", record="05-entropy/distinct.txt")
@@ -279,6 +294,11 @@ def main():
         run("06-finishing/verify_late.py", record="06-finishing/late-clocks.txt")
         run("06-finishing/verify_mixtures.py", record="06-finishing/mixtures.txt")
         run("06-finishing/verify_diverging.py", record="06-finishing/all-diverging.txt")
+        run("06-finishing/verify_fixed.py", record="06-finishing/fixed-recovery.txt")
+        run("06-finishing/check_many.py", record="06-finishing/check_many.txt")
+        for name in ("check_shannon_core", "check_shannon_upper", "check_shannon_rare",
+                     "check_tilt", "check_critical"):
+            run(f"06-finishing/{name}.py", record=f"06-finishing/{name}.txt")
         run("06-finishing/check_polygons.py", record="06-finishing/polygons.txt")
         run("06-finishing/verify_bounded_recovery.py", record="06-finishing/bounded-recovery.txt")
         run("06-finishing/verify_sparse_recovery.py", record="06-finishing/sparse-recovery.txt")

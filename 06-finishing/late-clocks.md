@@ -29,6 +29,8 @@ The independent law uses only return probabilities before a fixed polylogarithmi
 
 ### Relation to earlier work
 
+Independent clocks for late points have a direct precedent. [Prata de Paula, Theorem 3](https://impa.br/wp-content/uploads/2017/08/tese_dout_.alan_prata_paula.pdf#page=22) compares the unvisited process on a fixed rescaled window, under conditions on the chain, with a Bernoulli set whose points have independent exponential lifetimes. [Hartung and Klippel, Section 9](https://arxiv.org/pdf/2610.26363#page=19) treat spatially marked late points and small unvisited components on random regular graphs of fixed degree. Our comparison keeps the individual labels and exact integer steps on an irregular graph, including the error due to forced pairs on pendant trees.
+
 [Miller and Sousi](https://arxiv.org/abs/1309.3265) and [Prévost, Rodriguez and Sousi](https://arxiv.org/abs/2309.03192) study product approximations and the transition in the uncovered set on high-dimensional tori. [Berestycki, Hermon and Teyssier](https://arxiv.org/abs/2202.02255) connect cover-time fluctuations and decorrelation of uncovered sets on bounded-degree vertex-transitive graphs. In the random graph setting [Cooper and Frieze](https://doi.org/10.1002/rsa.20201) studied the cover time of the giant component. Here the graph is conditioned to be connected and individual step numbers are part of the comparison.
 
 We use [the decorated path argument](decorated.md), abbreviated **D**, for the geometry and counts under this conditioning. Equation numbers prefixed D refer to that paper. Our proof uses three features of the walk.

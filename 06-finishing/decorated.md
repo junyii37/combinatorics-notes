@@ -9,6 +9,10 @@ Run simple random walk on $H$ starting at $x$, counting $x$ as visited at time z
 
 The cover time on the giant component of an unconditioned random graph was studied by [Cooper and Frieze](https://doi.org/10.1002/rsa.20201). In particular their argument uses the optimization of pendant length against multiplicity. Here we work under the connected law, allowing its probability to be very small. We use the breadth-first representation in [van der Hofstad and Spencer, Section 1](https://arxiv.org/pdf/math/0502579#page=3) for that probability. Our local counting and energy estimates are given below. We use [the pruning argument](pruned-recovery.md), abbreviated **P**, for elementary graph estimates, and the deterministic saddle calculation of [the length note](lengths.md), abbreviated **L**.
 
+The parameters can be compared directly to the first-order result of Cooper and Frieze. Write $c=Np$ and $x=1-e^{-cx}>0$ for their giant fraction. Under the formal substitution $n=xN$, $d=cx$, one has $cx-\log c=\log((e^d-1)/d)$ and $cx(2-x)N=n(d+2d/(e^d-1))$. These are the parameters $a$ and $v_n$ below. Conditioning on an exact component size requires a separate argument, and the leading term alone does not specify the fluctuations.
+
+For process approximations see [Prata de Paula, Theorem 3](https://impa.br/wp-content/uploads/2017/08/tese_dout_.alan_prata_paula.pdf#page=22) on independent exponential lifetimes in a fixed late window and [Hartung and Klippel, Section 9](https://arxiv.org/pdf/2610.26363#page=19) on marked late points in fixed-degree random regular graphs. Here the marks record the actual pendant structure.
+
 ## 1. Statements
 
 Put

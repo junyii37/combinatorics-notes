@@ -364,7 +364,7 @@ Also $W\in\ell^2$, by applying the centered norm bound to each fixed ball and us
 
 The positive part $W^+$ is summable. To see this, choose for each $c\in C$ a component $F_c$ of $\mathcal T-c$ of size at most $m_0$ containing a $B$ vertex $y$, as in Section 2. If $x\notin F_c$, all edges out of $F_c$ go to $c$, so
 $$
- L_{\mathcal T}[F_c,F_c](W_{F_c}-W_c\mathbf1)=-\mu_{F_c}.
+ L_{\mathcal T}[F_c,F_c] (W_{F_c}-W_c\mathbf1)=-\mu_{F_c}.
 $$
 By (5) the inverse of this minor has norm at most $1/\kappa$. Hence
 $$

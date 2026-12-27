@@ -1,0 +1,5 @@
+Graphs with a clique, extra vertices and a path 36
+Core rows with both occupation bounds and the clique error bound 198
+Core entries matching the differences of terminal laws 1122
+Root occupation reversal and all path interpolations passed.
+PASS
