@@ -62,6 +62,8 @@ where $\tau_i^+$ is the first positive return time. Among functions with those b
 
 The first obstruction persists if $34$ is present, and the second persists if $12$ is present. This leaves one candidate. The [fast rule](reconstruct_fixed.py) uses the same tests to decide when to retry a small-cut inverse guess. A pass alone does not certify a solution.
 
+**Why subtract two-step paths?** In the [sibling example](fixed-recovery.md#why-the-indirect-weights-still-matter) the tree has edges $01,02,03,34$. Adding edge $12$ preserves the support test. The proposed $Z_{12}=13/30$ is less than $1/2$, so the uncorrected bound allows it. But the common neighbor 0 has degree three. The corrected upper bound is $1/2-1/3=1/6$, which excludes the edge.
+
 ### Exact comparison
 
 Finally compute the entire candidate matrix by [inclusion-exclusion on first hits](verify_cuts.py). For target $y$, sum the probability of hitting $y$ first among a set $A$ containing it, with sign $(-1)^{|A|-1}$. On each walk the sum over $A$ is one if there are no vertices first visited after $y$, and zero otherwise by the binomial formula. The first-hit probabilities solve Dirichlet systems over the rationals. This last comparison is an equality test and does not rely on a tolerance or uniqueness conjecture.
