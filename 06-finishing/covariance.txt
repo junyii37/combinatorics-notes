@@ -1,0 +1,2 @@
+1909 verified boxes, maximum depth 17
+largest upper bound times 10^9 rounded up = 579990115

@@ -1,6 +1,6 @@
 # A uniform bound on the size of a sibling component
 
-**Update.** [The two-segment argument](nonstar.md) uses Sections 1–3 to exclude every nonstar. The star bound in Section 4 remains relevant.
+**Update.** [The two-segment argument](nonstar.md) uses Sections 1–3 to exclude every nonstar. The [star argument](README.md#the-star-case) uses (3) below. The earlier bounds in Sections 3–5 are retained for comparison.
 
 **Research draft.** In the [tree reconstruction problem](README.md), suppose a connected simple graph has the same labelled finishing matrix as a tree, but differs from it. By the [sibling reduction](extension.md) the extra edges form a graph on the leaves whose components join siblings. Every such component has **bounded order, with an absolute bound independent of the tree**. Every component has fewer than $10^{18}$ vertices. For a star even the total number of leaves is bounded.
 

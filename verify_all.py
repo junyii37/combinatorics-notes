@@ -137,6 +137,7 @@ def main():
         for check in ("verify_ordinary", "audit_ordinary", "verify_scale", "verify_laurent", "verify_minors"):
             record = check.removeprefix("verify_")
             run(f"11-pendants/{check}.py", record=f"11-pendants/{record}.txt")
+        run("06-finishing/verify_covariance.py", record="06-finishing/covariance.txt")
         run("06-finishing/verify_nonstar.py", record="06-finishing/nonstar.txt")
         run("06-finishing/verify_clocks.py", record="06-finishing/clocks.txt")
         run("06-finishing/verify_cuts.py", "--max-n", "6",

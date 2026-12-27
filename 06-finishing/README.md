@@ -1,34 +1,66 @@
-# Finishing matrices and tree reconstruction
+# A tree is determined by its finishing matrix
 
-**Research draft for independent review.** A labelled tree with **at least two internal vertices** is determined by its finishing matrix among all connected simple graphs on the same labels. There is no leaf-count restriction in this result. [The proof](nonstar.md) uses an exact interval calculation. The separate order-ten certificate also covers every star with at most 21 leaves.
+**Computer-assisted proof draft for independent review.** For a finite connected simple graph on at least two vertices, let $P_{xy}$ be the probability that a simple random walk starting at $x$ discovers $y$ last. The starting vertex counts as visited.
 
-## Why an internal edge matters
+**Theorem.** If a labelled tree $T$ and a connected simple graph $G$ on the same labels satisfy $P_G=P_T$, then $G=T$. The conclusion is unchanged up to isomorphism if the matrices agree after simultaneous permutation of rows and columns.
 
-For a proposed added component with parent $c$, choose a leaf reached from $c$ through an internal edge. The time to cover the outside in the excursion clock has distribution function $G(t)$ with $G(t)/(1-e^{-t})$ nondecreasing. [The clock identities](clocks.md) convert the finishing matrix data into two integrals. [The nonstar argument](nonstar.md) uses two independent path segments from each suitable excursion to show that a particular combination of the integrals would have to be too large.
+This covers the tree case of [Philip Weiss's question](https://mathoverflow.net/questions/519774/does-the-lov%C3%A1sz-winkler-random-walk-finishing-matrix-distinguish-graphs). The question for arbitrary pairs of graphs, apart from the known complete graph and cycle coincidence, remains open here. The proof uses three finite checks, all with exact arithmetic. There is no upper bound on the order of the input tree.
 
-The only finite checks needed for this argument are [the original certificate through order seven](verify_siblings.py) and [the new integral certificate](verify_nonstar.py). The latter covers four degree ranges in 673 parameter boxes. The [transcript](nonstar.txt) records the mesh sizes.
+## Proof and reading order
 
-## Remaining stars
+The two-vertex case is immediate. Assume at least three vertices.
 
-The argument using an internal edge does not apply to a star. [The clock bounds](clocks.md) give a finite upper bound for this case. If an impostor exists then every component of the added graph has order between 11 and $10^{18}-1$. The number of leaves is smaller than the eighth power of the largest component order. This is far too large for the current enumeration.
+1. [Cut reconstruction](cuts.md), Sections 1–2, recovers every edge incident to a cut vertex. The cut vertices of the tree are its internal vertices. Thus $G$ can differ only by adding edges on the leaves.
+2. [The sibling argument](extension.md) shows that all added edges join leaves with the same parent. If any are added, every leaf belongs to a nontrivial component of the added graph. No such component has a universal vertex. Section 5 and [its rational checker](verify_siblings.py) exclude orders through seven. The [degree argument](sparse.md) rules out degree one, so each component has minimum degree at least two.
+3. At a parent $c$, give its outgoing edges independent rate-one clocks and pause them during each excursion. [The clock identities](clocks.md), Sections 1–2, express the observed finishing probabilities by integrals of the coverage densities of different groups of leaves.
+4. If the tree has at least two internal vertices, an outside leaf can be reached only via a particular internal edge out of $c$. This gives a lower bound for the logarithmic derivative of the outside coverage distribution. [The two-segment argument](nonstar.md) uses that bound to exclude every nontrivial component. Its [integer certificate](verify_nonstar.py) checks 673 parameter boxes.
+5. If the tree is a star, the next argument finishes the proof. It uses a [differential inequality for covering a cone](covariance.md) and an [overlap inequality for two independent times](geometry.md).
 
-## Why ten vertices suffice for the 21-leaf result
+## The star case
 
-1. [Tree reconstruction](note.md) and [cut vertices](cuts.md) reduce a competing graph to the original tree with edges added among leaves.
-2. [The sibling reduction](extension.md) shows that added edges join siblings, no leaf is isolated in a nonempty addition, and no added component has a universal vertex. Section 5 gives the exact expansion used by the checker.
-3. [The degree bound](sparse.md) rules out vertices of degree one in an added component. The [integer certificate](certificate.md) then rules out every remaining connected type of order at most ten. The [complete counts](components10.txt) include 11,716,571 connected types at order ten alone.
-4. Any nonempty addition must contain at least two components. Otherwise all leaves would share a parent, the tree would be a star, and deleting its centre would leave a connected graph. Each component needs at least eleven leaves, hence at least 22 in total.
+Suppose there are $N$ leaves, and write $c$ for the centre. A nonempty addition must have at least two components, since $c$ remains a cut vertex. Each component has at least eight leaves, so $N\ge16$.
 
-The [cycle exclusion](cycles.md) and [dense component bound](dense.md) give additional restrictions without an order cutoff. Neither is needed for the 21-leaf claim.
+Fix any one component $S$ of order $s$. Take $F$ and $G_0$ to be the distribution functions of the times at which $S$ and the remaining leaves are covered in the clock at $c$, respectively. They are independent. Their densities $f$ and $g$ are continuous and positive for all positive times. For example, a prescribed finite sequence of single-leaf excursions can cover all but one target, which is then covered by the next ring. Each group together with the centre is a cone over a simple graph of minimum degree at least two. The graph on the remaining leaves may be disconnected.
+
+In the tree, $P_{ci}=1/N$ for a leaf $i$, and $P_{ij}=1/(N-1)$ for distinct leaves. Hence, using (3) of [the clock identities](clocks.md) and summing over $i\in S$,
+
+$$
+q=\int_0^\infty fG_0\,dt=\frac{s}{N},\qquad
+p=\int_0^\infty Fg\,dt=1-q,\qquad
+\int_0^\infty fg\,dt=s\left(\frac{s}{N}-\frac{s-1}{N-1}\right)
+=\frac{N}{N-1}pq .
+$$
+
+By [the shared-excursion calculation](covariance.md) both $F(1-F)\le(29/50)f$ and $G_0(1-G_0)\le(29/50)g$. The only finite step here is [a bound in three real variables](verify_covariance.py) on 1,909 boxes. By [the overlap lemma](geometry.md),
+
+$$
+\int_0^\infty fg\,dt\ge \frac{5/8}{29/50}\,pq
+=\frac{125}{116}pq>\frac{16}{15}pq\ge\frac{N}{N-1}pq.
+$$
+
+Since $pq>0$, this is a contradiction. This proves the theorem.
 
 ## Reproduction
 
-Use Python 3.10 or later with assertions enabled. The C++17 verifier requires 128-bit integers. OpenMP is optional. Use argument 9 for a shorter check.
+Run the following in this directory with Python 3.10 or later. All three checks use only the standard library. The checks use exact rational or outward-rounded integer bounds throughout.
 
-```sh
-python3 -B verify_siblings.py
+~~~sh
+set -e
+python3 -B verify_siblings.py > siblings.run
+diff -u check_siblings.txt siblings.run
 python3 -B verify_nonstar.py > nonstar.run
 diff -u nonstar.txt nonstar.run
+python3 -B verify_covariance.py > covariance.run
+diff -u covariance.txt covariance.run
+~~~
+
+[Component log](check_siblings.txt) · [Two-segment log](nonstar.txt) · [Covariance log](covariance.txt)
+
+## Other checks and earlier results
+
+The [direct reconstruction algorithm](note.md) handles a tree promised as input. The [clock check](verify_clocks.py) compares the integral identities with 296 full finishing matrices. The [absolute bound](clocks.md), [cycle exclusion](cycles.md), [dense component bound](dense.md) and [order-ten enumeration](certificate.md) give additional routes to partial results. Their larger checks are optional for the theorem above.
+
+~~~sh
 python3 -B verify_clocks.py > clocks.run
 diff -u clocks.txt clocks.run
 python3 -B verify_cycles.py > cycles.run
@@ -36,4 +68,4 @@ diff -u cycles.txt cycles.run
 g++ -std=c++17 -O3 -fopenmp verify_components.cpp -o verify_components
 OMP_NUM_THREADS=3 ./verify_components 10 > components.run
 diff -u components10.txt components.run
-```
+~~~
