@@ -1,6 +1,6 @@
 # Uniform leaf deletion on trees
 
-[Sharp asymptotics (24-page PDF)](spiders.pdf) · [LaTeX source](spiders.tex) · [First balanced counterexample](balanced.md)
+[Sharp asymptotics (25-page PDF)](spiders.pdf) · [LaTeX source](spiders.tex) · [First balanced counterexample](balanced.md)
 
 In [Drake's problem](https://mathoverflow.net/questions/519876), each deletion chooses uniformly among current leaves. Write $X,Y$ for independent survivors on the same tree. We count **edges** by $N$ and vertices by $N+1$. A spider has at least three arms. It is balanced when their lengths differ by at most one.
 
@@ -30,7 +30,9 @@ $$
 $$
 This beats the path, whose collision probability is asymptotic to $1/\sqrt{\pi n}$. [Theorem 5](degree.md) gives the matching lower bound for the class satisfying (39), and the corresponding constant at every fixed degree bound $d\ge3$. The unrestricted minimum for subcubic trees is open here.
 
-[Generate a tree](degree_tree.py) with `python3 -ESB degree_tree.py 1000000000` for a compact list of core edges and arm lengths. Add `--degree 4` for degree four or `--edges` to stream every edge. The argument is asymptotic and gives no certified finite cutoff for this family.
+[Section 21](degree.md#21-one-subcubic-tree-for-a-growing-range-of-thresholds) gives one maximum-degree-three tree that beats the path simultaneously for all distances $1\le k\le m$ when $m\to\infty$ and $m=o(\sqrt n)$. It attains the sharp asymptotic maximum-ratio bound in the class satisfying (39) at $m$.
+
+[Generate a tree](degree_tree.py) with `python3 -ESB degree_tree.py 1000000000` for a compact list of core edges and arm lengths. Use `--threshold 50` for the Section 21 choice with $m=50$, `--degree 4` for degree four or `--edges` to stream every edge. The argument is asymptotic and gives no certified finite cutoff for this family.
 
 ## Finite results
 
@@ -44,4 +46,4 @@ The [integer scan](balanced.md) proves that the only balanced spider with $N\le2
 
 Run the commands in [the finite proof](balanced.md#reproduction) for its certificates. Rebuild the paper with `SOURCE_DATE_EPOCH=1798297200 latexmk -pdf spiders.tex`. The [optional regression test](check_spider.py) independently computes the unfinished-arm distribution by leaf deletion and by integrated clock probabilities for 834 spiders with at most 16 edges. It also tests the depth estimates on explicit mixtures of conditional distributions. Run `python3 -ESB check_spider.py` and compare the [counts](check_spider.txt).
 
-The [core check](check_core.py) compares exact probabilities from exponential clocks and direct deletion at 4,393 vertices of all 435 unlabelled trees of orders 2–11. It also tests 2,394 contractions and 65,736 combinations of a quartet and a threshold. Run `python3 -ESB check_core.py` and compare the [counts](check_core.txt). The [degree check](check_degree.py) recomputes 8,924 rational splits, 380 factorizations, 1,910 constructions and 40 regular cores. Run `python3 -ESB check_degree.py` and compare the [output](check_degree.txt). All three regression tests run under `python3 verify_all.py --extended` in the repository root.
+The [core check](check_core.py) compares exact probabilities from exponential clocks and direct deletion at 4,393 vertices of all 435 unlabelled trees of orders 2–11. It also tests 2,394 contractions and 65,736 combinations of a quartet and a threshold. Run `python3 -ESB check_core.py` and compare the [counts](check_core.txt). The [degree check](check_degree.py) recomputes 8,924 rational splits, 380 factorizations, 1,910 constructions, 40 regular cores and 30 choices of the distance range. Run `python3 -ESB check_degree.py` and compare the [output](check_degree.txt). All three regression tests run under `python3 verify_all.py --extended` in the repository root.

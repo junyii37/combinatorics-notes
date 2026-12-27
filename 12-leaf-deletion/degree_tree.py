@@ -1,6 +1,7 @@
 """Construct Section 20 trees. The theorem is asymptotic, with no finite cutoff.
 
 python3 degree_tree.py 1000000000             # compressed representation
+python3 degree_tree.py 1000000000 --threshold 50  # Section 21 choice
 python3 degree_tree.py 10000 --degree 4 --edges  # every edge, vertices 0..n
 """
 
@@ -16,6 +17,17 @@ def constant(d):
     q = d - 1
     return Fraction(q*(q**4 + 4*q**3 + 4*q*q + 4*q + 1),
                     (q-1)*(q+1)**2*(q*q+q+1))
+
+
+def range_arms(n, m, d=3):
+    """Choose r for a whole range 1..m as in (52), for m growing and o(sqrt(n))."""
+    if m < 1 or n < d or d < 3:
+        raise ValueError("require positive threshold and 3 <= degree <= number of edges")
+    scale = n*(2*m-1)**2 / (2*m*m-2*m+1)**2
+    if scale <= 1:
+        raise ValueError("the Section 21 scale L must be greater than one")
+    target = (3*scale / (8*log(scale)))**(1/3)
+    return max(d, min(round(target), (n+2)//2))
 
 
 def construct(n, d=3, arms=None):
@@ -63,11 +75,16 @@ def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("n", type=int, help="total edge count")
     parser.add_argument("--degree", type=int, default=3)
-    parser.add_argument("--arms", type=int, help="override the asymptotic choice")
+    choice = parser.add_mutually_exclusive_group()
+    choice.add_argument("--arms", type=int, help="override the asymptotic choice")
+    choice.add_argument("--threshold", type=int, help="use the Section 21 range choice")
     parser.add_argument("--edges", action="store_true", help="print all n edges")
     args = parser.parse_args()
     try:
-        parent, paths = construct(args.n, args.degree, args.arms)
+        arms = args.arms
+        if args.threshold is not None:
+            arms = range_arms(args.n, args.threshold, args.degree)
+        parent, paths = construct(args.n, args.degree, arms)
     except ValueError as error:
         parser.error(str(error))
     if args.edges:

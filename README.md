@@ -26,7 +26,7 @@ With $N$ edges and arbitrary positive arm lengths, the minimum collision probabi
 
 **[Maximum degree three suffices to beat the path](12-leaf-deletion/degree.md)** · [Construction](12-leaf-deletion/degree_tree.py) · [Proof from page 19](12-leaf-deletion/spiders.pdf#page=19)
 
-For every sufficiently large number $n$ of edges there are trees of maximum degree three with collision probability asymptotic to $(146/21)^{1/3}(\log n/n)^{2/3}$, of smaller order than on a path. The matching lower bound assumes the size and diameter conditions (39) on the central subtree. The unrestricted lower bound remains open here.
+For every sufficiently large number $n$ of edges there are trees of maximum degree three with collision probability asymptotic to $(146/21)^{1/3}(\log n/n)^{2/3}$, of smaller order than on a path. [One subcubic tree](12-leaf-deletion/degree.md#21-one-subcubic-tree-for-a-growing-range-of-thresholds) also beats the path simultaneously at every threshold up to a growing $m=o(\sqrt n)$. The matching collision lower bound assumes the size and diameter conditions (39) on the central subtree. The unrestricted lower bound remains open here.
 
 **[The smallest balanced spider to beat the path](12-leaf-deletion/balanced.md)** · [Exact bounds](12-leaf-deletion/note.md) · [Two-sided comparison across 32 sizes](12-leaf-deletion/window.md)
 

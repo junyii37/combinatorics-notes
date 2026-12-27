@@ -4,7 +4,7 @@ The inequalities for all real splits are proved in degree.md.
 
 from fractions import Fraction as Q
 
-from degree_tree import constant, construct, edges
+from degree_tree import constant, construct, edges, range_arms
 
 
 def potential(d, p):
@@ -108,6 +108,10 @@ def construction():
             assert shape(3*r+1, d, r) == constant(d)
             regular += 1
     print("constructions", count, "regular cores", regular)
+    for i in range(4, 14):
+        for m in (1, i, 10**(i//3)):
+            shape(10**i, 3, range_arms(10**i, m))
+    print("range constructions", 30)
     print("subcubic collision coefficient cubed", 3*constant(3))
 
 
