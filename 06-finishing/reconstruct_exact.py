@@ -90,9 +90,13 @@ def passes_pair_tests(p, g):
     if n == 2:
         return True  # A direct step can cover the graph.
     vertices = set(range(n))
-    noncuts = [i for i, col in enumerate(zip(*p)) if any(col)]
-    if any(not connected(g, vertices - {i}) for i in noncuts):
-        return False
+    noncuts = []
+    for i, column in enumerate(zip(*p)):
+        is_noncut = any(column)
+        if connected(g, vertices - {i}) != is_noncut:
+            return False
+        if is_noncut:
+            noncuts.append(i)
     for i, j in combinations(noncuts, 2):
         z = len(g[i]) * p[i][j] - sum(p[k][j] for k in g[i])
         if (z > 0) != connected(g, vertices - {i, j}):
