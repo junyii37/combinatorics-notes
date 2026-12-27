@@ -1,0 +1,4 @@
+peeling thresholds 6930 with omitted edges 4433
+planted 1038 initial lows 8 enlarged 14 cuts 6 trace roots 1024
+off-path mark increments 64
+weighted radial checks 708

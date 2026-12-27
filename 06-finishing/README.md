@@ -91,6 +91,39 @@ SOURCE_DATE_EPOCH=1798297200 latexmk -pdf conditional-recovery.tex forest-recove
 
 For $np=\rho\log n$ with $0<\rho<1$ fixed, the [cover-time result](forest-recovery.md#11-a-limit-law-for-the-last-discoveries) gives an explicit centering and Gumbel limit, uniformly in the start. The final vertex is typically the leaf of a pendant path whose length is the largest integer maximizing $k(1-k\rho)$ over $k\ge1$. The individual final probabilities retain a correction involving the actual degree at the attachment point. The leading optimization has a precedent for the **unconditioned giant component** in [Cooper and Frieze](https://doi.org/10.1002/rsa.20201).
 
+## Recovery down to an iterated logarithm
+
+Write $d=np$. For a sufficiently large absolute constant $M$ and every $d\ge M\log\log n$, [the conditional theorem](constant-loglog.pdf) gives probability $1-p^{\binom n2}+o(1)$ of determination among all connected simple graphs. The [terminal algorithm](reconstruct_terminal.py) recovers the graph with conditional probability tending to one. It uses only the exact labelled matrix and needs at most four inversions of order at most $n+1$ and $O(n^3)$ additional arithmetic operations and comparisons.
+
+| Assumption on $d$ | Algorithm | Main argument |
+| --- | --- | --- |
+| $d\ge(1/2+\sigma)\log n$, fixed $\sigma>0$ | [One inverse](reconstruct_conditioned.py) | [Selected rows](conditional-recovery.md#8-inversion-and-the-selected-rows) |
+| $d^2/(\log n\log\log n)\to\infty$ | [At most two inverses](reconstruct_forest.py) | [Logarithmic degree](forest-recovery.pdf) and [growing lengths](sublog-recovery.pdf) |
+| $d\ge M\log\log n$ | [At most four inverses](reconstruct_terminal.py) | [Pruning](pruned-recovery.pdf), [first terminal hits](terminal-recovery.pdf) and the [fixed-multiple estimates](constant-loglog.pdf) |
+
+The rules take the same JSON format as above. These operation counts start from the given probabilities. Bit lengths are unrestricted. At small orders the output can fail, even on an exact input. The terminal program returns a null edge list for an undefined branch.
+
+* [Growing lengths (15 pages)](sublog-recovery.pdf) · [Proof](sublog-recovery.md) · [LaTeX](sublog-recovery.tex) · [Checker](verify_sublog_recovery.py) · [Transcript](sublog-recovery.txt)
+* [Pruning (20 pages)](pruned-recovery.pdf) · [Proof](pruned-recovery.md) · [LaTeX](pruned-recovery.tex) · [Checker](verify_pruned_recovery.py) · [Transcript](pruned-recovery.txt)
+* [Terminal algorithm (9 pages)](terminal-recovery.pdf) · [Proof](terminal-recovery.md) · [LaTeX](terminal-recovery.tex) · [Checker](verify_terminal_recovery.py) · [Transcript](terminal-recovery.txt)
+* [Fixed multiple (6 pages)](constant-loglog.pdf) · [Proof](constant-loglog.md) · [LaTeX](constant-loglog.tex) · [Checker](verify_constant.py) · [Transcript](constant-loglog.txt)
+
+### The last few discoveries
+
+[Length and time laws (5 pages)](lengths.pdf) · [Proof](lengths.md) · [LaTeX](lengths.tex) · [Checker](verify_lengths.py) · [Transcript](lengths.txt)
+
+Suppose also $d=o(\log n)$. The last vertices discovered are typically leaves of long pendant paths. For any fixed number of final discoveries, their lengths are asymptotically independent samples from a discrete Gaussian centered at $m=(\log n)/(2(d-\log d))$. Its dispersion changes at $d$ of order $\sqrt{\log n}$. [The three regimes](lengths.md#5-three-regimes-of-the-lengths) give a normal limit after scaling, a lattice distribution or a choice between two consecutive integers. The result couples the actual labels and normalized discovery times, uniformly in the starting vertex.
+
+~~~sh
+python3 -ESB reconstruct_terminal.py < matrix.json
+python3 -ESB verify_sublog_recovery.py | diff -u sublog-recovery.txt -
+python3 -ESB verify_pruned_recovery.py | diff -u pruned-recovery.txt -
+python3 -ESB verify_terminal_recovery.py --max-order 6 | diff -u terminal-recovery.txt -
+python3 -ESB verify_constant.py | diff -u constant-loglog.txt -
+python3 -ESB verify_lengths.py | diff -u lengths.txt -
+SOURCE_DATE_EPOCH=1798297200 latexmk -pdf sublog-recovery.tex pruned-recovery.tex terminal-recovery.tex constant-loglog.tex lengths.tex
+~~~
+
 ## Deterministic recovery with few missing neighbors
 
 [Research draft (11 pages)](missing-degrees.pdf) · [LaTeX](missing-degrees.tex) · [Proof](missing-degrees.md) · [Checker](check_missing.py) · [Results](check_missing.txt)

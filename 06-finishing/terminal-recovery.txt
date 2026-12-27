@@ -1,0 +1,9 @@
+exact walks 3 {'borders': 4, 'second': 3, 'correct': 4, 'first': 1}
+exact walks 4 {'borders': 38, 'second': 16, 'correct': 17, 'selected': 12, 'first': 10}
+exact walks 5 {'borders': 728, 'second': 430, 'correct': 316, 'selected': 240, 'first': 58}
+terminal trees 2 assignments 2 boundary systems 0 inferred low edges 0
+terminal trees 3 assignments 12 boundary systems 3 inferred low edges 0
+terminal trees 4 assignments 116 boundary systems 52 inferred low edges 12
+terminal trees 5 assignments 1580 boundary systems 0 inferred low edges 300
+terminal trees 6 assignments 27942 boundary systems 0 inferred low edges 8130
+mixed terminal components 4 inferred low edges 1

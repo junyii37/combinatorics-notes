@@ -265,9 +265,13 @@ def main():
             run(f"06-finishing/{name}.py", record=f"06-finishing/{name}.txt")
         run("06-finishing/verify_window_recovery.py", record="06-finishing/window-recovery.txt")
         run("06-finishing/verify_random_rule.py", record="06-finishing/random-rule.txt")
-        for name in ("conditional", "forest"):
+        for name in ("conditional", "forest", "sublog", "pruned"):
             run(f"06-finishing/verify_{name}_recovery.py",
                 record=f"06-finishing/{name}-recovery.txt")
+        run("06-finishing/verify_terminal_recovery.py", "--max-order", "6",
+            record="06-finishing/terminal-recovery.txt")
+        run("06-finishing/verify_constant.py", record="06-finishing/constant-loglog.txt")
+        run("06-finishing/verify_lengths.py", record="06-finishing/lengths.txt")
         run("06-finishing/verify_bounded_recovery.py", record="06-finishing/bounded-recovery.txt")
         run("06-finishing/verify_sparse_recovery.py", record="06-finishing/sparse-recovery.txt")
         for name in ("precise", "closure", "estimator"):

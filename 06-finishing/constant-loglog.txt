@@ -1,0 +1,4 @@
+root degree moment coefficient pairs 225
+cube degree 6 contacts 4 max block 2 scaled maxima 2 8/3
+cube degree 7 contacts 8 max block 4 scaled maxima 2 19/7
+cube degree 8 contacts 16 max block 16 scaled maxima 2 779/286
