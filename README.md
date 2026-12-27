@@ -10,7 +10,11 @@ A log-concave strong independence sequence becomes strictly log-concave after at
 
 **[Finishing matrices and tree reconstruction](06-finishing/README.md)** · [Two-segment proof](06-finishing/nonstar.md) · [Star case](06-finishing/README.md#the-star-case)
 
-A labelled tree is determined among **all connected simple graphs** by the distribution of the last new vertex of a random walk from each starting point. The proof covers all tree sizes. It uses [a covariance estimate](06-finishing/covariance.md) and [a calculus lemma](06-finishing/geometry.md) for stars. The case of two arbitrary non-tree graphs remains open here. These are computer-assisted research drafts for independent review. The extended run includes the new Python checks for topics 06 and 11.
+A labelled tree is determined among **all connected simple graphs** by the distribution of the last new vertex of a random walk from each starting point. The proof covers all tree sizes. It uses [a covariance estimate](06-finishing/covariance.md) and [a calculus lemma](06-finishing/geometry.md) for stars. The case of two arbitrary non-tree graphs remains open here. These are computer-assisted research drafts for independent review. The extended run includes the new Python checks for topics 05, 06 and 11.
+
+**[Entropy with separate success probabilities](05-entropy/README.md)** · [One relation](05-entropy/heterogeneous.md) · [Overlapping relations](05-entropy/separated.md)
+
+For three distinct weights $u,v,u+v$ the entropy of the weighted sum has a negative definite Hessian in the open cube. This answers Case 2 of [Amir’s update](https://mathoverflow.net/a/515134). The [five-weight example](05-entropy/distinct.md) fails joint concavity. The original common-parameter problem remains open here.
 
 **[Minimal rules for three-move subtraction games](07-subtraction/subtraction.pdf)** · [LaTeX](07-subtraction/subtraction.tex) · [Proof guide and checks](07-subtraction/README.md)
 
@@ -35,7 +39,7 @@ These working proofs and computational certificates await independent mathematic
 | Problem | Result | Further reading |
 |---|---|---|
 | [04 · Cubes built from slabs](04-cubes/cycles.md) | For $n\le 10$ the only feasible pairs of slab count and cube side are $(1,1)$ and $(3,6)$. | [An independent section argument through nine](04-cubes/note.md). Whether infinitely many sizes work remains open here. |
-| [05 · Entropy of weighted Bernoulli sums](05-entropy/note.md) | For arbitrary positive real weights and independent Bernoulli variables with common parameter $0<p<1$, exact rational bounds give $-p(1-p)H''(p)>1$ in nats for $2\le n\le6$. | [Four variables by hand](05-entropy/four.md) and [a sufficient condition in any dimension](05-entropy/sparse.md). |
+| [05 · Entropy of weighted Bernoulli sums](05-entropy/README.md) | For arbitrary positive real weights and independent Bernoulli variables with common parameter $0<p<1$, exact rational bounds give $-p(1-p)H''(p)>1$ in nats for $2\le n\le6$. | [Joint concavity for one relation](05-entropy/heterogeneous.md) answers the heterogeneous Case 2. [Five distinct weights](05-entropy/distinct.md) can fail joint concavity. |
 | [06 · Last vertex of a random walk](06-finishing/note.md) | The finishing matrix reconstructs a labelled tree within the class of trees. In any connected simple graph it determines [every edge incident to a cut vertex](06-finishing/cuts.md). | [The tree theorem](06-finishing/README.md) covers every tree among arbitrary connected simple graphs, including stars. |
 | [07 · Subtraction games](07-subtraction/README.md) | All three-move tables, including positive preperiods, have the same minimal realizations for outcomes and for nim values. The sharp maximum size is five. | [Original pure-period proof](07-subtraction/note.md) and [exact counts](07-subtraction/counts.md). |
 | [08 · Equal harmonic gradients](08-gradients/note.md) | The recursively constructed 3-connected disk map has $`2\cdot4^{k-1}`$ marked edges with identical oriented gradients for every boundary assignment. | [Nie, Conjecture 2](https://arxiv.org/pdf/2612.40591v1#page=19) and the [four insertion faces](08-gradients/patch.svg). |
