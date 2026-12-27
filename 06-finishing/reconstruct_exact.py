@@ -84,6 +84,30 @@ def candidate_graphs(p):
     yield from visit({i: (1 << len(opts))-1 for i, opts in enumerate(choices)})
 
 
+def passes_pair_tests(p, g):
+    """Extra necessary tests after connectivity, symmetry and sign. See exact.md."""
+    n = len(g)
+    if n == 2:
+        return True  # A direct step can cover the graph.
+    vertices = set(range(n))
+    noncuts = [i for i, col in enumerate(zip(*p)) if any(col)]
+    if any(not connected(g, vertices - {i}) for i in noncuts):
+        return False
+    for i, j in combinations(noncuts, 2):
+        z = len(g[i]) * p[i][j] - sum(p[k][j] for k in g[i])
+        if (z > 0) != connected(g, vertices - {i, j}):
+            return False
+        # Bound the first-hit flux through the interior. Two-step paths
+        # miss at least one interior vertex when the order exceeds three.
+        a = len(g[i]) - (j in g[i])
+        b = len(g[j]) - (i in g[j])
+        if n > 3:
+            z += sum(Fraction(1, len(g[k])) for k in g[i] & g[j])
+        if (a + b) * z > a * b:
+            return False
+    return True
+
+
 def matches(matrix):
     """Yield each matching edge list exactly once, without a uniqueness assumption."""
     p = [[Fraction(x) for x in row] for row in matrix]
@@ -92,7 +116,7 @@ def matches(matrix):
                     for i, row in enumerate(p)):
         raise ValueError("Expected a square stochastic matrix with zero diagonal")
     for g in candidate_graphs(p):
-        if finishing(g) == p:
+        if passes_pair_tests(p, g) and finishing(g) == p:
             yield [(i, j) for i, j in combinations(range(n), 2) if j in g[i]]
 
 
