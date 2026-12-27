@@ -100,6 +100,19 @@ def sibling_edge():
     assert not passes_pair_tests(p, g)
 
 
+def false_survivor():
+    """At six vertices an extra leaf edge meets the corrected bound exactly."""
+    spokes = [(0, i) for i in range(1, 6)]
+    p = finishing(graph(6, spokes))
+    extra = spokes + [(1, 2)]
+    g = graph(6, extra)
+    assert passes_flux_test(p, extra)
+    assert 2 * p[1][2] - p[0][2] + F(1, 5) == F(1, 2)
+    assert any(record(h) == tuple(extra) for h in candidate_graphs(p))
+    assert finishing(g)[0][1] == F(43, 420) < p[0][1] == F(1, 5)
+    assert list(matches(p)) == [spokes]
+
+
 def cases():
     for n, name in ((5, "fixed-example"), (6, "six-example")):
         rows = json.loads(Path(__file__).with_name(name+".json").read_text())
@@ -135,4 +148,5 @@ if __name__ == "__main__":
     census()
     star_and_wheel()
     sibling_edge()
+    false_survivor()
     cases()
