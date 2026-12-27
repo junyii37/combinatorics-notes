@@ -1,0 +1,1204 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+% Preserve large delimiters in copied text and PDF indexing.
+\ifdefined\pdfglyphtounicode
+  \pdfglyphtounicode{parenleftbig}{0028}
+  \pdfglyphtounicode{parenrightbig}{0029}
+  \pdfglyphtounicode{parenleftbigg}{0028}
+  \pdfglyphtounicode{parenrightbigg}{0029}
+  \pdfglyphtounicode{braceleftbigg}{007B}
+  \pdfglyphtounicode{bracerightbigg}{007D}
+\fi
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[sc]{mathpazo}
+\IfFileExists{t1lmtt.fd}{\renewcommand{\ttdefault}{lmtt}}{}
+\usepackage[left=29mm,right=29mm,top=28mm,bottom=29mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage{microtype,booktabs,xcolor,enumitem}
+\definecolor{ink}{HTML}{18364A}
+\definecolor{link}{HTML}{006C66}
+\usepackage[colorlinks,linkcolor=link,citecolor=link,urlcolor=link,
+ pdftitle={Reconstructing a tree from its finishing matrix},
+ pdfsubject={Last discoveries of simple random walks on finite graphs},
+ pdfauthor={}]{hyperref}
+\urlstyle{same}
+\linespread{1.025}
+\raggedbottom
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=1pt,topsep=5pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\makeatletter
+\def\ps@paper{%
+  \def\@oddhead{\small\color{ink}\textsc{Reconstructing a tree from its finishing matrix}\hfil\thepage}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{paper}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\G}{\mathcal G}
+\newcommand{\subcase}[1]{\par\smallskip\noindent\textbf{\color{ink}#1}\enspace}
+\newcommand{\script}[1]{\href{https://github.com/junyii37/combinatorics-notes/blob/main/06-finishing/verify_#1.py}{\texttt{verify\_#1.py}}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+ {\LARGE\bfseries\color{ink} Reconstructing a tree from its finishing matrix\par}
+ \vspace{8pt}
+ {\large Last discoveries of simple random walks on finite graphs\par}
+ \vspace{7pt}
+ {\small\color{link} Computer-assisted proof draft \enspace$\cdot$\enspace
+ 27 December 2026 \enspace$\cdot$\enspace For independent review}
+\end{center}
+\begin{abstract}
+The finishing matrix records, for each starting vertex, the distribution
+of the last new vertex visited by a simple random walk. We prove that
+the matrix of a finite tree determines all its edges among connected
+simple graphs on the same labels. First we recover every edge incident
+to a cut vertex. Any extra edges would have to join leaves with a common
+parent. If the tree has two or more internal vertices, we compare
+excursions at such a parent using two independent segments of a single
+path. For a star we couple two samples of excursions and prove an
+inequality for the overlap of two coverage-time densities. Three exact
+finite calculations certify the proof for trees of all orders.
+\end{abstract}
+
+\section{Statement and strategy}
+
+Let $\G$ be a finite connected simple graph on $V$, with $|V|\ge2$.
+A walk $(X_n)$ from $x$ visits $x$ at time zero and at each step moves to a
+uniformly chosen neighbour of its current vertex. Write $\tau_y$ for the
+first visit to $y$, and $\tau_A$ for the first visit to a set $A$.
+The \emph{finishing matrix} is
+\[
+ P_{\G}(x,y)=\Pr_x\bigl(\tau_y=\max_{v\in V}\tau_v\bigr).
+\]
+It has zero diagonal and row sums one. A cycle and a complete graph of
+the same order give the same matrix, with constant off-diagonal entries.
+Lov\'asz and Winkler \cite{lw} characterized this case. Weiss \cite{weiss}
+asks whether any other pair of nonisomorphic graphs can give the same
+matrix after relabelling. We settle the case in which one graph is a tree.
+
+\begin{theorem}\label{thm:main}
+Let $T$ be a tree and $\G$ a connected simple graph on the same set
+of $n\ge2$ vertices. If $P_{\G}=P_T$, then $\G=T$.
+\end{theorem}
+
+In particular, equality after simultaneous permutation of rows and
+columns implies isomorphism, and every such permutation preserving
+$P_T$ preserves $T$. We make no uniqueness claim here for general
+pairs of graphs.
+
+The first step is constructive. Zero columns identify the cut vertices.
+A matrix inverse then recovers first-hit probabilities, which determine
+all edges incident to these vertices. For a tree this recovers every
+edge. The rest of the proof must rule out extra edges between leaves.
+Sections~\ref{sec:siblings}--\ref{sec:local} reduce these to connected
+graphs on at least eight siblings. Sections~\ref{sec:nonstar}--\ref{sec:mesh}
+exclude them when the tree has an internal edge.
+Sections~\ref{sec:star}--\ref{sec:geometry} handle stars.
+The three computations are described where they enter and collected
+in Section~\ref{sec:checks}.
+
+\section{Reconstruction at cut vertices}\label{sec:cuts}
+
+Write $P=P_{\G}$, and let $L$ be the degree matrix minus the adjacency
+matrix of $\G$. We use the symmetry of $Z=LP$ reported by McKay
+\cite{mckay}. The path interpretation below will also supply a
+probability comparison. A related first-step argument appears in
+Buchanan, Horn and Rombach \cite[Lemma~1]{bhr}.
+
+\begin{lemma}\label{lem:paths}
+For $x\ne y$, $Z_{xy}$ is the total weight of walks from $x$ to $y$
+visiting all vertices, with neither endpoint in the interior. A walk
+has weight $\prod_{j=1}^{k-1}1/\deg(v_j)$ for its interior visits
+$v_1,\ldots,v_{k-1}$, with repetitions counted. In particular $Z$ is
+symmetric and has row sums zero.
+\end{lemma}
+\begin{proof}
+In $\deg(x)P_{xy}$ condition on the first step to a neighbour $v$.
+Subtracting $P_{vy}$ in this summand compares the remaining walk to a
+fresh walk from $v$. Marking $x$ in advance can only help $y$ be last.
+It changes the outcome in favour of $y$ exactly when the fresh walk
+covers $V\setminus\{x\}$, ending at its first $y$, before hitting $x$.
+This gives the weights stated. Reversing the walks gives symmetry,
+and $P\ind=\ind$ gives $Z\ind=0$.
+\end{proof}
+
+\begin{proposition}\label{prop:cuts}
+The matrix $P$ determines the cut vertices and every edge with at least
+one cut endpoint.
+\end{proposition}
+\begin{proof}
+A vertex can be last exactly when its deletion leaves a connected graph.
+Indeed one can then cover the complement before entering it.
+Thus the zero columns give the cut vertices $C$. Suppose $C\ne\varnothing$
+and put $B=V\setminus C$. Every component of $\G-c$ for $c\in C$ meets
+$B$. Root a spanning tree at $c$ and follow descendants within the
+component to a leaf.
+
+Let $Q=P[B,B]$ and $H_{vb}=\Pr_v(X_{\tau_B}=b)$ for $b\in B$.
+The order of first visits to $B$ determines the finish, so the strong
+Markov property gives $P[V,B]=HQ$. We show $Q$ is invertible.
+Fix $c\in C$. If $x,y\in B$ lie in different components of $\G-c$,
+deleting both leaves the graph connected. Indeed each affected
+component with its one vertex removed still connects to $c$, since the
+vertex is a non-cut vertex. Each of $x,y$ has a neighbour in the
+remaining graph. A walk covering that graph between those neighbours
+therefore gives $Z_{xy}>0$ by Lemma~\ref{lem:paths}. These entries
+connect $B$. The columns of $Z$ on $C$ vanish, so the maximum principle
+applied to $Z[B,B]$ gives only constants in its kernel.
+If $Qu=0$, then $P[V,B]u=0$ and hence $Z[B,B]u=0$. Since $Q$ fixes
+constants this forces $u=0$. We have recovered $H=P[V,B]Q^{-1}$.
+
+For $v,c\in C$ form
+\begin{equation}\label{eq:min}
+ M_{vc}=\min_{b\in B:\ H_{cb}>0}\frac{H_{vb}}{H_{cb}}
+       =\Pr_v(\tau_c<\tau_B).
+\end{equation}
+To prove the equality, split at the first hit of $c$ or $B$. Each
+ratio is at least the probability on the right. If $v\ne c$, take a
+component of $\G-c$ missing $v$ and a path from $c$ into it up to the
+first $b\in B$. It gives $H_{cb}>0$, and reaching $b$ from $v$ requires
+passing through $c$. This gives equality. For $v=c$ it is immediate.
+
+Write $R=L[C,C]^{-1}$, which exists by positivity of Dirichlet energy
+on nonzero vectors vanishing on $B$, and $D=\operatorname{diag}(R_{cc})$.
+The column $R_{*,c}/R_{cc}$ extended by zero on $B$ is harmonic on
+$C\setminus\{c\}$ with value one at $c$. Thus $M=RD^{-1}$ by
+\eqref{eq:min}. If $A$ denotes adjacency, the first-step equations give
+$L[C,C]H[C,B]=A[C,B]$. Consequently
+\[
+ M^{-1}=D L[C,C],\qquad M^{-1}H[C,B]=D A[C,B].
+\]
+The negative off-diagonals of the first product and the positive entries
+of the second recover the required edges.
+\end{proof}
+
+\section{Extra edges can only join siblings}\label{sec:siblings}
+
+The case $|V|=2$ is immediate. For $|V|\ge3$ suppose $P_T=P_{\G}=P$.
+The cut vertices of $T$ are exactly its internal vertices, and every
+edge of $T$ meets one of them. Proposition~\ref{prop:cuts} gives
+$\G=T+\Gamma$, where $\Gamma$ is a simple graph on the leaves $B$,
+including its isolated vertices. We assume henceforth that $\Gamma$
+has an edge. The \emph{parent} of a leaf is its unique neighbour in $T$.
+
+\subcase{Excursion clocks.}
+At a fixed vertex $c$ use independent rate-one Poisson clocks on the
+outgoing edges. Each ring triggers an independent walk along that edge
+and back to $c$, with clocks frozen during the excursion. The next
+edge at $c$ is uniform, so the original walk is recovered by reading
+the excursions in order. Discoveries in a single excursion retain
+their order, even though they have the same clock time. A walk started
+elsewhere first runs to $c$ and then starts these clocks. Splitting
+excursions according to their ordered lists of discoveries gives
+independent Poisson processes for the different types. In particular,
+distinct components of the deletion of $c$ use independent processes.
+Coverage times of nonempty groups of leaves from $c$ are finite, positive
+and continuous in law, by conditioning on the number of rings needed.
+
+\begin{lemma}\label{lem:siblings}
+Every edge of $\Gamma$ joins leaves with the same parent. Moreover,
+$\Gamma$ has no isolated vertex.
+\end{lemma}
+\begin{proof}
+Subtract the two symmetries of Lemma~\ref{lem:paths}. With $L_\Gamma$
+extended by zero on the internal vertices, $L_\Gamma P$ is symmetric.
+For any union $E$ of components of $\Gamma$, $L_\Gamma\ind_E=0$,
+so $L_\Gamma P\ind_E=0$. Hence $p_x(E)=\sum_{y\in E}P_{xy}$ is
+constant as $x$ ranges over any one component of $\Gamma$.
+
+Suppose $ab$ is added, $c$ is the parent of $a$ and $b$ has a different
+parent. Since $c$ is still a cut vertex, take $E$ to be the leaves
+in a component of $\G-c$ disjoint from $a,b$. This nonempty set is
+a union of components of $\Gamma$ and a union of leaf sets of branches
+of $T-c$. In $T$ write $D$ for the branch containing $b$, with
+neighbour $d$ of $c$, and $R$ for all remaining branches outside
+$E,D,\{a\}$. Run excursion clocks at $c$ in $T$, with coverage
+distribution functions $F_E,F_D,F_R$ for the indicated leaf sets.
+The empty set has distribution function one. Let $F_D^b$ give credit
+also for the initial walk from $b$ to $c$. Then
+\[
+ p_a(E)=\int F_R F_D\,dF_E,\qquad
+ p_b(E)=\int F_R(t)(1-e^{-t})F_D^b(t)\,dF_E(t).
+\]
+Here and below integrals without bounds are over $[0,\infty)$.
+
+For $t>0$ write $N\sim\operatorname{Poisson}(t)$ for the number of
+rings into $D$. Coverage of $D$ requires $N\ge1$. The initial walk
+from $b$ hits $d$ before $c$, so its suffix from $d$ supplies one
+independent excursion's worth of discoveries. The law of $1+N$ strictly
+stochastically dominates the law of $N$ conditional on $N\ge1$.
+Indeed the ratio of their masses at $k\ge1$ is $k(1-e^{-t})/t$,
+strictly increasing from below one. The probability of covering $D$
+in $k$ excursions increases weakly to one and is less than one at
+$k=1$, since $d$ can step straight back. Thus
+$F_D(t)<(1-e^{-t})F_D^b(t)$. Since $F_R(t)>0$, this contradicts
+$p_a(E)=p_b(E)$.
+
+Now expand each visit to a leaf in the tree walk into a walk among
+siblings starting at that leaf and stopping at the first return to
+its parent. This gives the law on $\G$. If $z$ is isolated in
+$\Gamma$, a finish at $z$ in $T$ implies a finish at $z$ in $\G$.
+The inclusion is strict in probability. Given an added edge $ab$,
+start at its parent, cover $T-\{a,z\}$, visit $z$, and finally $a$.
+During the earlier visit to $b$ let the expanded walk visit $a$
+and return to the parent, taking immediate returns in all other
+expansions. This has positive probability and changes the finish
+from $a$ to $z$.
+\end{proof}
+
+Fix a component $S$ of $\Gamma$ of order $s$, with parent $c$.
+It is also a component of $\G-c$. Another component exists since $c$
+is a cut vertex, so some leaf lies outside $S$. In a star this gives
+at least two components of $\Gamma$. By symmetry in $T$ put
+\begin{equation}\label{eq:ab}
+ a=P_{xy}\quad(x,y\in S,\ x\ne y),\qquad
+ b=P_{cy}\quad(y\in S),\qquad a>b>0 .
+\end{equation}
+Indeed starting at $x$ in the tree marks $x$ and continues at $c$.
+The increase for a finish at $y$ is the positive chance from $c$ of
+seeing $y$ penultimate and $x$ last among the leaves. One can cover
+$T-\{x,y\}$ first, then visit $y$ and $x$ in that order.
+For an edge $xy$ of $\Gamma$, the row of $L_{\G}$ gives
+\begin{equation}\label{eq:Z}
+ Z_{xy}=(L_{\G}P)_{xy}=2a-b>a .
+\end{equation}
+Write $J$ for the induced graph on $S\cup\{c\}$. This is the cone
+over $\Gamma[S]$, with apex $c$.
+
+\begin{lemma}\label{lem:degree}
+Every vertex in $S$ has degree at least two in $\Gamma$, and none is
+adjacent to all the others in $S$.
+\end{lemma}
+\begin{proof}
+If $y$ is the sole added neighbour of $x$, the paths in
+Lemma~\ref{lem:paths} for $Z_{xy}$ must start by going to $c$.
+From there their total weight is at most the probability of seeing
+all vertices other than $x$ before $x$, namely $P_{cx}=b$.
+This contradicts \eqref{eq:Z}.
+
+Suppose $x$ is universal in $S$. Interchanging $x,c$ is then an
+automorphism of $J$. Run the clocks at $c$ in $\G$. Condition on the
+outside completion time $t$ and on the set $U$ of vertices of $S$
+not seen by the excursions before $t$. For a start at $x$, exclude
+the independent initial walk to $c$ from this definition of $U$.
+
+Fix $y\in S\setminus\{x\}$. If $y\notin U$, neither walk can finish
+at $y$. Otherwise, a finish at $y$ from $c$ requires precisely that
+a walk in $J$ from $c$ visit $U\setminus\{y\}$ before $y$.
+For a start at $x$ concatenate the initial walk to $c$ with the
+future walk on $J$. The required event is a visit to every vertex
+of $(U\setminus\{y\})\cup\{c\}$ before $y$ from $x$. Requiring $c$
+prevents a premature visit to $y$ in the initial walk. Swapping $x,c$
+gives the event from $c$ of visiting $(U\setminus\{y\})\cup\{x\}$
+before $y$, a subevent of the first event.
+Thus $a\le b$ in contradiction to \eqref{eq:ab}.
+\end{proof}
+
+\section{Local identities and the first finite check}\label{sec:local}
+
+At $c$ in $\G$ let $F$ and $G$ be the distribution functions of
+the times to cover $S$ and all leaves outside $S$, respectively.
+They are independent coverage times. Only leaves of $T$ can be last
+in $\G$ by the zero columns. Thus the last leaf determines the finish.
+Write $f_i(t)$ for the density of completing $S$ at time $t$ with
+$i$ last locally, so $F'=\sum_{i\in S}f_i$. These densities can be
+computed as the rates at which one extra excursion would complete a
+previously incomplete sample with the indicated last vertex.
+
+For $\varnothing\ne A\subseteq S$ let $r_A(x)$ be the probability in
+$J$ of reaching $c$ before $A$ from $x\in S$. Let $h_A(i)$ be the rate
+of first hitting $A$ at $i$ in one excursion, zero off $A$. Put
+$B_0=I+L_{\Gamma[S]}$, $R=S\setminus A$ and $\lambda_A=\sum_i h_A(i)$.
+First steps and path reversal give
+\begin{align}
+ &r_A[A]=0,\qquad B_0[R,R]r_A[R]=\ind,\qquad
+ h_A=\ind-B_0r_A,\label{eq:escape}\\
+ &h_A(i)=1+\sum_{v\in R:\ v\sim i}r_A(v)\quad(i\in A),\qquad
+ \lambda_A=s-\sum_{v\in S}r_A(v).\nonumber
+\end{align}
+Indeed reverse the prefix ending at the first $i\in A$. It has
+the same interior weight going from $i$ to $c$, either directly or
+through a neighbour in $R$ followed by escape before $A$.
+The Dirichlet systems here are positive definite.
+
+\begin{lemma}\label{lem:clock}
+For every $i\in S$,
+\begin{equation}\label{eq:clock}
+ \int f_iG\,dt=b,\qquad
+ \int f_iG'\,dt=sb-(s-1)a<b.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The first integral is the probability of a finish at $i$ from $c$.
+Let $D_x(t)$ be the increase in $F(t)$ on including an independent
+initial walk from $x$ to $c$.
+
+The probability that the excursions by $t$ miss $A$ is
+$e^{-\lambda_A t}$, since the number hitting $A$
+is Poisson with mean $\lambda_A t$. By inclusion-exclusion,
+\begin{align*}
+ D_x(t)&=\sum_{\varnothing\ne A\subseteq S}(-1)^{|A|-1}
+              (1-r_A(x))e^{-\lambda_A t},\\
+ f_i(t)&=\sum_{A\ni i}(-1)^{|A|-1}h_A(i)e^{-\lambda_A t}.
+\end{align*}
+In the second line, at the first visit to $i$, exclude vertices still
+unseen. In the term for $A$, all preceding excursions miss $A$ and
+the current excursion first hits $A$ at $i$. By \eqref{eq:escape},
+$B_0(\ind-r_A)=h_A$, so $B_0D=(f_i)_{i\in S}$.
+The increase in probability of a finish
+outside $S$ on moving the start from $c$ to $x$ is $\int D_x G'\,dt$,
+which equals $sb-(s-1)a$ by \eqref{eq:ab}. Applying $B_0$ to this
+constant vector gives the second equality.
+\end{proof}
+
+\subcase{Small components.}
+For distinct $x,y\in S$, condition only on the outside completion
+time $t$. The probability of a finish at $y$ from $x$ is
+\begin{equation}\label{eq:small}
+ q_{xy}(t)=\sum_{A\ni y}(-1)^{|A|-1}
+ r_A(x)e^{-\lambda_A t}\frac{h_A(y)}{\lambda_A}.
+\end{equation}
+The event in the term for $A$ requires the initial walk from $x$ and
+all excursions before $t$ to miss $A$, then the first future hit of
+$A$ to be at $y$. If $y$ is unseen at $t$, this tests whether all
+vertices of $A\setminus\{y\}$ occur later than $y$. Inclusion-exclusion
+gives \eqref{eq:small}.
+
+The first computation, \script{siblings}, proves $s\ge8$. It generates
+all connected simple graphs up to isomorphism through order seven
+by adjoining a vertex with every possible nonempty neighbourhood.
+This suffices because deleting a spanning-tree leaf preserves
+connectivity. The canonical form uses degree order and minimizes the
+adjacency bit string over every permutation within degree classes.
+Graphs with a universal vertex are excluded by Lemma~\ref{lem:degree}.
+For every remaining graph the program finds distinct $x,z,y$ with
+$q_{xy}(t)>q_{zy}(t)$ for all $t>0$. Integrating gives a contradiction
+to \eqref{eq:ab}.
+
+To certify a triple, collect equal exponents in
+\[
+ e^{st}(q_{xy}(t)-q_{zy}(t))=\sum_\mu c_\mu e^{\mu t},
+ \qquad \mu=s-\lambda_A.
+\]
+All coefficients and exponents are rational by \eqref{eq:escape}.
+The term for $A=S$ vanishes. All other exponents are positive since
+$r_A(v)>0$ for $v\notin A$ by the direct edge to $c$.
+If $m$ is the largest exponent with nonzero coefficient, the program
+checks, for some integer $0\le K\le80$,
+\[
+ \sum_\mu c_\mu\mu^k\ge0\quad(0\le k<K),\qquad
+ c_m m^K>\sum_{c_\mu<0}|c_\mu|\mu^K.
+\]
+The strict inequality persists for all larger $k$ since each $\mu/m$
+is at most one. Thus all Taylor coefficients are nonnegative and
+eventually positive. The following
+counts omit orders two and three, which always have a universal vertex.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Order & 4 & 5 & 6 & 7\\
+\midrule
+Connected types & 6 & 21 & 112 & 853\\
+Certified triples, one per remaining type & 2 & 10 & 78 & 697\\
+Largest $K$ used & 1 & 2 & 4 & 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{An internal edge and an adjacent pair}\label{sec:nonstar}
+
+Assume $T$ has at least two internal vertices. Then $c$ has an
+internal neighbour. In $\G$ the corresponding branch still joins
+$c$ by just that edge. If $N$ is the number of rings on that edge
+by $t$, the probability of covering the branch depends only on $N$,
+is nondecreasing in $N$, and is zero for $N=0$. The law of
+$N\sim\operatorname{Poisson}(t)$ conditional on $N>0$ increases
+stochastically with $t$, since for $t_2>t_1>0$ the ratio of the
+masses is proportional to $(t_2/t_1)^N$. Multiplying by the independent
+coverage probabilities for the remaining outside branches gives
+\begin{equation}\label{eq:outside}
+ G(t)=(1-e^{-t})W(t),\qquad W(t),W'(t)\ge0,\qquad
+ \frac{G'(t)}{G(t)}\ge\frac1{e^t-1}\quad(t>0).
+\end{equation}
+All relevant distribution functions are smooth for positive $t$ by
+inclusion-exclusion over sets of unvisited vertices.
+
+For an added edge $xy$ put $h_x=h_{\{x,y\}}(x)$,
+$h_y=h_{\{x,y\}}(y)$ and $L=h_x+h_y$. An \emph{ordinary excursion}
+in the following comparison is one into $S$ avoiding both $x,y$.
+Let $X,Y$ be excursion prefixes from $c$ through the first hit of
+the pair, conditional on hitting it first at $x,y$ respectively.
+Draw $X,Y$ and the ordinary excursions independently.
+Define $H(t)$ as the chance that the ordinary excursions by $t$,
+together with $X,Y$, cover $S\setminus\{x,y\}$. Define $H_x,H_y$ by
+the same test with only $X$ or only $Y$ added. All three functions
+are nondecreasing.
+
+\begin{lemma}\label{lem:kernel}
+The path weight in \eqref{eq:Z} satisfies
+\begin{equation}\label{eq:kernel}
+ Z_{xy}=\int G(t) k(t)\,dt,\qquad k(t)=h_x h_y e^{-Lt} H(t).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Every path counted by Lemma~\ref{lem:paths} must visit $c$ to reach
+the outside leaves. The initial piece up to $c$ has total weight $h_x$
+and, on reversal, law $X$ after normalization. This credits the first
+visit to $x$. Now run the clocks from $c$ until the first hit of the
+pair. To finish at $y$ without returning to $x$, the terminal excursion
+must first meet the pair at $y$. Its density is $h_y e^{-Lt}$ and its
+prefix has law $Y$. All other excursions are independent of this
+one by Poisson splitting. The outside must be complete and the
+ordinary excursions with the two endpoint pieces must cover the
+remaining vertices of $S$. Covering the leaves suffices, since a cut
+vertex cannot be last. This gives \eqref{eq:kernel}.
+\end{proof}
+
+Set $A=h_x/L$, $B=h_y/L$ and $\alpha=37/40$. We will choose the edge
+so that
+\begin{equation}\label{eq:target}
+ \int\big(\alpha G'+(1-\alpha)G\big)(A f_y+B f_x)\,dt
+ \ \ge\ \int G k\,dt .
+\end{equation}
+This is impossible. The left side is less than $b$ by \eqref{eq:clock},
+while the right side is $2a-b>b$. To prove \eqref{eq:target}, exploit
+the fact that $f_y$ allows any number of visits to $x$. Each excursion
+hitting $x$ and avoiding $y$ gives two chances to supply the path $X$
+in the coverage test for $k$.
+
+\subsection{Two estimates for the endpoint paths}
+
+Let $p=\Pr_x(\tau_y<\tau_c)$ on $J$ and $q=\Pr_y(\tau_x<\tau_c)$.
+Both are at most $1/2$, by applying the maximum principle outside the
+two targets. There is one edge to $c$ and at most one to the other
+target. We use the trace on a set of boundary vertices. Between two
+distinct boundary vertices the conductance is the sum of the interior
+weights in Lemma~\ref{lem:paths} over paths between them with no
+boundary vertex in the interior, now without any coverage requirement.
+These sums are symmetric by reversal. At a boundary vertex they are
+proportional to the probabilities for the next distinct boundary
+vertex, by restarting upon a return to the same vertex. Eliminating
+one boundary vertex of total incident conductance $D$ therefore adds
+the product of the two conductances through it divided by $D$ to
+each remaining pair. In the trace on $\{x,y,c\}$ the conductances to
+$c$ are $h_x,h_y$. Write $w$ for the conductance between $x,y$. Thus
+\begin{equation}\label{eq:pq}
+ p=\frac w{h_x+w},\qquad q=\frac w{h_y+w}.
+\end{equation}
+
+\begin{lemma}\label{lem:piece}
+For $v\in S\setminus\{x,y\}$,
+\[
+ \Pr(v\in X)\le r(p),\qquad \Pr(v\in Y)\le r(q),\qquad
+ r(z)=\min\left\{\frac12,\frac{2-z/(1-z)}3\right\}.
+\]
+Moreover
+\begin{equation}\label{eq:palm}
+ H_x'\ge h_y(H-H_x),\qquad H_y'\ge h_x(H-H_y).
+\end{equation}
+\end{lemma}
+\begin{proof}
+In the trace on $x,y,v,c$ denote the conductances of $xc,vc,xv,yv,xy$
+by $a_0,b_0,g,h,z$, respectively. We have $g,z\le a_0$. In either
+family of paths from $x$ one may redirect the last step to $c$,
+injectively for each given endpoint and without changing the weight.
+Eliminate $v$, putting $D=b_0+g+h$. Then
+\[
+ h_x=a_0+gb_0/D,\quad w=z+gh/D,\quad
+ R=\Pr(v\in X)=gb_0/(Dh_x).
+\]
+Hence $R(1+g/b_0+h/b_0)=g/h_x\le1-R$ and
+$R(1-h/b_0)\le1-w/h_x$ by $z\le a_0$. These imply $2R\le1$ and
+$3R\le2-w/h_x$. Use \eqref{eq:pq} and exchange the endpoints.
+
+For the first inequality in \eqref{eq:palm}, consider the marginal
+gain in $H_x$ from adding $Y$. Its direct path from $c$ to $y$
+gives no gain. For every other path redirect its last step to $c$.
+This injects the paths into the ordinary excursions, preserving weights
+and visits outside the pair. Extending the clock by an infinitesimal
+interval shows that $H_x'$ sums the rates of all ordinary excursions
+times their expected marginal gains. This proves the bound, and
+exchanging $x,y$ gives the second.
+\end{proof}
+
+\subsection{Two independent pieces in one excursion}
+
+Write $\lambda_i=\lambda_{\{i\}}$. Excursions hitting $x$ but avoiding
+$y$ have rate $\eta_x=h_x(1-p)$, and those hitting $y$ but avoiding
+$x$ have rate $\eta_y=h_y(1-q)$. Thus $\lambda_y=L-\eta_x$ and
+$\lambda_x=L-\eta_y$.
+
+\begin{lemma}\label{lem:insert}
+With $r=r(p)$ and functions evaluated at $t$,
+\begin{equation}\label{eq:insert}
+ f_y\ge e^{-\lambda_y t}
+ \left[h_xpH_x+h_y\left((1-e^{-\eta_x t})H_y+
+ \frac{1-e^{-r(2-r)\eta_x t}}r(H-H_y)\right)\right].
+\end{equation}
+\end{lemma}
+\begin{proof}
+A complete excursion hitting $x$ and avoiding $y$ supplies two
+independent pieces with law $X$. Take its prefix to the first $x$ and
+reverse its suffix from the last $x$ to $c$.
+The Markov property makes the prefix independent of the rest under
+this conditioning. For the suffix, restart at each return to $x$ until
+the walk hits $c$ or $y$ before returning again. Conditional on exit
+at $c$, the final piece has the normalized weights for paths from $x$
+to $c$ avoiding the pair internally. Reversal gives the assertion.
+
+For a finish at $y$ at time $t$, all preceding excursions avoid $y$,
+giving the factor $e^{-\lambda_y t}$. Independently, the number of
+preceding excursions hitting $x$ and avoiding $y$ is Poisson with mean
+$\eta_x t$, independent also of the ordinary excursions.
+
+If the terminal excursion hits $x$ first and then $y$, with rate
+$h_xp$, its prefix through $x$ may be used as $X$ for the test $H_x$.
+If it hits $y$ first, with rate $h_y$, take its prefix $Y$ and the
+ordinary excursions. When these cover $S\setminus\{x,y\}$, at least
+one earlier excursion must hit $x$, giving the factor $1-e^{-\eta_xt}$
+on $H_y$.
+
+Otherwise condition on the nonempty set still missing outside the
+pair. Let $\rho$ be the probability that one extra $X$ covers all
+of it. By Lemma~\ref{lem:piece}, $0\le\rho\le r$. Given $k$ previous
+excursions hitting $x$ and avoiding $y$, the chance that at least one
+of the $2k$ pieces suffices is $1-(1-\rho)^{2k}$. Poisson averaging gives
+\[
+ 1-e^{-\rho(2-\rho)\eta_xt}
+ \ \ge\ \frac{\rho}r(1-e^{-r(2-r)\eta_xt}),
+\]
+since $(1-e^{-z(2-z)v})/z=(2-z)\int_0^v e^{-z(2-z)w}\,dw$ decreases
+for $0<z\le1$. Averaging $\rho$ over this case, including the
+probability of the case, gives $H-H_y$. This proves \eqref{eq:insert}.
+\end{proof}
+
+\subsection{Choosing the edge}\label{sec:edge}
+
+Take $x$ maximizing $\lambda_x=M$ on $S$, then choose an added
+neighbour $y$ minimizing $q=\Pr_y(\tau_x<\tau_c)$. Since
+$M-\lambda_y=h_x(1-p)-h_y(1-q)$, \eqref{eq:pq} gives $h_x\ge h_y$
+and $p\le q$. In particular $1/2\le A<1$. We claim the bounds in
+the middle columns below, with $d$ the maximum degree in $\Gamma[S]$.
+The last columns record the second finite check, described in
+Section~\ref{sec:mesh}.
+
+\begin{center}
+\begin{tabular}{cccrrr}
+\toprule
+$d$ & $M\ge m_0$ & $q\le q_0$ & Boxes & Cells & Finest step\\
+\midrule
+2       & $11/5$  & $2/5$   & 190 & $586\,880$ & $1/512$\\
+3       & $34/13$ & $7/16$  & 208 & $971\,712$ & $1/512$\\
+4 or 5  & $81/26$ & $35/76$ & 139 & $347\,200$ & $1/256$\\
+$\ge6$  & $4$     & $1/2$   & 136 & $460\,544$ & $1/512$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For a vertex $v\in S$ let $Y_0$ be its set of added neighbours and
+$U=S\setminus(Y_0\cup\{v\})$. Write $q_i=\Pr_i(\tau_v<\tau_c)$ and
+$\Delta_i=1/2-q_i\ge0$ for $i\ne v$. By \eqref{eq:escape} and
+summing the first-step equations on the two sets,
+\begin{align}
+ \lambda_v&=1+|Y_0|/2+\sum_{i\in Y_0}\Delta_i,\nonumber\\
+ 2\sum_{i\in Y_0}\Delta_i
+ &=\sum_{\substack{i\in Y_0,\ j\in U\\ i\sim j}}(q_i-q_j)
+   =\sum_{j\in U}q_j .\label{eq:flux}
+\end{align}
+For $d\ge6$ take $v$ of maximum degree in the first identity.
+For $d=2$ the component is a cycle. The two neighbours of $x$ have the
+same value $q$, the next vertices along the cycle have common value
+$z$, and no vertex in $U$ has a larger value than $z$ by the maximum
+principle. Since $s\ge8$, $3q=1+z$ and $3z\le q+z$, giving
+$q\le2/5$ and $M=3-2q\ge11/5$.
+
+Suppose $3\le d\le5$, so $|U|\ge2$. Put $q_*=\min_{i\in Y_0}q_i$.
+Setting all values on $Y_0$ to $q_*$ can only decrease the solution
+on $U$. Then $\sum_{j\in U}q_j$ is $q_*$ times the effective
+conductance from that boundary to $c$ through $U$. Indeed it is
+the current to $c$. The conductance at unit voltage is the minimum
+of the sum of squared differences over edges with boundary values
+one and zero, by the harmonic equations. Thus deleting edges can
+only decrease it.
+
+If just one edge $ij$ crosses from $Y_0$ to $U$, its end $j$ has a
+neighbour in $U$ by the minimum degree bound. Retain the direct edge
+from $j$ to $c$ and a two-edge path, giving conductance $3/2$.
+In series with $ij$ this gives a lower bound $3q_i/5$ for the sum.
+If two crossing edges have distinct ends in $U$, retain two paths of
+length two to get at least $q_*$. If at least two edges cross but all
+end at one $j$, it has a neighbour in $U$ by connectivity. Retain
+two crossing edges and conductance $3/2$ from $j$ to $c$, giving at
+least $6q_*/7$.
+
+For a maximum-degree centre, \eqref{eq:flux} gives
+$\sum_{Y_0}\Delta_i\ge\max(1/2-q_*,3q_*/10)\ge3/26$.
+This proves the lower bounds for $M$. Now take $v=x$. With at least
+two crossing edges, $2d(1/2-q)\ge6q/7$, so $q\le d/(2d+6/7)$.
+With just one, the first-step equation at $i$ gives
+\[
+ (2+\deg_{Y_0}(i))\Delta_i
+ =\sum_{k\sim i,\ k\in Y_0}\Delta_k+q_i-q_j
+ \ \ge\ 3q_i/5 .
+\]
+Since $\deg_{Y_0}(i)\le d-2$, we get $q\le q_i\le d/(2d+6/5)$.
+This establishes the table.
+
+\section{An integral comparison on four rectangles}\label{sec:mesh}
+
+We now prove \eqref{eq:target}. The continuous parameters to be checked
+are $A$ and $q$. The outside distribution enters only through the
+monotone factor in \eqref{eq:outside}.
+
+\subsection{Normalizing the densities}
+
+Put $u=Lt$, $\ell=1/L$, $\delta=\eta_x/L=A(1-p)$ and
+$\epsilon=\eta_y/L=B(1-q)$. Equations \eqref{eq:pq} and $M=h_x+h_yq$
+give
+\begin{equation}\label{eq:params}
+ p=\frac{qB}{A+(1-2A)q},\quad
+ \delta=\frac{A^2(1-q)}{A+(1-2A)q},\quad
+ \epsilon=B(1-q),\quad
+ \ell=\frac{A+Bq}{M}.
+\end{equation}
+In particular $\delta\ge1/4$. Define
+\[
+ F_x=e^{\delta u}-1,\qquad
+ R_x=\frac{e^{\delta u}-e^{(1-r(p))^2\delta u}}{r(p)}-F_x,\qquad
+ C_x=\frac{Ap}{B}e^{\delta u}.
+\]
+For $F_y,R_y,C_y$ replace $\delta,p,Ap/B$ by $\epsilon,q,Bq/A$,
+respectively. Both $R$ functions are nonnegative and increasing in
+their exponent argument $\delta u$ or $\epsilon u$, by differentiation.
+They increase as the bound $r$ decreases by the integral formula in
+Lemma~\ref{lem:insert}.
+
+With $H,H_x,H_y$ evaluated at $u/L$, use \eqref{eq:insert} in both
+orientations to obtain
+\begin{align}
+ \frac{L(Af_y+Bf_x)}{h_xh_y e^{-u}}&\ge V,\label{eq:V}\\
+ V&=(F_x+F_y)H+R_x(H-H_y)+R_y(H-H_x)
+       +C_xH_x+C_yH_y.\nonumber
+\end{align}
+Each term is nonnegative, so any independent lower bounds on the six
+coefficient functions may be used.
+
+Write $\Phi_z(u)=(1-e^{-zu})/z$ and
+$R_z^*(u)=\alpha z/(e^{zu}-1)+(1-\alpha)z$ for $z>0$.
+Under the change of time, divide the difference of the two sides of
+\eqref{eq:target} by $h_xh_y/L^2$. Equations \eqref{eq:outside}
+and \eqref{eq:V} bound the result below by
+\begin{equation}\label{eq:normalized}
+ \int e^{-u} W(u/L) \Phi_\ell(u)
+      \big(R_\ell^*(u)V-H(u/L)\big)\,du .
+\end{equation}
+For $u\ge28$ keep the actual coefficients. We have $uR_\ell^*(u)\ge1/8$.
+Indeed for $\ell u\le3$ the first summand after multiplication by $u$
+is at least $3\alpha/(e^3-1)>1/8$. Otherwise the second is at least
+$3(1-\alpha)$. Thus $R_\ell^* F_x\ge(e^{u/4}-1)/(8u)>1$ on this
+tail, which consequently contributes a nonnegative amount.
+
+\subsection{Eliminating the remaining scale}
+
+For any box $[A_-,A_+]\times[q_-,q_+]$ in a table range, put
+$D=(A_++(1-A_+)q_+)/m_0$. We have $D\ge\ell$ by \eqref{eq:params}
+and claim
+\begin{equation}\label{eq:scale}
+ R_\ell^*(u)\ge g(u)/\Phi_D(u),\qquad
+ g(u)=\alpha e^{-Du}+(1-\alpha)(1-e^{-Du})\min(1,3/(Du)).
+\end{equation}
+Indeed $\alpha z/(e^z-1)+(1-\alpha)z$ decreases on $[0,3]$.
+The function $z/(e^z-1)$ is convex there by differentiation, and
+its derivative at three is less than $-2e^{-3}$. If $\ell u\le3$,
+increase $\ell u$ to $\min(Du,3)$, then use monotonicity of
+$z/(e^z-1)$ for the first term. If $\ell u>3$, bound the two terms
+separately. This gives \eqref{eq:scale}.
+
+The function $g$ is nonincreasing, since it is $c_0+(\alpha-c_0)e^{-Du}$
+with $c_0=(1-\alpha)\min(1,3/(Du))$ nonincreasing and at most $\alpha$.
+The logarithmic derivative of $\Phi_\ell/\Phi_D$ equals
+$\ell/(e^{\ell u}-1)-D/(e^{Du}-1)\ge0$.
+Consequently $Q(u)=W(u/L)\Phi_\ell(u)/\Phi_D(u)$ is nonnegative and
+nondecreasing. By \eqref{eq:normalized} it suffices to show
+\begin{equation}\label{eq:condensed}
+ \int_0^{28} e^{-u}Q(u)\big(g(u)V-\Phi_D(u)H(u/L)\big)\,du\ge0 .
+\end{equation}
+
+In \eqref{eq:V} we use independent lower bounds on the arguments of
+the six coefficients. The following corners give these bounds by
+differentiating \eqref{eq:params}.
+\begin{center}
+\begin{tabular}{lcccccc}
+\toprule
+Quantity & $p$ & $q$ & $\delta$ & $\epsilon$ &
+$Ap/B$ & $Bq/A$\\
+\midrule
+$A$ coordinate & $A_+$ & $A_-$ & $A_-$ & $A_+$ & $A_-$ & $A_+$\\
+$q$ coordinate & $q_-$ & $q_-$ & $q_+$ & $q_+$ & $q_-$ & $q_-$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use $Ap/B=Aq/(A+(1-2A)q)$, including by continuity at $A=1$.
+Lower bounds for $p,q$ give upper bounds for $r(p),r(q)$ as needed.
+In time all six coefficients are nondecreasing.
+
+\subsection{The second finite check}
+
+Let $h=1/n$ and index the cells $[kh,(k+1)h]$ by $0\le k<28n$.
+Use the lower coefficients at the left endpoints. Evaluate the
+decreasing $g$ and increasing $\Phi_D$ at the right endpoints to
+get $g_k,d_k$, respectively. Put $z_+=\max(0,z)$.
+On cell $k$ the expression in parentheses in \eqref{eq:condensed}
+is bounded below by $P_k H+P_{x,k}H_x+P_{y,k}H_y$, with
+\begin{align}
+ P_k&=g_k\big(F_x+F_y+\min(C_x,R_y)+\min(C_y,R_x)\big)-d_k,
+       \label{eq:cells}\\
+ P_{x,k}&=g_k(C_x-R_y)_+,\qquad
+ P_{y,k}=g_k(C_y-R_x)_+.\nonumber
+\end{align}
+Indeed $C_xH_x+R_y(H-H_x)\ge\min(C_x,R_y)H+(C_x-R_y)_+H_x$
+since $0\le H_x\le H$. The formula is applied to the six lower
+coefficients themselves. Thus the differences in \eqref{eq:cells}
+require no upper bounds on the original coefficients.
+
+Put $\beta_x=B$ and $\beta_y=A$. Integrating \eqref{eq:palm} gives
+\[
+ H_i(u/L)\ \ge\ \int_0^u\beta_i e^{-\beta_i(u-v)}H(v/L)\,dv
+ \qquad(i=x,y).
+\]
+Substitute in the terms with $P_{i,k}\ge0$, interchange integrals
+and use $Q(u)\ge Q(v)$ for $u\ge v$. For $v$ in cell $k$ keep only
+contributions from later cells $l>k$. Then $u-v\le(l-k+1)h$.
+With $\beta_i^\pm$ the bounds for $\beta_i$ on the box and
+$E_i=e^{-(1+\beta_i^+)h}$, the integral in \eqref{eq:condensed} is
+at least
+\begin{equation}\label{eq:convolution}
+ \sum_k\int_{kh}^{(k+1)h}e^{-v}Q(v)H(v/L)U_k\,dv,\qquad
+ U_k=P_k+h\sum_{i=x,y}\beta_i^-\sum_{l>k}E_i^{l-k+1}P_{i,l}.
+\end{equation}
+The extra one in the decay rate comes from $e^{-u}$.
+
+The multiplier $Q(v)H(v/L)$ is nonnegative and nondecreasing.
+Write it as a nonnegative mixture of indicators of suffixes of
+$[0,28]$. It suffices to check nonnegativity of every suffix integral
+of the step function $U_k$ against $e^{-v}$. Within each cell such
+an integral is monotone in its lower endpoint. At the grid points,
+after division by $(1-e^{-h})e^{-kh}$, the suffix integrals satisfy
+\[
+ T_{28n}=0,\qquad T_k=U_k+e^{-h}T_{k+1}.
+\]
+
+The program \script{nonstar} starts with $[1/2,1]\times[0,q_0]$
+for each row of the table in Section~\ref{sec:edge}. It accepts a
+box only if it certifies $T_k\ge0$ at every grid point. Otherwise
+it divides both parameter intervals in half and checks all four
+children. At depth $j$ it uses $n=16\cdot2^{\min(5,\max(0,j-3))}$.
+Failure to certify a box at depth 12 raises an error.
+
+The bounds use rational arithmetic and integers scaled by $2^{80}$.
+Each exponential for a single step has argument of absolute value
+at most one. For nonnegative arguments the Taylor polynomial of
+degree 24 gives a lower bound and adding $3/25!$ gives an upper bound.
+Reciprocals handle negative arguments. Repeated multiplication with
+outward rounding gives the required powers. For $R_x$ the coefficient
+of $e^{\delta u}$ is $(1-r)/r$ and that of $e^{(1-r)^2\delta u}$ is
+$-1/r$, so the program uses a lower and an upper exponential bound,
+respectively. It evaluates \eqref{eq:cells} with a lower bound for
+$g_k$ and an upper bound for $d_k$. In the backward calculation the
+inner sum in \eqref{eq:convolution} is updated by multiplying by $E_i$
+and adding $E_i^2P_{i,k}$. A negative suffix bound is rejected before
+its use in another step. Only nonnegative quantities are multiplied
+by rounded-down weights.
+
+The check succeeds on $673$ boxes, proving \eqref{eq:condensed} and
+thus \eqref{eq:target}. This excludes every nonempty addition when
+$T$ has an internal edge.
+
+\section{The star case}\label{sec:star}
+
+It remains to treat a star with centre $c$ and $N$ leaves.
+There are at least two components of $\Gamma$ and each has order at
+least eight, so $N\ge16$. As before let $S$ be one of them, of order
+$s$. The two independent times to cover $S$ and its complement in the
+leaves have distribution functions $F,G$ and densities $f,g$. Both
+densities are continuous and positive for all positive times. For
+example one may prescribe single-leaf excursions to cover all but one
+target and then cover it at the next ring. In the tree $a=1/(N-1)$
+and $b=1/N$. Summing \eqref{eq:clock} gives
+\begin{equation}\label{eq:star}
+ q=\int fG\,dt=\frac sN,\quad
+ p=\int Fg\,dt=1-q,\quad
+ \int fg\,dt=s\left(\frac sN-\frac{s-1}{N-1}\right)
+            =\frac N{N-1}pq .
+\end{equation}
+
+The following two lemmas, proved in the next two sections, will
+contradict the prescribed overlap in \eqref{eq:star}.
+
+\begin{lemma}[Coverage of a cone]\label{lem:cov}
+Let $S$ be any nonempty finite simple graph of minimum degree at least
+two, possibly disconnected. Add an apex $c$ adjacent to every vertex.
+In the excursion clock at $c$, let $F$ be the distribution function
+of the time to cover $S$. Then
+\[
+ F(1-F)\ \le\ \frac{29}{50}F'.
+\]
+\end{lemma}
+
+\begin{lemma}[Overlap]\label{lem:geom}
+Let $F,G$ be distribution functions on $[0,\infty)$ starting at zero,
+with positive continuous densities $f,g$ on $(0,\infty)$. If
+$F(1-F)\le K f$ and $G(1-G)\le K g$ for $K>0$, then
+\[
+ K\int fg\,dt\ \ge\ \frac58
+ \left(\int Fg\,dt\right)\left(\int Gf\,dt\right).
+\]
+\end{lemma}
+
+Both groups of leaves satisfy the minimum degree condition by
+Lemma~\ref{lem:degree}, with the outside group possibly disconnected.
+Together the two lemmas yield
+\[
+ \int fg\,dt\ \ge\ \frac{125}{116}pq
+ >\frac{16}{15}pq\ \ge\ \frac{N}{N-1}pq .
+\]
+This is impossible by \eqref{eq:star}, since $pq>0$.
+It remains to prove the lemmas.
+
+\section{Sharing excursions between two walks}\label{sec:cov}
+
+We prove Lemma~\ref{lem:cov}. Take the cone in that lemma. As before
+write $\lambda_i$ for the rate of hitting $i$, and write $p_{ij}$
+for the probability from $i$ of hitting $j$ before $c$ for $i\ne j$.
+Let $D_{ij}$ be the rate of excursions hitting both $i$ and $j$.
+We need
+\begin{equation}\label{eq:rates}
+ p_{ij}\le\tfrac12,\qquad \lambda_i\ge2,\qquad
+ \sum_{j\ne i}\frac{p_{ij}}{\lambda_j}=1-\frac1{\lambda_i},
+ \qquad D_{ij}\le\tfrac34\lambda_j.
+\end{equation}
+
+The first bound follows from the maximum principle as before.
+By \eqref{eq:escape} for a single target $j$,
+$\lambda_j=1+\sum_{i\sim_S j}(1-p_{ij})\ge2$.
+The vector with entries $p_{ij}$ off $j$ and one at $j$ is
+$\ind-r_{\{j\}}$. Thus $B_0=I+L_S$ maps it to $\lambda_j e_j$
+where $e_j$ is the $j$th coordinate vector. The row sums of
+$B_0^{-1}$ equal one, giving the sum identity.
+
+For the last assertion let $h_j$ be the rate first hitting the pair
+at $j$. With $\tau_j^+$ the first return to $j$ and $d(j)$ the
+degree including the edge to $c$, reversal gives
+\[
+ h_j=d(j)\Pr_j(\tau_c<\min(\tau_i,\tau_j^+)),\qquad
+ \lambda_j=d(j)\Pr_j(\tau_c<\tau_j^+).
+\]
+Every path from $j$ to $i$ before a return to $j$ or a visit to $c$
+can redirect its last step to $c$, injectively with unchanged
+probability. Hence
+$\lambda_j\le d(j)\Pr_j(\min(\tau_c,\tau_i)<\tau_j^+)\le2h_j$.
+It follows that $\lambda_j-D_{ij}=h_j(1-p_{ji})\ge\lambda_j/4$.
+
+\subsection{Two samples and one extra excursion}
+
+Fix $t>0$. For $0\le\theta\le t$ put $s=t-\theta$ and give two
+copies a common Poisson sample of duration $\theta$ and independent
+private samples of duration $s$ each. Denote the two coverage
+indicators by $I_1,I_2$. For an extra excursion $\omega$ write
+$\Delta_\omega I_k$ for the change on appending it to copy $k$.
+If $\mu$ is the excursion rate measure, then
+\begin{equation}\label{eq:couple}
+ \frac{d}{d\theta}\E[I_1 I_2]
+ =\int \E[(\Delta_\omega I_1)(\Delta_\omega I_2)]\,d\mu(\omega).
+\end{equation}
+Indeed increasing the shared duration adds an excursion to both
+copies. Decreasing each private duration subtracts the effect of
+adding it to just that copy. The linear terms cancel. Only the
+ordered lists of discoveries matter, so there are finitely many
+relevant excursion types. Integrating \eqref{eq:couple} from zero
+to $t$ gives $F(1-F)$, since the endpoint expectations are $F^2$
+and $F$.
+
+If the extra excursion completes both previously incomplete samples,
+compare the positions of the two last discoveries along it. By
+symmetry count ties once, count cases where copy 1 finishes strictly
+earlier twice, and ignore cases where copy 2 finishes strictly earlier.
+
+Suppose the extra excursion completes copy 1 at $i$. Condition on
+this event and on its prefix through that first visit to $i$. The
+rate of these completions, before conditioning, is $f_i(t)$ as
+in Section~\ref{sec:local}. The suffix of the excursion is a fresh
+walk from $i$ to $c$, independent of both samples. All previous
+excursions of copy 1 avoided $i$, so no shared excursion hit $i$.
+
+\begin{itemize}
+\item If copy 2 has not seen $i$ in its previous excursions, its
+expected contribution under the counting rule is at most one.
+Indeed, if the prefix completes it there is a tie. Otherwise it needs
+some specified $j\ne i$ still missing after the prefix, and the suffix
+hits $j$ with probability at most $1/2$, offsetting the weight two.
+The chance that copy 2 has not seen $i$ in its past is $e^{-\lambda_i s}$.
+\item If copy 2 has seen $i$ earlier, it cannot finish at this position.
+For a strictly later finish some $j$ still missing after the prefix
+must occur in the suffix. Use a union bound with cost $2p_{ij}$ for
+each such $j$.
+\end{itemize}
+
+In the second case put $x=\lambda_i$, $y=\lambda_j$, $D=D_{ij}$.
+If $j$ is in the prefix it cannot be missing. Otherwise copy 1
+had to see $j$ in its past. Given avoidance of $i$, the number $K$
+of previous excursions of copy 1 hitting $j$ has Poisson mean
+$(y-D)t$ before imposing the rest of the completion condition.
+That condition requires $K\ge1$, and its probability given $K=k$
+is nondecreasing in $k$. Indeed these $k$ excursions are independent
+with the specified type constraint, and adding one can only help
+cover everything outside the prefix. Thus the conditional $K$
+stochastically dominates the Poisson law conditioned on being
+positive, since the latter is reweighted by a nondecreasing function.
+
+The shared or private labels of the excursions remain independent
+of the coverage condition, which depends only on their union of
+visits. Given $K$, the chance none of them is shared is $(s/t)^K$.
+The domination bounds the conditional expectation of this quantity by
+\[
+ \frac{e^{-(y-D)\theta}(1-e^{-(y-D)s})}{1-e^{-(y-D)t}} .
+\]
+Independently the private excursions of copy 2 must avoid $j$ but
+hit $i$, with probability $e^{-ys}(1-e^{-(x-D)s})$. Multiplying
+and integrating \eqref{eq:couple} gives $F(1-F)\le\sum_i f_i(t)K_i(t)$,
+where
+\begin{equation}\label{eq:K}
+ K_i(t)=\frac{1-e^{-xt}}x+
+ 2\sum_{j\ne i}p_{ij}\int_0^t
+ \frac{e^{-Ds}(1-e^{-(x-D)s})(1-e^{-(y-D)s})}{e^{(y-D)t}-1}\,ds .
+\end{equation}
+Here $x=\lambda_i$ throughout, while $y,D$ depend on $j$.
+
+\subsection{The third finite check}
+
+Set $\gamma=x/y$, $\sigma=D/y$, $z=yt$ in each summand.
+On substituting $u=ys$ the integral in \eqref{eq:K} becomes $Q/y$
+with
+\[
+ Q=Q(\gamma,\sigma,z)=\int_0^z e^{-u}
+ \frac{e^{(1-\sigma)u}-1}{e^{(1-\sigma)z}-1}
+ (1-e^{-(\gamma-\sigma)u})\,du .
+\]
+By \eqref{eq:rates}, $K_i$ is a weighted average with weights
+$(p_{ij}/y)/(1-1/x)$ of the quantities
+\begin{equation}\label{eq:weightedQ}
+ \frac{T_0}x+2(1-1/x)Q,\qquad T_0=1-e^{-\gamma z}.
+\end{equation}
+We have $0\le\sigma\le3/4$ and $\gamma\ge\sigma$. By convexity the
+exponential ratio is at most $u/z$, so
+\[
+ Q\le T_0\int_0^z e^{-u}\frac uz\,du\le T_0/e,
+\]
+using $u e^{-u}\le1/e$. Thus \eqref{eq:weightedQ} increases with
+$1/x$ for fixed $\gamma,\sigma,z$. It also increases with $\gamma$
+for fixed $x,\sigma,z$. First increase $\gamma$ to one if it is
+smaller. Then $x\ge2\gamma$ by $x,y\ge2$, including when $\gamma$
+was increased. Put $b_0=1/\gamma\in(0,1]$. It suffices to prove
+\begin{equation}\label{eq:covbox}
+ \frac{b_0}2(1-e^{-z/b_0})+(2-b_0)Q(1/b_0,\sigma,z)
+ \ \le\ 29/50 .
+\end{equation}
+
+For $z\le1/4$ use $Q\le z/2$ and $b_0T_0\le z$ to get at most $3z/2$.
+For $u\le z$ the ratio $(e^{cu}-1)/(e^{cz}-1)$ is nonincreasing in $c>0$
+by logarithmic differentiation. For $z\ge8$ use $c=1/4$ to get
+\[
+ Q\le\frac1{e^2-1}\int_0^\infty(e^{-3u/4}-e^{-u})\,du<1/18.
+\]
+Thus the left side of \eqref{eq:covbox} is at most
+$b_0/2+(2-b_0)/18\le1/2+1/18$.
+
+On a box $[\ell,h]\times[r,R]\times[v,V]$ for $b_0,\sigma,z$, first
+use $hT_0/2+(2-h)Q$ as an upper bound by $2Q\le T_0$. Next use
+$T_0\le1-e^{-V/\ell}$. In $Q$ use $R$ in the ratio, $r,\ell$ in the last
+factor, $v$ in the denominator and $V$ as upper endpoint.
+With $J(a)=\int_0^V e^{-au}\,du$ and $w=1/\ell+R-r$ this gives
+\[
+ Q\le\frac{J(R)-J(1)-J(w)+J(w+1-R)}{e^{(1-R)v}-1}.
+\]
+For $\ell=0$ use $T_0\le1$ and omit the last two terms.
+
+The program \script{covariance} starts on $[0,1]\times[0,3/4]\times[1/4,8]$.
+If the bound is at least $29/50$, it bisects a longest side with lengths
+weighted by $5,3,7$, failing at depth 40. It certifies $1\,909$ boxes
+through depth 17. The largest upper bound rounded up to nine decimal
+places is $0.579990115$.
+
+Enclose $e^{-t}$ by $[0,2^{-96}]$ for $t\ge96$. For $0\le t<96$
+use alternating Taylor sums of degrees 21 and 20 at $-t/128$, followed
+by seven squarings. Round the sums and each square outward to multiples
+of $2^{-96}$. All other operations use exact fractions, with $J(0)=V$.
+This proves \eqref{eq:covbox}, hence $K_i\le29/50$. Summing against
+$f_i$ proves Lemma~\ref{lem:cov}.
+
+\section{Overlap of two coverage times}\label{sec:geometry}
+
+We prove Lemma~\ref{lem:geom}. Write $p=\int Fg\,dt$ and
+$q=1-p=\int Gf\,dt$. Interchange the distributions if necessary so
+$p\le1/2$. The hypotheses give
+\[
+ K\int fg\,dt\ge P_*=\int\max\{F(1-F)g,G(1-G)f\}\,dt.
+\]
+We will show $P_*\ge5pq/8$. The pointwise maximum permits weights
+varying with time.
+
+Set $s=G(t)$, $u(s)=F(G^{-1}(s))$ and $w=s(1-s)$. The function $u$
+increases from zero to one, with $\int_0^1 u=p$. Write
+\[
+ h(s)=ps-\int_0^s u(v)\,dv,\qquad
+ k(s)=\frac{h(s)}{w(s)}
+ =\frac1{1-s}\int_s^1u(v)\,dv-\frac1s\int_0^s u(v)\,dv.
+\]
+Thus $0\le k\le1$. In the variable $s$, take the convex combination
+with weights $1-k,k$ under the maximum. Integration by parts gives
+\begin{align*}
+ P_*&=\int_0^1\max\{u(1-u),wu'\}\,ds\\
+ &\ge\int_0^1\{u(1-u)+hu'\}\,ds-J
+   =pq-J,\qquad J=\int_0^1 k u(1-u)\,ds .
+\end{align*}
+Indeed $h$ vanishes at both endpoints and $h'=p-u$. All integrations
+by parts can first be made on compact subintervals and extended
+to the endpoints since $k$ and $wk'=h'-w'k$ are bounded.
+It remains to prove $J\le3pq/8$.
+
+\subcase{The range $1/7\le p\le1/2$.}
+Substituting $u=p-h'$ and $h=wk$ gives
+\begin{equation}\label{eq:cubic}
+ J=\int_0^1\left(pq\,k+\frac{2p-1}2 w'k^2-\frac{k^3}3
+                  -w^2 k(k')^2\right)ds .
+\end{equation}
+For the linear term in $h'$ use $\int_0^1 kh'=\int_0^1 w'k^2/2$.
+For the quadratic term,
+\[
+ \int_0^1 k(h')^2
+ =\int_0^1\left((w')^2k^3+\tfrac23ww'(k^3)'+w^2k(k')^2\right)
+ =\int_0^1\left(\tfrac13 k^3+w^2 k(k')^2\right),
+\]
+using $(w')^2+4w=1$ and $w''=-2$.
+Put $d=(2p-1)w'$. Drop the last term of \eqref{eq:cubic} and use
+\[
+ \max_{r\ge0}\left(pq\,r+\frac d2 r^2-\frac{r^3}3\right)
+ =\frac{(4pq+d^2)^{3/2}}{12}+\frac{pq\,d}2+\frac{d^3}{12},
+\]
+obtained by shifting $r$ by $d/2$. The odd terms integrate to zero.
+With $x=(1-2p)^2\le25/49$ and $y=|1-2s|$, we obtain
+\[
+ 12J\le\int_0^1(1-x(1-y^2))^{3/2}\,dy
+ \le1-x+\frac8{35}x^2\le\frac98(1-x).
+\]
+For the middle bound use $(1-z)^{3/2}\le1-3z/2+3z^2/7$ for
+$0\le z\le25/49$. The quadratic remainder divided by $z^2$ equals
+$(v+1/2)/(1+v)^2$ for $v=\sqrt{1-z}\ge2/3$, at most $21/50<3/7$.
+The last inequality follows by checking $x=25/49$. Since $1-x=4pq$,
+this proves the claim in this range.
+
+\subcase{The range $0<p\le1/7$.}
+Reverse the coordinate by setting $z=1-s$. Put $r(z)=u(1-z)$ and
+$a(z)=z^{-1}\int_0^z r(v)\,dv$. Thus $k(s)\le a(z)$ and $za'=r-a$.
+Use the nonnegative polynomial
+\[
+ \Psi(a)=a^2(1-6a+12a^2)/24.
+\]
+We claim, for $0\le a,r\le1$, that
+\begin{equation}\label{eq:potential}
+ ar(1-r)+\Psi(a)+(r-a)\Psi'(a)\le \frac{23}{72}r .
+\end{equation}
+Indeed $a\Psi'-\Psi=a^2(1-6a)^2/24$. Apply the arithmetic-geometric
+mean inequality to $ar^2$ and $a\Psi'-\Psi$. It suffices to show
+\[
+ a+\Psi'(a)-2\sqrt{a(a\Psi'(a)-\Psi(a))}\le23/72.
+\]
+With $v=\sqrt{6a}$ the left side times $432$ is
+$4v^6-9v^4+78v^2-12v^3|v^2-1|$. For $v\le1$ this is at most
+$82$. For $1\le v\le5/2$ put
+\[
+ D(v)=138-4v^6+12v^5+9v^4-12v^3-78v^2 .
+\]
+Expanding the following polynomials gives the listed positive
+coefficients in ascending order.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Polynomial & Coefficients\\
+\midrule
+$(1+7t)^6D((1+13t)/(1+7t))$
+ & $65,\,2010,\,22575,\,106924,\,173343,\,13242,\,19505$\\
+$(7+2t)^6D((13+5t)/(7+2t))$
+ & $19505,\,38652,\,413508,\,418280,\,151473,\,20832,\,632$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $t\ge0$ the two substitutions cover the intervals separated by
+$13/7$, including upper endpoints by continuity. This proves
+\eqref{eq:potential} since $138/432=23/72$.
+
+The two terms involving $\Psi$ in \eqref{eq:potential} sum to
+$(z\Psi(a(z)))'$. The boundary term at zero vanishes, so
+\[
+ J\le\int_0^1 ar(1-r)\,dz
+ \le\frac{23}{72}p-\Psi(p)\le\frac{23}{72}p\le\frac38pq
+\]
+since $q\ge6/7$. This proves Lemma~\ref{lem:geom}, completing the
+star case and the proof of Theorem~\ref{thm:main}.
+
+\section{Reproducing the finite checks}\label{sec:checks}
+
+The three programs are part of the proof. Run the following from
+the accompanying
+\href{https://github.com/junyii37/combinatorics-notes/tree/main/06-finishing}{\texttt{06-finishing}}
+directory, with Python 3.10 or later and assertions enabled.
+They use only the standard library.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Command & Required check\\
+\midrule
+\texttt{python3 -B verify\_siblings.py} & $787$ connected types in Section~\ref{sec:local}\\
+\texttt{python3 -B verify\_nonstar.py} & $673$ boxes in Section~\ref{sec:mesh}\\
+\texttt{python3 -B verify\_covariance.py} & $1\,909$ boxes in Section~\ref{sec:cov}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first calculation tests local graphs independently of the rest
+of the walk. The other two apply to whole parameter ranges, including
+the limits of arbitrarily large components. None requires a bound on
+the number of vertices in the original tree.
+
+\begin{thebibliography}{9}
+\bibitem{bhr}
+C.~Buchanan, P.~Horn and P.~Rombach,
+\emph{On the last new vertex visited by a random walk in a directed
+graph}, \href{https://arxiv.org/abs/2209.08079}{arXiv:2209.08079} (2022).
+
+\bibitem{lw}
+L.~Lov\'asz and P.~Winkler, \emph{A note on the last new vertex
+visited by a random walk}, Journal of Graph Theory \textbf{17}
+(1993), 593--596.
+\href{https://doi.org/10.1002/jgt.3190170505}{doi:10.1002/jgt.3190170505}.
+
+\bibitem{mckay}
+B.~McKay, \href{https://mathoverflow.net/questions/519774\#comment1357447_519774}{comment on MathOverflow 519774}
+reporting the symmetry of $LP$, 20 December 2026.
+
+\bibitem{weiss}
+P.~Weiss, \emph{Does the Lov\'asz--Winkler \textquotedblleft random walk finishing
+matrix\textquotedblright\ distinguish graphs?}
+\href{https://mathoverflow.net/questions/519774}{MathOverflow 519774},
+17 December 2026.
+\end{thebibliography}
+\end{document}

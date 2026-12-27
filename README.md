@@ -8,7 +8,7 @@
 
 A log-concave strong independence sequence becomes strictly log-concave after attaching a common list of pendant edges of arbitrary sizes at every vertex. The numerical theorem assumes a deletion bound and allows positive weights with geometric mean at least one. [Corollary 3](11-pendants/mixed-ordinary.pdf#page=2) covers additional lists with arbitrarily small product. A rational certificate covers the continuous parameters. A [separate argument](11-pendants/mixed-lc.pdf) handles equal sizes without enumeration.
 
-**[Finishing matrices and tree reconstruction](06-finishing/README.md)** · [Two-segment proof](06-finishing/nonstar.md) · [Star case](06-finishing/README.md#the-star-case)
+**[Finishing matrices and tree reconstruction](06-finishing/finishing.pdf)** · [LaTeX](06-finishing/finishing.tex) · [Proof guide and checks](06-finishing/README.md) · [Alternative proof](06-finishing/no_enumeration.md)
 
 A labelled tree is determined among **all connected simple graphs** by the distribution of the last new vertex of a random walk from each starting point. The proof covers all tree sizes. It uses [a covariance estimate](06-finishing/covariance.md) and [a calculus lemma](06-finishing/geometry.md) for stars. The case of two arbitrary non-tree graphs remains open here. These are computer-assisted research drafts for independent review. The extended run includes the new Python checks for topics 05, 06 and 11.
 

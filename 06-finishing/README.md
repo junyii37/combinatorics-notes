@@ -1,5 +1,7 @@
 # A tree is determined by its finishing matrix
 
+[Complete paper, 16 pages (PDF)](finishing.pdf) · [LaTeX source](finishing.tex) · [Reproduction](#reproduction)
+
 **Computer-assisted proof draft for independent review.** For a finite connected simple graph on at least two vertices, let $P_{xy}$ be the probability that a simple random walk starting at $x$ discovers $y$ last. The starting vertex counts as visited.
 
 **Theorem.** If a labelled tree $T$ and a connected simple graph $G$ on the same labels satisfy $P_G=P_T$, then $G=T$. The conclusion is unchanged up to isomorphism if the matrices agree after simultaneous permutation of rows and columns.
@@ -42,7 +44,7 @@ Since $pq>0$, this is a contradiction. This proves the theorem.
 
 ## Reproduction
 
-Run the following in this directory with Python 3.10 or later. All three checks use only the standard library. The checks use exact rational or outward-rounded integer bounds throughout.
+To rebuild the paper run `SOURCE_DATE_EPOCH=1798297200 latexmk -pdf finishing.tex` in this directory. To reproduce the three finite checks use Python 3.10 or later. All three checks use only the standard library. The checks use exact rational or outward-rounded integer bounds throughout.
 
 ~~~sh
 set -e
@@ -58,6 +60,7 @@ diff -u covariance.txt covariance.run
 
 ## Alternate proof and independent checks
 
+* [A shorter overlap proof](geometry_short.md) strengthens the integral bound by an explicit term. On a star it permits the same covariance constant with as few as eight leaves.
 * [A proof without graph enumeration](no_enumeration.md) treats the four-cycle by hand, then uses stronger estimates on graphs of order at least five. Its two integer checks require [598 boxes](nonstar_tight.txt) and [1,081 polynomials](covariance_small.txt).
 * [A polynomial certificate](covariance_poly.md) independently proves the scalar bound $29/50$ above. Bernstein subdivision checks all positive times, including the unbounded tail.
 * [Fixed excursion counts](excursions.md) test the probabilistic comparisons directly on 36 base graphs. They give 34,040 tests of the endpoint comparison and 180 tests of the two-copy bound.
