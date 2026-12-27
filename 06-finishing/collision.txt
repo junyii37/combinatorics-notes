@@ -1,0 +1,5 @@
+order 3 graphs 4 reversed columns 12
+order 4 graphs 38 reversed columns 152
+order 5 graphs 728 reversed columns 3640
+clique with path, exact matrices 21 through order 9
+PASS

@@ -1,5 +1,22 @@
 # Which graphs are determined by the finishing matrix?
 
+## How often can walks finish together?
+
+[Research draft (11 pages)](collision.pdf) · [LaTeX](collision.tex) · [Proof](collision.md) · [Exact checks](verify_collision.py) · [Results](collision.txt)
+
+Start two walks independently at the same uniform vertex. Let $h$ be the probability that the two last discoveries agree. Over all connected simple graphs on $n$ vertices,
+$$
+ \min_G (1-h(G))=\left(\frac4{\sqrt3}+o(1)\right)\frac{\sqrt{\log n}}n.
+$$
+A complete graph with a path of about $\sqrt{3\log n}$ edges attached to one vertex attains this leading term. [Theorem 2](collision.md#8-a-pendant-path-is-necessary) shows that every sequence attaining the same leading term contains a pendant path of asymptotically this length. The proof leaves open the exact maximizing graph at large finite orders.
+
+For $s\ge2$ independent walks from a common uniform start, [Theorem 3](collision.md#9-more-walks-and-two-prediction-problems) gives the constant $2s/\sqrt{s+1}$ and the necessary length $\sqrt{(s+1)\log n}$ to first order. It also gives the sharp prediction error for guessing the last vertex, both with and without the starting label. [Section 10](collision.md#10-an-exact-formula-on-the-construction) gives a product formula on the construction.
+
+~~~sh
+python3 -ESB verify_collision.py | diff -u collision.txt -
+SOURCE_DATE_EPOCH=1798297200 latexmk -pdf collision.tex
+~~~
+
 ## One probability from two walks
 
 [Research draft (6 pages)](finite.pdf) · [LaTeX](finite.tex) · [Proof and algorithm](finite.md) · [All connected graphs through order ten](finite.txt) · [Rational cross-check](finite-rational.txt) · [Three noncut vertices](three.txt)

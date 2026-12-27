@@ -12,6 +12,10 @@ For two independent runs of uniform leaf deletion, the minimum probability of co
 
 A log-concave strong independence sequence becomes strictly log-concave after attaching a common list of pendant edges of arbitrary sizes at every vertex. The numerical theorem assumes a deletion bound and allows positive weights with geometric mean at least one. [Corollary 3](11-pendants/mixed-ordinary.pdf#page=2) covers additional lists with arbitrarily small product. A rational certificate covers the continuous parameters. A [separate argument](11-pendants/mixed-lc.pdf) handles equal sizes without enumeration.
 
+**[How often can two walks finish together?](06-finishing/collision.pdf)** · [Proof](06-finishing/collision.md) · [Exact checks](06-finishing/verify_collision.py) · [More walks and prediction](06-finishing/collision.md#9-more-walks-and-two-prediction-problems)
+
+For walks from the same uniform start, the smallest possible probability of different last vertices on a connected $n$-vertex graph is asymptotic to $(4/\sqrt3)\sqrt{\log n}/n$. Attaching a path to a clique attains the leading term. Every sequence attaining it must contain a [pendant path](06-finishing/collision.md#8-a-pendant-path-is-necessary) of length asymptotic to $\sqrt{3\log n}$.
+
 **[A single probability for small connected graphs](06-finishing/finite.pdf)** · [Proof](06-finishing/finite.md) · [Full enumeration](06-finishing/finite.txt) · [Three noncut vertices](06-finishing/three.txt)
 
 Start two simple random walks independently from the same uniformly chosen vertex. At each order through ten, the probability that their last new vertices agree distinguishes connected graphs up to isomorphism, with the sole exception of the cycle and complete graph. This covers 11,716,571 types at order ten. Within the class with exactly three noncut vertices the [calculation](06-finishing/finite.md#4-three-noncut-vertices) goes through order 1,000. Run `python3 -B verify_all.py --finishing-ten` for these checks.
