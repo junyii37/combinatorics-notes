@@ -196,80 +196,76 @@ def check_finishing_finite(full=False):
                 record="06-finishing/three.txt")
 
 
-def main():
-    if sys.version_info < (3, 10):
-        raise SystemExit("Use Python 3.10 or later.")
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--cpp", action="store_true",
-                        help="Run the C++17 slab, subtraction, magic-square and balanced-spider checks.")
-    parser.add_argument("--extended", action="store_true",
-                        help="Also run the C++17 enumerations and larger graph, entropy, leaf deletion and game checks.")
-    parser.add_argument("--entropy-exact", action="store_true",
-                        help="Check the multiplicity paper including GMP and exact replay. "
-                             "Combine with --extended for the other topics.")
-    parser.add_argument("--finishing-ten", action="store_true",
-                        help="Run the full graph score and symmetry checks through order ten "
-                             "and the three-noncut calculation through order 1000.")
-    args = parser.parse_args()
-    if args.cpp and (args.extended or args.entropy_exact or args.finishing_ten):
-        parser.error("--cpp is a separate enumeration suite.")
-    if not args.extended and (args.entropy_exact or args.finishing_ten):
-        if args.entropy_exact:
-            check_multiplicities(exact=True)
-        if args.finishing_ten:
-            check_finishing_finite(full=True)
-        return
-    if args.cpp:
+def check_python(topics):
+    if 1 in topics:
+        run("01-penney/verify_rotation.py")
+        run("01-penney/audit_rotation.py")
+    if 2 in topics:
+        run("02-set-unions/check487716.py")
+    if 3 in topics:
+        runs = run("03-chess/verify.py")
+        if len(runs.splitlines()) != 7 or not all(row.endswith(" OK") for row in runs.splitlines()):
+            raise SystemExit("Expected 7 validated boards.")
+        if sum(int(row.split()[-2]) for row in runs.splitlines()) != 2396:
+            raise SystemExit("Directed-edge total inconsistent.")
+    if 4 in topics:
+        run("04-cubes/verify.py")
+    if 5 in topics:
+        run("05-entropy/verify.py", record="05-entropy/verification.txt")
+        run("05-entropy/check_sparse.py")
+    if 6 in topics:
+        run("06-finishing/verify.py")
+        run("06-finishing/verify_cuts.py")
+        run("06-finishing/verify_siblings.py", record="06-finishing/check_siblings.txt")
+    if 7 in topics:
+        run("07-subtraction/verify.py")
+        run("07-subtraction/verify_counts.py", record="07-subtraction/counts.txt")
+        run("07-subtraction/verify_rigidity.py")
+        run("07-subtraction/verify_prefix.py")
+    if 8 in topics:
+        run("08-gradients/verify.py")
+        run("08-gradients/verify_ladder.py", record="08-gradients/ladder.txt")
+    if 9 in topics:
+        run("09-chess-teams/verify.py")
+    if 10 in topics:
+        run("10-magic/verify.py")
+    if 11 in topics:
+        run("11-pendants/verify.py", record="11-pendants/verification.txt")
+        run("11-pendants/verify_mixed.py", record="11-pendants/mixed.txt")
+        run("11-pendants/verify_joins.py", record="11-pendants/joins.txt")
+        run("11-pendants/verify_lc.py", record="11-pendants/lc.txt")
+    if 12 in topics:
+        run("12-leaf-deletion/verify.py", record="12-leaf-deletion/verification.txt")
+        run("12-leaf-deletion/verify_window.py", record="12-leaf-deletion/window.txt")
+        run("12-leaf-deletion/verify_hubs.py", record="12-leaf-deletion/checks_hubs.txt")
+    if 13 in topics:
+        run("13-corona/verify.py", record="13-corona/verification.txt")
+
+
+def check_cpp(topics):
+    if 4 in topics:
         check_cubes()
+    if 7 in topics:
         check_subsets()
+    if 10 in topics:
         check_magic()
+    if 12 in topics:
         check_balanced()
-        return
-    run("01-penney/verify_rotation.py")
-    run("01-penney/audit_rotation.py")
-    run("02-set-unions/check487716.py")
-    runs = run("03-chess/verify.py")
-    if len(runs.splitlines()) != 7 or not all(row.endswith(" OK") for row in runs.splitlines()):
-        raise SystemExit("Expected 7 validated boards.")
-    if sum(int(row.split()[-2]) for row in runs.splitlines()) != 2396:
-        raise SystemExit("Directed-edge total inconsistent.")
-    run("04-cubes/verify.py")
-    run("05-entropy/verify.py", record="05-entropy/verification.txt")
-    run("05-entropy/check_sparse.py")
-    run("06-finishing/verify.py")
-    run("06-finishing/verify_cuts.py")
-    run("06-finishing/verify_siblings.py", record="06-finishing/check_siblings.txt")
-    run("07-subtraction/verify.py")
-    run("07-subtraction/verify_counts.py", record="07-subtraction/counts.txt")
-    run("07-subtraction/verify_rigidity.py")
-    run("07-subtraction/verify_prefix.py")
-    run("08-gradients/verify.py")
-    run("08-gradients/verify_ladder.py", record="08-gradients/ladder.txt")
-    run("09-chess-teams/verify.py")
-    run("10-magic/verify.py")
-    run("11-pendants/verify.py", record="11-pendants/verification.txt")
-    run("11-pendants/verify_mixed.py", record="11-pendants/mixed.txt")
-    run("11-pendants/verify_joins.py", record="11-pendants/joins.txt")
-    run("11-pendants/verify_lc.py", record="11-pendants/lc.txt")
-    run("12-leaf-deletion/verify.py", record="12-leaf-deletion/verification.txt")
-    run("12-leaf-deletion/verify_window.py", record="12-leaf-deletion/window.txt")
-    run("12-leaf-deletion/verify_hubs.py", record="12-leaf-deletion/checks_hubs.txt")
-    run("13-corona/verify.py", record="13-corona/verification.txt")
-    print("\nPASS. Python checks completed for all thirteen topics.", flush=True)
-    if args.extended:
-        check_cubes()
-        check_subsets()
-        check_magic()
-        check_balanced()
+
+
+def check_extended(topics, *, entropy_exact, finishing_ten):
+    if 7 in topics:
         run("07-subtraction/verify.py", "60", record="07-subtraction/verification-60.txt")
         run("07-subtraction/verify_rigidity.py", "128", record="07-subtraction/rigidity-128.txt")
         run("07-subtraction/verify_prefix.py", "48", record="07-subtraction/prefix-48.txt")
+    if 12 in topics:
         run("12-leaf-deletion/check_spider.py", record="12-leaf-deletion/check_spider.txt")
         run("12-leaf-deletion/check_core.py", record="12-leaf-deletion/check_core.txt")
         run("12-leaf-deletion/check_degree.py", record="12-leaf-deletion/check_degree.txt")
         run("12-leaf-deletion/check_trees.py", record="12-leaf-deletion/check_trees.txt")
         run("12-leaf-deletion/check_powers.py", record="12-leaf-deletion/check_powers.txt")
         check_powers_direct()
+    if 5 in topics:
         run("05-entropy/verify_fib_integer.py", record="05-entropy/fib_integer.txt")
         run("05-entropy/verify_multinacci_integer.py", record="05-entropy/multinacci_integer.txt")
         run("05-entropy/fib_check_tables.py")
@@ -277,16 +273,18 @@ def main():
         run("05-entropy/check_chains.py", record="05-entropy/chain-checks.txt")
         run("05-entropy/verify_chain_initial_integer.py", record="05-entropy/chain-initial-integer.txt")
         check_chains()
-        check_multiplicities(args.entropy_exact)
+        check_multiplicities(entropy_exact)
         for name in ("check_all_lines", "check_examples", "check_grouped_rank"):
             run(f"05-entropy/{name}.py", record=f"05-entropy/{name}.txt")
         run("05-entropy/verify_blocks.py", record="05-entropy/blocks.txt")
         run("05-entropy/verify_distinct.py", record="05-entropy/distinct.txt")
         run("05-entropy/verify_relations.py", record="05-entropy/relations.txt")
+    if 11 in topics:
         for check in ("verify_ordinary", "audit_ordinary", "verify_scale", "verify_laurent", "verify_minors"):
             record = check.removeprefix("verify_")
             run(f"11-pendants/{check}.py", record=f"11-pendants/{record}.txt")
-        check_finishing_finite(full=args.finishing_ten)
+    if 6 in topics:
+        check_finishing_finite(full=finishing_ten)
         run("06-finishing/verify_collision.py", record="06-finishing/collision.txt")
         run("06-finishing/verify_fine.py", record="06-finishing/fine-collision.txt")
         for name in ("check_powers", "check_one_state", "check_threshold",
@@ -328,6 +326,53 @@ def main():
         run("06-finishing/verify_clocks.py", record="06-finishing/clocks.txt")
         run("06-finishing/verify_cuts.py", "--max-n", "6",
             record="06-finishing/verification_long.txt")
+
+
+def main():
+    if sys.version_info < (3, 10):
+        raise SystemExit("Use Python 3.10 or later.")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--cpp", action="store_true",
+                        help="Run the C++17 slab, subtraction, magic-square and balanced-spider checks.")
+    parser.add_argument("--extended", action="store_true",
+                        help="Also run the C++17 enumerations and larger graph, entropy, leaf deletion and game checks.")
+    parser.add_argument("--entropy-exact", action="store_true",
+                        help="Check the multiplicity paper including GMP and exact replay. "
+                             "Combine with --extended for the other topics.")
+    parser.add_argument("--finishing-ten", action="store_true",
+                        help="Run the full graph score and symmetry checks through order ten "
+                             "and the three-noncut calculation through order 1000.")
+    parser.add_argument("--topic", type=int, choices=range(1, 14), nargs="+", metavar="N",
+                        help="Limit the standard or extended suite to topic numbers 1 through 13.")
+    args = parser.parse_args()
+    topics = set(args.topic or range(1, 14))
+    if args.cpp:
+        if args.extended or args.entropy_exact or args.finishing_ten:
+            parser.error("--cpp is a separate enumeration suite.")
+        if args.topic and not topics <= {4, 7, 10, 12}:
+            parser.error("--cpp supports only topics 4, 7, 10 and 12.")
+        check_cpp(topics)
+        return
+    if not args.extended and (args.entropy_exact or args.finishing_ten):
+        if args.topic:
+            parser.error("Use --extended to combine --topic with a specialist check.")
+        if args.entropy_exact:
+            check_multiplicities(exact=True)
+        if args.finishing_ten:
+            check_finishing_finite(full=True)
+        return
+    if args.entropy_exact and 5 not in topics:
+        parser.error("--entropy-exact requires topic 5.")
+    if args.finishing_ten and 6 not in topics:
+        parser.error("--finishing-ten requires topic 6.")
+
+    check_python(topics)
+    scope = ("topics " + ", ".join(f"{n:02d}" for n in sorted(topics))
+             if args.topic else "all thirteen topics")
+    print(f"\nPASS. Python checks completed for {scope}.", flush=True)
+    if args.extended:
+        check_cpp(topics)
+        check_extended(topics, entropy_exact=args.entropy_exact, finishing_ten=args.finishing_ten)
         print("\nPASS. Extended checks completed.")
 
 
