@@ -6,6 +6,7 @@ Any other letter is the indicated chess piece. The checker evaluates
 the attack graph directly on occupied positions, including blockers.
 """
 from collections import Counter
+import json
 from pathlib import Path
 import sys
 
@@ -58,5 +59,12 @@ if __name__=='__main__':
     expected={'Q35','Q36','Q45','xBN','xKN','xRN','zRRN'}
     if not args and (len(files)!=len(expected) or {f.name.split('_')[0] for f in files}!=expected):
         sys.exit('Expected one board for each of the seven solved cases')
+    if not args:
+        # The labels and initial selection in the atlas depend on board order.
+        html = Path(__file__).with_name('atlas.html').read_text(encoding='utf-8')
+        data, _ = json.JSONDecoder().raw_decode(html.split('const data=', 1)[1])
+        boards = [(f.name.split('_')[0], f.read_text().strip().splitlines()) for f in files]
+        if list(data['boards'].items()) != boards:
+            sys.exit('Atlas boards or their order differ from the seven certificates')
     for file in files:check(file,'-v' in sys.argv)
 
