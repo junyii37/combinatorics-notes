@@ -10,7 +10,7 @@ from itertools import combinations, combinations_with_replacement
 from math import factorial, prod
 from random import Random
 
-from check_core import grow
+from check_core import discrete, grow
 from check_degree import splits
 from degree_tree import constant, construct, distance_constant, range_arms
 
@@ -128,10 +128,25 @@ def quartet_test(g, path):
     return tested
 
 
+def common_test(g, path):
+    """Mean shared path by distance differences and by edge probabilities."""
+    p = discrete(g)
+    mean_distance = sum(px*py*(len(path[x, y])-1)
+                        for x, px in enumerate(p) for y, py in enumerate(p))
+    for root in range(len(g)):
+        depth = [len(path[root, v])-1 for v in range(len(g))]
+        expected = sum(pi*j for pi, j in zip(p, depth))-mean_distance/2
+        descendants = [sum(pi for i, pi in enumerate(p) if v in path[root, i])
+                       for v in range(len(g))]
+        energy = sum(x*x for v, x in enumerate(descendants) if v != root)
+        assert expected == energy
+    return len(g)
+
+
 def tree_tests():
     rng = Random(71047)
     trees = [((),)]
-    roots = gaps = quartets = shapes = 0
+    roots = gaps = quartets = shared = shapes = 0
     for n, expected in enumerate([1, 1, 2, 3, 6, 11, 23, 47, 106], 2):
         trees = grow(trees)
         assert len(trees) == expected
@@ -141,8 +156,10 @@ def tree_tests():
             roots += nr
             gaps += ng
             quartets += quartet_test(g, table)
+            shared += common_test(g, table)
             shapes += 1
     print("trees", shapes, "rooted clock trials", roots, "outside-leaf gap checks", gaps)
+    print("rooted mean common lengths", shared)
     print("weighted quartets with repetitions", quartets, "thresholds", 7)
 
 
@@ -192,6 +209,8 @@ def constants_test():
             if k == 1:
                 assert construct(n, d) == (parents, arms)
             choices += 1
+    # (47) at degree three and collision threshold one
+    assert Q(2, 3) + distance_constant(3, 1)/2 == Q(115, 63)
     print("hinge and monotonicity tests", identities, "constants", cases, "range choices", choices)
 
 

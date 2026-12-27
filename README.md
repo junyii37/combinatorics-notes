@@ -6,7 +6,7 @@
 
 **[Sharp survivor distances on all trees](12-leaf-deletion/trees.pdf)** · [LaTeX](12-leaf-deletion/trees.tex) · [Proof guide](12-leaf-deletion/README.md) · [Checks](12-leaf-deletion/check_trees.txt)
 
-For two independent runs of uniform leaf deletion, the minimum probability of coincidence over **all trees** with $n$ edges is asymptotic to $3^{1/3}(\log n/n)^{2/3}$. With maximum degree three the constant becomes $(146/21)^{1/3}$. The [all-tree argument](12-leaf-deletion/all-trees.md) gives the sharp leading term at every distance threshold $k=o(\sqrt n)$. The [degree bounds](12-leaf-deletion/degree-distance.md) also give the sharp simultaneous comparison with the path. This is a research draft for independent review.
+For two independent runs of uniform leaf deletion, the minimum probability of coincidence over **all trees** with $n$ edges is asymptotic to $3^{1/3}(\log n/n)^{2/3}$. With maximum degree three the constant becomes $(146/21)^{1/3}$. The [all-tree argument](12-leaf-deletion/all-trees.md) gives the sharp leading term at every distance threshold $k=o(\sqrt n)$. The [degree bounds](12-leaf-deletion/degree-distance.md) also give the sharp simultaneous comparison with the path. [Stability](12-leaf-deletion/tree-stability.md) describes the geometry and survivor law at near equality. This is a research draft for independent review.
 
 **[Weighted pendant extensions](11-pendants/mixed-ordinary.pdf)** · [Proof guide and checks](11-pendants/README.md) · [All-order determinant theorem](11-pendants/laurent-minors.pdf)
 

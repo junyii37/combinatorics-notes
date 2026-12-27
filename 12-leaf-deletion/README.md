@@ -21,6 +21,9 @@ A balanced spider with about $(3L/(8\log L))^{1/3}$ arms attains the bound. For 
 * [Sections 1–4](all-trees.md) place a root at a median of the survivor law. Independent branch times beyond a cut give a sharp tail bound for the survivor depth. [Appendix A](branch-hazard.md) gives the needed density estimates for maxima of overlapping path sums.
 * [Sections 5–8](all-trees.md#5-a-common-measure-on-the-cut) combine a [two-density inequality](overlap.md), the three pairings of four cut labels and a comparison of nearby survivors on paths. At optimal height the inner and outer events contribute one third and two thirds.
 * [Sections 9–13](degree-distance.md) express the inner cost in terms of edge pairs. A recursive splitting inequality gives its sharp minimum with bounded degree. [Appendix C](balanced-core.md) proves attainment at every sufficiently large size.
+* [Sections 14–18](tree-stability.md) prove stability at the sharp bounds. Almost all edges are on disjoint long paths. The survivor law is close in total variation to choosing a path uniformly and drawing the depth from an exponential profile. At a fixed threshold, the center disperses mass into arbitrarily many directions in the unrestricted problem. With maximum degree $d$ it approaches the regular tree with equal splitting at each fixed depth.
+
+For collision minimizers to leading order, the expected common length of the paths from a survivor median to $X$ and $Y$ tends to $1/2$ without a degree restriction and to $115/63$ at maximum degree three. [Theorem 4](trees.pdf#page=15) gives the corresponding formula for all short-distance thresholds.
 
 These are asymptotic statements. They do not identify the first finite counterexample among all trees.
 
@@ -64,7 +67,7 @@ The [integer scan](balanced.md) proves that the only balanced spider with $N\le2
 
 ## Checks
 
-Rebuild the all-tree paper with `SOURCE_DATE_EPOCH=1798297200 latexmk -pdf trees.tex`. The [all-tree regression test](check_trees.py) checks the clock criterion and winning-path gap on 200 unlabelled trees, the edge decomposition on 220,022 weighted quartets, the constants, the splitting inequalities, boundary terms and a polynomial case of the variance inequality. Run `python3 -ESB check_trees.py` and compare the [transcript](check_trees.txt). The proofs of the limiting estimates are analytic.
+Rebuild the all-tree paper with `SOURCE_DATE_EPOCH=1798297200 latexmk -pdf trees.tex`. The [all-tree regression test](check_trees.py) checks the clock criterion and winning-path gap on 200 unlabelled trees, the edge decomposition on 220,022 weighted quartets, the expected common length, the constants, the splitting inequalities, boundary terms and a polynomial case of the variance inequality. Run `python3 -ESB check_trees.py` and compare the [transcript](check_trees.txt). The proofs of the limiting estimates are analytic.
 
 Run the commands in [the finite proof](balanced.md#reproduction) for its certificates. Rebuild the companion paper with `SOURCE_DATE_EPOCH=1798297200 latexmk -pdf spiders.tex`. The [optional regression test](check_spider.py) independently computes the unfinished-arm distribution by leaf deletion and by integrated clock probabilities for 834 spiders with at most 16 edges. It also tests the depth estimates on explicit mixtures of conditional distributions. Run `python3 -ESB check_spider.py` and compare the [counts](check_spider.txt).
 

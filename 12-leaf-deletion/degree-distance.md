@@ -1,6 +1,6 @@
 # Sharp constants with a degree bound
 
-This completes the [all-tree argument](all-trees.md) for maximum degree at most $d$, with $d\ge3$ fixed. We first optimize a four-point count on a tree. A root with $d$ equal branches followed by $d-1$ equal branches at all later splits minimizes the relevant cost. In the construction the number of long arms depends on the distance threshold.
+This completes the [all-tree argument](all-trees.md) for maximum degree at most $d$, with a fixed integer $d\ge3$. We first optimize a four-point count on a tree. A root with $d$ equal branches followed by $d-1$ equal branches at all later splits minimizes the relevant cost. In the construction the number of long arms depends on the distance threshold.
 
 ## 9. The constants
 
@@ -47,7 +47,7 @@ Thus optimizing at the largest threshold alone gives the sharp simultaneous lead
 
 ## 10. The four-point cost in edge coordinates
 
-On a finite tree sample four independent vertices according to a probability measure $\mu$. Let $J_4$ be the number of edges whose removal puts two samples on each side, counted with multiplicity among samples. These edges form a segment. Indeed after attaching a separate new ray to each of the four samples even at coincidences, they form exactly the middle segment between the two junctions, of length zero when there is only one junction. The calculation in Section 6 gives the additional cost beyond $B$ for middle length $h$ as
+On a finite tree sample four independent vertices according to a probability measure $\mu$. Let $J_4$ be the number of edges whose removal puts two samples on each side, counted with multiplicity among samples. These edges form a segment. Indeed after attaching a separate new ray to each of the four samples even at coincidences, they form exactly the middle segment between the two junctions, of length zero when there is only one junction. With $B_0=0$, the calculation in Section 6 gives the additional cost beyond $B$ for middle length $h$ as
 $$
 \Psi_k(h)=\frac{2Ah-B+B_{(k-h)_+}}3
 =\frac{w_0 h+\sum_{j=1}^k w_j(h-j)_+}{3}.
@@ -195,7 +195,7 @@ D_k(T)/V\ge C_{d,k}/(3Bx)+2\sqrt x/3-o(1)
 $$
 The minimum in the first bound occurs at $x=(C_{d,k}/B)^{2/3}$.
 
-For $k\to\infty$, (31) gives $C_{d,k}/B\to1$ since both coefficient sums are bounded for fixed $q\ge2$. Theorem 1 then gives (44) up to $o(1)$. These two cases suffice for arbitrary sequences by extraction of subsequences. Evaluating the lower bound at $m$ alone gives the lower bound in (33).
+For $k\to\infty$, (31) gives $C_{d,k}/B\to1$ since both coefficient sums are bounded for fixed $q\ge2$. Equation (28) then gives (44) up to $o(1)$. These two cases suffice for arbitrary sequences by extraction of subsequences. Evaluating the lower bound at $m$ alone gives the lower bound in (33).
 
 ## 13. Attainment
 
@@ -230,4 +230,6 @@ $$
 =\frac{2}{3}\sqrt{R/r}+\frac{C_{d,m}}{3B_m}\frac{r}{R}+o(1)
 =(C_{d,m}/B_m)^{1/3}+o(1).
 $$
-This proves both theorems. The same conclusions apply if the degree bound varies with $n$. On a subsequence where it tends to infinity use the unrestricted lower bound and then allow a fixed degree bound in the construction to tend to infinity. Formula (31) gives $C_{d,j}/B_j\to1$ uniformly in $j$ as $d\to\infty$.
+This proves both theorems. The same conclusions apply if the integer degree bound $d\ge3$ varies with $n$. On a subsequence where it tends to infinity use the unrestricted lower bound and then allow a fixed degree bound in the construction to tend to infinity. Formula (31) gives $C_{d,j}/B_j\to1$ uniformly in $j$ as $d\to\infty$.
+
+[Sections 14–18](tree-stability.md) describe the geometry and the survivor distribution in every sequence attaining the asymptotic bound.

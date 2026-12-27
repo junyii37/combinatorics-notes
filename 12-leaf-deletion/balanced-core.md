@@ -21,13 +21,13 @@ In particular on a balanced spider $J_4=0$. With $r\sim R$ the right side at $j=
 
 ## The last arm times
 
-Represent removal along each arm, with its attachment held in place, by an independent rate-one Poisson process. Its completion time $T_i$ is the time of arrival $l_i$. Use the notation
+Represent removal along each arm, with its attachment held in place, by an independent rate-one Poisson process. Its completion time $T_i$ is the time of arrival $l_i$. Use the following notation for $s\ge0$.
 $$
 P_d(s)=e^{-s}s^d/d!\quad(d\ge0),\quad
 Q_i(s)=\Pr(T_i>s)=\sum_{d=0}^{l_i-1}P_d(s),
 \quad f_i(s)=P_{l_i-1}(s).
 $$
-Set $P_d=0$ for $d<0$ and extend the completion densities and distribution functions by zero at negative times. Define $z$ by $r\sum_{d=0}^{c-1}P_d(z)=1$. Then
+Set $P_d=0$ for $d<0$ and take $f_i(s)=0$ and $Q_i(s)=1$ at negative times. Define $z$ by $r\sum_{d=0}^{c-1}P_d(z)=1$. Then
 $$
 z=c+(1+o(1))c\eta.
 \tag{U2}
@@ -105,7 +105,7 @@ p_{ij}=(2\eta/r)(e^{-2\eta j}+o(1))\quad(1\le j\le M/\eta),
 \sup_{i,j}p_{ij}=O(\eta/r).
 \tag{U8}
 $$
-For each shift $|a|<m$ the sum of $p_{ij}p_{i,j+a}$ over $i$ and $j,j+a\ge1$ is $(1+o(1))\eta/r$, uniformly. Indeed restricting to $j\le M/\eta$ gives $4\int_0^M e^{-4x}\,dx+o(1)$ in units of $\eta/r$, since $m\eta=o(1)$. The total mass retained through these depths tends to $1-e^{-2M}$ by (U8), so the uniform bound controls the omitted contribution as $M\to\infty$. Thus the probability of two survivors at positive depths on the same arm and within the threshold in $D_j$ is $(1+o(1))A_j\eta/r$, uniformly for $1\le j\le m$.
+For each shift $|a|<m$ the sum of $p_{ih}p_{i,h+a}$ over $i$ and $h,h+a\ge1$ is $(1+o(1))\eta/r$, uniformly. Indeed restricting to $h\le M/\eta$ gives $4\int_0^M e^{-4x}\,dx+o(1)$ in units of $\eta/r$, since $m\eta=o(1)$. The total mass retained through these depths tends to $1-e^{-2M}$ by (U8), so the uniform bound controls the omitted contribution as $M\to\infty$. Thus the probability of two survivors at positive depths on the same arm and within the threshold in $D_j$ is $(1+o(1))A_j\eta/r$, uniformly for $1\le j\le m$.
 
 ## Core vertices and pairs
 

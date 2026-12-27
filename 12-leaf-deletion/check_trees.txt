@@ -1,4 +1,5 @@
 trees 200 rooted clock trials 115712 outside-leaf gap checks 156713
+rooted mean common lengths 1808
 weighted quartets with repetitions 220022 thresholds 7
 hinge and monotonicity tests 1840 constants 578 range choices 136
 branch and root splits 7340 square factorizations 45

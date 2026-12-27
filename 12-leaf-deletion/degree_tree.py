@@ -7,7 +7,7 @@ python3 degree_tree.py 10000 --degree 4 --edges  # every edge, vertices 0..n
 
 from argparse import ArgumentParser
 from fractions import Fraction
-from math import log
+from decimal import Decimal, localcontext
 
 
 def constant(d):
@@ -42,14 +42,18 @@ def range_arms(n, m, d=3):
     if m < 1 or n < d or d < 3:
         raise ValueError("require positive threshold and 3 <= degree <= number of edges")
     B = m*m + (m-1)**2
-    scale = n*(2*m-1)**2 / B**2
-    if scale <= 1:
+    L_num = n*(2*m-1)**2
+    if L_num <= B**2:
         raise ValueError("the asymptotic scale L must be greater than one")
-    # Only the bounded correction C-B is truncated. Its discarded tail
-    # is O(t * 2**(-t)) for t >= 80. Keep B and the scale at the true m.
-    t = min(m, 80)
-    correction = distance_constant(d, t) - (t*t + (t-1)**2)
-    target = (3*scale / (8*log(scale)) * float(B/(B+correction))**2)**(1/3)
+    # Truncate only the correction C-B. The omitted part is O(t * 2**(-t))
+    # uniformly for d >= 3. Let both the cutoff and the precision grow with n.
+    t = min(m, 80 + n.bit_length())
+    C = B + distance_constant(d, t) - (t*t + (t-1)**2)
+    with localcontext() as ctx:
+        ctx.prec = 40 + n.bit_length()
+        scale = Decimal(L_num) / (B*B)
+        ratio = Decimal(B*C.denominator) / C.numerator
+        target = (3*scale*ratio**2 / (8*scale.ln()))**(Decimal(1)/3)
     return max(d, min(round(target), (n+2)//2))
 
 

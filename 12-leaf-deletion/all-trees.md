@@ -361,4 +361,4 @@ $$
 $$
 Indeed at threshold $j\le m$ the path probability is asymptotic to $(2j-1)/\sqrt{\pi n}$ uniformly. At each step on the path either endpoint is equally likely to be removed, so the difference of the two final positions has the law $\operatorname{Bin}(2n,1/2)-n$, whose probabilities at shifts of magnitude less than $m$ are uniformly asymptotic to $1/\sqrt{\pi n}$. In (U1) with a one-vertex core the middle length $J_4$ vanishes, and $B_j/(2j-1)$ is nondecreasing. Thus the largest leading upper bound for the ratio occurs at $m$. The [subcubic construction](degree-distance.md#13-attainment) also attains (29) when $m\to\infty$.
 
-The proof continues in [Sections 9–13](degree-distance.md). The supporting lemmas are the [path estimates](branch-hazard.md), [density overlap](overlap.md) and [balanced construction](balanced-core.md).
+The proof continues in [Sections 9–13](degree-distance.md). [Sections 14–18](tree-stability.md) study the case of near equality. The supporting lemmas are the [path estimates](branch-hazard.md), [density overlap](overlap.md) and [balanced construction](balanced-core.md).
