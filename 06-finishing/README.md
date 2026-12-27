@@ -2,6 +2,10 @@
 
 **Research draft for independent review.** The finishing matrix of a labelled tree determines it among connected simple graphs on the same labels if the tree has at most **21 leaves**, or if some parent has between one and ten leaf children. The general question remains open here.
 
+## Uniform bound on the remaining candidates
+
+[The excursion-clock argument](clocks.md) bounds **every** possible added component by an absolute constant. Its maximum degree grows at most logarithmically in the relevant component order, in conflict with the earlier degree bound for sufficiently large orders. The explicit cutoff of $10^{18}$ concerns individual components. The tree can still have arbitrarily many vertices. For stars the proof also bounds the number of leaves. The result gives no practical enumeration of the remaining cases.
+
 ## Why ten vertices suffice for the 21-leaf result
 
 1. [Tree reconstruction](note.md) and [cut vertices](cuts.md) reduce a competing graph to the original tree with edges added among leaves.
@@ -17,6 +21,8 @@ Use Python 3.10 or later with assertions enabled. The C++17 verifier requires 12
 
 ```sh
 python3 -B verify_siblings.py
+python3 -B verify_clocks.py > clocks.run
+diff -u clocks.txt clocks.run
 python3 -B verify_cycles.py > cycles.run
 diff -u cycles.txt cycles.run
 g++ -std=c++17 -O3 -fopenmp verify_components.cpp -o verify_components

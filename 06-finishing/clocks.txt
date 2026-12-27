@@ -1,0 +1,7 @@
+n=1  connected=1  outside patterns=3
+n=2  connected=1  outside patterns=3
+n=3  connected=2  outside patterns=3
+n=4  connected=6  outside patterns=3
+n=5  connected=21  outside patterns=2
+n=6  connected=112  outside patterns=2
+PASS  296 full finishing matrices, exact arithmetic

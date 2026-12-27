@@ -134,6 +134,7 @@ def main():
         run("07-subtraction/verify.py", "60", record="07-subtraction/verification-60.txt")
         run("07-subtraction/verify_rigidity.py", "128", record="07-subtraction/rigidity-128.txt")
         run("07-subtraction/verify_prefix.py", "48", record="07-subtraction/prefix-48.txt")
+        run("06-finishing/verify_clocks.py", record="06-finishing/clocks.txt")
         run("06-finishing/verify_cuts.py", "--max-n", "6",
             record="06-finishing/verification_long.txt")
         print("\nPASS. Extended checks completed.")

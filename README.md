@@ -2,7 +2,7 @@
 
 [Original three notes (PDF)](combinatorics-notes.pdf) · [Download all notes and interactive boards (ZIP)](https://github.com/junyii37/combinatorics-notes/archive/refs/heads/main.zip) · [Verification log](verification.txt)
 
-## Research manuscripts · 26 December 2026
+## Research manuscripts · 26–27 December 2026
 
 **[Pendant extensions with unequal sizes](11-pendants/mixed-ordinary.pdf)** · [Proof guide and checks](11-pendants/README.md) · [All-order determinant theorem](11-pendants/laurent-minors.pdf)
 
@@ -10,7 +10,7 @@ A log-concave strong independence sequence becomes strictly log-concave after at
 
 **[Finishing matrices and tree reconstruction](06-finishing/README.md)** · [Component certificate](06-finishing/certificate.md)
 
-A labelled tree with at most 21 leaves is determined among all connected simple graphs on the same labels. The unrestricted case remains open here. These manuscripts are research drafts for independent review. The new checks for topics 06 and 11 are documented in their respective directories.
+A labelled tree with at most 21 leaves is determined among all connected simple graphs on the same labels. For larger trees a [new bound on added components](06-finishing/clocks.md) restricts each potential component to a finite range of orders, independent of the size of the tree. The unrestricted case remains open here. These manuscripts are research drafts for independent review. The new checks for topics 06 and 11 are documented in their respective directories.
 
 
 **[Minimal rules for three-move subtraction games](07-subtraction/subtraction.pdf)** · [LaTeX](07-subtraction/subtraction.tex) · [Proof guide and checks](07-subtraction/README.md)
@@ -37,7 +37,7 @@ These working proofs and computational certificates await independent mathematic
 |---|---|---|
 | [04 · Cubes built from slabs](04-cubes/cycles.md) | For $n\le 10$ the only feasible pairs of slab count and cube side are $(1,1)$ and $(3,6)$. | [An independent section argument through nine](04-cubes/note.md). Whether infinitely many sizes work remains open here. |
 | [05 · Entropy of weighted Bernoulli sums](05-entropy/note.md) | For arbitrary positive real weights and independent Bernoulli variables with common parameter $0<p<1$, exact rational bounds give $-p(1-p)H''(p)>1$ in nats for $2\le n\le6$. | [Four variables by hand](05-entropy/four.md) and [a sufficient condition in any dimension](05-entropy/sparse.md). |
-| [06 · Last vertex of a random walk](06-finishing/note.md) | The finishing matrix reconstructs a labelled tree within the class of trees. In any connected simple graph it determines [every edge incident to a cut vertex](06-finishing/cuts.md). | [The extended certificate](06-finishing/README.md) gives uniqueness for trees with at most 21 leaves. The general question remains open here. |
+| [06 · Last vertex of a random walk](06-finishing/note.md) | The finishing matrix reconstructs a labelled tree within the class of trees. In any connected simple graph it determines [every edge incident to a cut vertex](06-finishing/cuts.md). | [The extended certificate](06-finishing/README.md) gives uniqueness for trees with at most 21 leaves. The [clock argument](06-finishing/clocks.md) gives an absolute upper bound for candidate component orders. The general question remains open here. |
 | [07 · Subtraction games](07-subtraction/README.md) | All three-move tables, including positive preperiods, have the same minimal realizations for outcomes and for nim values. The sharp maximum size is five. | [Original pure-period proof](07-subtraction/note.md) and [exact counts](07-subtraction/counts.md). |
 | [08 · Equal harmonic gradients](08-gradients/note.md) | The recursively constructed 3-connected disk map has $`2\cdot4^{k-1}`$ marked edges with identical oriented gradients for every boundary assignment. | [Nie, Conjecture 2](https://arxiv.org/pdf/2612.40591v1#page=19) and the [four insertion faces](08-gradients/patch.svg). |
 | [09 · Nonattacking teams](09-chess-teams/note.md) | Four teams can place exactly $\lfloor n^2/6\rfloor$ bishops per team at optimum. Five teams on a $5\times5$ board can place exactly three knights each. | The [bishop conjecture on Friedman's page](https://erich-friedman.github.io/mathmagic/0305.html) predicts 22 on side 12. The [illustrated construction](09-chess-teams/teams.svg) places 24. |
@@ -120,7 +120,7 @@ python3 verify_all.py
 
 For the two slab enumerations and the magic-square searches use `python3 verify_all.py --cpp`. Use a C++17 compiler with unsigned 128-bit integer support such as GCC or Clang (`c++` or the executable named by `CXX`). The runner builds in a temporary directory, checks the [colouring](04-cubes/cycles.txt) and [section](04-cubes/sections.txt) enumerations, generates magic-square lines through order ten, enumerates partitions through order eight and compares the ten restricted searches with [their recorded counts](10-magic/obstructions.txt). The tests can take several minutes.
 
-For the full run use `python3 verify_all.py --extended`. This includes both suites above and checks the larger transcripts for [341,376 local certificates](07-subtraction/rigidity-128.txt), [17,296 prefix enumerations](07-subtraction/prefix-48.txt), [34,220 periodicity checks](07-subtraction/verification-60.txt) and [27,475 connected graphs](06-finishing/verification_long.txt). The default Python run is recorded in [verification.txt](verification.txt).
+For the full run use `python3 verify_all.py --extended`. This includes both suites above and checks the larger transcripts for [341,376 local certificates](07-subtraction/rigidity-128.txt), [17,296 prefix enumerations](07-subtraction/prefix-48.txt), [34,220 periodicity checks](07-subtraction/verification-60.txt), [296 full finishing matrices](06-finishing/clocks.txt) and [27,475 connected graphs](06-finishing/verification_long.txt). The default Python run is recorded in [verification.txt](verification.txt).
 
 The general arguments, including the asymptotic estimates and the geometric impossibility proofs, are in the notes. Passing the scripts certifies only the stated finite checks.
 
