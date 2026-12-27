@@ -1,0 +1,14 @@
+The rational integral and all four polynomial identities passed.
+Both positive-covariance polynomials passed on 16 intervals each.
+Both negative-covariance polynomials passed on 64 boxes each.
+k=2: 114/125
+k=3: 307/250
+k=4: 333/250, 241/125
+k=5: 317/250, 243/125
+k=6: 259/250, 224/125, 597/250
+k=7: 159/250, 184/125, 537/250
+k=8: 17/250, 123/125, 87/50, 292/125
+k=9: 41/125, 291/250, 46/25
+k=10: 21/50, 147/125, 443/250
+k=11: 43/125, 51/50
+k=12: 1/10, 87/125

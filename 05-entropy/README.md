@@ -18,6 +18,23 @@ A reduced relation is an equality between sums of two disjoint nonempty sublists
 
 [Neunhäuserer's original question](https://mathoverflow.net/questions/514729) concerns concavity along the diagonal. It remains open here in general. The five-weight counterexample above varies two probabilities in opposite directions.
 
+### Repeated weights
+
+**[Entropy of weighted Bernoulli sums (23 pages)](multiplicities.pdf)** · [LaTeX](multiplicities.tex) · [Verification](#verifying-the-multiplicity-results)
+
+For independent $I_i\sim\mathrm{Bin}(n_i,p)$ and positive $w_i$, consider the entropy in nats of $\sum_i w_i I_i$. All groups use the same success probability. This research draft proves strict concavity in the following cases.
+
+| Result | Hypotheses | Bound or conclusion |
+|---|---|---|
+| [Two groups](two-weights.md) | Any two positive weights, with any positive multiplicities. | $-p(1-p)H''(p)>1/100$. |
+| [Large multiplicities](many-repetitions.md) | $k\ge3$ weights, each repeated at least $256k^2$ times. | $-p(1-p)H''(p)\ge19/32$ by an analytic proof. |
+| [One relation with unit steps](unit-relation.md) | All feasible differences of counts giving the same sum are multiples of one vector with entries $0,\pm1$. At most 12 entries are nonzero and at most seven have either sign. | $-p(1-p)H''(p)\ge17/250$, with arbitrary multiplicities. |
+| [One relation with small multiplicities](group-overlap.md) | Feasible differences span at most one direction. Every group that can change along it has multiplicity at most two. | Strict concavity for any number of groups. |
+
+The [common identity](two-weights.md#1-a-posterior-identity-for-arbitrary-weights) expresses the second derivative using the conditional probabilities of pairs of bits given the sum. For two groups, their counts fluctuate along a line on each level set of the sum. This reduces the proof to a scalar inequality that covers every multiplicity. The large-multiplicity bound instead uses projected moments.
+
+### Recurrences
+
 **[Entropy increments for Fibonacci recurrences](entropy.pdf)** · [LaTeX](entropy.tex) · [Theorem 1](chains.md) · [Theorem 2](chains-initial.md)
 
 If each weight after the first is larger than the preceding total or is the sum of a suffix of at least two earlier weights, then every entropy increment satisfies $-p(1-p)(H_N-H_{N-1})''\ge1/8$. The order can change at each step. For two arbitrary positive initial weights followed by the ordinary Fibonacci recursion and for Neunhäuserer's Fibonacci-like overlap construction, the paper proves the bound $-p(1-p)H_N''\ge2-\log 2+(N-2)/8$ for $N\ge2$. Equality is attained at two equal weights and $p=1/2$.
@@ -31,6 +48,14 @@ If each weight after the first is larger than the preceding total or is the sum 
 * [All positive real weights through dimension six](note.md) satisfy the stronger curvature inequality $-p(1-p)H''(p)>1$ for $n\ge2$ in this range.
 * [A proof for four weights](four.md) needs no numerical check.
 * [An average fibre-size criterion](sparse.md) applies in every dimension.
+
+### Verifying the multiplicity results
+
+From the repository root run `python3 -B verify_all.py --entropy-exact`. It runs five Python checks, a C++17 interval calculation with outward rounding, the [GMP rational certificate](verify_two_weights_exact.cpp) and an [independent exact replay](replay_two_weights.py) of the rounded bounds. The full verification of this paper uses Python 3.10 or later, GCC with IEEE 754 binary64 and the GMP C++ development files. Keep assertions enabled. Appendix B gives individual commands.
+
+The ordinary `--extended` run includes the five checks and the [binary64 version](verify_two_weights.cpp) without a GMP dependency. Adding `--entropy-exact` runs all the checks above as well. The [exact transcript](two-weights-exact.txt) covers 511 parameter intervals and 5,226,388 accepted products of intervals. The [replay](two-weights-replay.txt) covers a different partition. Both use exact sign tests.
+
+The supporting checks address the [curvature identity](check_two_weights.py), [moment bounds](check_many_repetitions.py), [integer polynomial inequalities](check_unit_relation.py), [overlap constants](check_group_overlap.py) and [direct count examples](check_count_fibres.py). The example calculations do not replace the inequalities in the paper.
 
 ## Checks
 

@@ -1,0 +1,2 @@
+Rational log(2) bounds verified.
+Direct curvature and conditional-moment checks passed for 48 cases.

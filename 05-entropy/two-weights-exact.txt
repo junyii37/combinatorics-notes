@@ -1,0 +1,6 @@
+Exact verification passed on all 511 parameter intervals.
+Marginal boxes evaluated: 410194
+Quadratic pieces minimized: 1840242
+Accepted marginal leaves: 59067
+Products visited: 10352620
+Accepted product leaves: 5226388

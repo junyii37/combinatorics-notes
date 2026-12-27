@@ -1,0 +1,5 @@
+Certified 511 parameter intervals covering [1/1024,1/2].
+Variance intervals per group: 14
+Marginal intervals evaluated: 410126
+Pairs of intervals visited: 10349786
+All coefficient costs are strictly below 99/100.

@@ -1,0 +1,4 @@
+k=2: 5 signed step and multiplicity patterns.
+k=3: 17 signed step and multiplicity patterns.
+k=4: 49 signed step and multiplicity patterns.
+Curvature and pair bounds passed for 284 examples and 10408 fibres.

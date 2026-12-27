@@ -1,0 +1,9 @@
+L calls 1772788 12666777, distinct 331049 5474459, maximum input 8199.00782013686
+GMP exact coefficients 511 boxes 410126 polynomial intervals 1840006 pairs 5224971 correction bounds 10334519
+single leaves 65885, maximum pair depth 19, tangents 1082458, affine bounds 1233530
+minimum single 2.3921707328239e-20, minimum pair margin 2.1384575291106e-09
+Certified 511 parameter intervals covering [1/1024,1/2].
+Variance intervals per group: 14
+Marginal intervals evaluated: 410126
+Pairs of intervals visited: 10349786
+All coefficient costs are strictly below 99/100.

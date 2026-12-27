@@ -109,6 +109,36 @@ def check_chains():
         print(result.strip(), flush=True)
 
 
+def check_multiplicities(exact=False):
+    """Check grouped Bernoulli entropy, optionally including both GMP certificates."""
+    folder = ROOT / "05-entropy"
+    cxx = os.environ.get("CXX", "c++")
+    records = {
+        "two_weights": "two-weight-checks",
+        "many_repetitions": "many-repetitions",
+        "unit_relation": "unit-relation",
+        "group_overlap": "group-overlap",
+        "count_fibres": "count-fibres",
+    }
+    for name, record in records.items():
+        run(f"05-entropy/check_{name}.py", record=f"05-entropy/{record}.txt")
+    builds = [("verify_two_weights", "two-weights",
+               ["-ffp-contract=off", "-fno-fast-math", "-frounding-math"])]
+    if exact:
+        builds.append(("verify_two_weights_exact", "two-weights-exact", ["-lgmpxx", "-lgmp"]))
+    with tempfile.TemporaryDirectory(prefix="multiplicities-") as tmp:
+        for name, record, flags in builds:
+            print(f"\n[05-entropy/{name}.cpp]", flush=True)
+            binary = Path(tmp) / name
+            subprocess.run([cxx, "-std=c++17", "-O3", str(folder / (name + ".cpp")),
+                            *flags, "-o", str(binary)], check=True)
+            result = subprocess.check_output([str(binary)], text=True)
+            check_output(result, f"05-entropy/{record}.txt")
+            print(result.strip(), flush=True)
+    if exact:
+        run("05-entropy/replay_two_weights.py", record="05-entropy/two-weights-replay.txt")
+
+
 def main():
     if sys.version_info < (3, 10):
         raise SystemExit("Use Python 3.10 or later.")
@@ -117,9 +147,15 @@ def main():
                         help="Run the C++17 slab, magic-square and balanced-spider checks.")
     parser.add_argument("--extended", action="store_true",
                         help="Also run the C++17 enumerations and larger graph, entropy, leaf deletion and game checks.")
+    parser.add_argument("--entropy-exact", action="store_true",
+                        help="Check the multiplicity paper including GMP and exact replay. "
+                             "Combine with --extended for the other topics.")
     args = parser.parse_args()
-    if args.cpp and args.extended:
-        parser.error("Choose either --cpp or --extended.")
+    if args.cpp and (args.extended or args.entropy_exact):
+        parser.error("--cpp is a separate enumeration suite.")
+    if args.entropy_exact and not args.extended:
+        check_multiplicities(exact=True)
+        return
     if args.cpp:
         check_cubes()
         check_magic()
@@ -174,6 +210,7 @@ def main():
         run("05-entropy/check_chains.py", record="05-entropy/chain-checks.txt")
         run("05-entropy/verify_chain_initial_integer.py", record="05-entropy/chain-initial-integer.txt")
         check_chains()
+        check_multiplicities(args.entropy_exact)
         run("05-entropy/verify_blocks.py", record="05-entropy/blocks.txt")
         run("05-entropy/verify_distinct.py", record="05-entropy/distinct.txt")
         run("05-entropy/verify_relations.py", record="05-entropy/relations.txt")
