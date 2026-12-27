@@ -37,6 +37,25 @@ $$
 $$
 This includes cases where the right side tends to zero. The same sequence attains the simultaneous optimum for $1\le j\le k$. [Theorem 6](all-tree-profile.md#24-a-converse-from-height-and-common-path-length) characterizes these sequences by the height and the mean length of the shared path from the median to the two survivors. For each fixed $t>0$ the probability of a shared path of length at least $t/\beta$ is asymptotic to $(h/n)e^{-4t}$.
 
+## Several survivors and power sums
+
+[Research draft (13 pages)](powers.pdf) · [LaTeX](powers.tex) · [Proof](powers.md) · [Exact checks](check_powers.py) · [Transcript](check_powers.txt)
+
+Let $p_v$ be the probability of surviving at $v$. [The main result](powers.md#1-constants-and-statement) gives the asymptotic minimum of $\sum_v p_v^s$ for every fixed real $s>1$ over all trees, also with any fixed maximum degree $d\ge3$. Without a degree bound, balanced spiders attain the optimum for $1<s\le2$. For every $s>2$ the best leading constant among [all spiders](powers.md#8-further-consequences-for-degrees-and-spiders) is strictly larger than the unrestricted minimum.
+
+For example, the smallest probability of three independent survivors all agreeing is asymptotic to $\lambda(\log n/n)^{6/5}$. The unrestricted constant satisfies
+$$
+ 0.687911027<\lambda<0.687911039.
+$$
+The [rational certificate](powers.md#9-numerical-bounds-for-three-runs-without-a-degree-restriction) uses a one-dimensional mesh. For maximum degree three [an exact formula](powers.md#7-three-runs-with-maximum-degree-three) gives $\lambda\approx0.73808814$. For spiders it is about $0.77574768$.
+
+The leading constant strictly decreases with every increase in a finite degree bound. At fixed $d$, [Section 10](powers.md#10-an-exact-finite-minimization-at-bounded-degree) gives an exact finite optimization and proves algebraicity of the energy for integer $s>1$. Its depth bound can be very large. The three-run calculation above uses a separate argument.
+
+~~~sh
+python3 -ESB check_powers.py | diff -u check_powers.txt -
+SOURCE_DATE_EPOCH=1798297200 latexmk -pdf powers.tex
+~~~
+
 ## Companion paper on spiders and central subtrees
 
 The [earlier argument](arbitrary.md) gives sharp leading constants for **all spiders**, with no restriction on the arm lengths. In particular
@@ -81,4 +100,4 @@ Rebuild the all-tree paper with `SOURCE_DATE_EPOCH=1798297200 latexmk -pdf trees
 
 Run the commands in [the finite proof](balanced.md#reproduction) for its certificates. Rebuild the companion paper with `SOURCE_DATE_EPOCH=1798297200 latexmk -pdf spiders.tex`. The [optional regression test](check_spider.py) independently computes the unfinished-arm distribution by leaf deletion and by integrated clock probabilities for 834 spiders with at most 16 edges. It also tests the depth estimates on explicit mixtures of conditional distributions. Run `python3 -ESB check_spider.py` and compare the [counts](check_spider.txt).
 
-The [core check](check_core.py) compares exact probabilities from exponential clocks and direct deletion at 4,393 vertices of all 435 unlabelled trees of orders 2–11. It also tests 2,394 contractions and 65,736 combinations of a quartet and a threshold. Run `python3 -ESB check_core.py` and compare the [counts](check_core.txt). The [degree check](check_degree.py) recomputes 8,924 rational splits, 380 factorizations, 1,910 constructions, 40 regular cores and 30 choices of the distance range. Run `python3 -ESB check_degree.py` and compare the [output](check_degree.txt). All four regression tests run under `python3 verify_all.py --extended` in the repository root.
+The [core check](check_core.py) compares exact probabilities from exponential clocks and direct deletion at 4,393 vertices of all 435 unlabelled trees of orders 2–11. It also tests 2,394 contractions and 65,736 combinations of a quartet and a threshold. Run `python3 -ESB check_core.py` and compare the [counts](check_core.txt). The [degree check](check_degree.py) recomputes 8,924 rational splits, 380 factorizations, 1,910 constructions, 40 regular cores and 30 choices of the distance range. Run `python3 -ESB check_degree.py` and compare the [output](check_degree.txt). All these regression tests run under `python3 verify_all.py --extended` in the repository root.

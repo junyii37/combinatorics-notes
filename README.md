@@ -12,6 +12,10 @@ For two independent runs of uniform leaf deletion, the minimum probability of co
 
 Asymptotic optimality at one short distance determines all the other thresholds. The height from a median and the expected common path length give a [converse criterion](12-leaf-deletion/all-tree-profile.md#24-a-converse-from-height-and-common-path-length).
 
+**[Several survivors under uniform leaf deletion](12-leaf-deletion/powers.pdf)** · [Proof](12-leaf-deletion/powers.md) · [Rational checks](12-leaf-deletion/check_powers.py)
+
+The sharp asymptotic for $\sum_v\Pr(X=v)^s$ changes at $s=2$. Balanced spiders attain the unrestricted leading constant for $1<s\le2$. For $s>2$ even [the best spider](12-leaf-deletion/powers.md#8-further-consequences-for-degrees-and-spiders) falls short. The minimum probability that three independent survivors agree is asymptotic to $\lambda(\log n/n)^{6/5}$ with $0.687911027<\lambda<0.687911039$.
+
 **[Weighted pendant extensions](11-pendants/mixed-ordinary.pdf)** · [Proof guide and checks](11-pendants/README.md) · [All-order determinant theorem](11-pendants/laurent-minors.pdf)
 
 A log-concave strong independence sequence becomes strictly log-concave after attaching a common list of pendant edges of arbitrary sizes at every vertex. The numerical theorem assumes a deletion bound and allows positive weights with geometric mean at least one. [Corollary 3](11-pendants/mixed-ordinary.pdf#page=2) covers additional lists with arbitrarily small product. A rational certificate covers the continuous parameters. A [separate argument](11-pendants/mixed-lc.pdf) handles equal sizes without enumeration.

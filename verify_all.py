@@ -238,6 +238,7 @@ def main():
         run("12-leaf-deletion/check_core.py", record="12-leaf-deletion/check_core.txt")
         run("12-leaf-deletion/check_degree.py", record="12-leaf-deletion/check_degree.txt")
         run("12-leaf-deletion/check_trees.py", record="12-leaf-deletion/check_trees.txt")
+        run("12-leaf-deletion/check_powers.py", record="12-leaf-deletion/check_powers.txt")
         run("05-entropy/verify_fib_integer.py", record="05-entropy/fib_integer.txt")
         run("05-entropy/verify_multinacci_integer.py", record="05-entropy/multinacci_integer.txt")
         run("05-entropy/fib_check_tables.py")
