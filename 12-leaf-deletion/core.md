@@ -126,4 +126,4 @@ The mean is $B+\Psi_k(h)$. Adding back the same-arm contribution and comparing w
 
 By (21) and nonnegativity of $\Psi_k$, near equality requires the first two conditions of (34). Then $\beta^2/V\sim1/(3B)$ by (2). If $k\to\infty$ the correction is negligible. For bounded $k$, its vanishing in units of $V$ is equivalent to $\Pr(J_4>0)\to0$. This in turn is equivalent to $\max_v\mu(v)\to1$. Indeed if two vertices carry masses bounded away from zero there is a positive probability of sampling each exactly twice, and the number of vertices is bounded. The converse follows by taking all four samples at the same vertex. Applying this argument to subsequences proves (34). To attain the bound, use $r\sim R$ balanced arms, put one at each leaf of $K$ and all remaining arms at a single vertex. The bounded number of exceptions has total mass $o(1)$ by (21).
 
-The argument allows an arbitrary fixed bound on the number of core vertices. It does not provide a lower bound of this order for unrestricted trees.
+The argument so far allows an arbitrary fixed bound on the number of core vertices. We next relax it to allow the core to grow.

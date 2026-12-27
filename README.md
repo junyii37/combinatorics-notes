@@ -22,7 +22,11 @@ For three distinct weights $u,v,u+v$ the entropy of the weighted sum has a negat
 
 **[Survivor distances under uniform leaf deletion](12-leaf-deletion/spiders.pdf)** · [LaTeX](12-leaf-deletion/spiders.tex) · [Proof guide](12-leaf-deletion/README.md)
 
-With $N$ edges and arbitrary positive arm lengths, the minimum collision probability under uniform leaf deletion is asymptotic to $3^{1/3}(\log N/N)^{2/3}$. The [proof](12-leaf-deletion/arbitrary.md) also gives sharp short-distance constants and [a criterion for optimality](12-leaf-deletion/profile.md). [Splitting the hub](12-leaf-deletion/core.md) into a tree of bounded size preserves the minimum. A four-point formula gives the extra cost of spreading the arms across this tree.
+With $N$ edges and arbitrary positive arm lengths, the minimum collision probability under uniform leaf deletion is asymptotic to $3^{1/3}(\log N/N)^{2/3}$. The [proof](12-leaf-deletion/arbitrary.md) also gives sharp short-distance constants and [a criterion for optimality](12-leaf-deletion/profile.md). [Splitting the hub](12-leaf-deletion/core.md) into a tree of bounded size preserves the minimum. A four-point formula also gives a [criterion for growing central trees](12-leaf-deletion/growing.md).
+
+**[Maximum degree three suffices to beat the path](12-leaf-deletion/degree.md)** · [Construction](12-leaf-deletion/degree_tree.py) · [Proof from page 19](12-leaf-deletion/spiders.pdf#page=19)
+
+For every sufficiently large number $n$ of edges there are trees of maximum degree three with collision probability asymptotic to $(146/21)^{1/3}(\log n/n)^{2/3}$, of smaller order than on a path. The matching lower bound assumes the size and diameter conditions (39) on the central subtree. The unrestricted lower bound remains open here.
 
 **[The smallest balanced spider to beat the path](12-leaf-deletion/balanced.md)** · [Exact bounds](12-leaf-deletion/note.md) · [Two-sided comparison across 32 sizes](12-leaf-deletion/window.md)
 

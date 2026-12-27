@@ -20,7 +20,7 @@
 \definecolor{link}{HTML}{006C66}
 \usepackage[colorlinks,linkcolor=link,citecolor=link,urlcolor=link,
  pdftitle={Survivor distances under uniform leaf deletion},
- pdfsubject={Sharp minima for spiders and trees with a bounded core},
+ pdfsubject={Sharp minima for spiders and counterexamples of maximum degree three},
  pdfauthor={}]{hyperref}
 \urlstyle{same}
 \linespread{1.0}
@@ -47,13 +47,13 @@
 \begin{center}
  {\LARGE\bfseries\color{ink} Survivor distances under uniform leaf deletion\par}
  \vspace{7pt}
- {\large Sharp minima for spiders and trees with a bounded core\par}
+ {\large Sharp minima for spiders and counterexamples of maximum degree three\par}
  \vspace{7pt}
  {\small\color{link} Research draft \enspace$\cdot$\enspace
   27 December 2026 \enspace$\cdot$\enspace For independent review}
 \end{center}
 \begin{abstract}
-For two independent survivors of uniform leaf deletion on an $N$-edge spider, the minimum probability of coincidence is asymptotic to $3^{1/3}(\log N/N)^{2/3}$. We find the sharp minimum for every short-distance threshold $k=o(\sqrt N)$ and the optimal simultaneous comparison to a path. Near equality forces almost all edges to lie on arms whose lengths agree up to an error of smaller order than the typical survivor depth. A criterion in terms of Poisson tails characterizes every asymptotically optimal sequence. Replacing the central vertex by a tree of bounded size preserves the sharp minimum. A four-point calculation gives the extra cost of distributing the arms across that tree.
+For two independent survivors of uniform leaf deletion on an $N$-edge spider, the minimum probability of coincidence is asymptotic to $3^{1/3}(\log N/N)^{2/3}$. We find the sharp minimum for every short-distance threshold $k=o(\sqrt N)$ and the optimal simultaneous comparison to a path. Near equality forces almost all edges to lie on arms whose lengths agree up to an error of smaller order than the typical survivor depth. A criterion in terms of Poisson tails characterizes every asymptotically optimal sequence. We extend the sharp minimum to trees with a growing central subtree by a four-point calculation. With a degree bound we obtain new constants in that class. For every sufficiently large size there are trees of maximum degree three whose collision probability is of smaller order than on a path.
 \end{abstract}
 
 Let \(T\) be a spider with \(r\ge3\) arms of positive integer lengths \(l_i\) meeting at the hub. Let \(N=\sum_i l_i\) count edges. Repeatedly remove a uniformly random leaf until just one vertex survives. For independent survivors \(X,Y\) on the same tree write
@@ -76,7 +76,7 @@ All logarithms are natural. Over all spiders with \(N\) edges,
                        \left(\frac{\log L}{N}\right)^{2/3}.
 \tag{1}
 \]
-In particular \(\min C(T)\sim 3^{1/3}(\log N/N)^{2/3}\). Balanced spiders with \(r\sim R\) attain (1). In every asymptotically minimizing sequence, some \((1+o(1))R\) arms of lengths \((1+o(1))N/R\) contain all but \(o(N)\) edges. Section 8 sharpens this concentration. Section 10 characterizes which total arm counts are possible. \hyperref[sec:criterion]{Theorem 2} gives a necessary and sufficient condition on the lengths. \hyperref[sec:core]{Theorem 3} extends the result beyond spiders.
+In particular \(\min C(T)\sim 3^{1/3}(\log N/N)^{2/3}\). Balanced spiders with \(r\sim R\) attain (1). In every asymptotically minimizing sequence, some \((1+o(1))R\) arms of lengths \((1+o(1))N/R\) contain all but \(o(N)\) edges. Section 8 sharpens this concentration. Section 10 characterizes which total arm counts are possible. \hyperref[sec:criterion]{Theorem 2} gives a necessary and sufficient condition on the lengths. \hyperref[sec:core]{Theorems 3} and \hyperref[sec:growing]{4} extend the result beyond spiders. \hyperref[sec:degree]{Theorem 5} gives a bounded-degree construction.
 
 Write \(t_*=N/R\) and \(\rho=\sqrt{2\log R/t_*}\). Here \(L\asymp N/k^2\to\infty\) and \(\log R\sim(\log L)/3\). Direct substitution gives
 \[
@@ -625,7 +625,248 @@ The mean is \(B+\Psi_k(h)\). Adding back the same-arm contribution and comparing
 
 By (21) and nonnegativity of \(\Psi_k\), near equality requires the first two conditions of (34). Then \(\beta^2/V\sim1/(3B)\) by (2). If \(k\to\infty\) the correction is negligible. For bounded \(k\), its vanishing in units of \(V\) is equivalent to \(\Pr(J_4>0)\to0\). This in turn is equivalent to \(\max_v\mu(v)\to1\). Indeed if two vertices carry masses bounded away from zero there is a positive probability of sampling each exactly twice, and the number of vertices is bounded. The converse follows by taking all four samples at the same vertex. Applying this argument to subsequences proves (34). To attain the bound, use \(r\sim R\) balanced arms, put one at each leaf of \(K\) and all remaining arms at a single vertex. The bounded number of exceptions has total mass \(o(1)\) by (21).
 
-The argument allows an arbitrary fixed bound on the number of core vertices. It does not provide a lower bound of this order for unrestricted trees.
+The argument so far allows an arbitrary fixed bound on the number of core vertices. We next relax it to allow the core to grow.
+
+\clearpage\section{A growing core}\label{sec:growing}
+
+Let \(b=|K|\) and \(\Delta=\operatorname{diam}K\). Allow the tree \(K\) of Section 14 to depend on \(N\), subject to
+\[
+b=O(R^{3/2}),\qquad \Delta\sqrt b=O(kR).
+\tag{39}
+\]
+In particular the core may be a path of order \(O(R^{2/3})\) even for collisions. A core with \(O(R^{3/2})\) vertices and logarithmic diameter also satisfies (39). All leaves of a nonsingleton core receive arms as before. We have \(R^3=O(N)\), so adding the \(b-1\) core edges again changes the scales by relative errors \(o(1)\).
+
+\textbf{Theorem 4.} Under (39), the sharp asymptotic minimum is \(V\) even for prescribed cores with free arm placement and lengths. More precisely
+\[
+\begin{aligned}
+D_k(T)=O(V)\quad&\iff\quad
+D_k(T^0)=O(V)\ \text{ and }\ \mathbb E\Psi_k(J_4)=O(B),\\
+D_k(T)\sim V\quad&\iff\quad
+D_k(T^0)\sim V\ \text{ and }\ \mathbb E\Psi_k(J_4)=o(B).
+\end{aligned}
+\tag{40}
+\]
+The right sides can be read entirely from the lengths and attachments by (20)--(21) and the four-point statistic of Section 14. At \(k=1\) the last condition is equivalent to \(\mathbb E J_4\to0\). It controls both the frequency of separated junctions and their distance.
+
+\subsection{Recovering the time scale}
+
+The factor in (36) deteriorates with \(b\). We first show by a different argument that \(D_k(T)=O(V)\) still implies \(D_k(T^0)=O(V)\). Throughout this part suppose \(D_k(T)=O(V)\).
+
+By Cauchy--Schwarz the probability that the survivor lies in \(K\) is \(O(\sqrt b/R)=O(R^{-1/4})\), since \(V\asymp R^{-2}\). Let \(A_i'\) be the event \(T_i>M_i'\) in Section 14, with probability \(\alpha_i'\). These events are disjoint, their union includes every survivor off the core, and each requires \(I=i\) in the unshifted race. Thus
+\[
+0\le\Pr(I=i)-\alpha_i'\le O(R^{-1/4}).
+\]
+The argument of Section 2 gives \(\max_i\alpha_i'\le R^{-1/5+o(1)}\). To check this, keep \(m_i=\max_{j\ne i}l_j\) and replace \(M_i\) by \(M_i'\). We still have \(\mathbb E(M_i'-m_i)^2=O(N)\), as the shift is bounded by the sum of \(b\) exponentials with second moment \(b(b+1)=O(N)\). Also \(\mathbb E M_i'=O(N)\). At \(M_i'\) the arm count has the Poisson law of that mean conditionally on \(M_i'\). On \(A_i'\) thin the remaining length with the binomial law from Section 14. The same second-moment estimate and partition into \(k\) consecutive depths therefore give \(D_k(T)\gtrsim(\alpha_i')^{5/2}k/\sqrt N\). This proves the claim by (2). In particular the unshifted winning probabilities satisfy the bound needed for Section 3, since \(L^{-1/15+o(1)}=R^{-1/5+o(1)}\).
+
+Use \(t\) and \(\beta_0\) from Section 3 without changing the unshifted times. On \(A_i'\) with \(M_i\ge t\), the residual length at \(M_i'\ge t\) is still dominated by the geometric law with parameter \(\beta_0\). Indeed condition on the other arms and the core clocks except the one at \(v_i\), then condition the Poisson count at \(M_i'\) to be below \(l_i\). These disjoint events have total mass \(1-o(1)\) by (5) and the bound on the probability of a core survivor. By (8), the probability of a depth below \(k/2\) on them is at least a constant times \(\min(k\beta_0,1)\). Group by attachment vertex. Two such outcomes in the same group are at distance less than \(k\). Hence
+\[
+k\beta_0=O(\sqrt b/R)=o(1),\qquad t\gtrsim t_*/b.
+\tag{41}
+\]
+Here \(\beta_0^2=(\log L)/(400t)\) and \(k^2R^2\log L\asymp t_*\) by (2).
+
+In particular \(t\gtrsim N^{1/6}\), since \(R b=O(N^{5/6})\). As in Section 5, all arms shorter than \((1-t^{-1/4})t\) have total probability \(o(1)\) on these events. A fixed positive mass remains on \(O(N/t)\) labels and at depths \(O(1/\beta_0)\) by the geometric bound. Grouping by label and blocks of \(k\) depths gives \(V\gtrsim k\beta_0 t/N\), whence \(t\lesssim t_*\).
+
+Let \(z\) solve (20). As in Section 11, \(z\sim t\) and \(\max_i a_i\le R^{-1/5+o(1)}\), giving \(u_i\ge1/3\) eventually. Write \(\beta=\sqrt{2\log R/z}\), so
+\[
+t_*/b\lesssim z\lesssim t_*,\qquad k\beta=O(\sqrt b/R).
+\tag{42}
+\]
+At this stage \(\beta\) may exceed the final scale. The estimates (23)--(24) still hold. Indeed \(z\gtrsim N^{1/6}\), \(z\beta^2=2\log R\) and \(\beta\to0\) suffice for (24) and the bound on the shortest arms. The number of arms of length at least \(z/2\) is now \(O(R b)=O(R^{5/2})\), which the exponent \((4-1/8)^2\) in (23) still handles.
+
+\subsection{A uniform lower bound for two incoming arms}
+
+Put
+\[
+w=10(\Delta+1)+20\log R.
+\]
+With probability \(1-o(V)\) every simple path in the core has sum of waiting times at most \(w\). There are at most \(b^2\) paths, and the exponential moment at \(1/2\) gives the bound \(b^2 2^{\Delta+1}e^{-w/2}=o(R^{-2})\). By (39) and (42), \(\beta w=O(1)\). We can thus use the following two lower bounds with constants independent of labels and vertices.
+
+\begin{itemize}
+\tightlist
+\item
+  For \(i\in H\) the survivor probability at each positive depth \(j\le1/\beta\) on arm \(i\) is at least \(c\beta a_i\).
+\item
+  For \(i,j\in H\) in distinct directions at \(v\), the contribution to the survival probability at \(v\) with these ordered maximizing labels is at least \(c\beta a_i a_j\).
+\end{itemize}
+
+For the first bound, the event \(z\le M_i\le z+1/\beta\) has probability bounded below as in Section 11. Restrict the independent core clocks excluding \(E_{v_i}\) to have all path sums at most \(w\). Then \(M_i'\) is in a bounded rescaled window. Equation (24) gives a lower bound \(c'\beta a_i\) for each residual length from 1 through \(\lfloor 4/\beta\rfloor\). Binomial thinning preserves a constant fraction of this bound uniformly for \(1\le j\le1/\beta\), using the mean and variance after (28).
+
+For the second bound use (38) on \(z\le s\le z+1/\beta\), \(0<d\le1\), with the same path restriction excluding \(E_v\). By (24) the density factors are bounded below by constant multiples of \(\beta a_i\) and \(\beta a_j\). The product is bounded below by a positive constant, since at \(z-w\) the sum of unfinished probabilities is bounded and their maximum tends to zero by (23)--(24). Here \(z-w\ge s_-\) eventually since \(\beta w=O(1)\). Integrate over this rectangle to obtain the bound.
+
+Use these estimates to count pairs other than pairs on the same open arm. Sample four independent arm labels with probabilities \(a_i\) and restrict to four distinct labels in \(H\), an event of probability \(1-o(1)\). For each sampled pair the corresponding path visits a core vertex exactly when the two labels are in different directions there. The two outside rays stand for the two actual open arms. At a positive depth on a given arm \(i\) the weight in this path count is at most \(2a_i\), and at a core vertex each ordered label pair contributes \(a_i a_j\). Thus the two lower bounds dominate a fixed multiple of \(\beta^2\) times the expected close-pair count of Section 16 restricted to these samples. Only ray depths less than \(k\) occur, since the four labels are distinct. The restriction is invariant under permutations, so averaging over the three pairings gives at least \((1-o(1))B\). This proves
+\[
+D_k(T)\gtrsim B\beta^2,\qquad z\asymp t_*.
+\tag{43}
+\]
+The first lower bound on its own gives \(D_k(T)\gtrsim k\beta\sum_{i\in H}a_i^2\) by counting same-arm pairs through depth \(1/\beta\), since \(k\beta=o(1)\). As \(k\beta\asymp1/R\) now, (23) gives \(R\sum_i a_i^2=O(1)\). We have proved \(D_k(T^0)=O(V)\) by (21).
+
+\section{Sharp comparison without summing errors over vertices}
+
+Assume \(D_k(T^0)=O(V)\). Then \(\beta\asymp1/(kR)\) by (21), so now \(\beta w=o(1)\). Indeed \(\Delta^{3/2}\le\Delta\sqrt b=O(kR)\), so \(\Delta=o(kR)\). We will prove, for constants \(0<c<C\),
+\[
+\begin{aligned}
+D_k(T)&\ge D_k(T^0)+c\beta^2\mathbb E\Psi_k(J_4)-o(V),\\
+D_k(T)&\le D_k(T^0)+C\beta^2\mathbb E\Psi_k(J_4)+o(V).
+\end{aligned}
+\tag{44}
+\]
+Unlike (37), we need estimates for individual ordered pairs of labels before summing at the core vertices.
+
+In Section 15 replace the bound on the sum of all core clocks by the bound \(w\) on each path sum. The exceptional events still have total probability \(o(V)\) by the path estimate above and \(\beta w=o(1)\). When conditioning for a specific vertex, use the corresponding restriction with that vertex's waiting time omitted from each sum. This restriction is independent of its waiting time and removes only outcomes in the common exceptional set. The retained subprobabilities come from disjoint survivor outcomes, so no factor \(b\) multiplies the error. The same-arm positive-depth contribution is still the second term in (29) up to \(o(V)\), using (28) as in Section 15.
+
+Take a subset \(H_0\subset H\) on which \(u_i=1+o(1)\) uniformly and \(\sum_{i\in H_0}a_i=1-o(1)\), possible by (25). For the other pairs of survivors use the following bounds on the retained masses.
+
+\begin{itemize}
+\tightlist
+\item
+  For \(i\in H\) and \(1\le j<k\) the mass at depth \(j\) is \(2\beta a_i\) times a factor bounded above and below by positive constants. The factor is \(1+o(1)\) uniformly on \(H_0\), by (28).
+\item
+  For a core vertex and ordered labels \(i,j\in H\) in distinct directions there, the contribution is \(\beta a_i a_j\) times a factor bounded above and below by positive constants. It is \(1+o(1)\) uniformly for \(i,j\in H_0\).
+\end{itemize}
+
+For the second statement integrate (38) for each ordered pair separately. The integrable majorant of Section 15 is uniform and the product has the same limit. Before replacing \(u_i,u_j\) by one, the integral divided by \(\beta a_i a_j\) is
+\[
+u_i u_j\int_{\mathbb R} e^{-(u_i+u_j)y}\exp(-e^{-y})\,dy+o(1)
+=u_i u_j\Gamma(u_i+u_j)+o(1).
+\]
+This proves the assertion since \(1/3\le u_i,u_j\le4\). Uniformity also follows by taking subsequences of the two parameters on this compact interval.
+
+To apply these bounds, write \(G\) for the event that four independent labels of probabilities \(a_i\) are distinct and in \(H_0\), and \(G'\) for distinct labels in \(H\). Both have probability \(1-o(1)\). For each ordered pair of sampled labels draw the path used in Section 16. A positive-depth mass is represented by an endpoint label and a free partner label of total weight one. Either endpoint of the path can give that depth, accounting for the factor two. A core mass is represented by an ordered pair in distinct directions. For distinct labels this is exactly the core part of their connecting path. More explicitly let \(p_{ij}\) denote the retained mass at positive depth \(j\) on arm \(i\) and \(q_{v,rs}\) the retained mass at \(v\) with ordered maximizing labels \(r,s\), set to zero for invalid labels. Given independent labels \(r,s\) drawn with probabilities \(a_i\), assign the weights
+\[
+(\mathbf1_{\{r=i\}}+\mathbf1_{\{s=i\}})\frac{p_{ij}}{2\beta a_i}
+\quad\text{at }(i,j),\qquad
+\frac{q_{v,rs}}{\beta a_ra_s}\quad\text{at }v.
+\]
+Their expectations are exactly the retained masses divided by \(\beta\). Take two independent copies and omit pairs of positive depths on the same arm. This gives the following count in units of \(\beta^2\).
+
+\begin{itemize}
+\tightlist
+\item
+  On \(G\) the expected count is weighted by \(1+o(1)\) uniformly, and on \(G'\setminus G\) the weights lie between fixed positive constants. All four arms are distinct, so distances in this count are exact.
+\item
+  For the upper bound on all remaining samples, use the unrestricted four-ray count times a fixed constant. Distinct copies of the same label in the virtual count can add ray pairs that have already been excluded in the actual count. They cannot remove an admissible pair. Likewise a repeated label within a sampled pair can add a virtual core vertex, whereas the actual two maximizing labels must be distinct. If an endpoint is a free partner its label imposes no restriction.
+\end{itemize}
+
+On each permutation-invariant set the unweighted expected count is the integral of \(B+\Psi_k(J_4)\) over that set. Moreover
+\[
+\Pr((G')^c)=O(1/R),\qquad
+0\le\Psi_k(J_4)\le 2A\Delta/3,\qquad
+\mathbb E[\mathbf1_{(G')^c}\Psi_k(J_4)]=o(B).
+\]
+The first bound uses (23) and the square bound. The last follows from \(\Delta=o(kR)\). The contribution of \(B\) outside \(G\) is \(o(B)\). We may therefore use the lower bound on \(G'\) to retain a constant fraction of the entire expected penalty and the upper bound everywhere to pay at most a constant multiple of it. The leading \(B\) on \(G\) has relative error \(o(1)\). As \(B\beta^2\asymp V\), adding back the same-arm term and using (29) proves (44).
+
+Now (43) and (44) prove both equivalences in (40), since \(D_k(T^0)\ge(1-o(1))V\). For \(k=1\) we have \(h/3\le\Psi_1(h)\le2h/3\) for integer \(h\ge0\). To attain the bound on a prescribed core, give each core leaf one unit arm and put \(r_0\sim R\) balanced long arms at one fixed vertex, using all remaining edges. Only \(O(b)=o(N)\) edges go to the short arms. The contracted spider is optimal to relative error \(o(1)\) by the coupling in Section 10. Its short arms have total tail mass at most \(b e^{-z}\) with \(z\sim t_*\). Thus \(\mathbb E\Psi_k(J_4)\le (2A\Delta/3)4b e^{-z}=o(B)\), as required. This proves Theorem 4.
+
+The restriction (39) is sufficient. The minimum over all trees without a restriction on the central subtree remains open here.
+
+\clearpage\section{A fixed degree bound}\label{sec:degree}
+
+For an integer \(d\ge3\) let \(q=d-1\) and put
+\[
+C_d=\frac{q(q^4+4q^3+4q^2+4q+1)}
+{(q-1)(q+1)^2(q^2+q+1)}.
+\tag{45}
+\]
+We first take \(k=1\), so \(D_1(T)\) is the coincidence probability, \(R=(3N/(8\log N))^{1/3}\) and \(V=3^{1/3}(\log N/N)^{2/3}\).
+
+\textbf{Theorem 5.} Every sequence of trees in the setting of (39) with maximum degree at most \(d\) satisfies
+\[
+D_1(T)\ \ge\ (1-o(1))\, C_d^{1/3}V.
+\tag{46}
+\]
+There is a sequence attaining this bound asymptotically, with a tree at every sufficiently large number of edges. In particular \(C_3=146/63\). At every sufficiently large size \(n\) in edges there are trees of maximum degree three with
+\[
+D_1(T)\sim (146/21)^{1/3}(\log n/n)^{2/3}
+=o\big(D_1(P_{n+1})\big).
+\tag{47}
+\]
+Indeed the path probability is \(\binom{2n}{n}/4^n\sim1/\sqrt{\pi n}\). Thus counterexamples to path minimality exist even with the smallest possible maximum degree of a nonpath tree.
+
+\subsection{A branching inequality}
+
+Suppose a subtree of mass \(p\) splits into child subtrees of nonnegative masses \(x_i\) summing to \(p\). When its root has no mass itself, the probability that the path between two independent samples visits that root is \(2p-p^2-\sum x_i^2\). Put
+\[
+a=\frac{4q}{q-1},\qquad c=\frac{q(q+1)^2}{(q-1)(q^2+q+1)},
+\qquad F(p)=a p^2-a p^3+c p^4 .
+\]
+Here \(a>4\), \(c>1\) and \(a>2c\). We need the following two inequalities, with zeros allowed among the parts.
+\[
+\begin{aligned}
+(2p-p^2-\textstyle\sum_i x_i^2)^2+\sum_i F(x_i)
+&\ge F(p) &&\left(\sum_{i=1}^q x_i=p\le1/2\right),\\
+(1-\textstyle\sum_i x_i^2)^2+\sum_i F(x_i)
+&\ge C_d &&\left(\sum_{i=1}^{q+1}x_i=1,\ \max_i x_i\le1/2\right).
+\end{aligned}
+\tag{48}
+\]
+Both have equality at equal splitting. Indeed \(F(p)=(2p-(1+1/q)p^2)^2+qF(p/q)\), and the uniform split in the second line gives (45).
+
+For the first inequality, consider \(U=(t-\sum x_i^2)^2+\sum F(x_i)\) with \(t=2p-p^2\le3/4\). For two unequal entries \(x,y\), let \(s=x+y\). The difference of the corresponding partial derivatives divided by \(x-y\) is
+\[
+a(2-3s)+4c(x^2+xy+y^2)-4t+4\sum_i x_i^2 .
+\tag{49}
+\]
+It is at least \(5-12s+5s^2\ge1/4\) since \(s\le1/2\), \(x^2+xy+y^2\ge3s^2/4\) and \(x^2+y^2\ge s^2/2\). Thus a nonuniform split cannot minimize, by moving mass from the larger entry to the smaller.
+
+For the second inequality put \(t=1\) and consider a minimizing split. No entry vanishes. If \(y=0<x\le1/2\) then (49) is strictly greater than \(4-12x+8x^2\ge0\), so transferring a small mass into \(y\) decreases \(U\). If one entry is \(1/2\), the remaining entries are equal by (49), since for them \(s\le1/2\) and the fixed entry contributes one to \(4\sum x_i^2\), restoring the first bound.
+
+Otherwise the minimizer is interior. All entries solve the same equation
+\[
+P(x)=\text{constant},\qquad
+P(x)=4cx^3-3ax^2+(2a-4+4\textstyle\sum_i x_i^2)x .
+\]
+The sum in this polynomial is fixed at the minimizing split. Since \(P''(x)=24cx-6a<0\) on \([0,1/2]\), there are at most two distinct entries. If there are two, the larger has \(P'(x)<0\) and cannot occur twice. Indeed the second derivative along a transfer between two equal entries \(x\) is \(2P'(x)\). This leaves only the uniform split and the split \(x,(1-x)/q,\ldots,(1-x)/q\), including the boundary above. Direct expansion for the latter gives
+\[
+U-C_d=
+\frac{2q((q+1)x-q)^2((q+1)x-1)^2}
+{(q-1)(q+1)^2(q^2+q+1)}\ge0 .
+\tag{50}
+\]
+This proves (48).
+
+\subsection{Applying the inequality to the core}
+
+It suffices to treat sequences with \(D_1(T)=O(V)\). Use (40), so \(z\asymp t_*\) and \(R\sum_i a_i^2=O(1)\). Every vertex has \(\mu\)-mass at most \(d\max_i a_i=o(1)\). Root \(K\) at a weighted median, a vertex with every complementary component of mass at most \(1/2\). Such a vertex is obtained by walking into a component of mass greater than \(1/2\) whenever one exists. The walk never reverses an edge.
+
+Pass to a subsequence with \(x=z/t_*\) converging to a positive limit \(x_0\). Label the child slots at the root by \(1,\ldots,d\), and elsewhere by \(1,\ldots,q\), padding with empty slots and continuing with zeros. At each slot let the entering mass be the total \(\mu\)-mass of its descendant subtree, including its own vertex. By a diagonal subsequence all these masses converge simultaneously. In the limit the entering subtree mass at the root is one and at every other slot it is at most \(1/2\). Each mass \(p\) is the sum of its child masses \(x_i\), since the individual vertex masses vanish. Write \(r_v=2p-p^2-\sum_i x_i^2\) at each slot, with \(p=1\) at the root. Empty slots contribute zero.
+
+At each fixed finite collection of slots, (37) holds with \(c_v\) tending to \(r_v\). This follows from the ordered-pair estimates of Section 18, since the total weight of pairs outside \(H_0\) or with repeated labels is \(o(1)\). Thus the limit inferior of the core collision probability in units of \(\beta^2\) is at least \(\sum_v r_v^2\), by taking finite levels first. This sum is finite because \(D_1(T)=O(V)\) and \(\beta^2\asymp V\). Off the root \(r_v\ge2p(1-p)\ge p\). Consequently the sum of \(F(p)\) over slots at depth \(j\) tends to zero as \(j\to\infty\), since \(F(p)=O(p^2)\). Summing (48) over all slots above that depth cancels the intermediate \(F\) terms. It follows that \(\sum_v r_v^2\ge C_d\).
+
+For the positive-depth contribution (29) and Section 18 give, in units of \(V\), a lower bound \(2\sqrt{x_0}/3\) in the limit by (30). The core contribution has lower bound \(C_d/(3x_0)\) by (2). Therefore
+\[
+\liminf D_1(T)/V\ge \frac{C_d}{3x_0}+\frac{2\sqrt{x_0}}3\ge C_d^{1/3}
+\]
+along this subsequence, with the minimum at \(x_0=C_d^{2/3}\). Starting with a subsequence attaining the original lower limit proves (46).
+
+\section{A construction at every large size}
+
+Let \(n\) be the prescribed total number of edges. Choose an integer
+\[
+r\sim C_d^{-2/3}\left(\frac{3n}{8\log n}\right)^{1/3}.
+\]
+Partition \(r\) arm labels as equally as possible among \(d\) groups at a root. For a group containing a single label attach that arm here. For a group of two or more labels create a child vertex and partition the group there as equally as possible among \(q\) groups, omitting empty groups. Repeat until every label is placed. This is a tree of maximum degree \(d\). Every core vertex has at least two outgoing groups, so \(b\le r-1\). The diameter is \(O_d(\log r)\), since group sizes after \(j\) splits are at most \(\lceil r/(d q^{j-1})\rceil\) for \(j\ge1\). The core satisfies (39). Give the arms balanced lengths totaling \(N=n-b+1\), so \(N\sim n\) and \(r\sim C_d^{-2/3}R\).
+
+By the balanced Poisson estimate, \(z\sim N/r\), \(a_i\sim1/r\) and \(u_i\to1\) uniformly. Indeed with \(c_0=\lfloor N/r\rfloor\), (20) brackets \(z\) between the thresholds for lengths \(c_0,c_0+1\), both \(c_0+(1+o(1))\sqrt{2c_0\log r}\) as in Section 13. The adjacent tails have ratio tending to one there. Consequently \(x=z/t_*\to C_d^{2/3}\) and \(D_1(T^0)=O(V)\).
+
+The estimates of Section 18 now give retained core masses
+\[
+(1+o(1))\beta\left(c_v-\sum_{i:v_i=v}a_i^2\right)
+\]
+uniformly, by summing the relative bounds on the ordered pairs. In the sum of their squares in units of \(\beta^2\) the subtractions cost \(O(\sum_i a_i^2)=o(1)\). We claim \(\sum_v c_v^2\to C_d\). At each fixed depth all entering masses converge to the equal splits in (48). At depth \(j\ge1\), if \(p_v\) is the entering mass, we have \(c_v\le2p_v\), \(\sum_v p_v\le1\) at that level and \(\max_v p_v=O_d(q^{-j}+1/r)\) by the group sizes. Hence the total square sum at depths at least \(J\) is \(O_d(q^{-J}+(\log r)/r)\). The limiting equal splits give equality in (48) at every level and the boundary sum of \(F\) tends to zero. This proves the claim.
+
+It follows that the core contributes \((C_d+o(1))\beta^2\), up to an exceptional probability \(o(V)\). The open arms contribute \((1+o(1))\beta/r\) by (29) and Section 18. Substituting the limiting value of \(x\) gives (46) with asymptotic equality and proves (47).
+
+\subsection{Short distances with maximum degree three}
+
+For any integer sequence \(1\le k=o(\sqrt n)\) the same construction with \(d=3\) and \(r\sim R\) evaluated at \(n,k\) gives \(D_k(T)=O(V)\), and even \(D_k(T)\sim V\) if \(k\to\infty\). Indeed \(D_k(T^0)\sim V\) by balance. For an edge of the core with mass \(p\) on one side, it belongs to the middle segment of the four samples exactly when two samples lie on each side. Thus
+\[
+\mathbb E J_4=6\sum_{e\in E(K)}p_e^2(1-p_e)^2
+\tag{51}
+\]
+where \(p_e\) is the mass on either side. The depth estimates just proved give \(\mathbb E J_4=O(1)\) using descendant masses for \(p_e\). Hence \(\mathbb E\Psi_k(J_4)\le(2A/3)\mathbb E J_4=O(k)\), so (40) gives both assertions. By (2) and Section 9 the resulting probability is \(o(D_k(P_{n+1}))\). Here the tree can depend on the threshold.
+
+The lower bound (46) assumes (39). We have not proved a matching lower bound for all bounded-degree trees.
 
 \clearpage\appendix
 \section{Attainment by balanced spiders}
@@ -745,10 +986,17 @@ The proofs above are analytic. The accompanying
 contains optional exact checks of the clocks and the counting identities.
 The first compares two computations of the unfinished-arm law, and the second compares
 branch clocks with uniform deletion and tests the contraction and four-point arguments.
+The third checks the branching inequalities at rational splits and tests the construction.
 \begin{verbatim}
 python3 -ESB check_spider.py
 python3 -ESB check_core.py
+python3 -ESB check_degree.py
 \end{verbatim}
+
+The program \texttt{degree\_tree.py} accepts the total edge count and writes a compressed
+tree as core edges and arm lengths. It defaults to maximum degree three. The optional
+argument \texttt{--edges} writes all edges. The construction is asymptotic and makes no
+claim about the first finite size at which this family beats a path.
 
 \begin{thebibliography}{9}\small\raggedright
 \bibitem{drake}

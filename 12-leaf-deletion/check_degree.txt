@@ -1,0 +1,3 @@
+root splits 6610 other splits 2314 factorizations 380
+constructions 1910 regular cores 40
+subcubic collision coefficient cubed 146/21
