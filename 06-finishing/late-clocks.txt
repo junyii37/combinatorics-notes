@@ -1,0 +1,4 @@
+connected graphs 771 targets 3806
+first return comparisons 26642 truncation cells 131936
+surviving gap states 3418 individual hazards 8376
+parent model atoms 1536 inclusion inversions 1536

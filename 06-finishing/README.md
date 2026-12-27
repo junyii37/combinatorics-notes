@@ -96,6 +96,23 @@ python3 -ESB verify_decorated.py | diff -u decorated.txt -
 SOURCE_DATE_EPOCH=1798297200 latexmk -pdf all-diverging.tex decorated.tex fixed-large.tex
 ~~~
 
+## How many late discoveries behave like independent clocks?
+
+[Research draft (16 pages)](late-clocks.pdf) · [LaTeX](late-clocks.tex) · [Proof](late-clocks.md) · [Rates](late_parameters.py) · [Checks](verify_late.py) · [Output](late-clocks.txt)
+
+Suppose $1\ll d=np\ll\log n$ and condition on connectivity. For each vertex $i$ take an independent geometric clock with success probability equal to its stationary mass times the chance of no return within $\lceil(\log n)^{10}\rceil$ steps. Compare the last $r$ rings to the last $r$ discoveries, including labels and **exact integer step numbers**, from any start. The total variation distance given the graph is
+$$
+ 1-\exp\!\left(-\frac{rd}{e^d-1}\right)+o(1)
+$$
+in probability, for every sequence $1\le r\le n$. The scale of the transition is $e^d/d$. An independent clock may leave a parent undiscovered after its only child is seen. [Section 6](late-clocks.md#6-the-exceptional-labels-and-the-total-variation-cost) shows how this one constraint accounts for the limiting distance.
+
+The [rate computation](late-clocks.md#9-computing-the-clock-parameters) admits a sparse approximation using $n^{1+\eta}\log^{O(1)}n$ arithmetic operations for any fixed $\eta>0$. Run the following in this directory.
+
+~~~sh
+python3 -ESB verify_late.py | diff -u late-clocks.txt -
+SOURCE_DATE_EPOCH=1798297200 latexmk -pdf late-clocks.tex
+~~~
+
 ## Conditional reconstruction below the threshold
 
 In the next two papers, sample $G(n,p)$ **conditional on connectivity**. The probability that the finishing matrix determines the graph against arbitrary connected simple competitors is
