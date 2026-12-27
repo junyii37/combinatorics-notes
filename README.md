@@ -8,6 +8,10 @@
 
 For two independent runs of uniform leaf deletion, the minimum probability of coincidence over **all trees** with $n$ edges is asymptotic to $3^{1/3}(\log n/n)^{2/3}$. With maximum degree three the constant becomes $(146/21)^{1/3}$. The [all-tree argument](12-leaf-deletion/all-trees.md) gives the sharp leading term at every distance threshold $k=o(\sqrt n)$. The [degree bounds](12-leaf-deletion/degree-distance.md) also give the sharp simultaneous comparison with the path. [Stability](12-leaf-deletion/tree-stability.md) describes the geometry and survivor law at near equality. This is a research draft for independent review.
 
+**[The entire distance profile](12-leaf-deletion/all-tree-profile.pdf)** · [Proof](12-leaf-deletion/all-tree-profile.md) · [Shorter argument](12-leaf-deletion/simultaneous-short.md) · [Rare common paths](12-leaf-deletion/common-tail.md)
+
+Asymptotic optimality at one short distance determines all the other thresholds. The height from a median and the expected common path length give a [converse criterion](12-leaf-deletion/all-tree-profile.md#24-a-converse-from-height-and-common-path-length).
+
 **[Weighted pendant extensions](11-pendants/mixed-ordinary.pdf)** · [Proof guide and checks](11-pendants/README.md) · [All-order determinant theorem](11-pendants/laurent-minors.pdf)
 
 A log-concave strong independence sequence becomes strictly log-concave after attaching a common list of pendant edges of arbitrary sizes at every vertex. The numerical theorem assumes a deletion bound and allows positive weights with geometric mean at least one. [Corollary 3](11-pendants/mixed-ordinary.pdf#page=2) covers additional lists with arbitrarily small product. A rational certificate covers the continuous parameters. A [separate argument](11-pendants/mixed-lc.pdf) handles equal sizes without enumeration.

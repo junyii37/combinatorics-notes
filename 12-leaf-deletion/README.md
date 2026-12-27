@@ -27,6 +27,16 @@ For collision minimizers to leading order, the expected common length of the pat
 
 These are asymptotic statements. They do not identify the first finite counterexample among all trees.
 
+## The entire distance profile
+
+[Research draft (16 pages)](all-tree-profile.pdf) · [LaTeX](all-tree-profile.tex) · [Proof](all-tree-profile.md) · [Shorter argument for $j\le k$](simultaneous-short.md) · [Common paths](common-tail.md)
+
+If a sequence attains the sharp leading term for one $k=o(\sqrt n)$, [Theorem 5](all-tree-profile.md#19-a-consequence-of-near-equality) gives the whole distance profile. For example, with $h$ the height from a survivor median, $R=(3L/(8\log L))^{1/3}$ and $\beta=\sqrt{2\log R/h}$, for any $j/k\to\infty$,
+$$
+ D_j(T)\sim 1-(1+2\beta j)e^{-2\beta j}.
+$$
+This includes cases where the right side tends to zero. The same sequence attains the simultaneous optimum for $1\le j\le k$. [Theorem 6](all-tree-profile.md#24-a-converse-from-height-and-common-path-length) characterizes these sequences by the height and the mean length of the shared path from the median to the two survivors. For each fixed $t>0$ the probability of a shared path of length at least $t/\beta$ is asymptotic to $(h/n)e^{-4t}$.
+
 ## Companion paper on spiders and central subtrees
 
 The [earlier argument](arbitrary.md) gives sharp leading constants for **all spiders**, with no restriction on the arm lengths. In particular
@@ -67,7 +77,7 @@ The [integer scan](balanced.md) proves that the only balanced spider with $N\le2
 
 ## Checks
 
-Rebuild the all-tree paper with `SOURCE_DATE_EPOCH=1798297200 latexmk -pdf trees.tex`. The [all-tree regression test](check_trees.py) checks the clock criterion and winning-path gap on 200 unlabelled trees, the edge decomposition on 220,022 weighted quartets, the expected common length, the constants, the splitting inequalities, boundary terms and a polynomial case of the variance inequality. Run `python3 -ESB check_trees.py` and compare the [transcript](check_trees.txt). The proofs of the limiting estimates are analytic.
+Rebuild the all-tree paper with `SOURCE_DATE_EPOCH=1798297200 latexmk -pdf trees.tex all-tree-profile.tex`. The [all-tree regression test](check_trees.py) checks the clock criterion and winning-path gap on 200 unlabelled trees, the edge decomposition on 220,022 weighted quartets, the expected common length, the constants, the splitting inequalities, boundary terms and a polynomial case of the variance inequality. Run `python3 -ESB check_trees.py` and compare the [transcript](check_trees.txt). The proofs of the limiting estimates are analytic.
 
 Run the commands in [the finite proof](balanced.md#reproduction) for its certificates. Rebuild the companion paper with `SOURCE_DATE_EPOCH=1798297200 latexmk -pdf spiders.tex`. The [optional regression test](check_spider.py) independently computes the unfinished-arm distribution by leaf deletion and by integrated clock probabilities for 834 spiders with at most 16 edges. It also tests the depth estimates on explicit mixtures of conditional distributions. Run `python3 -ESB check_spider.py` and compare the [counts](check_spider.txt).
 
