@@ -1,0 +1,9 @@
+n0=4  j=2
+k=1  tables=2  intervals=608  bound=150/1000
+k=2  tables=4  intervals=745  bound=100/1000
+n0=5  j=2
+k=1  tables=2  intervals=458  bound=150/1000
+k=2  tables=4  intervals=527  bound=100/1000
+n0=5  j=3
+k=1  tables=2  intervals=505  bound=150/1000
+k=2  tables=4  intervals=605  bound=100/1000

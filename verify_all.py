@@ -95,6 +95,20 @@ def check_balanced():
         print(result.splitlines()[-1], flush=True)
 
 
+def check_chains():
+    """Certify the entropy bounds using outward-rounded binary64 intervals."""
+    folder = ROOT / "05-entropy"
+    cxx = os.environ.get("CXX", "c++")
+    print("\n[05-entropy/verify_chains.cpp]", flush=True)
+    with tempfile.TemporaryDirectory(prefix="chains-") as tmp:
+        binary = Path(tmp) / "verify_chains"
+        subprocess.run([cxx, "-std=c++17", "-O3", "-ffp-contract=off", "-fno-fast-math",
+                        str(folder / "verify_chains.cpp"), "-o", str(binary)], check=True)
+        result = subprocess.check_output([str(binary)], text=True)
+        check_output(result, "05-entropy/chains.txt")
+        print(result.strip(), flush=True)
+
+
 def main():
     if sys.version_info < (3, 10):
         raise SystemExit("Use Python 3.10 or later.")
@@ -102,7 +116,7 @@ def main():
     parser.add_argument("--cpp", action="store_true",
                         help="Run the C++17 slab, magic-square and balanced-spider checks.")
     parser.add_argument("--extended", action="store_true",
-                        help="Also run the C++17 enumerations and larger graph and game checks.")
+                        help="Also run the C++17 enumerations and larger graph, entropy and game checks.")
     args = parser.parse_args()
     if args.cpp and args.extended:
         parser.error("Choose either --cpp or --extended.")
@@ -154,6 +168,9 @@ def main():
         run("05-entropy/verify_multinacci_integer.py", record="05-entropy/multinacci_integer.txt")
         run("05-entropy/fib_check_tables.py")
         run("05-entropy/fib_derivative_check.py")
+        run("05-entropy/check_chains.py", record="05-entropy/chain-checks.txt")
+        run("05-entropy/verify_chain_initial_integer.py", record="05-entropy/chain-initial-integer.txt")
+        check_chains()
         run("05-entropy/verify_blocks.py", record="05-entropy/blocks.txt")
         run("05-entropy/verify_distinct.py", record="05-entropy/distinct.txt")
         run("05-entropy/verify_relations.py", record="05-entropy/relations.txt")

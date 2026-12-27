@@ -18,6 +18,12 @@ A reduced relation is an equality between sums of two disjoint nonempty sublists
 
 [Neunhäuserer's original question](https://mathoverflow.net/questions/514729) concerns concavity along the diagonal. It remains open here in general. The five-weight counterexample above varies two probabilities in opposite directions.
 
+**[Entropy increments for Fibonacci recurrences](entropy.pdf)** · [LaTeX](entropy.tex) · [Theorem 1](chains.md) · [Theorem 2](chains-initial.md)
+
+If each weight after the first is larger than the preceding total or is the sum of a suffix of at least two earlier weights, then every entropy increment satisfies $-p(1-p)(H_N-H_{N-1})''\ge1/8$. The order can change at each step. For two arbitrary positive initial weights followed by the ordinary Fibonacci recursion and for Neunhäuserer's Fibonacci-like overlap construction, the paper proves the bound $-p(1-p)H_N''\ge2-\log 2+(N-2)/8$ for $N\ge2$. Equality is attained at two equal weights and $p=1/2$.
+
+### Related results and alternative proofs
+
 * [The Fibonacci-like recursion](fibonacci-initial.md) in [Neunhäuserer's question](https://mathoverflow.net/questions/514729) has strictly concave entropy for every length and every second term. This includes [the Fibonacci graph](https://arxiv.org/pdf/2609.05546#page=2). The [base argument](fibonacci.md) gives strict concavity of the golden-ratio entropy rate. [A common bound](fib_sharp.md) has sharp constant term.
 * [Higher orders](multinacci.md) include all multinacci entropy rates. For orders ten and above the argument there is analytic.
 * [Two blocks of arbitrary size](two-blocks.md) give strictly negative curvature for $n$ unit weights and $m$ copies of $n$, for every $n\ge2$ and $m\ge1$.
@@ -28,7 +34,20 @@ A reduced relation is an equality between sums of two disjoint nonempty sublists
 
 ## Checks
 
-Run in this directory with Python 3.10 or later. The one-relation, separated-relation and two block arguments are analytic. The second script checks examples, the diagonal allocation on all configurations of a 16-variable example and the numerical constants of the scalar estimate.
+Run in this directory with Python 3.10 or later. The variable-order proof also uses C++17, IEEE 754 binary64 with gradual underflow and the compiler flags shown below. The [proof guide](chains.md) explains the outward rounding. All these checks are included in the repository's `--extended` run.
+
+~~~sh
+set -e
+g++ -O3 -std=c++17 -ffp-contract=off -fno-fast-math verify_chains.cpp -o /tmp/verify_chains
+/tmp/verify_chains > chains.run
+diff -u chains.txt chains.run
+python3 -B check_chains.py > chain-checks.run
+diff -u chain-checks.txt chain-checks.run
+python3 -B verify_chain_initial_integer.py > chain-initial-integer.run
+diff -u chain-initial-integer.txt chain-initial-integer.run
+~~~
+
+The remaining checks use only Python's standard library. The one-relation, separated-relation and two block arguments are analytic. The second script checks examples, the diagonal allocation on all configurations of a 16-variable example and the numerical constants of the scalar estimate.
 
 ~~~sh
 set -e

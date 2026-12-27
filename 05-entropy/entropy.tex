@@ -1,0 +1,473 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+% Preserve large delimiters in copied text and PDF indexing.
+\ifdefined\pdfglyphtounicode
+  \pdfglyphtounicode{parenleftbig}{0028}
+  \pdfglyphtounicode{parenrightbig}{0029}
+  \pdfglyphtounicode{parenleftbigg}{0028}
+  \pdfglyphtounicode{parenrightbigg}{0029}
+  \pdfglyphtounicode{braceleftbigg}{007B}
+  \pdfglyphtounicode{bracerightbigg}{007D}
+\fi
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[sc]{mathpazo}
+\IfFileExists{t1lmtt.fd}{\renewcommand{\ttdefault}{lmtt}}{}
+\usepackage[left=27mm,right=27mm,top=28mm,bottom=29mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage{microtype,booktabs,xcolor,enumitem}
+\definecolor{ink}{HTML}{18364A}
+\definecolor{link}{HTML}{006C66}
+\usepackage[colorlinks,linkcolor=link,citecolor=link,urlcolor=link,
+ pdftitle={Entropy increments for Fibonacci recurrences},
+ pdfsubject={Variable orders, arbitrary starting pairs and multinacci bases},
+ pdfauthor={}]{hyperref}
+\urlstyle{same}
+\linespread{1.015}
+\raggedbottom
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=1pt,topsep=5pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\makeatletter
+\def\ps@paper{%
+  \def\@oddhead{\small\color{ink}\textsc{Entropy increments for Fibonacci recurrences}\hfil\thepage}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{paper}
+
+\usepackage{array,calc,longtable}
+\newcommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+ {\LARGE\bfseries\color{ink} Entropy increments for Fibonacci recurrences\par}
+ \vspace{7pt}
+ {\large Variable orders, arbitrary starting pairs and multinacci bases\par}
+ \vspace{7pt}
+ {\small\color{link} Computer-assisted research draft \enspace$\cdot$\enspace
+  27 December 2026 \enspace$\cdot$\enspace For independent review}
+\end{center}
+\begin{abstract}
+We study the entropy of sums of independent Bernoulli variables with one common parameter. If each new weight is larger than the preceding total or equals the sum of a final segment of at least two earlier weights, every entropy increment is strictly concave. The order of the recurrence may vary at every step. We also prove strict concavity for all positive starting pairs of the Fibonacci recursion and for the Fibonacci-like embeddings in Neunh\"auserer's question. A quantitative bound passes to the Garsia entropy rate at every multinacci base. The proof decomposes the increment into conditional mutual informations, controls their tails analytically and certifies the remaining cases by interval arithmetic.
+\end{abstract}
+
+\section{Results}
+
+In \href{https://mathoverflow.net/questions/514729}{his question} and \href{https://arxiv.org/abs/2609.05546}{Conjecture 3.1}, Neunhäuserer asks whether every recursive overlap construction gives concave Shannon entropy as a function of the common success probability. Starting from \((p,1-p)\) with \(a_1=2\), the construction places copies of the previous vector at the left and right ends of a longer vector of length \(a_i\) and mixes them with probabilities \(p,1-p\). The integers \(a_i\) strictly increase. As noted by \href{https://mathoverflow.net/a/515134}{Amir}, up to a translation and reflection this is the distribution of a weighted sum of independent Bernoulli variables. Its weights are \(w_1=1\) and \(w_i=a_i-a_{i-1}\) for \(i\ge2\). Complementing all bits reflects the support.
+
+We give two results. They include the Fibonacci graph example \(a_0=1,a_1=2,a_{j+1}=a_j+a_{j-1}+1\) from the introduction to Neunhäuserer's paper. The general question for arbitrary positive integer weights remains open here. All logarithms are natural.
+
+\textbf{Theorem 1.} Let \(X_j\) be independent Bernoulli variables of parameter \(p\), let \(w_1>0\), and suppose for every \(j\ge2\) that either
+\[
+w_j>\sum_{l<j} w_l
+\quad\text{or}\quad
+w_j=\sum_{l=j-d_j}^{j-1}w_l\quad\text{for some }2\le d_j\le j-1 .
+\tag{1}
+\]
+Write \(H_N\) for entropy in nats of \(\sum_{j=1}^N w_j X_j\), set \(H_0=0\) and \(\lambda=p(1-p)\). Then
+\[
+-\lambda (H_N-H_{N-1})''\ge 1/8\quad (0<p<1).
+\tag{2}
+\]
+In particular every entropy increment is strictly concave on \([0,1]\), and \(-\lambda H_N''\ge2+(N-2)/8\) for \(N\ge2\) since the first two increments are binary entropy \(h=-p\log p-q\log q\), where \(q=1-p\).
+
+For example, \(1,2,3,6,9,18,27\) uses segment lengths \(2,3,2,3,2\) after the first two weights.
+
+\textbf{Entropy rates.} The fixed order \(d_j=d\) after \(d\) initial terms satisfying the strict inequality in (1) includes all multinacci orders \(d\ge2\). For \(\beta\in(1,2)\) with \(\sum_{l=1}^d \beta^{-l}=1\), take \(w_j=\beta^{j-1}\). The first \(d\) inequalities follow by taking proper partial sums in the identity. Reversal and rescaling identify the rate \(G=\lim_N H_N/N\) with the Garsia entropy in nats per digit for powers of \(\beta^{-1}\). The limit exists since \(H_{m+n}\le H_m+H_n\) by independence and scaling. Thus \(G-h/8\) is concave by a pointwise limit, and \(G\) is strictly concave.
+
+\newpage
+\textbf{Theorem 2.} Consider either of the following two families.
+
+\begin{itemize}
+\tightlist
+\item
+  Real weights \(w_1,w_2>0\) and \(w_{i+2}=w_{i+1}+w_i\) for \(i\ge1\).
+\item
+  The overlap construction with \(a_1=2\), arbitrary integer \(a_2>2\) and \(a_{j+1}=a_j+a_{j-1}+1\) for \(j\ge2\).
+\end{itemize}
+
+In both families, for \(N\ge2\),
+\[
+-\lambda (H_N-H_{N-1})''>1/20,\qquad
+-\lambda H_N''\ge 2-\log 2+(N-2)/8 .
+\]
+The second inequality is an equality exactly when \(N=2\), \(w_1=w_2\) and \(p=1/2\). In particular \(H_N\) and its increments are strictly concave on the closed parameter interval by continuity. Complement symmetry gives a unique maximum at \(1/2\).
+
+\section{A single chain of endpoints}
+\enlargethispage{1.2\baselineskip}
+
+Let \(S_{i:j}=\sum_{l=i}^j w_l X_l\) and \(H_{i:j}=H(S_{i:j})\), zero on empty intervals. Set \(I_{i,j}=I(X_j;X_i\mid S_{i:j})\) for \(i<j\). Fixing an endpoint translates the shorter sum. Independence and the entropy formula for conditional mutual information give
+\[
+I_{i,j}=H_{i+1:j}+H_{i:j-1}-H_{i+1:j-1}-H_{i:j}.
+\]
+Telescoping over \(i\) shows
+\[
+H_j-H_{j-1}=h-\sum_{i<j} I_{i,j}.
+\tag{3}
+\]
+
+At a sum \(s\) take the unnormalized table \(C_{i,j}(s)\) with cells \(\Pr(S_{i:j}=s,X_j=a,X_i=b)\) in row \(a\) and column \(b\), ordered \(0,1\). Write \(T\) for its mass, \(r_a,c_b\) for row and column masses. Its contribution is
+\[
+D(C)=\sum_{a,b:\,x>0} x\log\frac{xT}{r_a c_b},\qquad x=C_{ab}.
+\]
+Only nonsingular tables contribute.
+
+For the first option in (1) there are no nonsingular tables ending at \(j\). For the second option put \(d=d_j\) and \(m=j-d\), calling \(m\) the parent of \(j\). If \(i>m\) there are again none. For \(i=m\) there is exactly one, at the sum \(w_j\),
+\[
+E_d=\begin{pmatrix}0&p^d q\\p q^d&0\end{pmatrix},\qquad q=1-p.
+\]
+For \(i<m\) we claim that each nonsingular table on \([i,m]\) produces exactly two on \([i,j]\), by left multiplication by the matrices
+\[
+L_d=\begin{pmatrix}q p^{d-1}&q p^{d-1}\\0&q^d\end{pmatrix},\qquad
+R_d=\begin{pmatrix}p^d&0\\p q^{d-1}&p q^{d-1}\end{pmatrix}.
+\tag{4}
+\]
+
+Indeed \(\sum_{l=1}^{b-2}w_l<w_b\) by induction since \(w_b\ge w_{b-1}+w_{b-2}\) for \(b\ge3\). Write \(A=\sum_{l=i}^{m-1} w_l\). Both last-bit values require \(s=w_j+t\) with \(0\le t\le A\). Since \(w_{m+1}>A\), the intervening bits \(m+1,\ldots,j-1\) are all zero if \(X_j=1\) and all one if \(X_j=0\), the latter by counting omitted weights. The sums required of \([i,m]\) are therefore \(t\) and \(w_m+t\) respectively.
+
+For \(t\le A-w_m\) the first sum forces \(X_m=0\). Its mass at fixed \(X_i\) is \(q/p\) times the \(X_m=1\) mass for the second sum. This gives \(L_d C_{i,m}(w_m+t)\). For \(t\ge w_m\) the second sum forces \(X_m=1\) and one gets \(R_d C_{i,m}(t)\). These outer ranges are disjoint since \(A<2w_m\), and each covers every nonsingular parent once. In between, the two sums leave the identical residual sum \(t\) upon removing \(X_m\), giving a singular table. This proves (4).
+
+In (3), only ancestors of \(j\) can therefore contribute. For fixed \(j\) there is at most one ancestor at each distance \(k+1\) counted in steps toward the parent. In forward order let the successive gaps on this path be \(d_0,\ldots,d_k\). Its tables are \(E_{d_0}\) followed by all \(2^k\) choices of (4) for the remaining gaps. Put
+\[
+M=\sum_{l=0}^k d_l=2(k+1)+e,\qquad n=M+1,\qquad W=M-k-1=k+1+e .
+\]
+Here \(n\) is the number of bits and \(e\ge0\) is the excess over the shortest possible path. In each table all counts of ones lie within an interval of width \(W\). The initial width is \(d_0-1\) and each new matrix adds either \(0,d-1\) or \(1,d\) to the old counts, increasing the width by at most \(d-1\).
+
+\section{An integral bound on curvature}
+
+All nonsingular tables have negative determinant and \(|\det C|\) is a monomial \(p^l q^{2n-l}\). Define
+\[
+Z(C)=\frac{|\det C|}{\sqrt{r_0 r_1}}.
+\]
+We first show
+\[
+-\lambda^2 D(C)''\le (n/4+5W^2/4)\,D(C),
+\qquad D(C)\le 2\log 2\, Z(C).
+\tag{5}
+\]
+
+For the first inequality compare each cell \(x\) with \(y=r_a c_b/T\). We have \(|x-y|=|\det C|/T\). Taylor's formula for \(x\log x\), with the linear terms canceled by the matching margins, gives
+\[
+D(C)=\sum_{\text{cells}}\int_0^1
+ \frac{(1-t)|\det C|^2}{T\,Y(t)}\,dt,
+\qquad Y(t)=(1-t)r_a c_b+t xT.
+\]
+If \(x=0\) the factor \(1-t\) cancels. All integrands can therefore be differentiated twice on every compact subinterval of \(0<p<1\).
+
+Use \(\theta=\log(p/q)\), so \(\partial_\theta=\lambda\partial_p\). For a homogeneous sum \(P=\sum_j A_j p^j q^{s-j}\) of degree \(s\) with nonnegative coefficients, one has \(\partial_\theta^2\log P=V_P-s\lambda\), where \(V_P\) is the variance of \(j\) with probabilities proportional to the terms. For an integrand \(f\) and \(g=\partial_\theta\log f\) this gives
+\[
+\partial_\theta g=-n\lambda-V_T-V_Y,\qquad
+-\lambda^2 f''/f=n\lambda+V_T+V_Y+(q-p)g-g^2 .
+\]
+Indeed the numerator monomial has degree \(4n\) and the two denominator degrees are \(n,2n\). The exponent widths in \(T,Y\) are at most \(W,2W\). Since the variance of a variable in an interval is at most one quarter of the squared width, completing the square in \(g\) proves the first bound of (5).
+
+For the second, the two conditional laws of the column given the row have total variation distance \(\tau=|\det C|/(r_0 r_1)\). They share a common subprobability measure of mass \(1-\tau\), obtained by taking coordinatewise minima. One can first flip an independent coin of parameter \(\tau\). On failure use the common part, on success the appropriate residual law, with each part normalized when it has positive mass. Revealing this coin bounds the mutual information by \(\tau h(u)\), where \(u=r_0/T\). Consequently
+\[
+D(C)\le T\tau h(u)=Z(C)\frac{h(u)}{\sqrt{u(1-u)}}\le2\log 2\,Z(C).
+\]
+For the last inequality set \(v=|2u-1|\). The difference \((\log2)\sqrt{1-v^2}-h((1+v)/2)\) vanishes at \(0,1\). At \(v=\tanh t\), \(t>0\), its derivative in \(v\) has the sign of \(t/\sinh t-\log2\), changing exactly once from positive to negative.
+
+\section{A contraction uniform in the gap sequence}
+
+For a matrix pair (4) and \(u=r_0/T\), direct substitution shows
+\[
+\frac{Z(L_d C)+Z(R_d C)}{Z(C)}
+=\lambda^{(d-1)/2}\big(q\sqrt u+p\sqrt{1-u}\big)
+\le \lambda^{(d-1)/2}\sqrt{1-2\lambda}.
+\]
+Since \(Z(E_{d_0})=\lambda^{(d_0+1)/2}\), summing over one path gives
+\[
+\sum_C Z(C)/\lambda\le \lambda^{W/2}(1-2\lambda)^{k/2}.
+\]
+This increases in \(\lambda\le1/4\) because \(W\ge k\). By (5) and \(\log2<7/10\), a path at level \(k\) contributes at most
+\[
+(-\lambda I_{i,j}'')_+
+\le (0.35 n+1.75 W^2)\lambda^{W/2}(1-2\lambda)^{k/2}
+\le B(k,e):=(0.7n+3.5W^2)2^{-M+k/2}.
+\tag{6}
+\]
+
+For \(p\le1/100\) the middle expression is bounded by \((0.35n+1.75W^2)10^{-W}\). This starts at \(0.28\) for \(k=e=0\) and is multiplied by at most \(0.4\) upon increasing either \(k\) or \(e\) by one. Hence the sum over all ancestors is below \(1/2\). By symmetry only \(1/100\le p\le1/2\) remains.
+
+For \(W\ge3\) the bound \(B(k,e)\) decreases with \(e\) since \((W+1)^2/(2W^2)<1\). For \(k\ge9\) we sum \(B(k,0)\), whose first term is below \(0.008\) and whose successive ratios are bounded by \((11/10)^2/(2\sqrt2)<0.43\). The entire tail is below \(0.015\).
+
+\section{Finite verification}
+
+The following bounds hold for all paths at the indicated levels.
+
+\begin{center}
+\small\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+$k$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8\\
+\midrule
+Largest excess $e$ checked & 6 & 7 & 8 & 9 & 8 & 7 & 6 & 5 & 4\\
+Bound on $1000(-\lambda I_{i,j}'')$ & 598 & 180 & 45 & 12 & 7 & 5 & 4 & 3 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Above each cutoff, substituting the next integer \(e\) into (6) gives a value below the stated bound divided by \(1000\), and monotonicity handles the rest. For the finite cases the \href{https://github.com/junyii37/combinatorics-notes/blob/main/05-entropy/verify_chains.cpp}{checker} generates all ordered gap lists by distributing at most the specified excess over \(k+1\) positions. It stores each table as exact counts of words by numbers of ones, using (4). The exponent of \(p\) in the absolute determinant starts at \(d_0+1\) and increases by \(d-1\) or \(d+1\). See the \href{https://github.com/junyii37/combinatorics-notes/blob/main/05-entropy/chains.txt}{recorded run}.
+
+We give the curvature formula used in the computation. Set \(\delta=|\det C|/T\), \(\alpha_x=\lambda^2 x''/x\), and let \(\mu_x,\mu_{r_a},\mu_{c_b},\mu_T\) be conditional means of the number of ones in a cell, row, column, or table. Then
+\[
+\begin{aligned}
+-\lambda^2 D''={}&-\sum_{x>0}x\alpha_x\log(xT/(r_a c_b))
+-2\delta(\mu_{r_0}-\mu_{r_1})(\mu_{c_0}-\mu_{c_1})\\
+&-\sum_{x>0}x(\mu_x-\mu_{r_a}-\mu_{c_b}+\mu_T)^2 .
+\end{aligned}
+\]
+Indeed for any nonzero cell \(x\), \(\lambda x'/x=\mu_x-np\), and the analogous identities hold for each margin. Write \(D=\sum x\log x+T\log T-\sum r_a\log r_a-\sum c_b\log c_b\). Differentiating twice gives the logarithmic term and the quadratic contribution \(\sum x(\mu_{r_a}^2+\mu_{c_b}^2-\mu_x^2-\mu_T^2)\). Completing the square leaves twice the row-column covariance multiplied by \(T\). Since the determinant is negative, this is the term with factor \(-2\delta\).
+
+The checker omits the nonpositive last term for \(k>4\). Each word with \(j\) ones contributes its mass times \((j-np)^2-jq^2-(n-j)p^2\) to \(x\alpha_x\). The logarithm on the diagonal equals \(-\log(1+\delta/x)\), off the diagonal \(\log(1+|\det C|/(r_a c_b))\).
+
+The first interval calculation uses IEEE 754 binary64 arithmetic with round-to-nearest, gradual underflow and separate operations, as on the tested x86-64 system. Keep assertions enabled. The appendix gives the reproduction commands.
+
+Every arithmetic operation forming a nontrivial interval endpoint is rounded out by one adjacent representable number. The comparison threshold is an exact integer. Bisection starts from a closed interval containing \([1/100,1/2]\) and the two children share the same floating-point midpoint. Any unresolved interval below the minimum width aborts the program.
+
+For the logarithm the checker uses powers of two to reduce to \(\log(1+x)\) with \(-0.01\le x\le1.01\). Set \(y=x/(2+x)\) and \(z=y^2\). The first six terms of \(\operatorname{atanh}(y)/y\) give
+\[
+\log(1+x)=2y\left(\sum_{j=0}^5\frac{z^j}{2j+1}+\eta z^6\right),\qquad
+0\le\eta\le\frac1{13(1-z)}<0.1 .
+\]
+The two constants enclosing \(\log 2\) can be checked by the same series at \(y=1/3\) through degree \(29\), bounding the remaining geometric tail. There are no calls to a floating-point logarithm.
+
+The independent \href{https://github.com/junyii37/combinatorics-notes/blob/main/05-entropy/check_chains.py}{exact checks} verify the cutoffs, tail, logarithm constants and count of 7,644 gap lists. They also compare the endpoint recurrences with direct weighted-sum enumeration for every choice of recurrence steps through length eight, taking the strict option to mean one greater than the preceding total. See the \href{https://github.com/junyii37/combinatorics-notes/blob/main/05-entropy/chain-checks.txt}{output}. These short tests do not replace the proof of the recurrence.
+
+The nine bounds sum to \(856\). With the tail, the sum of positive parts in (3) is below \(0.856+0.015<7/8\). Since \(-\lambda h''=1\), this proves (2).
+\section{What the starting weights change}
+
+We now prove Theorem 2. Write \(H_{i:j}\) for the entropy of the sum of independent Bernoulli bits at positions \(i,\ldots,j\), multiplied by their respective weights. Use zero for an empty sum. For \(n\ge2\) let \(I_n\) denote the conditional mutual information of the first and last bits given the weighted sum through \(n\). The entropy identity from Section 2 gives
+\[
+I_n=H_{2:n}+H_{1:n-1}-H_{2:n-1}-H_{1:n},\qquad
+H_{1:N}=h+H_{2:N}-\sum_{n=2}^N I_n ,
+\tag{7}
+\]
+where \(h\) is binary entropy. In particular the entire correction lies between zero and \(h\), since conditioning on the first bit gives \(H_{1:N}\ge H_{2:N}\).
+
+As before, only nonsingular tables of the endpoint bits at a fixed sum contribute to \(I_n\). Write \(q=1-p\). Let \(E_{s,j}\) be the initial table
+\[
+\begin{pmatrix}
+0 & p^j q^{s-j}\\
+p^{s-j}q^j&0
+\end{pmatrix}.
+\]
+We can also exchange its columns without affecting any subsequent information, since the operations
+\[
+L=\begin{pmatrix}pq&pq\\0&q^2\end{pmatrix},
+\qquad
+R=\begin{pmatrix}p^2&0\\pq&pq\end{pmatrix}
+\tag{8}
+\]
+act on the left. Write \(J_{s,j,k}\) for the sum of the information contributions of all \(2^k\) tables obtained from \(E_{s,j}\) by \(k\) operations (8). They occur at length \(s+2k\). Define
+\[
+A_{s,j}(M)=\sum_{k\ge0:\ s+2k\le M} J_{s,j,k}.
+\]
+
+\subsection{Arbitrary real Fibonacci weights}
+
+First let the weights be \(a,b,a+b,a+2b,\ldots\) with \(a,b>0\). Let \(F_N\) denote entropy for a strictly increasing start \(a<b\), with \(F_0=0\). This is independent of the particular increasing start. In fact (3) and the endpoint recursion show that every increment uses the same list of ancestor tables with gaps two, for every strictly increasing start. The suffix starting at position two is strictly increasing. We claim
+\[
+H_{1:N}=F_N-
+\begin{cases}
+ A_{2,1}(N) & a=b,\\
+ A_{4,2}(N) & a=2b,\\
+ 0 & \text{otherwise}.
+\end{cases}
+\tag{9}
+\]
+In fact, at length two the exceptional case \(a=b\) gives \(E_{2,1}\). At length three there is always the same table \(E_{3,2}\) as for increasing starts. At length four opposite endpoint values in two representations of one sum require the middle weights \(b,a+b\) to realize a difference \(2b\) or \(2a+2b\). The latter exceeds their total. The former is possible only for \(a=b\) or \(a=2b\). For \(a=b\) the sums \(3b,4b\) have tables \(L E_{2,1},R E_{2,1}\) by direct enumeration. For \(a=2b\) only \(5b\) contributes, with table \(E_{4,2}\).
+
+For all \(n\ge5\) the recursion of Section 2 applies. The total through position \(l\) is \(w_{l+2}-b\), so the overlap ranges are disjoint since \(w_{n-3}-b<w_{n-2}\). Thus every odd length has the usual tables, and any extra even family is precisely the one indicated in (9). Equation (7) proves (9).
+
+\subsection{The original embedding}
+
+Set \(c=a_2-2\ge1\). The \href{https://mathoverflow.net/a/515134}{weighted-sum representation} gives
+\[
+w_1,w_2,w_3,w_4,w_5,\ldots=1,c,3,c+3,c+6,\ldots .
+\]
+The weights starting at \(w_2\) obey the Fibonacci rule. Interchanging \(p,q\) only reflects the support. When \(c=2\) the whole sequence is increasing Fibonacci and \(H_N=F_N\). For \(c\ne2\) we claim
+\[
+H_N=h+F_{N-1}-A,
+\quad\text{with }A\text{ given below.}
+\tag{10}
+\]
+
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+\(c\) & \(A\) & Origin \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(1\) & \(A_{2,1}(N)\) & first pair \\
+\(3\) & \(A_{2,1}(N-1)\) & suffix (9) \\
+\(4\) & \(A_{3,1}(N)\) & length three \\
+\(5\) & \(A_{5,3}(N)\) & length five \\
+\(6\) & \(A_{4,2}(N-1)\) & suffix (9) \\
+\(7\) & \(A_{5,2}(N)\) & length five \\
+\(c\ge8\) & \(0\) & no extra tables \\
+\end{longtable}
+
+To verify this, the suffix contributes exactly the two rows marked (9). The remaining rows are obtained from the endpoints of the whole prefix, as follows.
+
+\begin{itemize}
+\tightlist
+\item
+  At length two only \(c=1\) gives a table. At length three the middle weight must be \(3\pm1\). For \(c=4\) the sum \(4\) gives \(E_{3,1}\) after exchanging the columns. We have already treated \(c=2\).
+\item
+  At length four the middle weights \(c,3\) need to realize \(c+2\) or \(c+4\). Only \(c=1\) works and the two sums \(4,5\) give \(L E_{2,1},R E_{2,1}\).
+\item
+  The total weight through \(m\ge1\) is \(w_{m+2}-2\). Thus for \(n\ge5\) the same two-range proof giving (8) applies provided \(w_{n-3}-2<w_{n-2}\). This holds for \(n\ge6\) and also for \(n=5\) when \(c\le4\).
+\item
+  For \(n=5\) and \(c\ge5\), the middle weights \(c,3,c+3\) must realize \(c+5\) or \(c+7\) as a difference. Write the difference as \(\alpha c+3\beta\), where \(\alpha,\beta\) are sums of two signs from \(\{-1,0,1\}\) sharing the sign of \(c+3\). A coefficient \(\alpha\le0\) is too small and \(\alpha=1\) is impossible modulo three. Thus \(\alpha=2\) and \(\beta\in\{0,1,2\}\). Only \(\beta=0\) works for \(c\ge5\), forcing the middle difference \(c+(c+3)-3\). For \(c=5\) one gets \(E_{5,3}\) at sum \(14\). For \(c=7\) one gets \(E_{5,2}\) at sum \(17\) after a column exchange.
+\end{itemize}
+
+This proves (10) by (7).
+\section{Bounds for the exceptional starts}
+
+Write \(K(U)=-\lambda U''\), and let \(F_N\) denote entropy for strictly increasing Fibonacci starts. By Theorem 1, \(K(F_j-F_{j-1})\ge1/8\) for every \(j\). The same proof gives stronger estimates for short prefixes. For \(p\) or \(q\) below \(1/100\), the small-parameter estimate in Section 4 gives a bound of \(0.28\) at the first level and a total below \(1/2\). Otherwise use Section 5. Since each ancestor distance uses exactly two positions, we have
+\[
+K(F_j-F_{j-1})\ \ge\
+\begin{cases}
+1 & j\le2,\\
+0.402 & 3\le j\le4,\\
+0.222 & 5\le j\le6,\\
+0.177 & 7\le j\le8,\\
+0.165 & 9\le j\le10 .
+\end{cases}
+\tag{11}
+\]
+For example \(0.222=1-0.598-0.180\).
+
+\subsection{Additional terms}
+
+Equations (9) and (10) express each entropy as \(F_N\) or \(h+F_{N-1}\) minus at most one correction \(A_{s,j}(M)\), with \(M=N\) or \(N-1\). Each nonzero change in the correction is one term \(J_{s,j,k}\) at \(M=s+2k\), with \(2\le s\le5\).
+
+We first bound these terms uniformly. The integral bound and contraction in Sections 3 and 4 apply to each starting table \(E_{s,j}\), since its absolute determinant is \((pq)^s\). The initial value of \(Z/\lambda\) is \(\lambda^{s/2-1}\). At each subsequent step the factor is at most \(\sqrt{\lambda(1-2\lambda)}\). Thus
+\[
+K(J_{s,j,k})\le(0.35(s+2k)+1.75W^2)\,
+\lambda^{s/2-1}\{\lambda(1-2\lambda)\}^{k/2},
+\tag{12}
+\]
+where \(W=k\) for even \(s\) and \(W=k+1\) for odd \(s\), by the initial count differences and the two child matrices. Column exchanges do not affect the estimate.
+
+\begin{itemize}
+\tightlist
+\item
+  For \(k\ge9\) use \(s+2k\le5+2k\), \(W\le k+1\), \(\lambda^{s/2-1}\le1\) and \(\lambda(1-2\lambda)\le1/8\). The resulting majorant starts below \(0.016\) and has successive ratios below \(0.43\), so the tail is below \(0.029\).
+\item
+  When \(p\le1/200\) or \(1-p\le1/200\), substitute \(\lambda\le1/200\) and \(1-2\lambda\le1\) into (12). At \(k=1\) this yields at most \(3.15/\sqrt{200}<0.25\) if \(s=2\) and at most \(9.45/200<0.15\) otherwise. At \(k=2\) even the bound \(18.9/200\) is below \(0.10\). At \(k=3\) the bound is below \(32/200^{3/2}<0.012\) and it decreases thereafter.
+\end{itemize}
+
+On \(1/200\le p\le1/2\) and its reflected interval we certify the following upper bounds for \(1000 K(J_{s,j,k})\) simultaneously for the five starts \((2,1),(3,1),(4,2),(5,2),(5,3)\).
+
+\begin{center}
+\small\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+$k$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8\\
+\midrule
+Upper bound & 250 & 130 & 80 & 50 & 35 & 25 & 15 & 10\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Use the curvature identity in Section 5, dropping its last term only for \(k>2\). The five seeds have determinant magnitude \((pq)^s\) and the words are shifted by the two matrices in (8). Column exchanges may be undone before starting this calculation. For the three starts with \(s=4,5\) we certify the tighter bounds \(0.15\) at \(k=1\) and \(0.10\) at \(k=2\). The appendix gives the full integer check.
+
+\section{Increments}
+
+At \(k=0\) the information terms in order of increasing \(s\) are \(2\lambda\log2,\lambda h,2\lambda^2\log2,\lambda^2 h\). This follows from the two opposite cells in the seed table. Direct differentiation using \((q-p)h'\ge0\) bounds the four scaled curvatures above by \(4\lambda\log2,\lambda(1+2\log2),8\lambda^2\log2,\lambda^2(4\log2+1)\), respectively. For \(s=2,3\) the bound is \(0.7\) and the uncorrected increment has curvature \(1\). For \(s=4,5\) the bound is \(0.35\) and the uncorrected increment has curvature at least \(0.402\). In both cases the difference exceeds \(1/20\).
+
+At \(k\ge1\) the uncorrected increment is that of \(F_l\) for some \(l\le2k+2\) if \(s=2,3\), or \(l\le2k+4\) if \(s=4,5\). These bounds follow directly from Section 6. Subtract the correction from (11) using the following estimates.
+
+\begin{center}
+\small\begin{tabular}{@{}clcc@{}}
+\toprule
+Level & Initial length & Before correction & Cost at most\\
+\midrule
+$1$ & $2,3$ & $0.402$ & $0.250$\\
+$1$ & $4,5$ & $0.222$ & $0.150$\\
+$2$ & $2,3$ & $0.222$ & $0.130$\\
+$2$ & $4,5$ & $0.177$ & $0.100$\\
+$3$ & all & $0.165$ & $0.080$\\
+$\ge4$ & all & $0.125$ & $0.050$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Every difference exceeds \(1/20\). An increment without a correction already has curvature at least \(1/8\).
+
+\subsection{The sharp intercept}
+
+For \(1/200\le p\le1-1/200\), the entire correction has curvature at most \(0.700+0.595+0.029<4/3\), using the eight certified bounds and the tail above. Elsewhere the first term costs at most \(0.014\). The terms for \(k\ge1\) together cost at most
+\[
+\sum_{k\ge1}\left(0.35(5+2k)+1.75(k+1)^2\right)(0.071)^k<0.78
+\]
+by (12) and the geometric series with its first two derivatives. Hence for the baseline \(h+F_{N-1}\) at \(N\ge3\) we get at least
+\[
+1+2+(N-3)/8-4/3>2-\log2+(N-2)/8.
+\]
+For the baseline \(F_N\), (11) gives \(K(F_5)\ge 5-3(0.598)-0.180=3.026\). Thus for \(N\ge5\) we get at least
+\[
+3.026+(N-5)/8-4/3>2-\log2+(N-2)/8,
+\]
+where \(\log2>2/3+2/81\) suffices. At \(N=3,4\) the correction costs at most \(0.700,0.950\) respectively since at most one or two terms occur. Subtracting these from \(2.402,2.804\) also suffices. Finally at \(N=2\) the curvature is \(2\) for unequal weights and \(2-4\lambda\log2\) for equal weights, giving exactly the stated equality case.
+
+This proves Theorem 2. Finally, removing the first bit changes the entropy by a number between zero and \(h\), by conditioning and independence. Removing at most two starting bits leaves increasing Fibonacci weights in either family, hence the same entropy rate as at the golden ratio. For the symmetric case of that rate see \href{https://doi.org/10.1112/jlms/s2-44.1.121}{Alexander and Zagier}.
+
+\appendix
+\section{Reproducing the interval checks}
+
+Run these commands from the accompanying
+\href{https://github.com/junyii37/combinatorics-notes/tree/main/05-entropy}{\texttt{05-entropy}}
+directory with Python 3.10 or later and a C++17 compiler. The Python
+programs below use only the standard library. Keep assertions enabled.
+\begin{small}
+\begin{verbatim}
+g++ -O3 -std=c++17 -ffp-contract=off -fno-fast-math \
+    verify_chains.cpp -o /tmp/verify_chains
+/tmp/verify_chains
+python3 -ESB check_chains.py
+python3 -ESB verify_fib_integer.py
+python3 -ESB verify_chain_initial_integer.py
+\end{verbatim}
+\end{small}
+The first two commands compile and run the verification in Section 5.
+The third checks the analytic cutoffs and tests the table recurrence.
+The final two check all five exceptional starts and their refinements
+in Section 7. The full computation for the variable orders uses
+$7\,644$ gap lists and $831\,776$ accepted parameter intervals.
+\subsection{Tables and interval coverage}
+
+Each cell is a dictionary from a count of ones \(j\) to the number of words with that count. At length \(n\) the monomials are \(p^j q^{n-j}\). The two children of the integer calculation implement the matrices \(L,R\) from (8). The exponent \(e\) in the determinant magnitude \(p^e q^{2n-e}\) increases by one or three. At the root \(E_{s,j}\) we have \(e=s\).
+
+For each table the code evaluates the marginal masses, first moments and scaled second derivatives directly by summing these monomials and their multiples. The quantity named \texttt{z} in \texttt{bound} consists of the four values \(x\alpha_x\) in the curvature identity of Section 5. The signed diagonal and off-diagonal cell logarithms are respectively
+\[
+-\log(1+\delta/x),\qquad \log(1+|\det C|/(r_i c_j)).
+\]
+Their arguments are enclosed before taking logs. The checker retains the last nonpositive term of the curvature identity in Section 5 through level two and discards it thereafter. Summing over tables and dividing by \(\lambda\) gives an upper bound on the required curvature.
+
+Each root and level starts with the full rational interval. The lower endpoint is \(1/200\) for the five exceptional starts and \(1/10\) in an additional check for increasing starts, and the upper endpoint is \(1/2\). A cell is accepted only if its upper bound is strictly below the target. Otherwise it is bisected at an exact rational midpoint. The first run checks both coverage by total length and the sums of all eight bounds. The first integer run certifies 6,335 intervals. The refinements for \(s=4,5\) require 622 more.
+
+\subsection{Rounding logarithms}
+
+All interval endpoints are integers in units of \(1/S\), where \(S=2^{384}\). Products and quotients use floors for lower bounds and ceilings for upper bounds. Division requires a strictly positive denominator. For \(a,b\) positive integers with \(a\ge b\), split \(\log(a/b)\) into an integer multiple of \(\log 2\) and the log of a ratio in \([1,2]\). For this last ratio put \(u=(a-b)/(a+b)\), \(t=\lfloor Su\rfloor\). Then
+\[
+\log(a/b)=2\sum_{j\ge1,\ j\ {\rm odd}}u^j/j,\qquad 0\le u\le1/3 .
+\]
+The program uses the terms through 51, starting at \(t\) and multiplying by \((t/S)^2\) with downward rounding. Substitution of \(t/S\) for \(u\) costs at most three units by the derivative bound \(2/(1-u^2)\le9/4\). At each multiplication the error against the exact power of \(t/S\) is at most \(1+1/9+\cdots=9/8\) units. Rounding each summand loses at most one more unit. These errors total less than 199 units. The tail in scaled units is at most \(3(t+1)/3^{52}\). Thus adding \(200+\lfloor3(t+1)/3^{52}\rfloor\) to the lower endpoint suffices for the upper endpoint.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{AZ}
+J.~C. Alexander and D.~Zagier, \emph{The entropy of a certain infinitely convolved Bernoulli measure}, Journal of the London Mathematical Society \textbf{44} (1991), 121--134.
+\href{https://doi.org/10.1112/jlms/s2-44.1.121}{doi:10.1112/jlms/s2-44.1.121}.
+\bibitem{MO}
+J.~Neunh\"auserer, \emph{A recursive overlap construction of finite Bernoulli-sum laws and an entropy-concavity conjecture}, \href{https://mathoverflow.net/questions/514729}{MathOverflow 514729} and \href{https://mathoverflow.net/a/515134}{Amir's answer} (2026).
+\bibitem{Neu}
+J.~Neunh\"auserer, \emph{Recursive overlap Bernoulli distributions and an entropy concavity conjecture}, \href{https://arxiv.org/abs/2609.05546}{arXiv:2609.05546}, version 2 (2026).
+\end{thebibliography}
+\end{document}
