@@ -48,6 +48,18 @@ def census():
     print("order 6 true graphs passing pair tests", len(reps))
 
 
+def sibling_edge():
+    """The two-step correction is essential for this false sibling edge."""
+    edges = [(0, 1), (0, 2), (0, 3), (3, 4)]
+    p = finishing(graph(5, edges))
+    g = graph(5, edges + [(1, 2)])
+    assert certified(p, g)
+    assert connected(g, {0, 3, 4})
+    z = 2 * p[1][2] - p[0][2]
+    assert z == F(13, 30) < F(1, 2) < z + F(1, 3)
+    assert not passes_pair_tests(p, g)
+
+
 def cases():
     for n, name in ((5, "fixed-example"), (6, "six-example")):
         rows = json.loads(Path(__file__).with_name(name+".json").read_text())
@@ -81,4 +93,5 @@ def cases():
 
 if __name__ == "__main__":
     census()
+    sibling_edge()
     cases()
