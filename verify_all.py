@@ -139,6 +139,35 @@ def check_multiplicities(exact=False):
         run("05-entropy/replay_two_weights.py", record="05-entropy/two-weights-replay.txt")
 
 
+def check_finishing_finite(full=False):
+    """Run the finite scalar and symmetry checks, with an optional order-ten run."""
+    folder = ROOT / "06-finishing"
+    cxx = os.environ.get("CXX", "c++")
+    flags = ["-fopenmp"] if full and os.environ.get("OMP_NUM_THREADS") else []
+    with tempfile.TemporaryDirectory(prefix="last-discovery-") as tmp:
+        binary = Path(tmp) / "verify_finishing"
+        limit = 10 if full else 8
+        print(f"\n[06-finishing/verify_finishing.cpp through {limit}]", flush=True)
+        subprocess.run([cxx, "-std=c++17", "-O3", *flags, str(folder / "verify_finishing.cpp"),
+                        "-o", str(binary)], check=True)
+        result = subprocess.check_output([str(binary), str(limit)], text=True)
+        if full:
+            check_output(result, "06-finishing/finite.txt")
+        else:
+            reference = (folder / "finite.txt").read_text().splitlines()
+            if result.splitlines() != reference[:limit-1] + ["PASS"]:
+                raise SystemExit("Finite graph check disagrees with finite.txt")
+        print(result.strip(), flush=True)
+        run("06-finishing/verify_finite.py", str(binary), "7",
+            record="06-finishing/finite-rational.txt")
+        if full:
+            three = Path(tmp) / "verify_three"
+            subprocess.run([cxx, "-std=c++17", "-O3", str(folder / "verify_three.cpp"),
+                            "-o", str(three)], check=True)
+            run("06-finishing/verify_three.py", str(three), "1000",
+                record="06-finishing/three.txt")
+
+
 def main():
     if sys.version_info < (3, 10):
         raise SystemExit("Use Python 3.10 or later.")
@@ -150,11 +179,17 @@ def main():
     parser.add_argument("--entropy-exact", action="store_true",
                         help="Check the multiplicity paper including GMP and exact replay. "
                              "Combine with --extended for the other topics.")
+    parser.add_argument("--finishing-ten", action="store_true",
+                        help="Run the full graph score and symmetry checks through order ten "
+                             "and the three-noncut calculation through order 1000.")
     args = parser.parse_args()
-    if args.cpp and (args.extended or args.entropy_exact):
+    if args.cpp and (args.extended or args.entropy_exact or args.finishing_ten):
         parser.error("--cpp is a separate enumeration suite.")
-    if args.entropy_exact and not args.extended:
-        check_multiplicities(exact=True)
+    if not args.extended and (args.entropy_exact or args.finishing_ten):
+        if args.entropy_exact:
+            check_multiplicities(exact=True)
+        if args.finishing_ten:
+            check_finishing_finite(full=True)
         return
     if args.cpp:
         check_cubes()
@@ -217,6 +252,7 @@ def main():
         for check in ("verify_ordinary", "audit_ordinary", "verify_scale", "verify_laurent", "verify_minors"):
             record = check.removeprefix("verify_")
             run(f"11-pendants/{check}.py", record=f"11-pendants/{record}.txt")
+        check_finishing_finite(full=args.finishing_ten)
         run("06-finishing/verify_recovery.py", record="06-finishing/recovery.txt")
         run("06-finishing/verify_dense_recovery.py", record="06-finishing/dense-recovery.txt")
         run("06-finishing/check_nonregular.py", record="06-finishing/check_nonregular.txt")

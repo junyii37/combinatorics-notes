@@ -1,0 +1,7 @@
+n=2 rational_matrices=1 residues=8 distinct_scores=1 permutations=0
+n=3 rational_matrices=2 residues=36 distinct_scores=2 permutations=6
+n=4 rational_matrices=6 residues=192 distinct_scores=5 permutations=96
+n=5 rational_matrices=21 residues=1050 distinct_scores=20 permutations=2280
+n=6 rational_matrices=112 residues=8064 distinct_scores=111 permutations=79200
+n=7 rational_matrices=853 residues=83594 distinct_scores=852 permutations=0
+PASS

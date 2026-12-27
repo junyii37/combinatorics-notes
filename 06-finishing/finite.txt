@@ -1,0 +1,10 @@
+n=2 all=2 connected=1 labelled=1 nonuniform=0 primary_ties=0 unresolved=0
+n=3 all=4 connected=2 labelled=4 nonuniform=1 primary_ties=0 unresolved=0
+n=4 all=11 connected=6 labelled=38 nonuniform=4 primary_ties=0 unresolved=0
+n=5 all=34 connected=21 labelled=728 nonuniform=19 primary_ties=0 unresolved=0
+n=6 all=156 connected=112 labelled=26704 nonuniform=110 primary_ties=0 unresolved=0
+n=7 all=1044 connected=853 labelled=1866256 nonuniform=851 primary_ties=0 unresolved=0
+n=8 all=12346 connected=11117 labelled=251548592 nonuniform=11115 primary_ties=1 unresolved=0
+n=9 all=274668 connected=261080 labelled=66296291072 nonuniform=261078 primary_ties=16 unresolved=0
+n=10 all=12005168 connected=11716571 labelled=34496488594816 nonuniform=11716569 primary_ties=31599 unresolved=0
+PASS

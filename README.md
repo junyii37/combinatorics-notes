@@ -12,6 +12,10 @@ For two independent runs of uniform leaf deletion, the minimum probability of co
 
 A log-concave strong independence sequence becomes strictly log-concave after attaching a common list of pendant edges of arbitrary sizes at every vertex. The numerical theorem assumes a deletion bound and allows positive weights with geometric mean at least one. [Corollary 3](11-pendants/mixed-ordinary.pdf#page=2) covers additional lists with arbitrarily small product. A rational certificate covers the continuous parameters. A [separate argument](11-pendants/mixed-lc.pdf) handles equal sizes without enumeration.
 
+**[A single probability for small connected graphs](06-finishing/finite.pdf)** · [Proof](06-finishing/finite.md) · [Full enumeration](06-finishing/finite.txt) · [Three noncut vertices](06-finishing/three.txt)
+
+Start two simple random walks independently from the same uniformly chosen vertex. At each order through ten, the probability that their last new vertices agree distinguishes connected graphs up to isomorphism, with the sole exception of the cycle and complete graph. This covers 11,716,571 types at order ten. Within the class with exactly three noncut vertices the [calculation](06-finishing/finite.md#4-three-noncut-vertices) goes through order 1,000. Run `python3 -B verify_all.py --finishing-ten` for these checks.
+
 **[Last discoveries at the connectivity threshold](06-finishing/window-recovery.pdf)** · [LaTeX](06-finishing/window-recovery.tex) · [Proof](06-finishing/window-recovery.md) · [Reconstruction program](06-finishing/reconstruct_random.py) · [Examples](06-finishing/random-rule.txt)
 
 For every edge probability $p=p_n$, the chance that $G(n,p)$ is connected and determined by its finishing matrix among all connected simple graphs is

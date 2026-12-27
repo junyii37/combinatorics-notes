@@ -1,0 +1,3 @@
+orders=3..1000 types=55555389 modular_ties=1310 rational_ties=0
+direct first-hit checks through order 10: 54
+PASS

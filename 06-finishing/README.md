@@ -1,5 +1,19 @@
 # Which graphs are determined by the finishing matrix?
 
+## One probability from two walks
+
+[Research draft (6 pages)](finite.pdf) · [LaTeX](finite.tex) · [Proof and algorithm](finite.md) · [All connected graphs through order ten](finite.txt) · [Rational cross-check](finite-rational.txt) · [Three noncut vertices](three.txt)
+
+Start two independent walks at the **same** uniformly chosen vertex. The probability that they finish at the same vertex is $h(G)=\sum_{x,y}P_{xy}^2/n$. For each fixed order through ten this single probability separates all connected simple graphs up to isomorphism except the cycle and complete graph. At order ten the [program](verify_finishing.cpp) checks 11,716,571 types. It recomputes all 31,599 pairs tied at the first modulus with a second modulus. Every one separates. The sum of the orbit sizes agrees with the independent count of labelled connected graphs.
+
+For graphs with exactly three noncut vertices, a [short formula](finite.md#4-three-noncut-vertices) proves the same distinction **within that class** by computation through order 1,000. The [enumerator](verify_three.cpp) and [rational verifier](verify_three.py) cover 55,555,389 types. This gives no all-order classification.
+
+The [original discussion](https://mathoverflow.net/questions/519774) already reports experiments with the full matrix through order eleven and its symmetries through order ten. We check the symmetry assertion independently and study the coarser statistic $h$. See the [reproduction instructions](finite.md#reproduction). For all three transcripts run the following from the repository root with a C++17 compiler supporting OpenMP. Omit the environment variable for a serial build.
+
+~~~sh
+OMP_NUM_THREADS=2 python3 -B verify_all.py --finishing-ten
+~~~
+
 ## Reconstruction across the connectivity threshold
 
 [Research draft (18 pages)](window-recovery.pdf) · [LaTeX](window-recovery.tex) · [Proof](window-recovery.md) · [Algorithm](reconstruct_random.py) · [Example results](random-rule.txt)
