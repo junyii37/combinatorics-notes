@@ -52,7 +52,7 @@
  27 December 2026 \enspace$\cdot$\enspace For independent review}
 \end{center}
 \begin{abstract}
-For every sequence $0\le p_n\le1$, the probability that $G(n,p_n)$ is connected, noncomplete and shares its labelled last-discovery matrix with another connected simple graph tends to zero. At the connectivity threshold we first identify all edges incident to high-degree vertices by a maximum principle. A comparison of two starting points rules out extra edges among low-degree vertices. The probabilistic input is a relative estimate for covering a separated set while avoiding one or two prescribed vertices. We give a reconstruction algorithm based on a matrix inverse and at most one linear program.
+For every sequence $0\le p_n\le1$, the probability that $G(n,p_n)$ is connected, noncomplete and shares its labelled last-discovery matrix with another connected simple graph tends to zero. At the connectivity threshold we first identify all edges incident to high-degree vertices by a maximum principle. A comparison of two starting points rules out extra edges among low-degree vertices. The probabilistic input is a relative estimate for covering a separated set while avoiding one or two prescribed vertices. We give two reconstruction algorithms. One uses a linear program when needed. The other uses a single matrix inversion and $O(n^3)$ further arithmetic operations and comparisons.
 \end{abstract}
 
 On a finite connected simple graph \(H\) let \(P_H(i,j)\) be the probability that a simple random walk starting at \(i\) visits \(j\) last among the new vertices, counting its starting point at time zero. Call \(H\) \emph{determined} if \(P_G=P_H\) implies \(G=H\) for every connected simple graph \(G\) on the same labels. This is the question of \href{https://mathoverflow.net/questions/519774}{Philip Weiss}. Permutation of the labels amounts to simultaneous permutation of the rows and columns.
@@ -72,9 +72,11 @@ Equivalently, for \(n\to\infty\),
 \]
 In particular, if \(np=\log n+c+o(1)\) for fixed real \(c\), the probability on the left tends to \(\exp(-e^{-c})\). Conditional on connectivity in this window, determination has probability tending to one.
 
-\smallskip\noindent\textbf{Theorem 2.} There is a single reconstruction algorithm using only the labelled matrix, with no input of \(p\). For every sequence of probabilities, the chance that \(G(n,p)\) is connected and the algorithm returns a graph different from it is \(o(1)\). The algorithm uses a matrix inverse and, if necessary, one linear program with \(O(n^2)\) variables and constraints.
+\smallskip\noindent\textbf{Theorem 2.} There is a single reconstruction algorithm using only the labelled matrix, with no input of \(p\). For every sequence of probabilities, the chance that \(G(n,p)\) is connected and the algorithm returns a graph different from it is \(o(1)\). The algorithm of Section 10 uses a constant number of linear-system solves and, if necessary, one linear program with \(O(n^2)\) variables and constraints.
 
-The algorithm returns a complete graph on the uniform input for \(n\ge4\). This convention permits recovery in the random model even when the input could have come from a cycle. The complexity here is in the supplied exact matrix, with no claim that computing its entries is efficient.
+\smallskip\noindent\textbf{Theorem 3} in Section 11 gives the same guarantee with one matrix inversion and \(O(n^3)\) further arithmetic operations and comparisons.
+
+Both rules return a complete graph on the uniform input for \(n\ge4\). This convention permits recovery in the random model even when the input could have come from a cycle. The complexity here is in the supplied exact matrix, with no claim that computing its entries is efficient.
 
 The exceptional complete graph has the same finishing matrix as the cycle. See \href{https://doi.org/10.1002/jgt.3190170505}{Lovász and Winkler}. The error in (2) is additive. The theorem leaves open the conditional behavior when connectivity itself has probability tending to zero.
 
@@ -159,7 +161,7 @@ Write \(W=D^{-1}A_H\) for the jump matrix and \(\pi_i=d_i/V\) for its stationary
  \|W\|_{\ell^2(\pi)\to\ell^2(\pi)}\le d^{-1/4}=:\rho .
  \tag{5}
 \]
-Indeed \(D^{-1/2}A_H D^{-1/2}\) on the high vertices is within \(d^{3/5}/(\alpha d)\) in norm of a positive rank-one matrix by property 3. The low-low block is zero. The low-high block has disjoint row supports, each row of squared norm at most \(1/(\alpha d)\). The full matrix is therefore within \(\rho\) of a positive rank-one matrix for large \(n\). Its eigenvalue one corresponds to the constants for \(W\), proving (5). In particular
+Indeed \(D^{-1/2}A_H D^{-1/2}\) on the high vertices is within \(d^{3/5}/(\alpha d)\) in norm of a positive rank-one matrix by property 3. The low-low block is zero. The low-high block has disjoint row supports, each row of squared norm at most \(1/(\alpha d)\). The full matrix is therefore within \(\rho\) of a positive semidefinite rank-one matrix with zero rows at the low vertices for large \(n\). Its eigenvalue one corresponds to the constants for \(W\), proving (5). In particular
 \[
  |W^l(i,j)-\pi_j|\le \sqrt{d_j/d_i}\,\rho^l.
  \tag{6}
@@ -358,7 +360,7 @@ for every noncut \(y\) and \(u,v\ne y\) in the same time range.
 
 Set \(P=P_H\) and \(Z_H=L_H P\). For \(x\ne y\),
 \[
- Z_H(x,y)=d_x\Pr_x(y\text{ is last before a return to }x).
+ Z_H(x,y)=d_x\Pr_x(y\text{ is last and is reached before the first return to }x).
  \tag{20}
 \]
 Conditioning on the first step gives this identity by comparing whether \(x\) is marked at the start. Reversal of the successful paths gives symmetry of \(Z_H\) since each path has weight equal to the product of reciprocal degrees over its interior visits. Thus its rows and columns sum to zero, and its off-diagonal entries are nonnegative. These facts apply to every connected simple graph. As in \href{https://github.com/junyii37/combinatorics-notes/blob/main/06-finishing/cuts.md}{the cut-vertex argument}, the zero columns of \(P\) are the cut vertices, and \(Z_H\) has zero rows and columns there. Write \(B=V(H)\setminus C_H\) and for \(y\in B\) put
@@ -611,6 +613,117 @@ Its entries are \(o(1)\) by the column bound. Thus the off-diagonal entries in e
 
 The same subsequence argument as in Section 9 proves Theorem 2. \(\square\)
 
+\section{A reconstruction rule with one inverse}
+
+\smallskip\noindent\textbf{Theorem 3.} The conclusion of Theorem 2 holds with a single matrix inversion and \(O(n^3)\) further arithmetic operations and comparisons on exact numbers.
+
+\subsection{The rule}
+
+Take \(C=C_H\) from the zero columns, put \(B=V(H)\setminus C\), \(Q=P[B,B]\) and form
+\[
+ S=Q^{-1}-J/|B|.
+\]
+When \(C=\varnothing\), first try (29) with all the tests of Section 10. Return that answer if accepted. This has already been proved safe in the window and correct with high probability in the denser regimes. If there is a cut or the first attempt failed, use the same inverse as follows.
+
+\begin{itemize}
+\tightlist
+\item
+  Use no cut-to-cut edges. Join \(c\in C\) to the support of \(P[c,B]Q^{-1}\). This is exact when \(C\) is independent, the only case required below.
+\item
+  Select \(x\in B\) if \(\max_iP_{ix}\le 1/n\). For a pair in \(B\) with a selected endpoint \(x\), include the edge when
+\[
+   S_{xy}>\tfrac12\max_{z\in B\setminus\{x\}} S_{xz}.
+  \]
+\end{itemize}
+
+Use either selected endpoint, for example the smaller label if both qualify. Include no edge between two unselected vertices of \(B\). This uses only matrix multiplication and comparisons after the inversion. The inverse exists by the \href{https://github.com/junyii37/combinatorics-notes/blob/main/06-finishing/cuts.md}{cut-vertex result}. To prove Theorem 3 it remains to justify this second step in (3).
+
+\subsection{Two additional estimates in the window}
+
+Fix \(\gamma=1/40\) in (11). This follows from (10) since \(g_A(i)\ge1/4\), at least half the original neighbors of \(i\) are surviving high vertices, their new eigenfunction values are at least \(1/2\) eventually, and the inner product is at most two. The same reasoning gives
+\[
+ r_{A\cup\{i\}}-r_A\ge \gamma d_i
+\]
+when \(A\) is a pair of low vertices and \(i\notin A\). Removing any low vertices leaves the remaining high graph connected and each remaining low vertex attached. In the extra killing step at most one high vertex is removed. In particular all sets used here are allowed in (7) and (10).
+
+In addition to the typical properties of Section 2, with probability tending to one we have
+\[
+ M_4=o(1),\qquad M_{\gamma/2}\le n^{o(1)},\qquad
+ M_q=\sum_{i:\ d_i\ge1}\exp(-q d_i t_-).
+\tag{33}
+\]
+Indeed for each fixed \(q>0\),
+\[
+ \mathbb E M_q
+ =n(1-p)^{n-1}\left[\left(1+\frac{p e^{-q t_-}}{1-p}\right)^{n-1}-1\right]
+ \le e^{-a+o(1)}\left[e^{(1+o(1))d e^{-q t_-}}-1\right].
+\]
+This is at most \(n^{o(1)}\) by \(a\ge-C\) and \(t_-\to\infty\). For \(q=4\) we have \(d e^{-4t_-}=64 b^2/d\). When \(a\le(\log d)^2\) this tends to zero, and when \(a>(\log d)^2\) it is \(o(a)\) with \(a\to\infty\). Thus \(\mathbb E M_4=o(1)\). Apply Markov's inequality, for example multiplying \(\max(1,\mathbb E M_{\gamma/2})\) by \(\log n\) in the second bound. Excluding degree zero is important here.
+
+Let \(T=4t_-/\gamma\). For \(A\) either a noncut singleton or a pair of low vertices, every vertex outside \(A\) has \(g_A\ge1/4\). By (7) and the increment bound, for \(t\ge T\) the probability of also missing \(i\notin A\) conditional on avoiding \(A\) and ending at a prescribed vertex outside \(A\) is at most \(C_0 e^{-\gamma d_i t}\). Sum over \(i\) using (33) and connectivity. Thus uniformly for such \(A\), \(u,v\notin A\) and \(t\ge T\),
+\[
+ W_A(u,v,t)\ge c_0\pi_v e^{-r_A t}.
+\tag{34}
+\]
+Here \(c_0>0\) is fixed. The estimate requires no extension of the conditioned coverage bounds of Sections 4 and 5 to larger forbidden sets.
+
+\subsection{Contraction of the square}
+
+Use \(R_{ij}=R_i(j)\) and \(\Gamma=\operatorname{diag}(c_i:i\in B)\). Define
+\[
+ L_*=\sqrt{\log n\cdot\log(d+M_{\gamma/2})},\qquad
+ D_*=\{i:d_i t_-\le L_*\}.
+\]
+Then \(L_*=o(\log n)\) and \(L_*/\log(d+M_{\gamma/2})\to\infty\). All vertices in \(D_*\) are low, hence belong to \(B\). By (21),
+\[
+ \max_y R_y(B\setminus D_*)\le 5C_3 d M_{\gamma/2}e^{-\gamma L_*/2}=o(1).
+\]
+Also \(\max_{y,j}R_y(j)=o(1)\), so \(D_*\) has at least two vertices eventually.
+
+For distinct \(i,j\in D_*\) put \(A=\{i,j\}\). The vertices are nonadjacent and \(r_A T\le 4L_* T/t_-=o(\log n)\). Integrate (34) in the second line of (22) for all the \(d_i d_j\) endpoint choices. Since \(c_i\le d_i\) and \(r_A\le 2(d_i+d_j)\le20d\), we obtain
+\[
+ R_i(j)\ge c_0 d_j e^{-r_A T}/r_A\ge n^{-o(1)}.
+\]
+For any fixed choice of \(j\in D_*\) this gives
+\[
+ R^2(y,j)\ge R_y(D_*\setminus\{j\})
+              \min_{i\in D_*\setminus\{j\}}R_i(j)\ge n^{-o(1)}
+ \quad(y\in B).
+\]
+Consequently right multiplication by \(R^2\) contracts zero-sum rows in \(\ell^1\) by at most \(1-\eta\) for some \(\eta\ge n^{-o(1)}\). Indeed each row has a common summand \(\eta e_j^{\mathsf T}\), which cancels against a zero-sum vector.
+
+\subsection{The selected rows}
+
+All high noncut vertices are selected by (22a) and \(r_x\ge\alpha d/2\), since \(I_x\le e^{-r_x t_-}/r_x\). Conversely for a selected \(x\), the first line of (22) integrated with (34) gives for any \(i\ne x\)
+\[
+ \frac1n\ge P_{ix}\ge c_0d_x e^{-r_x T}/r_x\ge (c_0/2)e^{-2d_x T}.
+\]
+Hence \(d_x t_-\ge(\gamma/8)(\log n-O(1))\). This excludes leaves and (21) gives
+\[
+ \max_{j\in B}R_j(x)\le O(d)n^{-\gamma^2/8},\qquad c_x\le5d/n.
+\tag{35}
+\]
+The lower bound on \(P_{ix}\) from (34) applies to every noncut target. It also gives \(\max_{i,j\in B} c_i/c_j\le e^{O((\log n)^2)}\) since \(T=O(\log d)\) and \(c_i\le5d\).
+
+Set \(p_*=|B|^{-1}\mathbf1^{\mathsf T}Q\). For \(x\in B\), let \(v\) be the zero-sum row solving \(v(I-R)=e_x^{\mathsf T}-p_*\). The contraction gives, for \(m=2\lceil(\log n)^3/\eta\rceil=n^{o(1)}\),
+\[
+ v=\sum_{l=0}^{m}(e_x^{\mathsf T}-p_*)R^l+\varepsilon,\qquad
+ \|\varepsilon\|_1\le 4\eta^{-1}e^{-(\log n)^3}.
+\]
+By (22a), \((p_*)_j\le C c_j/d_j\le Cc_j\). Since \(R\) is reversible for \(c\), the same bound \(Cc_j\) applies to \((p_*R^l)_j\) for every \(l\). Reverse the terms from \(e_x\) and use (35). For every selected \(x\) and all \(j\in B\),
+\[
+ \frac{c_x}{c_j}\left|v_j-\mathbf1_{\{j=x\}}\right|
+ \le m\max_i R_i(x)+C(m+1)c_x+n^{-\omega(1)}
+ \le n^{-\xi}
+\]
+for some fixed \(\xi>0\), using that each row of \(R^l\) is a mixture of rows of \(R\) when \(l\ge1\). For the last error term the factor \(\eta^{-1}\exp(O((\log n)^2))\) is absorbed by \(\exp(-(\log n)^3)\).
+
+By (24), \(R-I=\Gamma^{-1}K_H Q\). As \(p_*Q^{-1}=\mathbf1^{\mathsf T}/|B|\), right multiplication of \(v(I-R)=e_x^{\mathsf T}-p_*\) by \(Q^{-1}\) gives \(-S_{x,\cdot}=v\Gamma^{-1}K_H\). The absolute column sums of \(K_H\) are at most \(10d\). Consequently for selected \(x\) and distinct \(y\in B\),
+\[
+ c_x S_{xy}=-K_H(x,y)+o(1)=\mathbf1_{\{xy\in E(H)\}}+o(1).
+\]
+The last equality uses (23), where at most one indirect term occurs and it is at most \(1/(\alpha d)\). Every selected vertex has an ordinary neighbor in \(B\). A high one has many, and a low nonleaf has only high noncut neighbors. Thus the row threshold identifies all edges with a selected endpoint. Unselected vertices in \(B\) are low and are pairwise nonadjacent. This proves the fallback rule in the window. The subsequence argument in Section 9 and the first-branch analysis in Section 10 now prove Theorem 3. \(\square\)
+
 \section*{Checks and limitations}
 
 The proof uses no enumeration. The \href{https://github.com/junyii37/combinatorics-notes/blob/main/06-finishing/verify_window_recovery.py}{rational checker} can be run with \texttt{python3\ -ESB\ verify\_window\_recovery.py} in this directory. The \href{https://github.com/junyii37/combinatorics-notes/blob/main/06-finishing/window-recovery.txt}{transcript} covers the following tests.
@@ -620,7 +733,7 @@ The proof uses no enumeration. The \href{https://github.com/junyii37/combinatori
 \item
   Six killed eigensystems of \(K_{4,9}\) have rational principal eigenvectors. For nested surviving sets, the checker tests (10) with the additional marks summed, and compares the conditional rates in (15) with the transformed chain conditional on the jump count.
 \item
-  On every labelled connected graph of orders three through five it checks the Green identity of Section 8. Where the cut vertices are independent it also verifies the trace formula (24).
+  On every labelled connected graph of orders three through five it checks the Green identity of Section 8. It uses the algebraic inverse \((I-W+\Pi)^{-1}-\Pi\) with \(\Pi=\mathbf1\pi^{\mathsf T}\), which works on bipartite graphs too. Where the cut vertices are independent it also verifies the trace formula (24).
 \item
   To isolate the role of the exceptional leaf, take the Petersen graph with outer cycle \(0,1,2,3,4\), star on \(5,6,7,8,9\) with steps of two and matching \(i,i+5\). Attach a leaf at 0 and root at 1. The outside set \(D_0\) then induces two disjoint edges. Adding the edge \(7,8\) connects it and leaves the leaf as the only neighbor without a link to \(D_0\). On this modified graph the checker tests the potential transfer against all 512 choices of direct edges at the root. Nonnegativity at the other vertices is only a necessary condition for equality of the matrices.
 \end{itemize}
@@ -628,6 +741,8 @@ The proof uses no enumeration. The \href{https://github.com/junyii37/combinatori
 The \href{https://github.com/junyii37/combinatorics-notes/blob/main/06-finishing/reconstruct_random.py}{implementation} reads a JSON array of exact probabilities, with fractions given as strings and labels numbered from zero. Run \texttt{python3\ -ESB\ reconstruct\_random.py\ -\/-demo} for a clique with an attached leaf. It solves the linear program by rational simplex pivots and checks primal feasibility, dual feasibility and equality of the objective values. The pivot count of this particular implementation need not be polynomial.
 
 The \href{https://github.com/junyii37/combinatorics-notes/blob/main/06-finishing/verify_random_rule.py}{end-to-end check} includes the optimizer, all labelled connected graphs of orders three through five, and additional inputs exercising both branches. The \href{https://github.com/junyii37/combinatorics-notes/blob/main/06-finishing/random-rule.txt}{transcript} records every success count, including failures on small graphs. The rule returns the correct graph on 331 of 728 labelled connected graphs of order five. Failure of the rule on a particular small input does not imply a second graph with the same matrix. For example, its output for the seven-cycle is the complete graph by the convention in Section 10.
+
+The option \texttt{-\/-one-inverse} switches to the second rule in Section 11. It recovers 136 of the 728 graphs of order five. The test also verifies recovery of a triangle with three leaves at one vertex, the complete bipartite graph \(K_{3,3}\) and the cube. The single inverse gives a simpler complexity bound and can perform worse on small examples.
 
 These examples test identities and geometric hypotheses at small orders. The theorem gives no effective order threshold. The classification of arbitrary connected graphs with coincident finishing matrices is still open here.
 

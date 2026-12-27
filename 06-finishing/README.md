@@ -2,7 +2,7 @@
 
 ## Reconstruction across the connectivity threshold
 
-[Research draft (15 pages)](window-recovery.pdf) · [LaTeX](window-recovery.tex) · [Proof](window-recovery.md) · [Algorithm](reconstruct_random.py) · [Example results](random-rule.txt)
+[Research draft (18 pages)](window-recovery.pdf) · [LaTeX](window-recovery.tex) · [Proof](window-recovery.md) · [Algorithm](reconstruct_random.py) · [Example results](random-rule.txt)
 
 For each start vertex, the finishing matrix gives the distribution of the last new vertex discovered by simple random walk. In the independent-edge model, for **every** sequence $p=p_n$ of edge probabilities,
 $$
@@ -13,9 +13,12 @@ Here determination is among all connected simple graphs on the same labels. For 
 
 [Section 10](window-recovery.md#10-an-algorithm-that-does-not-use-the-edge-probability) gives a single algorithm. On a connected input use the exact matrix alone. The algorithm first tries a row threshold on a matrix inverse. When needed it recovers edges incident to cut vertices and solves at most one linear program. The probability that the random graph is connected and the rule fails to recover it is $o(1)$. It returns the complete graph on the uniform matrix, including for a cycle.
 
+[Section 11](window-recovery.md#11-a-reconstruction-rule-with-one-inverse) proves the same probability bound for a second rule with just one matrix inversion and $O(n^3)$ further exact arithmetic operations and comparisons. This option uses selected rows of the inverse on the noncut vertices. Its output can be wrong or disconnected at small orders.
+
 ~~~sh
 python3 -ESB reconstruct_random.py --demo
 python3 -ESB reconstruct_random.py < matrix.json
+python3 -ESB reconstruct_random.py --one-inverse < matrix.json
 python3 -ESB verify_window_recovery.py | diff -u window-recovery.txt -
 python3 -ESB verify_random_rule.py | diff -u random-rule.txt -
 SOURCE_DATE_EPOCH=1798297200 latexmk -pdf window-recovery.tex
@@ -23,7 +26,7 @@ SOURCE_DATE_EPOCH=1798297200 latexmk -pdf window-recovery.tex
 
 The demo uses a four-vertex clique with a leaf attached at vertex 0. Supply a square JSON array of exact probabilities of order at least three. Write fractions as strings such as `"1/3"`. The output gives zero-based edge pairs and the branch used. The `outside` label with `null` edges indicates failure. The [rational simplex implementation](reconstruct_random.py) verifies primal and dual certificates of optimality and is intended for small examples. The number of pivots can be exponential.
 
-This is an asymptotic guarantee. The [end-to-end test](verify_random_rule.py) recovers only 331 of the 728 connected labelled graphs of order five. A failed recovery does not establish ambiguity. The [other checker](verify_window_recovery.py) covers 1,602 conditional rates, Green identities and a local potential comparison. See [its output](window-recovery.txt). Neither check is used to prove the theorems.
+This is an asymptotic guarantee. The [end-to-end test](verify_random_rule.py) recovers 331 of the 728 connected labelled graphs of order five with the default rule and 136 with the one-inverse option. A failed recovery does not establish ambiguity. The [other checker](verify_window_recovery.py) covers 1,602 conditional rates, Green identities and a local potential comparison. See [its output](window-recovery.txt). Neither check is used to prove the theorems.
 
 ## Random graphs up to the complete graph
 

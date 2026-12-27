@@ -25,8 +25,7 @@ def optimizer_examples():
     print("optimizer examples 13 optimal, 12 infeasible")
 
 
-def check(n, e, a):
-    p = finishing(a)
+def check(e, p):
     recovered, branch = reconstruct(p)
     if branch == "cuts":
         assert recovered == e
@@ -37,11 +36,15 @@ def small():
     for n in range(3, 6):
         pairs = list(combinations(range(n), 2))
         counts = Counter()
+        short = Counter()
         for mask in range(1 << len(pairs)):
             e = {pair for j, pair in enumerate(pairs) if mask >> j & 1}
             a = graph(n, e)
             if connected(a, set(range(n))):
-                counts[check(n, e, a)] += 1
+                p = finishing(a)
+                counts[check(e, p)] += 1
+                other, branch = reconstruct(p, one_inverse=True)
+                short[branch, other == e] += 1
         total = sum(counts.values())
         right = sum(c for (_, ok), c in counts.items() if ok)
         print("order", n, "tested", total, "recovered", right, "other", total-right)
@@ -49,6 +52,9 @@ def small():
             t = counts[label, True]+counts[label, False]
             if t:
                 print(f"  {label} {counts[label, True]}/{t}")
+        assert all(short["inverse", ok] == counts["inverse", ok] for ok in (True, False))
+        print("  one inverse", short["inverse", True]+short["selected", True],
+              "of", total, "selected successes", short["selected", True])
 
 
 def examples():
@@ -57,16 +63,25 @@ def examples():
         e = set(combinations(range(m), 2))
         e.difference_update((j, j+1) for j in range(1, m-1))
         e.add((0, m))
-        branch, ok = check(m+1, e, graph(m+1, e))
+        branch, ok = check(e, finishing(graph(m+1, e)))
         print("path complement with leaf, order", m+1, branch, "recovered", ok)
     e = set(combinations(range(4), 2)) | {(0, 4)}
-    branch, ok = check(5, e, graph(5, e))
+    branch, ok = check(e, finishing(graph(5, e)))
     assert branch == "linear" and ok
     e = {(i, i+1) for i in range(6)} | {(0, 6)}
     a = graph(7, e)
     candidate, branch = reconstruct(finishing(a))
     assert branch == "inverse" and candidate == set(combinations(range(7), 2))
     print("K4 plus leaf recovered, C7 interpreted as K7")
+    for n, e, expected in (
+        (6, {(3, 4)} | {(i, 5) for i in range(5)}, "selected"),
+        (6, {(i, j) for i in range(3) for j in range(3, 6)}, "inverse"),
+        (8, {(i, j) for i, j in combinations(range(8), 2)
+             if (i ^ j).bit_count() == 1}, "inverse"),
+    ):
+        candidate, branch = reconstruct(finishing(graph(n, e)), one_inverse=True)
+        assert branch == expected and candidate == e
+    print("one inverse recovered a triangle with three leaves at a vertex, K3,3 and the cube")
 
 
 if __name__ == "__main__":

@@ -2,14 +2,18 @@ optimizer examples 13 optimal, 12 infeasible
 order 3 tested 4 recovered 4 other 0
   inverse 1/1
   cuts 3/3
+  one inverse 4 of 4 selected successes 3
 order 4 tested 38 recovered 29 other 9
   inverse 1/10
   cuts 28/28
+  one inverse 5 of 38 selected successes 4
 order 5 tested 728 recovered 331 other 397
   inverse 11/58
   cuts 240/240
   linear 80/430
+  one inverse 136 of 728 selected successes 125
 path complement with leaf, order 6 linear recovered False
 path complement with leaf, order 7 linear recovered True
 path complement with leaf, order 8 linear recovered True
 K4 plus leaf recovered, C7 interpreted as K7
+one inverse recovered a triangle with three leaves at a vertex, K3,3 and the cube

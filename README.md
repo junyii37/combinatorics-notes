@@ -18,7 +18,7 @@ For every edge probability $p=p_n$, the chance that $G(n,p)$ is connected and de
 $$
  \Pr(G(n,p)\text{ is connected})-p^{\binom n2}+o(1).
 $$
-The complete graph shares its matrix with the cycle. At $np=\log n+c$ the expression tends to $\exp(-e^{-c})$. [One reconstruction algorithm](06-finishing/window-recovery.md#10-an-algorithm-that-does-not-use-the-edge-probability) works across these regimes without knowing $p$. The error estimate is additive, so it gives no conditional guarantee when connectivity is rare. The proof also uses the [almost complete case](06-finishing/dense-recovery.pdf) and the two papers below.
+The complete graph shares its matrix with the cycle. At $np=\log n+c$ the expression tends to $\exp(-e^{-c})$. [Two reconstruction rules](06-finishing/window-recovery.md#10-an-algorithm-that-does-not-use-the-edge-probability) work across these regimes without knowing $p$. The [second](06-finishing/window-recovery.md#11-a-reconstruction-rule-with-one-inverse) needs only one matrix inversion and $O(n^3)$ further arithmetic operations and comparisons. The error estimate is additive, so it gives no conditional guarantee when connectivity is rare. The proof also uses the [almost complete case](06-finishing/dense-recovery.pdf) and the two papers below.
 
 **[Last discoveries determine sparse random graphs](06-finishing/sparse-recovery.pdf)** · [LaTeX](06-finishing/sparse-recovery.tex) · [Proof](06-finishing/sparse-recovery.md) · [Examples](06-finishing/sparse-recovery.txt)
 

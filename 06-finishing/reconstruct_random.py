@@ -4,7 +4,8 @@ Usage: python3 -ESB reconstruct_random.py < matrix.json
 Input is a JSON array of rows with integers or strings like "1/3".
 Vertices in the output are zero-based. Use --demo for a small example.
 The probabilistic guarantee is asymptotic. Some finite inputs are ambiguous.
-See Section 10 of window-recovery.md for the assumptions and the proof.
+The optional --one-inverse flag uses the rule without a linear program.
+See Sections 10 and 11 of window-recovery.md for proofs and limitations.
 """
 
 from argparse import ArgumentParser
@@ -114,16 +115,22 @@ def maximize_sum(n, inequalities):
     return x
 
 
-def inverse_candidate(p):
+def score_rows(p, b):
+    """Inverse on b and the off-diagonal half-maximum sets (original labels)."""
+    m = len(b)
+    identity = [[int(i == j) for j in b] for i in b]
+    inv = solve([[p[i][j] for j in b] for i in b], identity)
+    a = [set() for _ in p]
+    for x, row in zip(b, inv):
+        scores = {y: z-F(1, m) for y, z in zip(b, row) if x != y}
+        threshold = max(scores.values())/2
+        a[x] = {y for y, z in scores.items() if z > threshold}
+    return inv, a
+
+
+def inverse_candidate(p, a):
     n = len(p)
     v = range(n)
-    identity = [[int(i == j) for j in v] for i in v]
-    inv = solve(p, identity)
-    a = []
-    for i, row in enumerate(inv):
-        scores = [x-F(1, n) for x in row]
-        threshold = max(scores[j] for j in v if i != j)/2
-        a.append({j for j in v if i != j and scores[j] > threshold})
     if not connected(a, set(v)):
         return None
     z = [[len(a[i])*p[i][j]-sum(p[k][j] for k in a[i]) for j in v] for i in v]
@@ -190,7 +197,7 @@ def linear_candidate(p, cut_data=None):
     return edges, direct
 
 
-def reconstruct(p):
+def reconstruct(p, *, one_inverse=False):
     if not __debug__:
         raise RuntimeError("Keep Python assertions enabled.")
     n = len(p)
@@ -199,10 +206,36 @@ def reconstruct(p):
     p = [[F(x) for x in row] for row in p]
     if any(row[i] or min(row) < 0 or sum(row) != 1 for i, row in enumerate(p)):
         raise ValueError("Expected a zero diagonal, nonnegative entries and unit row sums")
-    if all(any(row[j] for row in p) for j in range(n)):
-        candidate = inverse_candidate(p)
+    maximum = [max(col) for col in zip(*p)]
+    b = [i for i in range(n) if maximum[i]]
+    cuts = [i for i in range(n) if not maximum[i]]
+    if len(b) < 2:
+        raise ValueError("Expected at least two noncut vertices")
+    if one_inverse or not cuts:
+        inv, a = score_rows(p, b)
+    if not cuts:
+        candidate = inverse_candidate(p, a)
         if candidate is not None:
             return candidate, "inverse"
+    if one_inverse:
+        # This branch assumes independent cuts and well separated low-degree
+        # vertices as specified in Section 11. Its hypotheses need not hold at
+        # small orders, even if the edge list happens to be connected.
+        edges = set()
+        for c in cuts:
+            for k, y in enumerate(b):
+                if sum(p[c][x]*inv[i][k] for i, x in enumerate(b)) > 0:
+                    edges.add(tuple(sorted((c, y))))
+        for x, y in combinations(b, 2):
+            if maximum[x]*n <= 1:
+                take = y in a[x]
+            elif maximum[y]*n <= 1:
+                take = x in a[y]
+            else:
+                take = False
+            if take:
+                edges.add((x, y))
+        return edges, "selected"
     data = recover(p)
     b, known, complete = data
     if complete is not None:
@@ -220,13 +253,15 @@ def reconstruct(p):
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--demo", action="store_true")
+    parser.add_argument("--one-inverse", action="store_true",
+                        help="Use the rule in Section 11 in place of the LP fallback.")
     args = parser.parse_args()
     if args.demo:
         a = [{1, 2, 3, 4}, {0, 2, 3}, {0, 1, 3}, {0, 1, 2}, {0}]
         p = finishing(a)
     else:
         p = json.load(sys.stdin, parse_float=F)
-    edges, branch = reconstruct(p)
+    edges, branch = reconstruct(p, one_inverse=args.one_inverse)
     print(json.dumps({"order": len(p), "branch": branch,
                       "edges": None if edges is None else sorted(edges)}))
 
