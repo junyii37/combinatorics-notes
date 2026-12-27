@@ -6,7 +6,7 @@ In [Drake's problem](https://mathoverflow.net/questions/519876), each deletion c
 
 ## Sharp minimum over all trees
 
-[Ranbaixin](https://github.com/Ranbaixin/lean-m519876-383c1d94) gives an explicit counterexample to path optimality. [Xiao Yichen](https://aixiv.online/abs/2612.10207) also disproved path optimality and proved that one tree can beat the path by a vanishing factor simultaneously over a range of short distances. That paper gives matching order bounds in the balanced family for both collisions and the simultaneous comparison. The [all-tree draft](trees.pdf) treats arbitrary trees and any constraint on the maximum degree. It is a research manuscript for independent review. See the [comparison with earlier work (Chinese)](../PRIOR-WORK-2026-12-27.zh.md).
+[Ranbaixin](https://github.com/Ranbaixin/lean-m519876-383c1d94) gives an explicit counterexample to path optimality. [Xiao Yichen](https://aixiv.online/abs/2612.10207) also disproved path optimality and proved that one tree can beat the path by a vanishing factor simultaneously over a range of short distances. That paper gives matching order bounds in the balanced family for both collisions and the simultaneous comparison. The [all-tree draft](trees.pdf) treats arbitrary trees and any constraint on the maximum degree. It is a research manuscript for independent review. See the [comparison with earlier work](../RELATED-WORK.md).
 
 For two independent runs on the same tree put $D_k(T)=\Pr(d_T(X,Y)<k)$. For $1\le k=o(\sqrt n)$ let $A=2k-1$, $B=k^2+(k-1)^2$ and $L=nA^2/B^2$. [Theorem 1](all-trees.md) gives
 $$
