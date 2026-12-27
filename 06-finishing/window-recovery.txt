@@ -1,0 +1,5 @@
+killed eigensystems 6 conditional rates 1602
+order 3 Green matrices 4 traces with independent cuts 4
+order 4 Green matrices 38 traces with independent cuts 26
+order 5 Green matrices 728 traces with independent cuts 488
+exceptional leaf, trial rows 512 nonnegative off root 15 maximizers checked 25

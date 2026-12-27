@@ -12,9 +12,13 @@ For two independent runs of uniform leaf deletion, the minimum probability of co
 
 A log-concave strong independence sequence becomes strictly log-concave after attaching a common list of pendant edges of arbitrary sizes at every vertex. The numerical theorem assumes a deletion bound and allows positive weights with geometric mean at least one. [Corollary 3](11-pendants/mixed-ordinary.pdf#page=2) covers additional lists with arbitrarily small product. A rational certificate covers the continuous parameters. A [separate argument](11-pendants/mixed-lc.pdf) handles equal sizes without enumeration.
 
-**[Last discoveries in almost complete graphs](06-finishing/dense-recovery.pdf)** · [LaTeX](06-finishing/dense-recovery.tex) · [Proof](06-finishing/dense-recovery.md) · [Exact checks](06-finishing/verify_dense_recovery.py)
+**[Last discoveries at the connectivity threshold](06-finishing/window-recovery.pdf)** · [LaTeX](06-finishing/window-recovery.tex) · [Proof](06-finishing/window-recovery.md) · [Reconstruction program](06-finishing/reconstruct_random.py) · [Examples](06-finishing/random-rule.txt)
 
-For $np\ge (1+\epsilon)\log n$, the probability that $G(n,p)$ is connected and determined by the last-discovery matrix among all connected simple graphs is $1-p^{\binom n2}+o(1)$. The subtracted term accounts for the complete graph, which shares its matrix with the cycle. This combines the [sparse result](06-finishing/sparse-recovery.md) with a [comparison of individual columns](06-finishing/dense-recovery.md#5-comparing-two-starts-for-a-very-sparse-complement) when $p\to1$.
+For every edge probability $p=p_n$, the chance that $G(n,p)$ is connected and determined by its finishing matrix among all connected simple graphs is
+$$
+ \Pr(G(n,p)\text{ is connected})-p^{\binom n2}+o(1).
+$$
+The complete graph shares its matrix with the cycle. At $np=\log n+c$ the expression tends to $\exp(-e^{-c})$. [One reconstruction algorithm](06-finishing/window-recovery.md#10-an-algorithm-that-does-not-use-the-edge-probability) works across these regimes without knowing $p$. The error estimate is additive, so it gives no conditional guarantee when connectivity is rare. The proof also uses the [almost complete case](06-finishing/dense-recovery.pdf) and the two papers below.
 
 **[Last discoveries determine sparse random graphs](06-finishing/sparse-recovery.pdf)** · [LaTeX](06-finishing/sparse-recovery.tex) · [Proof](06-finishing/sparse-recovery.md) · [Examples](06-finishing/sparse-recovery.txt)
 

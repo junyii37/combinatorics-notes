@@ -1,0 +1,15 @@
+optimizer examples 13 optimal, 12 infeasible
+order 3 tested 4 recovered 4 other 0
+  inverse 1/1
+  cuts 3/3
+order 4 tested 38 recovered 29 other 9
+  inverse 1/10
+  cuts 28/28
+order 5 tested 728 recovered 331 other 397
+  inverse 11/58
+  cuts 240/240
+  linear 80/430
+path complement with leaf, order 6 linear recovered False
+path complement with leaf, order 7 linear recovered True
+path complement with leaf, order 8 linear recovered True
+K4 plus leaf recovered, C7 interpreted as K7
