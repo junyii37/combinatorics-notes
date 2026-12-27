@@ -20,6 +20,10 @@ For $a_1=2$, $a_2>2$ and $a_{j+1}=a_j+a_{j-1}+1$, the entropy in [Neunhäuserer'
 
 For three distinct weights $u,v,u+v$ the entropy of the weighted sum has a negative definite Hessian in the open cube. This answers Case 2 of [Amir’s update](https://mathoverflow.net/a/515134). The [five-weight example](05-entropy/distinct.md) fails joint concavity. With one common probability, strict concavity holds for [two blocks of arbitrary size](05-entropy/two-blocks.md). [Adding a block of large weights](05-entropy/large-block.md) also preserves concavity under an explicit size condition. The unrestricted common-parameter problem remains open here.
 
+**[Short survivor distances on arbitrary spiders](12-leaf-deletion/spiders.pdf)** · [LaTeX](12-leaf-deletion/spiders.tex) · [Proof guide](12-leaf-deletion/README.md)
+
+With $N$ edges and arbitrary positive arm lengths, the minimum collision probability under uniform leaf deletion is asymptotic to $3^{1/3}(\log N/N)^{2/3}$. The [proof](12-leaf-deletion/arbitrary.md) also gives sharp short-distance constants, stability and a criterion for prescribed arm counts.
+
 **[The smallest balanced spider to beat the path](12-leaf-deletion/balanced.md)** · [Exact bounds](12-leaf-deletion/note.md) · [Two-sided comparison across 32 sizes](12-leaf-deletion/window.md)
 
 Under uniform leaf deletion, exactly one balanced spider on at most 277,809 vertices has survivor collision probability below that of a path of the same order. It has 16 arms of length 17,363. The [integer scan](12-leaf-deletion/balanced.txt) handles 7,500,410 other spiders with up to 29 arms. A [separate bound](12-leaf-deletion/hubs.md) treats all larger arm counts.
