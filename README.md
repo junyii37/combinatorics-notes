@@ -12,6 +12,10 @@ For two independent runs of uniform leaf deletion, the minimum probability of co
 
 A log-concave strong independence sequence becomes strictly log-concave after attaching a common list of pendant edges of arbitrary sizes at every vertex. The numerical theorem assumes a deletion bound and allows positive weights with geometric mean at least one. [Corollary 3](11-pendants/mixed-ordinary.pdf#page=2) covers additional lists with arbitrarily small product. A rational certificate covers the continuous parameters. A [separate argument](11-pendants/mixed-lc.pdf) handles equal sizes without enumeration.
 
+**[Last discoveries in almost complete graphs](06-finishing/dense-recovery.pdf)** · [LaTeX](06-finishing/dense-recovery.tex) · [Proof](06-finishing/dense-recovery.md) · [Exact checks](06-finishing/verify_dense_recovery.py)
+
+For $np\ge (1+\epsilon)\log n$, the probability that $G(n,p)$ is connected and determined by the last-discovery matrix among all connected simple graphs is $1-p^{\binom n2}+o(1)$. The subtracted term accounts for the complete graph, which shares its matrix with the cycle. This combines the [sparse result](06-finishing/sparse-recovery.md) with a [comparison of individual columns](06-finishing/dense-recovery.md#5-comparing-two-starts-for-a-very-sparse-complement) when $p\to1$.
+
 **[Last discoveries determine sparse random graphs](06-finishing/sparse-recovery.pdf)** · [LaTeX](06-finishing/sparse-recovery.tex) · [Proof](06-finishing/sparse-recovery.md) · [Examples](06-finishing/sparse-recovery.txt)
 
 The distribution of the last vertex discovered by a simple random walk from each start determines a uniform random $d$-regular graph for every fixed $d\ge3$ with probability tending to one. The [same conclusion](06-finishing/sparse-recovery.md#10-random-graphs) holds in $G(n,p)$ when $np\ge(1+\epsilon)\log n$ and $p\le1-\epsilon$. Competing graphs can be arbitrary connected simple graphs.

@@ -1,5 +1,22 @@
 # Which graphs are determined by the finishing matrix?
 
+## Random graphs up to the complete graph
+
+[Research draft (10 pages)](dense-recovery.pdf) · [LaTeX](dense-recovery.tex) · [Proof](dense-recovery.md) · [Exact checks](verify_dense_recovery.py) · [Results](dense-recovery.txt)
+
+For every fixed $\epsilon>0$ and $np\ge(1+\epsilon)\log n$, the probability that $G(n,p)$ is connected and determined among **all connected simple graphs** is
+$$
+ 1-p^{\binom n2}+o(1).
+$$
+In particular if $n^2(1-p)\to\lambda\in[0,\infty)$, the limit is $1-e^{-\lambda/2}$. The complete graph has the same matrix as a cycle. The result includes $p\to1$ and uses the [sparse paper](sparse-recovery.pdf) away from this endpoint.
+
+The [deterministic criteria](dense-recovery.md#1-results) include complements of nonempty graphs of subpolynomial maximum degree with an isolated vertex or only a subpolynomial number of vertices of minimum degree. The [walk traced on a neighborhood](dense-recovery.md#4-an-almost-universal-vertex) allows the proof to start with just one high-degree vertex of a competitor. An [expansion through order three](dense-recovery.md#7-completing-the-column-expansion) detects the effect of a common neighbor in the complement.
+
+~~~sh
+python3 -ESB verify_dense_recovery.py | diff -u dense-recovery.txt -
+SOURCE_DATE_EPOCH=1798297200 latexmk -pdf dense-recovery.tex
+~~~
+
 ## Sparse random graphs and fixed regular degree
 
 [Research draft (12 pages)](sparse-recovery.pdf) · [LaTeX](sparse-recovery.tex) · [Proof](sparse-recovery.md) · [Exact checks](verify_sparse_recovery.py)
