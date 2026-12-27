@@ -181,6 +181,7 @@ def main():
             record = check.removeprefix("verify_")
             run(f"11-pendants/{check}.py", record=f"11-pendants/{record}.txt")
         run("06-finishing/verify_recovery.py", record="06-finishing/recovery.txt")
+        run("06-finishing/verify_sparse_recovery.py", record="06-finishing/sparse-recovery.txt")
         run("06-finishing/verify_covariance.py", record="06-finishing/covariance.txt")
         run("06-finishing/verify_nonstar.py", record="06-finishing/nonstar.txt")
         for name in ("covariance_poly", "covariance_small", "nonstar_tight", "excursions"):

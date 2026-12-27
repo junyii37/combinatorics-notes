@@ -12,6 +12,10 @@ For two independent runs of uniform leaf deletion, the minimum probability of co
 
 A log-concave strong independence sequence becomes strictly log-concave after attaching a common list of pendant edges of arbitrary sizes at every vertex. The numerical theorem assumes a deletion bound and allows positive weights with geometric mean at least one. [Corollary 3](11-pendants/mixed-ordinary.pdf#page=2) covers additional lists with arbitrarily small product. A rational certificate covers the continuous parameters. A [separate argument](11-pendants/mixed-lc.pdf) handles equal sizes without enumeration.
 
+**[Last discoveries determine sparse random graphs](06-finishing/sparse-recovery.pdf)** · [LaTeX](06-finishing/sparse-recovery.tex) · [Proof](06-finishing/sparse-recovery.md) · [Examples](06-finishing/sparse-recovery.txt)
+
+The distribution of the last vertex discovered by a simple random walk from each start determines a uniform random $d$-regular graph for every fixed $d\ge3$ with probability tending to one. The [same conclusion](06-finishing/sparse-recovery.md#10-random-graphs) holds in $G(n,p)$ when $np\ge(1+\epsilon)\log n$ and $p\le1-\epsilon$. Competing graphs can be arbitrary connected simple graphs.
+
 **[Recognizing almost all graphs by last-visited probabilities](06-finishing/recovery.pdf)** · [LaTeX](06-finishing/recovery.tex) · [Probability estimates](06-finishing/mixing.md) · [Reconstruction](06-finishing/recovery.md)
 
 For almost every labelled graph, the probabilities of discovering each vertex last from each starting point determine the graph among **all connected simple graphs**. This also holds for sufficiently large dense noncomplete arc-transitive graphs. For these targets an inverse matrix and a threshold recover every edge even with entrywise errors $o(n^{-2})$.

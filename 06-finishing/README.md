@@ -1,5 +1,18 @@
 # Which graphs are determined by the finishing matrix?
 
+## Sparse random graphs and fixed regular degree
+
+[Research draft (12 pages)](sparse-recovery.pdf) · [LaTeX](sparse-recovery.tex) · [Proof](sparse-recovery.md) · [Exact checks](verify_sparse_recovery.py)
+
+With probability tending to one, **no other connected simple graph** on the same labels has the same last-discovery matrix in either of these models.
+
+* A uniform simple $d$-regular graph for any fixed $d\ge3$.
+* $G(n,p)$ with $(1+\epsilon)\log n\le np$ and $p\le1-\epsilon$ for fixed $\epsilon>0$.
+
+[Sections 2–5](sparse-recovery.md#2-killed-walks-and-a-local-matrix-formula) estimate the cost of avoiding one or two vertices, including near short cycles. [Section 6](sparse-recovery.md#6-inversion-and-a-recovery-rule) gives a row-dependent reconstruction threshold. [Sections 7–9](sparse-recovery.md#7-the-potential-of-an-arbitrary-competitor) use the Laplacian of a potential to rule out arbitrary competitors. These are asymptotic results for independent review.
+
+The [finite test](sparse-recovery.txt) includes the cube, a triangular prism, a wheel and all 249 labelled biconnected graphs of orders three through five. Run `python3 -ESB verify_sparse_recovery.py`. The row-dependent rule succeeds on $K_{3,3}$ and fails on many five-vertex examples. The test illustrates the scope of the theorem. Rebuild with `SOURCE_DATE_EPOCH=1798297200 latexmk -pdf sparse-recovery.tex`.
+
 ## Almost all graphs and dense symmetric graphs
 
 [Research draft (12 pages)](recovery.pdf) · [LaTeX](recovery.tex) · [Probability estimates](mixing.md) · [Proof of recovery](recovery.md)

@@ -1,0 +1,10 @@
+local Green pairs 8111 min single 7/9 max redundancy 22377812/33566721
+order 3 biconnected 1 rule succeeds 1
+order 4 biconnected 10 rule succeeds 1
+order 5 biconnected 238 rule succeeds 11
+K3,3 rule succeeds True
+prism rule succeeds True
+cube rule succeeds True
+ladder rule succeeds True
+wheel rule succeeds True
+Schur complements 12998 potential rows 5076
