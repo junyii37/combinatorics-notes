@@ -20,7 +20,7 @@ $$
                        \left(\frac{\log L}{N}\right)^{2/3}.
 \tag{1}
 $$
-In particular $\min C(T)\sim 3^{1/3}(\log N/N)^{2/3}$. Balanced spiders with $r\sim R$ attain (1). In every asymptotically minimizing sequence, some $(1+o(1))R$ arms of lengths $(1+o(1))N/R$ contain all but $o(N)$ edges. Section 8 sharpens this concentration. Section 10 characterizes which total arm counts are possible.
+In particular $\min C(T)\sim 3^{1/3}(\log N/N)^{2/3}$. Balanced spiders with $r\sim R$ attain (1). In every asymptotically minimizing sequence, some $(1+o(1))R$ arms of lengths $(1+o(1))N/R$ contain all but $o(N)$ edges. Section 8 sharpens this concentration. Section 10 characterizes which total arm counts are possible. [Sections 11–13](profile.md) give a necessary and sufficient condition in terms of all the arm lengths and quantify the effect of exceptional arms.
 
 Write $t_*=N/R$ and $\rho=\sqrt{2\log R/t_*}$. Here $L\asymp N/k^2\to\infty$ and $\log R\sim(\log L)/3$. Direct substitution gives
 $$

@@ -12,6 +12,8 @@ $$
 $$
 Near equality concentrates almost all edges on about $(3N/(8\log N))^{1/3}$ long arms. At the optimum the hub accounts for one third of the leading collision probability. The [balanced local limit](asymptotic.md) proves attainment.
 
+[An exact asymptotic criterion](profile.md) determines whether a sequence is optimal from the lengths alone. Choose $z$ so the expected number of unfinished arms at time $z$ is one and let $a_i$ be the individual probabilities of remaining unfinished. For collisions, put $R=(3N/(8\log N))^{1/3}$. Asymptotic optimality is equivalent to $z\sim N/R$ and $R\sum_i a_i^2\to1$. [A single exceptional arm](profile.md#one-exceptional-arm) can change the leading constant even when it contains a vanishing fraction of all edges.
+
 The argument covers every integer distance threshold $1\le k=o(\sqrt N)$. [Section 9](arbitrary.md#9-one-spider-for-a-whole-range-of-distance-thresholds) treats simultaneous comparison to the path. [Section 10](arbitrary.md#10-prescribing-the-total-number-of-arms) treats prescribed numbers of arms. These arguments are analytic.
 
 ## Finite results
