@@ -38,7 +38,7 @@ The complete graph shares its matrix with the cycle. At $np=\log n+c$ the expres
 
 **[Last discoveries and sparse complements](06-finishing/small-complements.pdf)** · [Proof](06-finishing/small-complements.md) · [Finite checks](06-finishing/small-complements.md#8-exact-checks)
 
-Deleting a nonempty graph of maximum degree at most $n^{1/2-\epsilon}$ from $K_n$ gives a graph determined by its finishing matrix, for each fixed $\epsilon>0$ and all sufficiently large $n$. The deleted edges may have arbitrary components and unequal degrees.
+Deleting a nonempty graph of maximum degree at most $n^{1/2-\epsilon}$ from $K_n$ gives a graph determined by its finishing matrix, for each fixed $\epsilon>0$ and all sufficiently large $n$. The deleted edges may have arbitrary components and unequal degrees. For [regular deleted graphs](06-finishing/regular-full-range.pdf) with arbitrary components, the conclusion holds for every degree $1\le t=o(n/\log n)$.
 
 **[Last discoveries determine sparse random graphs](06-finishing/sparse-recovery.pdf)** · [LaTeX](06-finishing/sparse-recovery.tex) · [Proof](06-finishing/sparse-recovery.md) · [Examples](06-finishing/sparse-recovery.txt)
 

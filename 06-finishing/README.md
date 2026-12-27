@@ -82,6 +82,17 @@ python3 -ESB check_regular.py | diff -u check_regular.txt -
 SOURCE_DATE_EPOCH=1798297200 latexmk -pdf small-complements.tex
 ~~~
 
+### Regular missing degrees up to $o(n/\log n)$
+
+[Research draft (9 pages)](regular-full-range.pdf) · [LaTeX](regular-full-range.tex) · [Proof](regular-full-range.md) · [Exact checks](check_static.py) · [Transcript](check_static.txt)
+
+If $F$ is regular of degree $1\le t=o(n/\log n)$, the same determination holds, with arbitrary component sizes and structures. [Section 6](regular-full-range.md#6-a-criterion-using-a-single-vertex) gives a more general criterion for a graph with asymptotically uniform off-diagonal entries and one vertex of degree $n-1-o(n/\log n)$. It forces a linear lower bound on both the minimum degree and the Laplacian gap.
+
+~~~sh
+python3 -ESB check_static.py | diff -u check_static.txt -
+SOURCE_DATE_EPOCH=1798297200 latexmk -pdf regular-full-range.tex
+~~~
+
 ## Random graphs up to the complete graph
 
 [Research draft (12 pages)](dense-recovery.pdf) · [LaTeX](dense-recovery.tex) · [Proof](dense-recovery.md) · [Exact checks](verify_dense_recovery.py) · [Results](dense-recovery.txt)

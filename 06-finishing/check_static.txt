@@ -1,0 +1,4 @@
+Connected labelled graphs on three to five vertices 770
+Marked sets with two distinguished endpoints 59176
+Off-diagonal Laplacian entries 15040
+Two-terminal conductances and flow bounds 1521

@@ -261,7 +261,7 @@ def main():
         run("06-finishing/verify_recovery.py", record="06-finishing/recovery.txt")
         run("06-finishing/verify_dense_recovery.py", record="06-finishing/dense-recovery.txt")
         run("06-finishing/check_nonregular.py", record="06-finishing/check_nonregular.txt")
-        for name in ("check_power", "check_regular"):
+        for name in ("check_power", "check_regular", "check_static"):
             run(f"06-finishing/{name}.py", record=f"06-finishing/{name}.txt")
         run("06-finishing/verify_window_recovery.py", record="06-finishing/window-recovery.txt")
         run("06-finishing/verify_random_rule.py", record="06-finishing/random-rule.txt")
